@@ -19,29 +19,9 @@
 #ifndef BASE_LOGGING_FILE_H
 #define BASE_LOGGING_FILE_H
 
-#include <QtClassHelperMacros>
-#include <QtSystemDetection>
-#include <QtTypes>
-
-#if !defined(Q_OS_WINDOWS)
 #include <QFile>
 #include <QMutex>
-#endif
 
-class QString;
-
-// Cross-platform log file abstraction.
-//
-// On Windows the file is opened via Win32 API with FILE_APPEND_DATA. The kernel guarantees that
-// every WriteFile() is atomically appended to the end of the file, so concurrent writers do not
-// corrupt each other and no user-space mutex is required. This matches the approach used by
-// Chromium's base/logging.cc.
-//
-// On Linux/macOS the file is wrapped in a QFile guarded by an internal QMutex.
-//
-// The lifetime contract matches Chromium: open() is called once at logging init (before any
-// worker thread starts logging) and close() once at shutdown (after worker threads have stopped).
-// Concurrent open/close while writers are running is not supported.
 class LoggingFile
 {
 public:
@@ -51,23 +31,15 @@ public:
     bool open(const QString& path);
     void close();
 
-    // Thread-safe append. On Windows lockless via FILE_APPEND_DATA, on POSIX guarded by mutex.
+    // Thread-safe append.
     void write(const char* data, qint64 size);
 
     bool isOpen() const;
-
-    // Native file descriptor: Win32 HANDLE (cast to qintptr) on Windows, POSIX int fd elsewhere.
-    // Returns -1 if not open. Intended for direct OS-level writes (e.g. crash handlers) that
-    // need to bypass user-space locking and CRT buffering.
     qintptr nativeHandle() const;
 
 private:
-#if defined(Q_OS_WINDOWS)
-    void* handle_;
-#else
     mutable QMutex mutex_;
     QFile file_;
-#endif
 
     Q_DISABLE_COPY_MOVE(LoggingFile)
 };

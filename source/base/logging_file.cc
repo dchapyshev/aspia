@@ -18,20 +18,12 @@
 
 #include "base/logging_file.h"
 
-#include <QString>
-
 #if defined(Q_OS_WINDOWS)
-#include <qt_windows.h>
+#include <io.h>
 #endif
 
 //--------------------------------------------------------------------------------------------------
-LoggingFile::LoggingFile()
-#if defined(Q_OS_WINDOWS)
-    : handle_(INVALID_HANDLE_VALUE)
-#endif
-{
-    // Nothing.
-}
+LoggingFile::LoggingFile() = default;
 
 //--------------------------------------------------------------------------------------------------
 LoggingFile::~LoggingFile()
@@ -42,18 +34,6 @@ LoggingFile::~LoggingFile()
 //--------------------------------------------------------------------------------------------------
 bool LoggingFile::open(const QString& path)
 {
-#if defined(Q_OS_WINDOWS)
-    close();
-
-    static const DWORD share_mode = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
-    static const DWORD desired_access = FILE_APPEND_DATA | SYNCHRONIZE;
-
-    handle_ = CreateFileW(qUtf16Printable(path), desired_access, share_mode, nullptr, OPEN_ALWAYS,
-                          FILE_ATTRIBUTE_NORMAL, nullptr);
-    if (handle_ == INVALID_HANDLE_VALUE)
-        return false;
-    return true;
-#else
     QMutexLocker lock(&mutex_);
 
     if (file_.isOpen())
@@ -61,65 +41,43 @@ bool LoggingFile::open(const QString& path)
 
     file_.setFileName(path);
     return file_.open(QFile::WriteOnly | QFile::Append | QFile::Text);
-#endif
 }
 
 //--------------------------------------------------------------------------------------------------
 void LoggingFile::close()
 {
-#if defined(Q_OS_WINDOWS)
-    if (handle_ != INVALID_HANDLE_VALUE)
-    {
-        CloseHandle(handle_);
-        handle_ = INVALID_HANDLE_VALUE;
-    }
-#else
     QMutexLocker lock(&mutex_);
     file_.close();
-#endif
 }
 
 //--------------------------------------------------------------------------------------------------
 void LoggingFile::write(const char* data, qint64 size)
 {
-#if defined(Q_OS_WINDOWS)
-    if (handle_ == INVALID_HANDLE_VALUE)
-        return;
-
-    DWORD written = 0;
-    // FILE_APPEND_DATA guarantees the kernel atomically appends to the end. No mutex required.
-    WriteFile(handle_, data, static_cast<DWORD>(size), &written, nullptr);
-#else
     QMutexLocker lock(&mutex_);
     if (!file_.isOpen())
         return;
     file_.write(data, size);
     file_.flush();
-#endif
 }
 
 //--------------------------------------------------------------------------------------------------
 bool LoggingFile::isOpen() const
 {
-#if defined(Q_OS_WINDOWS)
-    return handle_ != INVALID_HANDLE_VALUE;
-#else
     QMutexLocker lock(&mutex_);
     return file_.isOpen();
-#endif
 }
 
 //--------------------------------------------------------------------------------------------------
 qintptr LoggingFile::nativeHandle() const
 {
-#if defined(Q_OS_WINDOWS)
-    if (handle_ == INVALID_HANDLE_VALUE)
-        return -1;
-    return reinterpret_cast<qintptr>(handle_);
-#else
     QMutexLocker lock(&mutex_);
     if (!file_.isOpen())
         return -1;
+
+#if defined(Q_OS_WINDOWS)
+    // QFile::handle() returns a C runtime descriptor on Windows, the crash handler needs a HANDLE.
+    return static_cast<qintptr>(_get_osfhandle(file_.handle()));
+#else
     return static_cast<qintptr>(file_.handle());
 #endif
 }
