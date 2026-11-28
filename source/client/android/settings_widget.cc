@@ -90,13 +90,16 @@ SettingsWidget::SettingsWidget(QWidget* parent)
       update_page_(new UpdateWidget(kClientUpdatePackage)),
       master_password_page_(new MasterPasswordWidget()),
       button_credentials_(new IconButton(":/img/material/key.svg", this)),
+      button_profiles_(new IconButton(":/img/material/dashboard.svg", this)),
       button_overflow_(new IconButton(":/img/material/more_vert.svg", this))
 {
     // The actions live in the app bar; AppBar::setActions() reparents and shows them. Hidden by
     // default so they do not linger in this widget.
     button_credentials_->hide();
+    button_profiles_->hide();
     button_overflow_->hide();
     connect(button_credentials_, &IconButton::clicked, this, &SettingsWidget::onShowCredentials);
+    connect(button_profiles_, &IconButton::clicked, this, &SettingsWidget::onShowProfiles);
     connect(button_overflow_, &IconButton::clicked, this, &SettingsWidget::onShowMenu);
 
     connect(credentials_page_, &CredentialsWidget::sig_titleChanged,
@@ -137,7 +140,7 @@ QList<QWidget*> SettingsWidget::appBarActions() const
         return about_page_->appBarActions();
     if (isUpdatePage() || isMasterPasswordPage())
         return {};
-    return { button_credentials_, button_overflow_ };
+    return { button_credentials_, button_profiles_, button_overflow_ };
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -357,7 +360,6 @@ void SettingsWidget::buildSettings()
 
     buildInterfaceSection(layout);
     buildSecuritySection(layout);
-    buildProfilesSection(layout);
     buildFileTransferSection(layout);
 #if !defined(ASPIA_GOOGLE_PLAY)
     buildUpdateSection(layout);
@@ -462,16 +464,6 @@ void SettingsWidget::buildSecuritySection(QVBoxLayout* layout)
         label->setWordWrap(true);
         layout->addWidget(label);
     }
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsWidget::buildProfilesSection(QVBoxLayout* layout)
-{
-    addSectionHeader(layout, tr("Profiles"));
-
-    Button* manage = new Button(tr("Manage Profiles"), Button::Role::FILLED);
-    connect(manage, &Button::clicked, this, &SettingsWidget::onShowProfiles);
-    layout->addWidget(manage);
 }
 
 //--------------------------------------------------------------------------------------------------

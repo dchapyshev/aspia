@@ -36,9 +36,6 @@ class MasterPasswordWidget;
 class IconButton;
 class ScrollArea;
 
-// Settings screen for the Android client: the same preferences as the desktop client, applied
-// immediately on change. Backed by the shared Settings storage. The credentials and the about
-// screens are hosted as sub-pages reached from the top app bar actions.
 class SettingsWidget final : public QWidget
 {
     Q_OBJECT
@@ -47,8 +44,6 @@ public:
     explicit SettingsWidget(QWidget* parent = nullptr);
     ~SettingsWidget() final;
 
-    // The app bar actions of the page shown: the credentials and the about actions on the
-    // settings page, those of the credentials screen on it, none on the about screen.
     QList<QWidget*> appBarActions() const;
 
     // Steps back one page. Driven by the app bar back button.
@@ -99,7 +94,6 @@ private:
                         const std::function<void(bool)>& on_changed);
     void buildInterfaceSection(QVBoxLayout* layout);
     void buildSecuritySection(QVBoxLayout* layout);
-    void buildProfilesSection(QVBoxLayout* layout);
     void buildFileTransferSection(QVBoxLayout* layout);
     void buildUpdateSection(QVBoxLayout* layout);
 
@@ -117,6 +111,7 @@ private:
     UpdateWidget* update_page_ = nullptr;
     MasterPasswordWidget* master_password_page_ = nullptr;
     IconButton* button_credentials_ = nullptr;
+    IconButton* button_profiles_ = nullptr;
     IconButton* button_overflow_ = nullptr;
 
     UserSettings settings_;
