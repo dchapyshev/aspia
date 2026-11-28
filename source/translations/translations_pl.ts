@@ -409,30 +409,30 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="151"/>
-        <location filename="../client/android/main_window.cc" line="326"/>
-        <location filename="../client/android/main_window.cc" line="374"/>
+        <location filename="../client/android/main_window.cc" line="147"/>
+        <location filename="../client/android/main_window.cc" line="338"/>
+        <location filename="../client/android/main_window.cc" line="386"/>
         <source>Local</source>
         <translation>Lokalne</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="152"/>
-        <location filename="../client/android/main_window.cc" line="330"/>
-        <location filename="../client/android/main_window.cc" line="394"/>
+        <location filename="../client/android/main_window.cc" line="148"/>
+        <location filename="../client/android/main_window.cc" line="342"/>
+        <location filename="../client/android/main_window.cc" line="406"/>
         <source>Remote</source>
         <translation>Zdalne</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="153"/>
-        <location filename="../client/android/main_window.cc" line="334"/>
-        <location filename="../client/android/main_window.cc" line="384"/>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="346"/>
+        <location filename="../client/android/main_window.cc" line="396"/>
         <source>Router</source>
         <translation>Router</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="154"/>
-        <location filename="../client/android/main_window.cc" line="338"/>
-        <location filename="../client/android/main_window.cc" line="404"/>
+        <location filename="../client/android/main_window.cc" line="150"/>
+        <location filename="../client/android/main_window.cc" line="350"/>
+        <location filename="../client/android/main_window.cc" line="416"/>
         <location filename="../host/android/main_window.cc" line="84"/>
         <location filename="../host/android/main_window.cc" line="100"/>
         <location filename="../host/android/main_window.cc" line="390"/>
@@ -440,50 +440,50 @@
         <translation>Ustawienia</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="501"/>
+        <location filename="../client/android/main_window.cc" line="513"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>Nie udało się pobrać informacji o hoście z lokalnej bazy danych.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="726"/>
+        <location filename="../client/android/main_window.cc" line="729"/>
         <source>Update</source>
         <translation>Aktualizuj</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="727"/>
+        <location filename="../client/android/main_window.cc" line="730"/>
         <source>Version %1 is available.</source>
         <translation>Dostępna jest wersja %1.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="778"/>
+        <location filename="../client/android/main_window.cc" line="788"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>Połączenie z hostem odbywa się przez router, ale router nie jest ustawiony. Dodaj router lub wprowadź adres hosta zamiast jego ID.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="781"/>
+        <location filename="../client/android/main_window.cc" line="791"/>
         <source>Failed to read the router.</source>
         <translation>Nie udało się odczytać routera.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="790"/>
+        <location filename="../client/android/main_window.cc" line="800"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>Router jest wyłączony. Włącz go w ustawieniach routera, aby połączyć się z tym hostem.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="496"/>
+        <location filename="../client/android/main_window.cc" line="508"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Dane hosta są uszkodzone. Edytuj hosta i wprowadź je ponownie.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="776"/>
+        <location filename="../client/android/main_window.cc" line="786"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dane routera są uszkodzone. Edytuj router i wprowadź je ponownie.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="495"/>
-        <location filename="../client/android/main_window.cc" line="500"/>
-        <location filename="../client/android/main_window.cc" line="783"/>
-        <location filename="../client/android/main_window.cc" line="789"/>
+        <location filename="../client/android/main_window.cc" line="507"/>
+        <location filename="../client/android/main_window.cc" line="512"/>
+        <location filename="../client/android/main_window.cc" line="793"/>
+        <location filename="../client/android/main_window.cc" line="799"/>
         <location filename="../host/android/main_window.cc" line="83"/>
         <location filename="../host/android/main_window.cc" line="99"/>
         <location filename="../host/android/main_window.cc" line="388"/>
@@ -496,7 +496,7 @@
         <translation>Uprawnienia</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="727"/>
+        <location filename="../client/android/main_window.cc" line="730"/>
         <source>Open</source>
         <translation>Otwórz</translation>
     </message>
@@ -4733,147 +4733,152 @@ Zastąpione dane logowania: %2</translation>
 <context>
     <name>LocalWidget</name>
     <message>
-        <location filename="../client/android/local_widget.cc" line="318"/>
-        <location filename="../client/android/local_widget.cc" line="473"/>
+        <location filename="../client/android/local_widget.cc" line="311"/>
+        <location filename="../client/android/local_widget.cc" line="468"/>
         <source>Add Group</source>
         <translation>Dodaj grupę</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="319"/>
-        <location filename="../client/android/local_widget.cc" line="483"/>
+        <location filename="../client/android/local_widget.cc" line="312"/>
+        <location filename="../client/android/local_widget.cc" line="478"/>
         <source>Add Host</source>
         <translation>Dodaj hosta</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="384"/>
+        <location filename="../client/android/local_widget.cc" line="379"/>
         <source>Invalid password.</source>
         <translation>Nieprawidłowe hasło.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="343"/>
-        <location filename="../client/android/local_widget.cc" line="431"/>
+        <location filename="../client/android/local_widget.cc" line="338"/>
+        <location filename="../client/android/local_widget.cc" line="426"/>
         <source>Aspia Backup (*.aspia-backup)</source>
         <translation>Kopia zapasowa Aspia (*.aspia-backup)</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="411"/>
+        <location filename="../client/android/local_widget.cc" line="406"/>
         <source>Router hosts imported: %1</source>
         <translation>Zaimportowane hosty routerów: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="412"/>
+        <location filename="../client/android/local_widget.cc" line="407"/>
         <source>Local groups imported: %1</source>
         <translation>Zaimportowane grupy lokalne: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="413"/>
+        <location filename="../client/android/local_widget.cc" line="408"/>
         <source>Local hosts imported: %1</source>
         <translation>Zaimportowane hosty lokalne: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="414"/>
+        <location filename="../client/android/local_widget.cc" line="409"/>
         <source>Credentials imported: %1</source>
         <translation>Zaimportowane dane logowania: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="415"/>
+        <location filename="../client/android/local_widget.cc" line="410"/>
         <source>Profiles imported: %1</source>
         <translation>Zaimportowane profile: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="444"/>
+        <location filename="../client/android/local_widget.cc" line="439"/>
         <source>Unable to write the file.</source>
         <translation>Nie można zapisać pliku.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="320"/>
-        <location filename="../client/android/local_widget.cc" line="343"/>
-        <location filename="../client/android/local_widget.cc" line="357"/>
-        <location filename="../client/android/local_widget.cc" line="402"/>
-        <location filename="../client/android/local_widget.cc" line="421"/>
+        <location filename="../client/android/local_widget.cc" line="313"/>
+        <location filename="../client/android/local_widget.cc" line="338"/>
+        <location filename="../client/android/local_widget.cc" line="352"/>
+        <location filename="../client/android/local_widget.cc" line="397"/>
+        <location filename="../client/android/local_widget.cc" line="416"/>
         <source>Restore from Backup</source>
         <translation>Przywróć z kopii zapasowej</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="321"/>
-        <location filename="../client/android/local_widget.cc" line="430"/>
-        <location filename="../client/android/local_widget.cc" line="458"/>
-        <location filename="../client/android/local_widget.cc" line="462"/>
+        <location filename="../client/android/local_widget.cc" line="314"/>
+        <location filename="../client/android/local_widget.cc" line="425"/>
+        <location filename="../client/android/local_widget.cc" line="453"/>
+        <location filename="../client/android/local_widget.cc" line="457"/>
         <source>Create Backup</source>
         <translation>Utwórz kopię zapasową</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="352"/>
+        <location filename="../client/android/local_widget.cc" line="315"/>
+        <source>Change Database</source>
+        <translation>Przełącz bazę danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/local_widget.cc" line="347"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well.</source>
         <translation>Wszystko, co jest obecnie zapisane, zostanie usunięte i zastąpione zawartością kopii zapasowej. Zsynchronizowane dane na routerze i na innych urządzeniach konta zapisanego w kopii zapasowej również zostaną zastąpione.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="355"/>
+        <location filename="../client/android/local_widget.cc" line="350"/>
         <source>Everything stored now is deleted and replaced with what the backup holds.</source>
         <translation>Wszystko, co jest obecnie zapisane, zostanie usunięte i zastąpione zawartością kopii zapasowej.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="357"/>
+        <location filename="../client/android/local_widget.cc" line="352"/>
         <source>Restore</source>
         <translation>Przywróć</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="388"/>
+        <location filename="../client/android/local_widget.cc" line="383"/>
         <source>Unsupported file format version.</source>
         <translation>Nieobsługiwana wersja formatu pliku.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="392"/>
+        <location filename="../client/android/local_widget.cc" line="387"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>Kopia zapasowa nie zawiera danych, więc nic nie zostało zmienione.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="396"/>
+        <location filename="../client/android/local_widget.cc" line="391"/>
         <source>Failed to restore from the backup.</source>
         <translation>Nie udało się przywrócić z kopii zapasowej.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="409"/>
+        <location filename="../client/android/local_widget.cc" line="404"/>
         <source>Router imported</source>
         <translation>Zaimportowano router</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="448"/>
+        <location filename="../client/android/local_widget.cc" line="443"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Niektóre rekordy są uszkodzone. Napraw je lub usuń i spróbuj ponownie.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="452"/>
+        <location filename="../client/android/local_widget.cc" line="447"/>
         <source>Failed to create the backup.</source>
         <translation>Nie udało się utworzyć kopii zapasowej.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="463"/>
+        <location filename="../client/android/local_widget.cc" line="458"/>
         <source>The file is written to %1. To open it elsewhere the master password of this installation is needed.</source>
         <translation>Plik został zapisany w %1. Aby otworzyć go w innym miejscu, wymagane jest hasło główne tej instalacji.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="604"/>
+        <location filename="../client/android/local_widget.cc" line="712"/>
         <source>Edit Group</source>
         <translation>Edytuj grupę</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="615"/>
+        <location filename="../client/android/local_widget.cc" line="723"/>
         <source>Edit Host</source>
         <translation>Edytuj hosta</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="742"/>
+        <location filename="../client/android/local_widget.cc" line="685"/>
         <source>Desktop</source>
         <translation>Pulpit</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="744"/>
+        <location filename="../client/android/local_widget.cc" line="687"/>
         <source>File Transfer</source>
         <translation>Transfer plików</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="746"/>
+        <location filename="../client/android/local_widget.cc" line="689"/>
         <source>Chat</source>
         <translation>Czat</translation>
     </message>
@@ -5511,121 +5516,70 @@ Zastąpione dane logowania: %2</translation>
 <context>
     <name>MasterPasswordDialog</name>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="49"/>
-        <source>Set Master Password</source>
-        <translation>Ustaw hasło główne</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="50"/>
-        <source>Set a master password required to unlock the application.</source>
-        <translation>Ustaw hasło główne wymagane do odblokowania aplikacji.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="54"/>
-        <location filename="../client/android/master_password_dialog.cc" line="169"/>
+        <location filename="../client/android/master_password_dialog.cc" line="37"/>
         <source>Unlock</source>
         <translation>Odblokuj</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="55"/>
+        <location filename="../client/android/master_password_dialog.cc" line="38"/>
         <source>Enter the master password.</source>
         <translation>Wprowadź hasło główne.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="59"/>
+        <location filename="../client/android/master_password_dialog.cc" line="40"/>
         <source>Password</source>
         <translation>Hasło</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="75"/>
-        <source>Confirm Password</source>
-        <translation>Potwierdź hasło</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="80"/>
+        <location filename="../client/android/master_password_dialog.cc" line="53"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="81"/>
+        <location filename="../client/android/master_password_dialog.cc" line="54"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="117"/>
+        <location filename="../client/android/master_password_dialog.cc" line="74"/>
         <source>Invalid master password.</source>
         <translation>Nieprawidłowe hasło główne.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="123"/>
+        <location filename="../client/android/master_password_dialog.cc" line="80"/>
         <source>Unable to unlock the database.</source>
         <translation>Nie można odblokować bazy danych.</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/android/master_password_dialog.cc" line="134"/>
-        <source>The password can not be shorter than %n characters.</source>
-        <translation>
-            <numerusform>Hasło nie może być krótsze niż %n znak.</numerusform>
-            <numerusform>Hasło nie może być krótsze niż %n znaki.</numerusform>
-            <numerusform>Hasło nie może być krótsze niż %n znaków.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="142"/>
-        <source>The entered passwords do not match.</source>
-        <translation>Wprowadzone hasła nie są zgodne.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="150"/>
-        <source>Unable to set master password.</source>
-        <translation>Nie można ustawić hasła głównego.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="170"/>
-        <source>Use password</source>
-        <translation>Użyj hasła</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="187"/>
-        <location filename="../client/android/master_password_dialog.cc" line="195"/>
-        <source>Biometric unlock failed. Enter the master password.</source>
-        <translation>Odblokowanie biometryczne nie powiodło się. Wprowadź hasło główne.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="191"/>
-        <source>Biometrics changed. Enter the master password to continue.</source>
-        <translation>Dane biometryczne uległy zmianie. Wprowadź hasło główne, aby kontynuować.</translation>
     </message>
 </context>
 <context>
     <name>MasterPasswordWidget</name>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="48"/>
+        <location filename="../client/android/master_password_widget.cc" line="47"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>Wprowadź bieżące hasło i wybierz nowe.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="51"/>
+        <location filename="../client/android/master_password_widget.cc" line="50"/>
         <source>Current Password</source>
         <translation>Bieżące hasło</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="53"/>
+        <location filename="../client/android/master_password_widget.cc" line="52"/>
         <source>New Password</source>
         <translation>Nowe hasło</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="55"/>
+        <location filename="../client/android/master_password_widget.cc" line="54"/>
         <source>Confirm Password</source>
         <translation>Potwierdź hasło</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="62"/>
+        <location filename="../client/android/master_password_widget.cc" line="61"/>
         <source>Change</source>
         <translation>Zmień</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/master_password_widget.cc" line="114"/>
+        <location filename="../client/android/master_password_widget.cc" line="113"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>Hasło nie może być krótsze niż %n znak.</numerusform>
@@ -5634,22 +5588,22 @@ Zastąpione dane logowania: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="122"/>
+        <location filename="../client/android/master_password_widget.cc" line="121"/>
         <source>The entered passwords do not match.</source>
         <translation>Wprowadzone hasła nie są zgodne.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="133"/>
+        <location filename="../client/android/master_password_widget.cc" line="132"/>
         <source>Invalid current password.</source>
         <translation>Nieprawidłowe bieżące hasło.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="138"/>
+        <location filename="../client/android/master_password_widget.cc" line="137"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Niektóre rekordy są uszkodzone. Napraw je lub usuń i spróbuj ponownie.</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="141"/>
+        <location filename="../client/android/master_password_widget.cc" line="140"/>
         <source>Unable to change the password.</source>
         <translation>Nie można zmienić hasła.</translation>
     </message>
@@ -6478,39 +6432,44 @@ Zastąpione dane logowania: %2</translation>
 <context>
     <name>RemoteWidget</name>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="335"/>
+        <location filename="../client/android/remote_widget.cc" line="339"/>
         <source>Router</source>
         <translation>Router</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="553"/>
+        <location filename="../client/android/remote_widget.cc" line="455"/>
+        <source>Change Database</source>
+        <translation>Przełącz bazę danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/remote_widget.cc" line="491"/>
         <source>Quick Support</source>
         <translation>Szybka pomoc</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="685"/>
-        <location filename="../client/android/remote_widget.cc" line="706"/>
+        <location filename="../client/android/remote_widget.cc" line="623"/>
+        <location filename="../client/android/remote_widget.cc" line="644"/>
         <source>Show more</source>
         <translation>Pokaż więcej</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="685"/>
-        <location filename="../client/android/remote_widget.cc" line="706"/>
+        <location filename="../client/android/remote_widget.cc" line="623"/>
+        <location filename="../client/android/remote_widget.cc" line="644"/>
         <source>%1 of %2</source>
         <translation>%1 z %2</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="770"/>
+        <location filename="../client/android/remote_widget.cc" line="708"/>
         <source>Desktop</source>
         <translation>Pulpit</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="772"/>
+        <location filename="../client/android/remote_widget.cc" line="710"/>
         <source>File Transfer</source>
         <translation>Transfer plików</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="774"/>
+        <location filename="../client/android/remote_widget.cc" line="712"/>
         <source>Chat</source>
         <translation>Czat</translation>
     </message>
@@ -7830,29 +7789,39 @@ Zastąpione dane logowania: %2</translation>
 <context>
     <name>RouterWidget</name>
     <message>
-        <location filename="../client/android/router_widget.cc" line="133"/>
+        <location filename="../client/android/router_widget.cc" line="134"/>
         <source>No router is set</source>
         <translation>Nie ustawiono routera</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="177"/>
+        <location filename="../client/android/router_widget.cc" line="178"/>
         <source>Router</source>
         <translation>Router</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="179"/>
+        <location filename="../client/android/router_widget.cc" line="180"/>
         <source>%1 (disabled)</source>
         <translation>%1 (wyłączony)</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="212"/>
+        <location filename="../client/android/router_widget.cc" line="219"/>
         <source>Add Router</source>
         <translation>Dodaj router</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="234"/>
+        <location filename="../client/android/router_widget.cc" line="241"/>
         <source>Edit Router</source>
         <translation>Edytuj router</translation>
+    </message>
+    <message>
+        <location filename="../client/android/router_widget.cc" line="254"/>
+        <source>Clear Events</source>
+        <translation>Wyczyść zdarzenia</translation>
+    </message>
+    <message>
+        <location filename="../client/android/router_widget.cc" line="255"/>
+        <source>Change Database</source>
+        <translation>Przełącz bazę danych</translation>
     </message>
 </context>
 <context>
@@ -9028,69 +8997,75 @@ Zastąpione dane logowania: %2</translation>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="194"/>
+        <location filename="../client/android/settings_widget.cc" line="207"/>
         <location filename="../host/android/settings_widget.cc" line="216"/>
         <source>Update</source>
         <translation>Aktualizuj</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="237"/>
+        <location filename="../client/android/settings_widget.cc" line="250"/>
         <source>Credentials</source>
         <translation>Dane logowania</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="246"/>
-        <location filename="../client/android/settings_widget.cc" line="435"/>
+        <location filename="../client/android/settings_widget.cc" line="259"/>
+        <location filename="../client/android/settings_widget.cc" line="470"/>
         <source>Profiles</source>
         <translation>Profile</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="254"/>
+        <location filename="../client/android/settings_widget.cc" line="267"/>
+        <location filename="../client/android/settings_widget.cc" line="277"/>
         <location filename="../host/android/settings_widget.cc" line="174"/>
         <source>About</source>
         <translation>O programie</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="358"/>
+        <location filename="../client/android/settings_widget.cc" line="393"/>
         <location filename="../host/android/settings_widget.cc" line="360"/>
         <source>Interface</source>
         <translation>Interfejs</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="361"/>
+        <location filename="../client/android/settings_widget.cc" line="396"/>
         <location filename="../host/android/settings_widget.cc" line="365"/>
         <source>Theme</source>
         <translation>Motyw</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="374"/>
+        <location filename="../client/android/settings_widget.cc" line="409"/>
         <source>Display name when connected</source>
         <translation>Nazwa wyświetlana po połączeniu</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="387"/>
+        <location filename="../client/android/settings_widget.cc" line="422"/>
         <location filename="../host/android/settings_widget.cc" line="381"/>
         <source>Security</source>
         <translation>Zabezpieczenia</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="280"/>
-        <location filename="../client/android/settings_widget.cc" line="389"/>
+        <location filename="../client/android/settings_widget.cc" line="315"/>
+        <location filename="../client/android/settings_widget.cc" line="424"/>
         <source>Change Master Password</source>
         <translation>Zmień hasło główne</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="261"/>
-        <location filename="../client/android/settings_widget.cc" line="465"/>
+        <location filename="../client/android/settings_widget.cc" line="278"/>
+        <source>Change Database</source>
+        <translation>Przełącz bazę danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/settings_widget.cc" line="296"/>
+        <location filename="../client/android/settings_widget.cc" line="500"/>
         <location filename="../host/android/settings_widget.cc" line="288"/>
         <location filename="../host/android/settings_widget.cc" line="523"/>
         <source>Add folder</source>
         <translation>Dodaj folder</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="267"/>
-        <location filename="../client/android/settings_widget.cc" line="445"/>
-        <location filename="../client/android/settings_widget.cc" line="604"/>
+        <location filename="../client/android/settings_widget.cc" line="302"/>
+        <location filename="../client/android/settings_widget.cc" line="480"/>
+        <location filename="../client/android/settings_widget.cc" line="638"/>
         <location filename="../host/android/settings_widget.cc" line="294"/>
         <location filename="../host/android/settings_widget.cc" line="503"/>
         <location filename="../host/android/settings_widget.cc" line="629"/>
@@ -9098,114 +9073,114 @@ Zastąpione dane logowania: %2</translation>
         <translation>Transfer plików</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="268"/>
+        <location filename="../client/android/settings_widget.cc" line="303"/>
         <location filename="../host/android/settings_widget.cc" line="295"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>Nie można dodać tego folderu. Wybierz folder w pamięci wewnętrznej lub na karcie SD.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="397"/>
+        <location filename="../client/android/settings_widget.cc" line="432"/>
         <source>Unlock with biometrics</source>
         <translation>Odblokuj biometrią</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="457"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>Aby z tego korzystać, skonfiguruj odcisk palca w ustawieniach systemowych.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
+        <location filename="../client/android/settings_widget.cc" line="459"/>
         <source>Biometrics are not available on this device.</source>
         <translation>Biometria jest niedostępna na tym urządzeniu.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="437"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
         <source>Manage Profiles</source>
         <translation>Zarządzaj profilami</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="469"/>
+        <location filename="../client/android/settings_widget.cc" line="504"/>
         <location filename="../host/android/settings_widget.cc" line="527"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>Pliki można przesyłać tylko w folderach dodanych tutaj.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="478"/>
+        <location filename="../client/android/settings_widget.cc" line="513"/>
         <location filename="../host/android/settings_widget.cc" line="536"/>
         <source>Updates</source>
         <translation>Aktualizacje</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="480"/>
+        <location filename="../client/android/settings_widget.cc" line="515"/>
         <source>Check for updates on startup</source>
         <translation>Sprawdzaj aktualizacje przy uruchomieniu</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="487"/>
+        <location filename="../client/android/settings_widget.cc" line="522"/>
         <location filename="../host/android/settings_widget.cc" line="539"/>
         <source>Update channel</source>
         <translation>Kanał aktualizacji</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="488"/>
+        <location filename="../client/android/settings_widget.cc" line="523"/>
         <location filename="../host/android/settings_widget.cc" line="540"/>
         <source>Stable</source>
         <translation>Stabilny</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="489"/>
+        <location filename="../client/android/settings_widget.cc" line="524"/>
         <location filename="../host/android/settings_widget.cc" line="541"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="490"/>
+        <location filename="../client/android/settings_widget.cc" line="525"/>
         <location filename="../host/android/settings_widget.cc" line="542"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="501"/>
+        <location filename="../client/android/settings_widget.cc" line="536"/>
         <location filename="../host/android/settings_widget.cc" line="556"/>
         <source>Update server</source>
         <translation>Serwer aktualizacji</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="506"/>
+        <location filename="../client/android/settings_widget.cc" line="541"/>
         <location filename="../host/android/settings_widget.cc" line="561"/>
         <source>Public key</source>
         <translation>Klucz publiczny</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="512"/>
+        <location filename="../client/android/settings_widget.cc" line="547"/>
         <location filename="../host/android/settings_widget.cc" line="567"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>Jeśli serwer aktualizacji nie zostanie określony, używany jest serwer domyślny. Jeśli klucz publiczny nie zostanie określony, używany jest klucz wbudowany.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="566"/>
+        <location filename="../client/android/settings_widget.cc" line="601"/>
         <location filename="../host/android/settings_widget.cc" line="621"/>
         <source>Check for updates</source>
         <translation>Sprawdź aktualizacje</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="590"/>
+        <location filename="../client/android/settings_widget.cc" line="624"/>
         <source>Enable biometric unlock</source>
         <translation>Włącz odblokowanie biometryczne</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="591"/>
+        <location filename="../client/android/settings_widget.cc" line="625"/>
         <source>Cancel</source>
         <translation>Anuluj</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="605"/>
+        <location filename="../client/android/settings_widget.cc" line="639"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>Usunąć folder %1 z przesyłania plików?</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="605"/>
+        <location filename="../client/android/settings_widget.cc" line="639"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove</source>
         <translation>Usuń</translation>
@@ -14030,6 +14005,183 @@ Usunąć bazę danych?</translation>
         <location filename="../client/desktop/unlock_dialog.cc" line="535"/>
         <source>The master password of this database is remembered on this computer.</source>
         <translation>Hasło główne tej bazy danych jest zapamiętane na tym komputerze.</translation>
+    </message>
+</context>
+<context>
+    <name>UnlockWidget</name>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="173"/>
+        <source>Unlock with biometrics</source>
+        <translation>Odblokuj biometrią</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="188"/>
+        <source>Name</source>
+        <translation>Nazwa</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="190"/>
+        <source>Password</source>
+        <translation>Hasło</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="192"/>
+        <source>Confirm Password</source>
+        <translation>Potwierdź hasło</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="195"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="332"/>
+        <location filename="../client/android/unlock_widget.cc" line="391"/>
+        <source>Unlock</source>
+        <translation>Odblokuj</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="333"/>
+        <source>Use password</source>
+        <translation>Użyj hasła</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="350"/>
+        <location filename="../client/android/unlock_widget.cc" line="358"/>
+        <source>Biometric unlock failed. Enter the master password.</source>
+        <translation>Odblokowanie biometryczne nie powiodło się. Wprowadź hasło główne.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="354"/>
+        <source>Biometrics changed. Enter the master password to continue.</source>
+        <translation>Dane biometryczne uległy zmianie. Wprowadź hasło główne, aby kontynuować.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="398"/>
+        <source>Set Master Password</source>
+        <translation>Ustaw hasło główne</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="399"/>
+        <source>Set a master password required to unlock the application.</source>
+        <translation>Ustaw hasło główne wymagane do odblokowania aplikacji.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="400"/>
+        <source>Database #1</source>
+        <translation>Baza danych #1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="405"/>
+        <source>Create Database</source>
+        <translation>Utwórz bazę danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="406"/>
+        <source>Enter the name and the master password of the new database.</source>
+        <translation>Wprowadź nazwę i hasło główne nowej bazy danych.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="411"/>
+        <source>Rename Database</source>
+        <translation>Zmień nazwę bazy danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="412"/>
+        <source>Enter the new name of the database.</source>
+        <translation>Wprowadź nową nazwę bazy danych.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="463"/>
+        <location filename="../client/android/unlock_widget.cc" line="528"/>
+        <source>Unnamed database</source>
+        <translation>Baza danych bez nazwy</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="482"/>
+        <source>Rename</source>
+        <translation>Zmień nazwę</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="483"/>
+        <location filename="../client/android/unlock_widget.cc" line="530"/>
+        <source>Delete</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="527"/>
+        <source>The database &quot;%1&quot; with all its records and settings will be deleted.
+Delete the database?</source>
+        <translation>Baza danych &quot;%1&quot; wraz ze wszystkimi rekordami i ustawieniami zostanie usunięta.
+Usunąć bazę danych?</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="530"/>
+        <source>Delete Database</source>
+        <translation>Usuń bazę danych</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="542"/>
+        <source>Unable to delete the database.</source>
+        <translation>Nie można usunąć bazy danych.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="564"/>
+        <source>Name cannot be empty.</source>
+        <translation>Nazwa nie może być pusta.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/android/unlock_widget.cc" line="571"/>
+        <source>Too long name. The maximum length of the name is %n characters.</source>
+        <translation>
+            <numerusform>Zbyt długa nazwa. Maksymalna długość nazwy to %n znak.</numerusform>
+            <numerusform>Zbyt długa nazwa. Maksymalna długość nazwy to %n znaki.</numerusform>
+            <numerusform>Zbyt długa nazwa. Maksymalna długość nazwy to %n znaków.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="580"/>
+        <source>A database with this name already exists.</source>
+        <translation>Baza danych o tej nazwie już istnieje.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/android/unlock_widget.cc" line="594"/>
+        <source>The password can not be shorter than %n characters.</source>
+        <translation>
+            <numerusform>Hasło nie może być krótsze niż %n znak.</numerusform>
+            <numerusform>Hasło nie może być krótsze niż %n znaki.</numerusform>
+            <numerusform>Hasło nie może być krótsze niż %n znaków.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="602"/>
+        <source>The entered passwords do not match.</source>
+        <translation>Wprowadzone hasła nie są zgodne.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="620"/>
+        <source>Invalid master password.</source>
+        <translation>Nieprawidłowe hasło główne.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="626"/>
+        <source>Unable to unlock the database.</source>
+        <translation>Nie można odblokować bazy danych.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="642"/>
+        <source>Unable to set master password.</source>
+        <translation>Nie można ustawić hasła głównego.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="673"/>
+        <source>Unable to create the database.</source>
+        <translation>Nie można utworzyć bazy danych.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="705"/>
+        <source>Unable to rename the database.</source>
+        <translation>Nie można zmienić nazwy bazy danych.</translation>
     </message>
 </context>
 <context>

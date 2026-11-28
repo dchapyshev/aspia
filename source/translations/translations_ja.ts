@@ -409,30 +409,30 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="151"/>
-        <location filename="../client/android/main_window.cc" line="326"/>
-        <location filename="../client/android/main_window.cc" line="374"/>
+        <location filename="../client/android/main_window.cc" line="147"/>
+        <location filename="../client/android/main_window.cc" line="338"/>
+        <location filename="../client/android/main_window.cc" line="386"/>
         <source>Local</source>
         <translation>ローカル</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="152"/>
-        <location filename="../client/android/main_window.cc" line="330"/>
-        <location filename="../client/android/main_window.cc" line="394"/>
+        <location filename="../client/android/main_window.cc" line="148"/>
+        <location filename="../client/android/main_window.cc" line="342"/>
+        <location filename="../client/android/main_window.cc" line="406"/>
         <source>Remote</source>
         <translation>リモート</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="153"/>
-        <location filename="../client/android/main_window.cc" line="334"/>
-        <location filename="../client/android/main_window.cc" line="384"/>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="346"/>
+        <location filename="../client/android/main_window.cc" line="396"/>
         <source>Router</source>
         <translation>ルーター</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="154"/>
-        <location filename="../client/android/main_window.cc" line="338"/>
-        <location filename="../client/android/main_window.cc" line="404"/>
+        <location filename="../client/android/main_window.cc" line="150"/>
+        <location filename="../client/android/main_window.cc" line="350"/>
+        <location filename="../client/android/main_window.cc" line="416"/>
         <location filename="../host/android/main_window.cc" line="84"/>
         <location filename="../host/android/main_window.cc" line="100"/>
         <location filename="../host/android/main_window.cc" line="390"/>
@@ -440,50 +440,50 @@
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="501"/>
+        <location filename="../client/android/main_window.cc" line="513"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>ローカル データベースからホスト情報を取得できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="726"/>
+        <location filename="../client/android/main_window.cc" line="729"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="727"/>
+        <location filename="../client/android/main_window.cc" line="730"/>
         <source>Version %1 is available.</source>
         <translation>バージョン %1 が利用可能です。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="778"/>
+        <location filename="../client/android/main_window.cc" line="788"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>ホストへの接続はルーター経由で行われますが、ルーターが設定されていません。ルーターを追加するか、ホストの ID の代わりにアドレスを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="781"/>
+        <location filename="../client/android/main_window.cc" line="791"/>
         <source>Failed to read the router.</source>
         <translation>ルーターを読み取れませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="790"/>
+        <location filename="../client/android/main_window.cc" line="800"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>ルーターは無効です。このホストに接続するには、ルーターの設定で有効にしてください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="496"/>
+        <location filename="../client/android/main_window.cc" line="508"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>ホストのデータが破損しています。ホストを編集してもう一度入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="776"/>
+        <location filename="../client/android/main_window.cc" line="786"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>ルーターのデータが破損しています。ルーターを編集してもう一度入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="495"/>
-        <location filename="../client/android/main_window.cc" line="500"/>
-        <location filename="../client/android/main_window.cc" line="783"/>
-        <location filename="../client/android/main_window.cc" line="789"/>
+        <location filename="../client/android/main_window.cc" line="507"/>
+        <location filename="../client/android/main_window.cc" line="512"/>
+        <location filename="../client/android/main_window.cc" line="793"/>
+        <location filename="../client/android/main_window.cc" line="799"/>
         <location filename="../host/android/main_window.cc" line="83"/>
         <location filename="../host/android/main_window.cc" line="99"/>
         <location filename="../host/android/main_window.cc" line="388"/>
@@ -496,7 +496,7 @@
         <translation>権限</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="727"/>
+        <location filename="../client/android/main_window.cc" line="730"/>
         <source>Open</source>
         <translation>開く</translation>
     </message>
@@ -4687,147 +4687,152 @@ Credentials replaced: %2</source>
 <context>
     <name>LocalWidget</name>
     <message>
-        <location filename="../client/android/local_widget.cc" line="318"/>
-        <location filename="../client/android/local_widget.cc" line="473"/>
+        <location filename="../client/android/local_widget.cc" line="311"/>
+        <location filename="../client/android/local_widget.cc" line="468"/>
         <source>Add Group</source>
         <translation>グループの追加</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="319"/>
-        <location filename="../client/android/local_widget.cc" line="483"/>
+        <location filename="../client/android/local_widget.cc" line="312"/>
+        <location filename="../client/android/local_widget.cc" line="478"/>
         <source>Add Host</source>
         <translation>ホストの追加</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="384"/>
+        <location filename="../client/android/local_widget.cc" line="379"/>
         <source>Invalid password.</source>
         <translation>パスワードが正しくありません。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="343"/>
-        <location filename="../client/android/local_widget.cc" line="431"/>
+        <location filename="../client/android/local_widget.cc" line="338"/>
+        <location filename="../client/android/local_widget.cc" line="426"/>
         <source>Aspia Backup (*.aspia-backup)</source>
         <translation>Aspia バックアップ (*.aspia-backup)</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="411"/>
+        <location filename="../client/android/local_widget.cc" line="406"/>
         <source>Router hosts imported: %1</source>
         <translation>インポートされたルーターのホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="412"/>
+        <location filename="../client/android/local_widget.cc" line="407"/>
         <source>Local groups imported: %1</source>
         <translation>インポートされたローカル グループ: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="413"/>
+        <location filename="../client/android/local_widget.cc" line="408"/>
         <source>Local hosts imported: %1</source>
         <translation>インポートされたローカル ホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="414"/>
+        <location filename="../client/android/local_widget.cc" line="409"/>
         <source>Credentials imported: %1</source>
         <translation>インポートされた資格情報: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="415"/>
+        <location filename="../client/android/local_widget.cc" line="410"/>
         <source>Profiles imported: %1</source>
         <translation>インポートされたプロファイル: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="444"/>
+        <location filename="../client/android/local_widget.cc" line="439"/>
         <source>Unable to write the file.</source>
         <translation>ファイルに書き込めません。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="320"/>
-        <location filename="../client/android/local_widget.cc" line="343"/>
-        <location filename="../client/android/local_widget.cc" line="357"/>
-        <location filename="../client/android/local_widget.cc" line="402"/>
-        <location filename="../client/android/local_widget.cc" line="421"/>
+        <location filename="../client/android/local_widget.cc" line="313"/>
+        <location filename="../client/android/local_widget.cc" line="338"/>
+        <location filename="../client/android/local_widget.cc" line="352"/>
+        <location filename="../client/android/local_widget.cc" line="397"/>
+        <location filename="../client/android/local_widget.cc" line="416"/>
         <source>Restore from Backup</source>
         <translation>バックアップからの復元</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="321"/>
-        <location filename="../client/android/local_widget.cc" line="430"/>
-        <location filename="../client/android/local_widget.cc" line="458"/>
-        <location filename="../client/android/local_widget.cc" line="462"/>
+        <location filename="../client/android/local_widget.cc" line="314"/>
+        <location filename="../client/android/local_widget.cc" line="425"/>
+        <location filename="../client/android/local_widget.cc" line="453"/>
+        <location filename="../client/android/local_widget.cc" line="457"/>
         <source>Create Backup</source>
         <translation>バックアップの作成</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="352"/>
+        <location filename="../client/android/local_widget.cc" line="315"/>
+        <source>Change Database</source>
+        <translation>データベースの切り替え</translation>
+    </message>
+    <message>
+        <location filename="../client/android/local_widget.cc" line="347"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well.</source>
         <translation>現在保存されている内容はすべて削除され、バックアップの内容に置き換えられます。ルーター上と、バックアップに保存されているアカウントの他のデバイス上の同期済みデータも置き換えられます。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="355"/>
+        <location filename="../client/android/local_widget.cc" line="350"/>
         <source>Everything stored now is deleted and replaced with what the backup holds.</source>
         <translation>現在保存されている内容はすべて削除され、バックアップの内容に置き換えられます。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="357"/>
+        <location filename="../client/android/local_widget.cc" line="352"/>
         <source>Restore</source>
         <translation>復元</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="388"/>
+        <location filename="../client/android/local_widget.cc" line="383"/>
         <source>Unsupported file format version.</source>
         <translation>サポートされていないファイル形式のバージョンです。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="392"/>
+        <location filename="../client/android/local_widget.cc" line="387"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>このバックアップにはデータが含まれていないため、何も変更されませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="396"/>
+        <location filename="../client/android/local_widget.cc" line="391"/>
         <source>Failed to restore from the backup.</source>
         <translation>バックアップから復元できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="409"/>
+        <location filename="../client/android/local_widget.cc" line="404"/>
         <source>Router imported</source>
         <translation>ルーターをインポートしました</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="448"/>
+        <location filename="../client/android/local_widget.cc" line="443"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>データベースの一部のレコードが破損しています。修正または削除してから、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="452"/>
+        <location filename="../client/android/local_widget.cc" line="447"/>
         <source>Failed to create the backup.</source>
         <translation>バックアップを作成できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="463"/>
+        <location filename="../client/android/local_widget.cc" line="458"/>
         <source>The file is written to %1. To open it elsewhere the master password of this installation is needed.</source>
         <translation>ファイルは %1 に書き込まれました。別の場所で開くには、このインストール環境のマスター パスワードが必要です。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="604"/>
+        <location filename="../client/android/local_widget.cc" line="712"/>
         <source>Edit Group</source>
         <translation>グループの編集</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="615"/>
+        <location filename="../client/android/local_widget.cc" line="723"/>
         <source>Edit Host</source>
         <translation>ホストの編集</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="742"/>
+        <location filename="../client/android/local_widget.cc" line="685"/>
         <source>Desktop</source>
         <translation>デスクトップ</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="744"/>
+        <location filename="../client/android/local_widget.cc" line="687"/>
         <source>File Transfer</source>
         <translation>ファイル転送</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="746"/>
+        <location filename="../client/android/local_widget.cc" line="689"/>
         <source>Chat</source>
         <translation>チャット</translation>
     </message>
@@ -5461,141 +5466,92 @@ Credentials replaced: %2</source>
 <context>
     <name>MasterPasswordDialog</name>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="49"/>
-        <source>Set Master Password</source>
-        <translation>マスター パスワードの設定</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="50"/>
-        <source>Set a master password required to unlock the application.</source>
-        <translation>アプリケーションのロック解除に必要なマスター パスワードを設定してください。</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="54"/>
-        <location filename="../client/android/master_password_dialog.cc" line="169"/>
+        <location filename="../client/android/master_password_dialog.cc" line="37"/>
         <source>Unlock</source>
         <translation>ロック解除</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="55"/>
+        <location filename="../client/android/master_password_dialog.cc" line="38"/>
         <source>Enter the master password.</source>
         <translation>マスター パスワードを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="59"/>
+        <location filename="../client/android/master_password_dialog.cc" line="40"/>
         <source>Password</source>
         <translation>パスワード</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="75"/>
-        <source>Confirm Password</source>
-        <translation>パスワードの確認</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="80"/>
+        <location filename="../client/android/master_password_dialog.cc" line="53"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="81"/>
+        <location filename="../client/android/master_password_dialog.cc" line="54"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="117"/>
+        <location filename="../client/android/master_password_dialog.cc" line="74"/>
         <source>Invalid master password.</source>
         <translation>マスター パスワードが正しくありません。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_dialog.cc" line="123"/>
+        <location filename="../client/android/master_password_dialog.cc" line="80"/>
         <source>Unable to unlock the database.</source>
         <translation>データベースのロックを解除できません。</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/android/master_password_dialog.cc" line="134"/>
-        <source>The password can not be shorter than %n characters.</source>
-        <translation>
-            <numerusform>パスワードは %n 文字以上でなければなりません。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="142"/>
-        <source>The entered passwords do not match.</source>
-        <translation>入力されたパスワードが一致しません。</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="150"/>
-        <source>Unable to set master password.</source>
-        <translation>マスター パスワードを設定できません。</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="170"/>
-        <source>Use password</source>
-        <translation>パスワードを使用</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="187"/>
-        <location filename="../client/android/master_password_dialog.cc" line="195"/>
-        <source>Biometric unlock failed. Enter the master password.</source>
-        <translation>生体認証によるロック解除に失敗しました。マスター パスワードを入力してください。</translation>
-    </message>
-    <message>
-        <location filename="../client/android/master_password_dialog.cc" line="191"/>
-        <source>Biometrics changed. Enter the master password to continue.</source>
-        <translation>生体認証情報が変更されました。続行するにはマスター パスワードを入力してください。</translation>
     </message>
 </context>
 <context>
     <name>MasterPasswordWidget</name>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="48"/>
+        <location filename="../client/android/master_password_widget.cc" line="47"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>現在のパスワードを入力し、新しいパスワードを選択してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="51"/>
+        <location filename="../client/android/master_password_widget.cc" line="50"/>
         <source>Current Password</source>
         <translation>現在のパスワード</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="53"/>
+        <location filename="../client/android/master_password_widget.cc" line="52"/>
         <source>New Password</source>
         <translation>新しいパスワード</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="55"/>
+        <location filename="../client/android/master_password_widget.cc" line="54"/>
         <source>Confirm Password</source>
         <translation>パスワードの確認</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="62"/>
+        <location filename="../client/android/master_password_widget.cc" line="61"/>
         <source>Change</source>
         <translation>変更</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/master_password_widget.cc" line="114"/>
+        <location filename="../client/android/master_password_widget.cc" line="113"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>パスワードは %n 文字以上でなければなりません。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="122"/>
+        <location filename="../client/android/master_password_widget.cc" line="121"/>
         <source>The entered passwords do not match.</source>
         <translation>入力されたパスワードが一致しません。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="133"/>
+        <location filename="../client/android/master_password_widget.cc" line="132"/>
         <source>Invalid current password.</source>
         <translation>現在のパスワードが無効です。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="138"/>
+        <location filename="../client/android/master_password_widget.cc" line="137"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>データベースの一部のレコードが破損しています。修正または削除してから、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../client/android/master_password_widget.cc" line="141"/>
+        <location filename="../client/android/master_password_widget.cc" line="140"/>
         <source>Unable to change the password.</source>
         <translation>パスワードを変更できません。</translation>
     </message>
@@ -6422,39 +6378,44 @@ Credentials replaced: %2</source>
 <context>
     <name>RemoteWidget</name>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="335"/>
+        <location filename="../client/android/remote_widget.cc" line="339"/>
         <source>Router</source>
         <translation>ルーター</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="553"/>
+        <location filename="../client/android/remote_widget.cc" line="455"/>
+        <source>Change Database</source>
+        <translation>データベースの切り替え</translation>
+    </message>
+    <message>
+        <location filename="../client/android/remote_widget.cc" line="491"/>
         <source>Quick Support</source>
         <translation>クイック サポート</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="685"/>
-        <location filename="../client/android/remote_widget.cc" line="706"/>
+        <location filename="../client/android/remote_widget.cc" line="623"/>
+        <location filename="../client/android/remote_widget.cc" line="644"/>
         <source>Show more</source>
         <translation>さらに表示</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="685"/>
-        <location filename="../client/android/remote_widget.cc" line="706"/>
+        <location filename="../client/android/remote_widget.cc" line="623"/>
+        <location filename="../client/android/remote_widget.cc" line="644"/>
         <source>%1 of %2</source>
         <translation>%1 / %2</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="770"/>
+        <location filename="../client/android/remote_widget.cc" line="708"/>
         <source>Desktop</source>
         <translation>デスクトップ</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="772"/>
+        <location filename="../client/android/remote_widget.cc" line="710"/>
         <source>File Transfer</source>
         <translation>ファイル転送</translation>
     </message>
     <message>
-        <location filename="../client/android/remote_widget.cc" line="774"/>
+        <location filename="../client/android/remote_widget.cc" line="712"/>
         <source>Chat</source>
         <translation>チャット</translation>
     </message>
@@ -7736,29 +7697,39 @@ Credentials replaced: %2</source>
 <context>
     <name>RouterWidget</name>
     <message>
-        <location filename="../client/android/router_widget.cc" line="133"/>
+        <location filename="../client/android/router_widget.cc" line="134"/>
         <source>No router is set</source>
         <translation>ルーターが設定されていません</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="177"/>
+        <location filename="../client/android/router_widget.cc" line="178"/>
         <source>Router</source>
         <translation>ルーター</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="179"/>
+        <location filename="../client/android/router_widget.cc" line="180"/>
         <source>%1 (disabled)</source>
         <translation>%1 (無効)</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="212"/>
+        <location filename="../client/android/router_widget.cc" line="219"/>
         <source>Add Router</source>
         <translation>ルーターの追加</translation>
     </message>
     <message>
-        <location filename="../client/android/router_widget.cc" line="234"/>
+        <location filename="../client/android/router_widget.cc" line="241"/>
         <source>Edit Router</source>
         <translation>ルーターの編集</translation>
+    </message>
+    <message>
+        <location filename="../client/android/router_widget.cc" line="254"/>
+        <source>Clear Events</source>
+        <translation>イベントのクリア</translation>
+    </message>
+    <message>
+        <location filename="../client/android/router_widget.cc" line="255"/>
+        <source>Change Database</source>
+        <translation>データベースの切り替え</translation>
     </message>
 </context>
 <context>
@@ -8926,69 +8897,75 @@ Credentials replaced: %2</source>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="194"/>
+        <location filename="../client/android/settings_widget.cc" line="207"/>
         <location filename="../host/android/settings_widget.cc" line="216"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="237"/>
+        <location filename="../client/android/settings_widget.cc" line="250"/>
         <source>Credentials</source>
         <translation>資格情報</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="246"/>
-        <location filename="../client/android/settings_widget.cc" line="435"/>
+        <location filename="../client/android/settings_widget.cc" line="259"/>
+        <location filename="../client/android/settings_widget.cc" line="470"/>
         <source>Profiles</source>
         <translation>プロファイル</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="254"/>
+        <location filename="../client/android/settings_widget.cc" line="267"/>
+        <location filename="../client/android/settings_widget.cc" line="277"/>
         <location filename="../host/android/settings_widget.cc" line="174"/>
         <source>About</source>
         <translation>バージョン情報</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="358"/>
+        <location filename="../client/android/settings_widget.cc" line="393"/>
         <location filename="../host/android/settings_widget.cc" line="360"/>
         <source>Interface</source>
         <translation>インターフェイス</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="361"/>
+        <location filename="../client/android/settings_widget.cc" line="396"/>
         <location filename="../host/android/settings_widget.cc" line="365"/>
         <source>Theme</source>
         <translation>テーマ</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="374"/>
+        <location filename="../client/android/settings_widget.cc" line="409"/>
         <source>Display name when connected</source>
         <translation>接続時の表示名</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="387"/>
+        <location filename="../client/android/settings_widget.cc" line="422"/>
         <location filename="../host/android/settings_widget.cc" line="381"/>
         <source>Security</source>
         <translation>セキュリティ</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="280"/>
-        <location filename="../client/android/settings_widget.cc" line="389"/>
+        <location filename="../client/android/settings_widget.cc" line="315"/>
+        <location filename="../client/android/settings_widget.cc" line="424"/>
         <source>Change Master Password</source>
         <translation>マスター パスワードの変更</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="261"/>
-        <location filename="../client/android/settings_widget.cc" line="465"/>
+        <location filename="../client/android/settings_widget.cc" line="278"/>
+        <source>Change Database</source>
+        <translation>データベースの切り替え</translation>
+    </message>
+    <message>
+        <location filename="../client/android/settings_widget.cc" line="296"/>
+        <location filename="../client/android/settings_widget.cc" line="500"/>
         <location filename="../host/android/settings_widget.cc" line="288"/>
         <location filename="../host/android/settings_widget.cc" line="523"/>
         <source>Add folder</source>
         <translation>フォルダーを追加</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="267"/>
-        <location filename="../client/android/settings_widget.cc" line="445"/>
-        <location filename="../client/android/settings_widget.cc" line="604"/>
+        <location filename="../client/android/settings_widget.cc" line="302"/>
+        <location filename="../client/android/settings_widget.cc" line="480"/>
+        <location filename="../client/android/settings_widget.cc" line="638"/>
         <location filename="../host/android/settings_widget.cc" line="294"/>
         <location filename="../host/android/settings_widget.cc" line="503"/>
         <location filename="../host/android/settings_widget.cc" line="629"/>
@@ -8996,114 +8973,114 @@ Credentials replaced: %2</source>
         <translation>ファイル転送</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="268"/>
+        <location filename="../client/android/settings_widget.cc" line="303"/>
         <location filename="../host/android/settings_widget.cc" line="295"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>このフォルダーは追加できません。内部ストレージまたは SD カードのフォルダーを選択してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="397"/>
+        <location filename="../client/android/settings_widget.cc" line="432"/>
         <source>Unlock with biometrics</source>
         <translation>生体認証でロック解除</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="457"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>これを使用するには、システム設定で指紋を登録してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
+        <location filename="../client/android/settings_widget.cc" line="459"/>
         <source>Biometrics are not available on this device.</source>
         <translation>このデバイスでは生体認証を利用できません。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="437"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
         <source>Manage Profiles</source>
         <translation>プロファイルの管理</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="469"/>
+        <location filename="../client/android/settings_widget.cc" line="504"/>
         <location filename="../host/android/settings_widget.cc" line="527"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>ファイルを転送できるのは、ここで追加したフォルダー内だけです。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="478"/>
+        <location filename="../client/android/settings_widget.cc" line="513"/>
         <location filename="../host/android/settings_widget.cc" line="536"/>
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="480"/>
+        <location filename="../client/android/settings_widget.cc" line="515"/>
         <source>Check for updates on startup</source>
         <translation>起動時に更新を確認</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="487"/>
+        <location filename="../client/android/settings_widget.cc" line="522"/>
         <location filename="../host/android/settings_widget.cc" line="539"/>
         <source>Update channel</source>
         <translation>更新チャネル</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="488"/>
+        <location filename="../client/android/settings_widget.cc" line="523"/>
         <location filename="../host/android/settings_widget.cc" line="540"/>
         <source>Stable</source>
         <translation>安定版</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="489"/>
+        <location filename="../client/android/settings_widget.cc" line="524"/>
         <location filename="../host/android/settings_widget.cc" line="541"/>
         <source>Beta</source>
         <translation>ベータ版</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="490"/>
+        <location filename="../client/android/settings_widget.cc" line="525"/>
         <location filename="../host/android/settings_widget.cc" line="542"/>
         <source>Alpha</source>
         <translation>アルファ版</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="501"/>
+        <location filename="../client/android/settings_widget.cc" line="536"/>
         <location filename="../host/android/settings_widget.cc" line="556"/>
         <source>Update server</source>
         <translation>更新サーバー</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="506"/>
+        <location filename="../client/android/settings_widget.cc" line="541"/>
         <location filename="../host/android/settings_widget.cc" line="561"/>
         <source>Public key</source>
         <translation>公開キー</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="512"/>
+        <location filename="../client/android/settings_widget.cc" line="547"/>
         <location filename="../host/android/settings_widget.cc" line="567"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>更新サーバーが指定されていない場合は、既定のサーバーが使用されます。公開キーが指定されていない場合は、組み込みのキーが使用されます。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="566"/>
+        <location filename="../client/android/settings_widget.cc" line="601"/>
         <location filename="../host/android/settings_widget.cc" line="621"/>
         <source>Check for updates</source>
         <translation>更新の確認</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="590"/>
+        <location filename="../client/android/settings_widget.cc" line="624"/>
         <source>Enable biometric unlock</source>
         <translation>生体認証によるロック解除を有効にする</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="591"/>
+        <location filename="../client/android/settings_widget.cc" line="625"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="605"/>
+        <location filename="../client/android/settings_widget.cc" line="639"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>フォルダー %1 をファイル転送から削除しますか？</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="605"/>
+        <location filename="../client/android/settings_widget.cc" line="639"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove</source>
         <translation>削除</translation>
@@ -13914,6 +13891,179 @@ Delete the database?</source>
         <location filename="../client/desktop/unlock_dialog.cc" line="535"/>
         <source>The master password of this database is remembered on this computer.</source>
         <translation>このデータベースのマスター パスワードはこのコンピューターに保存されています。</translation>
+    </message>
+</context>
+<context>
+    <name>UnlockWidget</name>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="173"/>
+        <source>Unlock with biometrics</source>
+        <translation>生体認証でロック解除</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="188"/>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="190"/>
+        <source>Password</source>
+        <translation>パスワード</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="192"/>
+        <source>Confirm Password</source>
+        <translation>パスワードの確認</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="195"/>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="332"/>
+        <location filename="../client/android/unlock_widget.cc" line="391"/>
+        <source>Unlock</source>
+        <translation>ロック解除</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="333"/>
+        <source>Use password</source>
+        <translation>パスワードを使用</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="350"/>
+        <location filename="../client/android/unlock_widget.cc" line="358"/>
+        <source>Biometric unlock failed. Enter the master password.</source>
+        <translation>生体認証によるロック解除に失敗しました。マスター パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="354"/>
+        <source>Biometrics changed. Enter the master password to continue.</source>
+        <translation>生体認証情報が変更されました。続行するにはマスター パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="398"/>
+        <source>Set Master Password</source>
+        <translation>マスター パスワードの設定</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="399"/>
+        <source>Set a master password required to unlock the application.</source>
+        <translation>アプリケーションのロック解除に必要なマスター パスワードを設定してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="400"/>
+        <source>Database #1</source>
+        <translation>データベース #1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="405"/>
+        <source>Create Database</source>
+        <translation>データベースの作成</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="406"/>
+        <source>Enter the name and the master password of the new database.</source>
+        <translation>新しいデータベースの名前とマスター パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="411"/>
+        <source>Rename Database</source>
+        <translation>データベース名の変更</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="412"/>
+        <source>Enter the new name of the database.</source>
+        <translation>データベースの新しい名前を入力してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="463"/>
+        <location filename="../client/android/unlock_widget.cc" line="528"/>
+        <source>Unnamed database</source>
+        <translation>名前のないデータベース</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="482"/>
+        <source>Rename</source>
+        <translation>名前の変更</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="483"/>
+        <location filename="../client/android/unlock_widget.cc" line="530"/>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="527"/>
+        <source>The database &quot;%1&quot; with all its records and settings will be deleted.
+Delete the database?</source>
+        <translation>データベース &quot;%1&quot; とそのすべてのレコードおよび設定が削除されます。
+データベースを削除しますか？</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="530"/>
+        <source>Delete Database</source>
+        <translation>データベースの削除</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="542"/>
+        <source>Unable to delete the database.</source>
+        <translation>データベースを削除できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="564"/>
+        <source>Name cannot be empty.</source>
+        <translation>名前を空にすることはできません。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/android/unlock_widget.cc" line="571"/>
+        <source>Too long name. The maximum length of the name is %n characters.</source>
+        <translation>
+            <numerusform>名前が長すぎます。名前の最大長は %n 文字です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="580"/>
+        <source>A database with this name already exists.</source>
+        <translation>この名前のデータベースは既に存在します。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/android/unlock_widget.cc" line="594"/>
+        <source>The password can not be shorter than %n characters.</source>
+        <translation>
+            <numerusform>パスワードは %n 文字以上でなければなりません。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="602"/>
+        <source>The entered passwords do not match.</source>
+        <translation>入力されたパスワードが一致しません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="620"/>
+        <source>Invalid master password.</source>
+        <translation>マスター パスワードが正しくありません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="626"/>
+        <source>Unable to unlock the database.</source>
+        <translation>データベースのロックを解除できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="642"/>
+        <source>Unable to set master password.</source>
+        <translation>マスター パスワードを設定できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="673"/>
+        <source>Unable to create the database.</source>
+        <translation>データベースを作成できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/unlock_widget.cc" line="705"/>
+        <source>Unable to rename the database.</source>
+        <translation>データベースの名前を変更できません。</translation>
     </message>
 </context>
 <context>
