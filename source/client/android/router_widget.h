@@ -49,6 +49,9 @@ public:
     // Returns to the list page without saving, used when the tab is left.
     void resetToList();
 
+    // Returns true while the editor of the router is open.
+    bool isEditorPage() const;
+
 signals:
     // Requests the host bar to show |title| with a back button (editor) or the default state.
     void sig_titleChanged(const QString& title, bool back_visible);
@@ -59,16 +62,18 @@ signals:
     // The button of the card asks the two-factor question again.
     void sig_twoFactorClicked();
 
+    void sig_changeDatabaseRequested();
+
 private slots:
     void onAddRouter();
     void onClearEvents();
     void onEditRouter();
+    void onShowMenu();
     void onRouterEvent(const RouterEvent& event);
     void returnFromEditor();
 
 private:
     void showList();
-    bool isEditorPage() const;
     void removeCard();
 
     QStackedWidget* stack_ = nullptr;
@@ -78,8 +83,8 @@ private:
     RouterEmptyView* placeholder_ = nullptr;
     RouterEditor* editor_ = nullptr;
     IconButton* button_add_ = nullptr;
-    IconButton* button_clear_ = nullptr;
     IconButton* button_edit_ = nullptr;
+    IconButton* button_overflow_ = nullptr;
     RouterCard* card_ = nullptr;
 
     Q_DISABLE_COPY_MOVE(RouterWidget)

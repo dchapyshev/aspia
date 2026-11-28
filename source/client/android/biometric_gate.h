@@ -80,8 +80,6 @@ public:
     static std::optional<Blob> enroll(const SecureByteArray& key, const Prompt& prompt);
     static UnlockResult unlock(const Blob& blob, const Prompt& prompt);
 
-    static void deleteKey();
-
     // Serializes a blob into a single byte array for storage and back. The format is the IV length
     // prefixed before the IV and the ciphertext.
     static QByteArray pack(const Blob& blob);

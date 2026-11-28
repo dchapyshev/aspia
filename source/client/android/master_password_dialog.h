@@ -24,37 +24,23 @@
 class Label;
 class LineEdit;
 
-// Dialog gating the application behind the master password. In CREATE mode it sets a new password
-// (first launch), in UNLOCK mode it verifies the existing one. It accepts only once the data cryptor
-// is unlocked.
+// Dialog confirming the master password. It accepts only once the password is verified.
 class MasterPasswordDialog final : public Dialog
 {
     Q_OBJECT
 
 public:
-    enum class Mode
-    {
-        CREATE,
-        UNLOCK
-    };
-
-    explicit MasterPasswordDialog(Mode mode, QWidget* parent = nullptr);
+    explicit MasterPasswordDialog(QWidget* parent = nullptr);
     ~MasterPasswordDialog() final;
 
 private slots:
     void onAccept();
-    void tryBiometricUnlock();
 
 private:
     void showError(const QString& message);
 
-    // Discards a broken or invalidated biometric enrollment and reports the reason to the user.
-    void dropBiometric(const QString& message);
-
     LineEdit* edit_password_ = nullptr;
-    LineEdit* edit_confirm_ = nullptr;
     Label* label_error_ = nullptr;
-    Mode mode_ = Mode::UNLOCK;
 
     Q_DISABLE_COPY_MOVE(MasterPasswordDialog)
 };

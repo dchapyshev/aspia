@@ -59,6 +59,11 @@ public:
     static bool setAutoUnlockEnabled(bool enable);
 
     static Result setNew(const SecureString& new_password);
+
+    // Sets the password of a database that has no encrypted records yet. The data cryptor is left
+    // alone, so the database stays locked.
+    static Result setNewLocked(const SecureString& new_password);
+
     static Result change(const SecureString& current_password, const SecureString& new_password);
 
 private:

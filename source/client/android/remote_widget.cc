@@ -36,6 +36,7 @@
 #include "client/storage/router_store.h"
 #include "common/android/bottom_sheet.h"
 #include "common/android/icon_button.h"
+#include "common/android/menu.h"
 #include "common/android/tree_widget.h"
 #include "proto/peer.h"
 #include "proto/router_constants.h"
@@ -133,12 +134,14 @@ RemoteWidget::RemoteWidget(QWidget* parent)
       tree_temp_host_(new TreeWidget(this)),
       search_page_(new SearchWidget(this)),
       button_search_(new IconButton(":/img/material/search.svg", this)),
-      button_refresh_(new IconButton(":/img/material/refresh.svg", this))
+      button_refresh_(new IconButton(":/img/material/refresh.svg", this)),
+      button_overflow_(new IconButton(":/img/material/more_vert.svg", this))
 {
     // The action buttons live in the app bar; AppBar::setActions() reparents and shows the ones it
     // receives. Hidden by default so they do not linger in this widget.
     button_search_->hide();
     button_refresh_->hide();
+    button_overflow_->hide();
 
     // Tree page: the router/workspace/group accordion.
     QWidget* tree_page = new QWidget(stack_);
@@ -224,6 +227,7 @@ RemoteWidget::RemoteWidget(QWidget* parent)
 
     connect(button_refresh_, &IconButton::clicked, this, &RemoteWidget::onRefreshClicked);
     connect(button_search_, &IconButton::clicked, this, &RemoteWidget::showSearch);
+    connect(button_overflow_, &IconButton::clicked, this, &RemoteWidget::onShowMenu);
 
     connect(search_page_, &SearchWidget::sig_prevPage, this, [this]()
     {
@@ -303,7 +307,7 @@ QList<QWidget*> RemoteWidget::appBarActions() const
     // The search screen has its own field; no browsing actions there.
     if (isSearchPage())
         return {};
-    return { button_search_, button_refresh_ };
+    return { button_search_, button_refresh_, button_overflow_ };
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -351,23 +355,6 @@ void RemoteWidget::goBack()
 }
 
 //--------------------------------------------------------------------------------------------------
-void RemoteWidget::showSearch()
-{
-    search_page_->reset();
-    search_query_.clear();
-    search_results_.clear();
-
-    stack_->setCurrentIndex(kPageSearch);
-    emit sig_searchModeChanged(true);
-}
-
-//--------------------------------------------------------------------------------------------------
-bool RemoteWidget::isSearchPage() const
-{
-    return stack_->currentIndex() == kPageSearch;
-}
-
-//--------------------------------------------------------------------------------------------------
 void RemoteWidget::searchQuery(const QString& query)
 {
     search_query_ = query;
@@ -388,69 +375,9 @@ void RemoteWidget::searchQuery(const QString& query)
 }
 
 //--------------------------------------------------------------------------------------------------
-void RemoteWidget::fetchSearchPage()
+bool RemoteWidget::isEditorPage() const
 {
-    // A reply still on its way belongs to the query or the page being left.
-    const quint64 generation = ++search_generation_;
-
-    RouterSession* session = RouterController::session();
-    if (!session)
-    {
-        search_results_.clear();
-        search_page_model_.setTotalCount(0);
-        rebuildSearchResults();
-        return;
-    }
-
-    const qint64 offset = search_page_model_.offset();
-    const qint64 count = search_page_model_.pageSize();
-
-    session->searchHosts(search_query_, offset, count, { this,
-        [this, generation](const RouterHostList& list)
-    {
-        if (generation != search_generation_)
-            return;
-
-        if (list.error_code != proto::router::kErrorOk)
-        {
-            LOG(ERROR) << "Host search failed on the router:" << list.error_code;
-            search_results_.clear();
-            search_page_model_.setTotalCount(0);
-            rebuildSearchResults();
-            return;
-        }
-
-        if (search_page_model_.setTotalCount(list.total_count))
-        {
-            fetchSearchPage();
-            return;
-        }
-
-        search_results_ = list.hosts;
-        rebuildSearchResults();
-    } });
-}
-
-//--------------------------------------------------------------------------------------------------
-void RemoteWidget::rebuildSearchResults()
-{
-    QList<SearchWidget::Result> results;
-
-    for (int i = 0; i < search_results_.size(); ++i)
-    {
-        const RouterHost& host = search_results_.at(i);
-        const QString name = host.display_name.isEmpty() ? host.computer_name : host.display_name;
-
-        SearchWidget::Result result;
-        result.title = name;
-        result.subtitle = QString("ID %1").arg(host.host_id);
-        result.icon_file_path = host.online ? ":/img/computer-online.svg" : ":/img/computer-offline.svg";
-        result.data = i;
-        results.append(result);
-    }
-
-    search_page_->setResults(results, search_query_);
-    search_page_->setPage(search_page_model_.currentPage(), search_page_model_.pageCount());
+    return stack_->currentIndex() == kPageCredentials;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -519,6 +446,17 @@ void RemoteWidget::onHostLongPressed(QTreeWidgetItem* item)
 
     stack_->setCurrentIndex(kPageCredentials);
     emit sig_titleChanged(item->text(0), true);
+}
+
+//--------------------------------------------------------------------------------------------------
+void RemoteWidget::onShowMenu()
+{
+    Menu* menu = new Menu(this);
+    menu->addItem(tr("Change Database"), ":/img/material/lock.svg");
+
+    connect(menu, &Menu::sig_triggered, this, &RemoteWidget::sig_changeDatabaseRequested);
+
+    menu->popup(QRect(button_overflow_->mapToGlobal(QPoint(0, 0)), button_overflow_->size()));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -829,4 +767,87 @@ QTreeWidgetItem* RemoteWidget::workspaceItem(qint64 workspace_id) const
     }
 
     return nullptr;
+}
+
+//--------------------------------------------------------------------------------------------------
+void RemoteWidget::showSearch()
+{
+    search_page_->reset();
+    search_query_.clear();
+    search_results_.clear();
+
+    stack_->setCurrentIndex(kPageSearch);
+    emit sig_searchModeChanged(true);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool RemoteWidget::isSearchPage() const
+{
+    return stack_->currentIndex() == kPageSearch;
+}
+
+//--------------------------------------------------------------------------------------------------
+void RemoteWidget::rebuildSearchResults()
+{
+    QList<SearchWidget::Result> results;
+
+    for (int i = 0; i < search_results_.size(); ++i)
+    {
+        const RouterHost& host = search_results_.at(i);
+        const QString name = host.display_name.isEmpty() ? host.computer_name : host.display_name;
+
+        SearchWidget::Result result;
+        result.title = name;
+        result.subtitle = QString("ID %1").arg(host.host_id);
+        result.icon_file_path = host.online ? ":/img/computer-online.svg" : ":/img/computer-offline.svg";
+        result.data = i;
+        results.append(result);
+    }
+
+    search_page_->setResults(results, search_query_);
+    search_page_->setPage(search_page_model_.currentPage(), search_page_model_.pageCount());
+}
+
+//--------------------------------------------------------------------------------------------------
+void RemoteWidget::fetchSearchPage()
+{
+    // A reply still on its way belongs to the query or the page being left.
+    const quint64 generation = ++search_generation_;
+
+    RouterSession* session = RouterController::session();
+    if (!session)
+    {
+        search_results_.clear();
+        search_page_model_.setTotalCount(0);
+        rebuildSearchResults();
+        return;
+    }
+
+    const qint64 offset = search_page_model_.offset();
+    const qint64 count = search_page_model_.pageSize();
+
+    session->searchHosts(search_query_, offset, count, { this,
+        [this, generation](const RouterHostList& list)
+    {
+        if (generation != search_generation_)
+            return;
+
+        if (list.error_code != proto::router::kErrorOk)
+        {
+            LOG(ERROR) << "Host search failed on the router:" << list.error_code;
+            search_results_.clear();
+            search_page_model_.setTotalCount(0);
+            rebuildSearchResults();
+            return;
+        }
+
+        if (search_page_model_.setTotalCount(list.total_count))
+        {
+            fetchSearchPage();
+            return;
+        }
+
+        search_results_ = list.hosts;
+        rebuildSearchResults();
+    } });
 }

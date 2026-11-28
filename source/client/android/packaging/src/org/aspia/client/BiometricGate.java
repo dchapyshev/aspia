@@ -96,28 +96,27 @@ public final class BiometricGate
         }
     }
 
-    // Generates a fresh biometric-gated key, asks the user to authenticate and, on success, encrypts
-    // |key|. The result delivers the ciphertext as data and the GCM IV separately.
+    // Encrypts |key| with the biometric-gated key once the user authenticates, creating that key only
+    // when it is missing or no longer valid. The result delivers the ciphertext and the GCM IV.
     public static void enroll(Activity activity, byte[] key, String title, String negativeText,
                               long token)
     {
         try
         {
-            deleteKey();
-
-            KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE);
-            KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(
-                    KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
-                    .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
-                    .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
-                    .setKeySize(256)
-                    .setUserAuthenticationRequired(true)
-                    .setInvalidatedByBiometricEnrollment(true);
-            generator.init(builder.build());
-            generator.generateKey();
+            SecretKey secret = loadKey();
+            if (secret == null)
+                secret = createKey();
 
             Cipher cipher = createCipher();
-            cipher.init(Cipher.ENCRYPT_MODE, loadKey());
+            try
+            {
+                cipher.init(Cipher.ENCRYPT_MODE, secret);
+            }
+            catch (android.security.keystore.KeyPermanentlyInvalidatedException ex)
+            {
+                deleteKey();
+                cipher.init(Cipher.ENCRYPT_MODE, createKey());
+            }
 
             authenticate(activity, cipher, key, title, negativeText, token);
         }
@@ -134,8 +133,15 @@ public final class BiometricGate
     {
         try
         {
+            SecretKey secret = loadKey();
+            if (secret == null)
+            {
+                nativeOnResult(token, RESULT_KEY_INVALIDATED, null, null, "The key is missing");
+                return;
+            }
+
             Cipher cipher = createCipher();
-            cipher.init(Cipher.DECRYPT_MODE, loadKey(), new GCMParameterSpec(GCM_TAG_BITS, iv));
+            cipher.init(Cipher.DECRYPT_MODE, secret, new GCMParameterSpec(GCM_TAG_BITS, iv));
 
             authenticate(activity, cipher, ciphertext, title, negativeText, token);
         }
@@ -160,7 +166,7 @@ public final class BiometricGate
     }
 
     // Removes the keystore key, invalidating any previously stored blob.
-    public static void deleteKey()
+    private static void deleteKey()
     {
         try
         {
@@ -180,6 +186,20 @@ public final class BiometricGate
         return Cipher.getInstance(KeyProperties.KEY_ALGORITHM_AES + "/"
                 + KeyProperties.BLOCK_MODE_GCM + "/"
                 + KeyProperties.ENCRYPTION_PADDING_NONE);
+    }
+
+    private static SecretKey createKey() throws Exception
+    {
+        KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, KEYSTORE);
+        KeyGenParameterSpec.Builder builder = new KeyGenParameterSpec.Builder(
+                KEY_ALIAS, KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                .setKeySize(256)
+                .setUserAuthenticationRequired(true)
+                .setInvalidatedByBiometricEnrollment(true);
+        generator.init(builder.build());
+        return generator.generateKey();
     }
 
     private static SecretKey loadKey() throws Exception
@@ -232,6 +252,10 @@ public final class BiometricGate
                     Cipher authorized = result.getCryptoObject().getCipher();
                     byte[] output = authorized.doFinal(payload);
                     nativeOnResult(token, RESULT_SUCCESS, output, authorized.getIV(), null);
+                }
+                catch (javax.crypto.AEADBadTagException ex)
+                {
+                    nativeOnResult(token, RESULT_KEY_INVALIDATED, null, null, ex.toString());
                 }
                 catch (Exception ex)
                 {

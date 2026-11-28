@@ -18,7 +18,10 @@
 
 package org.aspia.client;
 
+import android.app.Activity;
+import android.content.Intent;
 import android.os.Bundle;
+import android.os.Process;
 import android.system.ErrnoException;
 import android.system.Os;
 import android.view.KeyEvent;
@@ -62,5 +65,11 @@ public final class ClientActivity extends QtActivity
         }
 
         return super.dispatchKeyEvent(event);
+    }
+
+    public static void restart(Activity activity)
+    {
+        activity.startActivity(Intent.makeRestartActivityTask(activity.getComponentName()));
+        Process.killProcess(Process.myPid());
     }
 }

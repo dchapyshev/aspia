@@ -18,7 +18,6 @@
 
 #include "client/android/main_window.h"
 
-#include <QCoreApplication>
 #include <QDialog>
 #include <QEvent>
 #include <QJniObject>
@@ -29,17 +28,14 @@
 
 #include <optional>
 
-#include "base/auto_qpointer.h"
 #include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/peer/host_id.h"
-#include "client/config.h"
 #include "client/android/authorization_window.h"
 #include "client/android/chat_window.h"
 #include "client/android/desktop_window.h"
 #include "client/android/file_transfer_window.h"
 #include "client/android/local_widget.h"
-#include "client/android/master_password_dialog.h"
 #include "client/android/remote_widget.h"
 #include "client/android/router_widget.h"
 #include "client/android/settings_widget.h"
@@ -173,6 +169,16 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
     KeyboardInset* keyboard_inset = new KeyboardInset(this, shell_);
     connect(keyboard_inset, &KeyboardInset::sig_activeChanged, this, &AndroidMainWindow::onKeyboardActiveChanged);
 
+    auto change_database = [this]() { lock(UnlockWidget::BiometricPrompt::ON_REQUEST); };
+    connect(local, &LocalWidget::sig_changeDatabaseRequested, this, change_database);
+    connect(remote, &RemoteWidget::sig_changeDatabaseRequested, this, change_database);
+    connect(router_widget, &RouterWidget::sig_changeDatabaseRequested, this, change_database);
+    connect(settings, &SettingsWidget::sig_changeDatabaseRequested, this, change_database);
+
+    unlock_widget_ = new UnlockWidget(this);
+    connect(unlock_widget_, &UnlockWidget::sig_unlocked, this, &AndroidMainWindow::onUnlocked);
+    new KeyboardInset(this, unlock_widget_);
+
     connect(nav_bar_, &BottomNavigationBar::sig_currentChanged,
             this, &AndroidMainWindow::onSectionChanged);
 
@@ -180,9 +186,7 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
     connect(GuiApplication::findWorker<UpdateWorker>(), &UpdateWorker::sig_updateAvailable,
             this, [this](const UpdateInfo& update_info)
     {
-        // The gate of the master password is still on the screen at this point, and a question
-        // asked over it comes before the application is even unlocked.
-        if (!unlocked_)
+        if (!unlock_widget_->isHidden())
         {
             pending_update_ = update_info;
             return;
@@ -197,9 +201,9 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
     connect(GuiApplication::instance(), &QGuiApplication::applicationStateChanged,
             this, &AndroidMainWindow::onApplicationStateChanged);
 
-    // The gate runs once the event loop is active so the window is laid out and the dialog scrim
-    // covers it.
-    QMetaObject::invokeMethod(this, [this]() { runMasterPasswordGate(); }, Qt::QueuedConnection);
+    lock(Database::list().size() > 1 ?
+        UnlockWidget::BiometricPrompt::ON_REQUEST :
+        UnlockWidget::BiometricPrompt::AUTOMATIC);
 
     // The system Back is taken before it reaches the focused widget, see eventFilter().
     qApp->installEventFilter(this);
@@ -228,7 +232,8 @@ bool AndroidMainWindow::eventFilter(QObject* watched, QEvent* event)
     {
         // The system Back nobody handles closes the window on the release, and with it the application.
         // Taking the press keeps Qt from doing that; only the root page of a section lets it through.
-        if (!visibleOverlay() && stack_root_->currentWidget() == shell_ && !app_bar_->isBackVisible())
+        if (!visibleOverlay() && unlock_widget_->isHidden() && stack_root_->currentWidget() == shell_ &&
+            !app_bar_->isBackVisible())
         {
             back_press_ = BackPress::PASSED;
             return QWidget::eventFilter(watched, event);
@@ -259,6 +264,13 @@ bool AndroidMainWindow::eventFilter(QObject* watched, QEvent* event)
             sheet->dismiss();
         else
             overlay->close();
+        return true;
+    }
+
+    if (!unlock_widget_->isHidden())
+    {
+        if (!unlock_widget_->goBack())
+            QCoreApplication::quit();
         return true;
     }
 
@@ -599,7 +611,7 @@ void AndroidMainWindow::onTwoFactorRequired()
     // The lock screen owns the display: both are overlays of the same window, so a dialog
     // opened now would rise above the master password prompt, and an enrollment would put the
     // new setup key in front of whoever holds the phone. The question waits for the unlock.
-    if (relocking_)
+    if (!unlock_widget_->isHidden())
         return;
 
     if (two_factor_dialog_)
@@ -644,16 +656,21 @@ void AndroidMainWindow::onApplicationStateChanged(Qt::ApplicationState state)
     if (state == Qt::ApplicationActive)
     {
         // Back in the foreground: re-lock if the background timeout has elapsed.
-        if (relocking_ || !MasterPassword::isSet() || background_since_ == TimePoint())
+        if (!unlock_widget_->isHidden() || !MasterPassword::isSet() || background_since_ == TimePoint())
             return;
 
         const TimePoint since = background_since_;
         background_since_ = TimePoint();
 
         if (Clock::now() - since >= kLockTimeout)
-            relock();
+        {
+            lock(UnlockWidget::BiometricPrompt::AUTOMATIC);
+
+            if (isEditorOpen())
+                unlock_widget_->setDatabaseChoiceEnabled(false);
+        }
     }
-    else if (!relocking_ && background_since_ == TimePoint())
+    else if (unlock_widget_->isHidden() && background_since_ == TimePoint())
     {
         // Leaving the foreground: remember when, ignoring the transitions caused by the lock prompt.
         background_since_ = Clock::now();
@@ -672,44 +689,30 @@ void AndroidMainWindow::showNextTwoFactorPrompt()
 }
 
 //--------------------------------------------------------------------------------------------------
-void AndroidMainWindow::runMasterPasswordGate()
-{
-    const MasterPasswordDialog::Mode mode = MasterPassword::isSet() ?
-        MasterPasswordDialog::Mode::UNLOCK : MasterPasswordDialog::Mode::CREATE;
-
-    // The prompt itself sends the app through the background states (the fingerprint sheet), so guard
-    // against the timer treating that as a real background trip.
-    relocking_ = true;
-
-    // The data cryptor is invalid until the dialog unlocks it, so quit if the user cancels. The
-    // dialog is anchored to the content stack so only it is blurred, not the bars.
-    AutoQPointer<MasterPasswordDialog> dialog(new MasterPasswordDialog(mode, stack_content_));
-    if (dialog->exec() != QDialog::Accepted)
-    {
-        QCoreApplication::quit();
-        return;
-    }
-
-    relocking_ = false;
-    onUnlocked();
-}
-
-//--------------------------------------------------------------------------------------------------
 void AndroidMainWindow::onUnlocked()
 {
-    if (!DatabaseMigration::finish(Database::instance(), DatabaseMigration::oldFilePath()))
-        LOG(ERROR) << "Unable to move the router of the old address book, the next start tries again";
+    if (unlocked_)
+    {
+        // The questions that arrived while the screen was locked were not shown. The first one
+        // waiting takes the screen now.
+        showNextTwoFactorPrompt();
+    }
+    else
+    {
+        if (!DatabaseMigration::finish(Database::instance(), DatabaseMigration::oldFilePath()))
+            LOG(ERROR) << "Unable to move the router of the old address book, the next start tries again";
 
-    if (LocalWidget* local = qobject_cast<LocalWidget*>(stack_content_->widget(SECTION_LOCAL)))
-        local->reload();
+        if (LocalWidget* local = qobject_cast<LocalWidget*>(stack_content_->widget(SECTION_LOCAL)))
+            local->reload();
 
-    if (RouterWidget* router_widget = qobject_cast<RouterWidget*>(stack_content_->widget(SECTION_ROUTER)))
-        router_widget->reload();
+        if (RouterWidget* router_widget = qobject_cast<RouterWidget*>(stack_content_->widget(SECTION_ROUTER)))
+            router_widget->reload();
 
-    if (RemoteWidget* remote = qobject_cast<RemoteWidget*>(stack_content_->widget(SECTION_REMOTE)))
-        remote->reload();
+        if (RemoteWidget* remote = qobject_cast<RemoteWidget*>(stack_content_->widget(SECTION_REMOTE)))
+            remote->reload();
 
-    unlocked_ = true;
+        unlocked_ = true;
+    }
 
     if (pending_update_.isValid())
     {
@@ -737,25 +740,32 @@ void AndroidMainWindow::showUpdatePrompt(const UpdateInfo& update_info)
 }
 
 //--------------------------------------------------------------------------------------------------
-void AndroidMainWindow::relock()
+void AndroidMainWindow::lock(UnlockWidget::BiometricPrompt biometric_prompt)
 {
-    relocking_ = true;
-
-    // The data cryptor stays open; this only re-verifies the user (password or fingerprint).
-    AutoQPointer<MasterPasswordDialog> dialog(
-        new MasterPasswordDialog(MasterPasswordDialog::Mode::UNLOCK, stack_content_));
-    if (dialog->exec() != QDialog::Accepted)
-    {
-        QCoreApplication::quit();
-        return;
-    }
-
-    relocking_ = false;
-
-    // The questions that arrived while the screen was locked were not shown. The first one
-    // waiting takes the screen now.
-    showNextTwoFactorPrompt();
+    unlock_widget_->setDatabaseChoiceEnabled(!desktop_ && !file_transfer_ && !chat_ && !authorization_);
+    unlock_widget_->lock(biometric_prompt);
 }
+
+//--------------------------------------------------------------------------------------------------
+bool AndroidMainWindow::isEditorOpen() const
+{
+    QWidget* section = stack_content_->currentWidget();
+
+    if (LocalWidget* local = qobject_cast<LocalWidget*>(section))
+        return local->isEditorPage();
+
+    if (RemoteWidget* remote = qobject_cast<RemoteWidget*>(section))
+        return remote->isEditorPage();
+
+    if (RouterWidget* router_widget = qobject_cast<RouterWidget*>(section))
+        return router_widget->isEditorPage();
+
+    if (SettingsWidget* settings = qobject_cast<SettingsWidget*>(section))
+        return settings->isEditorPage();
+
+    return false;
+}
+
 //--------------------------------------------------------------------------------------------------
 void AndroidMainWindow::openSession(HostConfig host, proto::peer::SessionType session_type)
 {
@@ -971,6 +981,9 @@ QWidget* AndroidMainWindow::visibleOverlay() const
         QWidget* widget = qobject_cast<QWidget*>(*it);
         if (!widget || !widget->isVisible())
             continue;
+
+        if (widget == unlock_widget_)
+            return nullptr;
 
         if (qobject_cast<QDialog*>(widget) || qobject_cast<BottomSheet*>(widget) ||
             qobject_cast<Menu*>(widget))

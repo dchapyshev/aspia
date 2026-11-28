@@ -30,6 +30,11 @@ public:
     virtual ~Application() final;
 
     static Application* instance();
+
+#if defined(Q_OS_ANDROID)
+    static void restart();
+#endif // defined(Q_OS_ANDROID)
+
     bool isMigrationFailed() const { return migration_failed_; }
     void loadSettings();
 

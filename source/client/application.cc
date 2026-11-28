@@ -103,7 +103,13 @@ Application::Application(int& argc, char* argv[])
 #if defined(Q_OS_ANDROID)
     const QList<Database::Info> list = Database::list();
 
-    Database::select(list.isEmpty() ? QUuid::createUuid().toString(QUuid::WithoutBraces) : list.first().id);
+    QString id = settings.lastDatabase();
+    auto is_last = [&id](const Database::Info& info) { return info.id == id; };
+    if (std::none_of(list.cbegin(), list.cend(), is_last))
+        id = list.isEmpty() ? QUuid::createUuid().toString(QUuid::WithoutBraces) : list.first().id;
+
+    LOG(INFO) << "Selected database:" << id;
+    Database::select(id);
     loadSettings();
 #endif // defined(Q_OS_ANDROID)
 }
@@ -120,6 +126,29 @@ Application* Application::instance()
 {
     return static_cast<Application*>(QApplication::instance());
 }
+
+#if defined(Q_OS_ANDROID)
+//--------------------------------------------------------------------------------------------------
+// static
+void Application::restart()
+{
+    LOG(INFO) << "Restarting the application";
+
+    QNativeInterface::QAndroidApplication::runOnAndroidMainThread([]() -> QVariant
+    {
+        QJniObject context = QNativeInterface::QAndroidApplication::context();
+        if (!context.isValid())
+        {
+            LOG(ERROR) << "No activity, the application is not restarted";
+            return QVariant();
+        }
+
+        QJniObject::callStaticMethod<void>("org/aspia/client/ClientActivity", "restart",
+            "(Landroid/app/Activity;)V", context.object());
+        return QVariant();
+    });
+}
+#endif // defined(Q_OS_ANDROID)
 
 //--------------------------------------------------------------------------------------------------
 void Application::loadSettings()

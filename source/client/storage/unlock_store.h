@@ -44,6 +44,7 @@ public:
 
 private:
     friend class Database::Reencryption;
+    friend class MasterPassword;
 
     bool setMasterPassword(const QByteArray& salt, const QByteArray& verifier, quint32 version);
 };

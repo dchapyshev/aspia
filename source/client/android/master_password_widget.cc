@@ -21,7 +21,6 @@
 #include <QVBoxLayout>
 
 #include "base/crypto/secure_string.h"
-#include "client/android/biometric_gate.h"
 #include "client/storage/master_password.h"
 #include "client/storage/unlock_store.h"
 #include "common/android/button.h"
@@ -144,7 +143,6 @@ void MasterPasswordWidget::onChangeClicked()
 
     // The master key changed, so any biometric enrollment bound to the old key no longer works.
     UnlockStore().clearBiometricUnlock();
-    BiometricGate::deleteKey();
 
     clear();
     emit sig_finished();

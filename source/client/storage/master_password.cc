@@ -297,6 +297,39 @@ MasterPassword::Result MasterPassword::setNew(const SecureString& new_password)
 
 //--------------------------------------------------------------------------------------------------
 // static
+MasterPassword::Result MasterPassword::setNewLocked(const SecureString& new_password)
+{
+    if (new_password.isEmpty())
+    {
+        LOG(ERROR) << "Empty password";
+        return Result::FAILED;
+    }
+
+    if (isSet())
+    {
+        LOG(ERROR) << "Master password is already set";
+        return Result::FAILED;
+    }
+
+    QByteArray salt = Random::byteArray(kSaltSize);
+    CHECK(!salt.isEmpty());
+
+    SecureByteArray new_key = deriveKey(new_password, salt);
+    std::optional<QByteArray> verifier = makeVerifier(new_key);
+    if (!verifier.has_value())
+        return Result::FAILED;
+
+    if (!UnlockStore().setMasterPassword(salt, *verifier, kCurrentVersion))
+    {
+        LOG(ERROR) << "Unable to write the master password";
+        return Result::FAILED;
+    }
+
+    return Result::SUCCESS;
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
 MasterPassword::Result MasterPassword::change(
     const SecureString& current_password, const SecureString& new_password)
 {

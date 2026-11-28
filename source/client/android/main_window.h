@@ -20,10 +20,9 @@
 #define CLIENT_ANDROID_MAIN_WINDOW_H
 
 #include <QPointer>
-#include <QWidget>
 
-#include "base/time_types.h"
 #include "base/update/update_info.h"
+#include "client/android/unlock_widget.h"
 
 namespace proto::peer {
 enum SessionType : int;
@@ -35,7 +34,6 @@ class BottomNavigationBar;
 class ChatWindow;
 class DesktopWindow;
 class FileTransferWindow;
-class HostConfig;
 class LocalWidget;
 class RemoteWidget;
 class QDialog;
@@ -85,18 +83,19 @@ private:
     // When the screen frees up, the question still waiting is asked again unless it was dismissed.
     void showNextTwoFactorPrompt();
 
-    // Gates the window behind the master password: prompts to create or unlock it, and reloads the
-    // content that depends on the unlocked data cryptor once it is open.
-    void runMasterPasswordGate();
+    // After the first unlock reloads the content that depends on the data cryptor, after the next ones
+    // asks the question of the router that waited for the unlock. The update that waited is offered
+    // after any of them.
     void onUnlocked();
 
-    // Asks whether to install |update_info| and opens the update page on agreement. The check runs
-    // while the gate is still on the screen, so the question can only be asked after it.
+    // Asks whether to install |update_info| and opens the update page on agreement. A check that ends
+    // while the lock screen is up leaves the question until the unlock.
     void showUpdatePrompt(const UpdateInfo& update_info);
 
-    // Prompts to unlock (password or fingerprint) again after the background timeout; quits if the
-    // user cancels.
-    void relock();
+    void lock(UnlockWidget::BiometricPrompt biometric_prompt);
+
+    // Returns true while the section on the screen shows an editor.
+    bool isEditorOpen() const;
 
     // Routes a connection request to the matching session window. Only a single session is supported
     // at a time.
@@ -124,17 +123,16 @@ private:
     FileTransferWindow* file_transfer_ = nullptr;
     ChatWindow* chat_ = nullptr;
     AuthorizationWindow* authorization_ = nullptr;
+    UnlockWidget* unlock_widget_ = nullptr;
 
     QPointer<QDialog> two_factor_dialog_;
     bool two_factor_dismissed_ = false;
 
-    // When the app went to the background (invalid while in the foreground), and a guard against
-    // re-entering the lock prompt while it is already shown.
+    // When the app went to the background (invalid while in the foreground).
     TimePoint background_since_;
-    bool relocking_ = false;
 
-    // An offered update that arrived before the master password gate was passed, and whether the
-    // gate has been passed already.
+    // An offered update that arrived while the lock screen was up, and whether the first unlock has
+    // happened already.
     UpdateInfo pending_update_;
     bool unlocked_ = false;
 

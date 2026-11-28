@@ -57,6 +57,9 @@ public:
     // Returns to the settings page without animation, used when the tab is left.
     void resetToSettings();
 
+    // Returns true while the editor of a credential, of a profile or of the master password is open.
+    bool isEditorPage() const;
+
 public slots:
     // Opens the update page and starts a check on it.
     void onShowUpdate();
@@ -68,6 +71,8 @@ signals:
     // Emitted when the set returned by appBarActions() changes (a sub-page has actions of its own).
     void sig_appBarActionsChanged();
 
+    void sig_changeDatabaseRequested();
+
 private slots:
     void onCredentialsTitleChanged(const QString& title);
     void onCredentialsActionsChanged();
@@ -77,6 +82,7 @@ private slots:
     void onShowCredentials();
     void onShowProfiles();
     void onShowAbout();
+    void onShowMenu();
     void onAddFolder();
 
 private:
@@ -111,7 +117,7 @@ private:
     UpdateWidget* update_page_ = nullptr;
     MasterPasswordWidget* master_password_page_ = nullptr;
     IconButton* button_credentials_ = nullptr;
-    IconButton* button_about_ = nullptr;
+    IconButton* button_overflow_ = nullptr;
 
     UserSettings settings_;
 

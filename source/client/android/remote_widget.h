@@ -57,6 +57,9 @@ public:
     // search screen is shown.
     void searchQuery(const QString& query);
 
+    // Returns true while the editor of the credentials of a host is open.
+    bool isEditorPage() const;
+
 signals:
     // Requests the host bar to show |title| with a back button (host list) or the default state.
     void sig_titleChanged(const QString& title, bool back_visible);
@@ -67,12 +70,15 @@ signals:
     // Requests a connection of the given session type to the given router host.
     void sig_connectHost(const HostConfig& host, proto::peer::SessionType session_type);
 
+    void sig_changeDatabaseRequested();
+
 private slots:
     void onItemActivated(QTreeWidgetItem* item, int column);
     void onRefreshClicked();
 
     // Opens the editor of the credentials kept for the host of the row.
     void onHostLongPressed(QTreeWidgetItem* item);
+    void onShowMenu();
 
 private:
     void fetchRouter(RouterSession::CachePolicy policy);
@@ -111,6 +117,7 @@ private:
     RouterHostEditor* credentials_page_ = nullptr;
     IconButton* button_search_ = nullptr;
     IconButton* button_refresh_ = nullptr;
+    IconButton* button_overflow_ = nullptr;
     qint64 host_workspace_id_ = 0;
     qint64 host_group_id_ = 0;
 

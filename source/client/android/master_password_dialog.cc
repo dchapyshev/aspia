@@ -18,43 +18,24 @@
 
 #include "client/android/master_password_dialog.h"
 
-#include <QTimer>
 #include <QVBoxLayout>
 
-#include "base/time_types.h"
 #include "base/crypto/secure_string.h"
-#include "client/android/biometric_gate.h"
 #include "client/storage/master_password.h"
-#include "client/storage/unlock_store.h"
 #include "common/android/button.h"
 #include "common/android/controls.h"
 #include "common/android/label.h"
 #include "common/android/line_edit.h"
 
 //--------------------------------------------------------------------------------------------------
-MasterPasswordDialog::MasterPasswordDialog(Mode mode, QWidget* parent)
+MasterPasswordDialog::MasterPasswordDialog(QWidget* parent)
     : Dialog(parent),
       edit_password_(new LineEdit(this)),
-      edit_confirm_(nullptr),
-      label_error_(new Label(QString(), Label::Role::CAPTION, this)),
-      mode_(mode)
+      label_error_(new Label(QString(), Label::Role::CAPTION, this))
 {
-    const bool create = (mode_ == Mode::CREATE);
-
     setBlurBehind(true);
-
-    switch (mode_)
-    {
-        case Mode::CREATE:
-            setTitle(tr("Set Master Password"));
-            setText(tr("Set a master password required to unlock the application."));
-            break;
-
-        case Mode::UNLOCK:
-            setTitle(tr("Unlock"));
-            setText(tr("Enter the master password."));
-            break;
-    }
+    setTitle(tr("Unlock"));
+    setText(tr("Enter the master password."));
 
     edit_password_->setLabel(tr("Password"));
     edit_password_->setEchoMode(QLineEdit::Password);
@@ -69,35 +50,13 @@ MasterPasswordDialog::MasterPasswordDialog(Mode mode, QWidget* parent)
     content->addWidget(label_error_);
     content->addWidget(edit_password_);
 
-    if (create)
-    {
-        edit_confirm_ = new LineEdit(this);
-        edit_confirm_->setLabel(tr("Confirm Password"));
-        edit_confirm_->setEchoMode(QLineEdit::Password);
-        content->addWidget(edit_confirm_);
-    }
-
     Button* cancel = addButton(tr("Cancel"), Button::Role::TEXT);
     Button* accept = addButton(tr("OK"), Button::Role::FILLED);
 
     connect(cancel, &Button::clicked, this, &MasterPasswordDialog::reject);
     connect(accept, &Button::clicked, this, &MasterPasswordDialog::onAccept);
 
-    // The system already shows a biometric prompt automatically when unlock is available; the
-    // password entry stays as the fallback if the user dismisses it.
-    const bool biometric_available = mode_ == Mode::UNLOCK &&
-        UnlockStore().isBiometricUnlockEnabled() &&
-        BiometricGate::status() == BiometricGate::Status::AVAILABLE;
-    if (biometric_available)
-    {
-        QTimer::singleShot(MilliSeconds(0), this, &MasterPasswordDialog::tryBiometricUnlock);
-    }
-    else
-    {
-        // Typing can start right away. With the biometric prompt the focus stays away so the
-        // keyboard does not pop under the system sheet.
-        edit_password_->setFocus();
-    }
+    edit_password_->setFocus();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -106,102 +65,23 @@ MasterPasswordDialog::~MasterPasswordDialog() = default;
 //--------------------------------------------------------------------------------------------------
 void MasterPasswordDialog::onAccept()
 {
-    if (mode_ == Mode::UNLOCK)
+    switch (MasterPassword::unlock(SecureString(edit_password_->text())))
     {
-        switch (MasterPassword::unlock(SecureString(edit_password_->text())))
-        {
-            case MasterPassword::Result::SUCCESS:
-                break;
+        case MasterPassword::Result::SUCCESS:
+            break;
 
-            case MasterPassword::Result::INVALID_PASSWORD:
-                showError(tr("Invalid master password."));
-                edit_password_->setFocus();
-                edit_password_->selectAll();
-                return;
+        case MasterPassword::Result::INVALID_PASSWORD:
+            showError(tr("Invalid master password."));
+            edit_password_->setFocus();
+            edit_password_->selectAll();
+            return;
 
-            default:
-                showError(tr("Unable to unlock the database."));
-                return;
-        }
-
-        accept();
-        return;
+        default:
+            showError(tr("Unable to unlock the database."));
+            return;
     }
-
-    // CREATE sets a new password and requires a matching confirmation.
-    if (edit_password_->text().length() < MasterPassword::kMinPasswordLength)
-    {
-        showError(tr("The password can not be shorter than %n characters.",
-                     "", MasterPassword::kMinPasswordLength));
-        edit_password_->setFocus();
-        return;
-    }
-
-    if (edit_password_->text() != edit_confirm_->text())
-    {
-        showError(tr("The entered passwords do not match."));
-        edit_confirm_->setFocus();
-        edit_confirm_->selectAll();
-        return;
-    }
-
-    if (MasterPassword::setNew(SecureString(edit_password_->text())) != MasterPassword::Result::SUCCESS)
-    {
-        showError(tr("Unable to set master password."));
-        return;
-    }
-
-    // The master key changed, so any biometric enrollment bound to the old key no longer works.
-    UnlockStore().clearBiometricUnlock();
-    BiometricGate::deleteKey();
 
     accept();
-}
-
-//--------------------------------------------------------------------------------------------------
-void MasterPasswordDialog::tryBiometricUnlock()
-{
-    std::optional<BiometricGate::Blob> blob = BiometricGate::unpack(UnlockStore().biometricBlob());
-    if (!blob.has_value())
-        return;
-
-    BiometricGate::Prompt prompt;
-    prompt.title = tr("Unlock");
-    prompt.negative_text = tr("Use password");
-
-    // unlock() spins a nested event loop while the system prompt is shown; without this the dialog
-    // buttons stay clickable and accept() could be re-entered in the middle of the prompt.
-    setEnabled(false);
-    BiometricGate::UnlockResult result = BiometricGate::unlock(*blob, prompt);
-    setEnabled(true);
-
-    switch (result.result)
-    {
-        case BiometricGate::Result::SUCCESS:
-            if (MasterPassword::unlockWithKey(result.key))
-            {
-                accept();
-                return;
-            }
-            // The blob decrypted but did not match the stored verifier; the enrollment is broken.
-            dropBiometric(tr("Biometric unlock failed. Enter the master password."));
-            break;
-
-        case BiometricGate::Result::KEY_INVALIDATED:
-            dropBiometric(tr("Biometrics changed. Enter the master password to continue."));
-            break;
-
-        case BiometricGate::Result::FAILED:
-            showError(tr("Biometric unlock failed. Enter the master password."));
-            break;
-
-        case BiometricGate::Result::CANCELED:
-            // The user chose to enter the password instead; stay silent.
-            break;
-    }
-
-    // Every path past the switch falls back to manual entry.
-    edit_password_->setFocus();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -209,13 +89,4 @@ void MasterPasswordDialog::showError(const QString& message)
 {
     label_error_->setText(message);
     label_error_->setVisible(true);
-}
-
-//--------------------------------------------------------------------------------------------------
-void MasterPasswordDialog::dropBiometric(const QString& message)
-{
-    UnlockStore().clearBiometricUnlock();
-    BiometricGate::deleteKey();
-
-    showError(message);
 }

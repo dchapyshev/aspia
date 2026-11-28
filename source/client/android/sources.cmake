@@ -88,4 +88,6 @@ collect_sources(SOURCE_CLIENT_ANDROID
     statistics_dialog.cc
     statistics_dialog.h
     two_factor_dialog.cc
-    two_factor_dialog.h)
+    two_factor_dialog.h
+    unlock_widget.cc
+    unlock_widget.h)

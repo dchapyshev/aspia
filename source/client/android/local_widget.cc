@@ -252,20 +252,6 @@ void LocalWidget::goBack()
 }
 
 //--------------------------------------------------------------------------------------------------
-void LocalWidget::showSearch()
-{
-    search_page_->reset();
-    stack_->setCurrentIndex(kPageSearch);
-    emit sig_searchModeChanged(true);
-}
-
-//--------------------------------------------------------------------------------------------------
-bool LocalWidget::isSearchPage() const
-{
-    return stack_->currentIndex() == kPageSearch;
-}
-
-//--------------------------------------------------------------------------------------------------
 void LocalWidget::searchQuery(const QString& query)
 {
     if (query.isEmpty())
@@ -294,6 +280,13 @@ void LocalWidget::searchQuery(const QString& query)
 }
 
 //--------------------------------------------------------------------------------------------------
+bool LocalWidget::isEditorPage() const
+{
+    const int page = stack_->currentIndex();
+    return page == kPageHostEditor || page == kPageGroupEditor;
+}
+
+//--------------------------------------------------------------------------------------------------
 void LocalWidget::onItemActivated(QTreeWidgetItem* item, int /* column */)
 {
     if (!item)
@@ -312,13 +305,14 @@ void LocalWidget::onItemActivated(QTreeWidgetItem* item, int /* column */)
 //--------------------------------------------------------------------------------------------------
 void LocalWidget::onShowMenu()
 {
-    enum { kAddGroup, kAddHost, kImport, kExport };
+    enum { kAddGroup, kAddHost, kImport, kExport, kChangeDatabase };
 
     Menu* menu = new Menu(this);
     menu->addItem(tr("Add Group"), ":/img/material/create_new_folder.svg");
     menu->addItem(tr("Add Host"), ":/img/material/add_2.svg");
     menu->addItem(tr("Restore from Backup"), ":/img/material/download.svg");
     menu->addItem(tr("Create Backup"), ":/img/material/upload.svg");
+    menu->addItem(tr("Change Database"), ":/img/material/lock.svg");
 
     connect(menu, &Menu::sig_triggered, this, [this](int index)
     {
@@ -328,6 +322,7 @@ void LocalWidget::onShowMenu()
             case kExport: onExport(); break;
             case kAddGroup: onAddGroup(); break;
             case kAddHost: onAddHost(); break;
+            case kChangeDatabase: emit sig_changeDatabaseRequested(); break;
             default: break;
         }
     });
@@ -595,58 +590,6 @@ void LocalWidget::onLocalRecordsChanged()
 }
 
 //--------------------------------------------------------------------------------------------------
-void LocalWidget::editGroup(qint64 group_id)
-{
-    if (!group_editor_->prepareForEdit(group_id))
-        return;
-
-    stack_->setCurrentIndex(kPageGroupEditor);
-    emit sig_titleChanged(tr("Edit Group"), true);
-    emit sig_appBarActionsChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-void LocalWidget::editHost(qint64 host_id)
-{
-    if (!host_editor_->prepareForEdit(host_id))
-        return;
-
-    stack_->setCurrentIndex(kPageHostEditor);
-    emit sig_titleChanged(tr("Edit Host"), true);
-    emit sig_appBarActionsChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-void LocalWidget::returnFromEditor()
-{
-    // Return to where the editor was opened from, refreshing so a newly saved host shows up. The
-    // page is switched first so appBarActions() reflects the destination when the actions update.
-    LocalGroupConfig group;
-    const bool group_shown = current_group_id_ != 0 &&
-        LocalGroupStore().find(current_group_id_, &group) == Database::FindResult::FOUND;
-
-    if (group_shown)
-    {
-        // A group may have been added to the open one, and the tree does not hold it yet.
-        tree_outdated_ = true;
-        showHosts(current_group_id_, group.name());
-    }
-    else
-    {
-        reload();
-    }
-
-    emit sig_appBarActionsChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-bool LocalWidget::isEditorPage() const
-{
-    const int page = stack_->currentIndex();
-    return page == kPageHostEditor || page == kPageGroupEditor;
-}
-
-//--------------------------------------------------------------------------------------------------
 void LocalWidget::populateGroups(qint64 parent_id, QTreeWidgetItem* parent, const QSet<qint64>& collapsed_groups)
 {
     const QIcon icon = GuiApplication::svgIcon(":/img/folder.svg");
@@ -757,4 +700,63 @@ void LocalWidget::showSessionMenu(qint64 host_id)
     });
 
     sheet->showSheet();
+}
+
+//--------------------------------------------------------------------------------------------------
+void LocalWidget::editGroup(qint64 group_id)
+{
+    if (!group_editor_->prepareForEdit(group_id))
+        return;
+
+    stack_->setCurrentIndex(kPageGroupEditor);
+    emit sig_titleChanged(tr("Edit Group"), true);
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void LocalWidget::editHost(qint64 host_id)
+{
+    if (!host_editor_->prepareForEdit(host_id))
+        return;
+
+    stack_->setCurrentIndex(kPageHostEditor);
+    emit sig_titleChanged(tr("Edit Host"), true);
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void LocalWidget::returnFromEditor()
+{
+    // Return to where the editor was opened from, refreshing so a newly saved host shows up. The
+    // page is switched first so appBarActions() reflects the destination when the actions update.
+    LocalGroupConfig group;
+    const bool group_shown = current_group_id_ != 0 &&
+        LocalGroupStore().find(current_group_id_, &group) == Database::FindResult::FOUND;
+
+    if (group_shown)
+    {
+        // A group may have been added to the open one, and the tree does not hold it yet.
+        tree_outdated_ = true;
+        showHosts(current_group_id_, group.name());
+    }
+    else
+    {
+        reload();
+    }
+
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void LocalWidget::showSearch()
+{
+    search_page_->reset();
+    stack_->setCurrentIndex(kPageSearch);
+    emit sig_searchModeChanged(true);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool LocalWidget::isSearchPage() const
+{
+    return stack_->currentIndex() == kPageSearch;
 }

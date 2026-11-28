@@ -323,17 +323,6 @@ BiometricGate::UnlockResult BiometricGate::unlock(const Blob& blob, const Prompt
 
 //--------------------------------------------------------------------------------------------------
 // static
-void BiometricGate::deleteKey()
-{
-    QNativeInterface::QAndroidApplication::runOnAndroidMainThread([]() -> QVariant
-    {
-        QJniObject::callStaticMethod<void>(kBiometricClass, "deleteKey", "()V");
-        return QVariant();
-    });
-}
-
-//--------------------------------------------------------------------------------------------------
-// static
 QByteArray BiometricGate::pack(const Blob& blob)
 {
     QByteArray packed;

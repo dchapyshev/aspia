@@ -31,6 +31,7 @@
 #include "client/storage/router_store.h"
 #include "common/android/controls.h"
 #include "common/android/icon_button.h"
+#include "common/android/menu.h"
 #include "common/android/scroll_area.h"
 
 namespace {
@@ -84,8 +85,8 @@ RouterWidget::RouterWidget(QWidget* parent)
       placeholder_(new RouterEmptyView(this)),
       editor_(new RouterEditor(this)),
       button_add_(new IconButton(":/img/material/add_2.svg", this)),
-      button_clear_(new IconButton(":/img/material/mop.svg", this)),
-      button_edit_(new IconButton(":/img/material/edit.svg", this))
+      button_edit_(new IconButton(":/img/material/edit.svg", this)),
+      button_overflow_(new IconButton(":/img/material/more_vert.svg", this))
 {
     cards_layout_->setContentsMargins(0, 0, 0, 0);
     cards_layout_->setSpacing(0);
@@ -96,8 +97,8 @@ RouterWidget::RouterWidget(QWidget* parent)
     // The actions live in the app bar; AppBar::setActions() reparents and shows them. Hidden by
     // default so they do not linger in this widget.
     button_add_->hide();
-    button_clear_->hide();
     button_edit_->hide();
+    button_overflow_->hide();
 
     // List page: the scrollable cards with the empty-state hint overlaid on top.
     QWidget* list_page = new QWidget(stack_);
@@ -117,8 +118,8 @@ RouterWidget::RouterWidget(QWidget* parent)
     layout->addWidget(stack_);
 
     connect(button_add_, &IconButton::clicked, this, &RouterWidget::onAddRouter);
-    connect(button_clear_, &IconButton::clicked, this, &RouterWidget::onClearEvents);
     connect(button_edit_, &IconButton::clicked, this, &RouterWidget::onEditRouter);
+    connect(button_overflow_, &IconButton::clicked, this, &RouterWidget::onShowMenu);
     connect(editor_, &RouterEditor::sig_accepted, this, &RouterWidget::returnFromEditor);
 
     RouterController& controller = RouterController::instance();
@@ -145,9 +146,9 @@ QList<QWidget*> RouterWidget::appBarActions() const
         return {};
 
     if (!card_)
-        return { button_add_ };
+        return { button_add_, button_overflow_ };
 
-    return { button_clear_, button_edit_ };
+    return { button_edit_, button_overflow_ };
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -205,6 +206,12 @@ void RouterWidget::resetToList()
 }
 
 //--------------------------------------------------------------------------------------------------
+bool RouterWidget::isEditorPage() const
+{
+    return stack_->currentIndex() == 1;
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterWidget::onAddRouter()
 {
     editor_->prepareForAdd();
@@ -236,6 +243,31 @@ void RouterWidget::onEditRouter()
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterWidget::onShowMenu()
+{
+    enum { kClearEvents, kChangeDatabase };
+
+    const int first_item = card_ ? kClearEvents : kChangeDatabase;
+
+    Menu* menu = new Menu(this);
+    if (card_)
+        menu->addItem(tr("Clear Events"), ":/img/material/mop.svg");
+    menu->addItem(tr("Change Database"), ":/img/material/lock.svg");
+
+    connect(menu, &Menu::sig_triggered, this, [this, first_item](int index)
+    {
+        switch (first_item + index)
+        {
+            case kClearEvents: onClearEvents(); break;
+            case kChangeDatabase: emit sig_changeDatabaseRequested(); break;
+            default: break;
+        }
+    });
+
+    menu->popup(QRect(button_overflow_->mapToGlobal(QPoint(0, 0)), button_overflow_->size()));
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterWidget::onRouterEvent(const RouterEvent& event)
 {
     if (!card_)
@@ -259,12 +291,6 @@ void RouterWidget::showList()
     stack_->setCurrentIndex(0);
     emit sig_titleChanged(QString(), false);
     emit sig_appBarActionsChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-bool RouterWidget::isEditorPage() const
-{
-    return stack_->currentIndex() == 1;
 }
 
 //--------------------------------------------------------------------------------------------------

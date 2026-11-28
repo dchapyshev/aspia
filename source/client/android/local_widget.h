@@ -62,6 +62,9 @@ public:
     // is shown.
     void searchQuery(const QString& query);
 
+    // Returns true while the editor of a group or of a host is open.
+    bool isEditorPage() const;
+
 signals:
     // Requests the host bar to show |title| with a back button (host list) or the default state.
     void sig_titleChanged(const QString& title, bool back_visible);
@@ -74,6 +77,8 @@ signals:
 
     // Requests a connection of the given session type to the local address book entry with |entry_id|.
     void sig_connectHost(qint64 entry_id, proto::peer::SessionType session_type);
+
+    void sig_changeDatabaseRequested();
 
 private slots:
     void onItemActivated(QTreeWidgetItem* item, int column);
@@ -97,7 +102,6 @@ private:
     void editGroup(qint64 group_id);
     void editHost(qint64 host_id);
     void returnFromEditor();
-    bool isEditorPage() const;
 
     void showSearch();
     bool isSearchPage() const;
