@@ -30,15 +30,19 @@
 #include "base/logging.h"
 #include "base/time_types.h"
 #include "base/desktop/frame.h"
+#include "client/desktop/desktop/keyboard_hook.h"
 #include "common/keycode_converter.h"
 #include "proto/desktop_input.h"
+
+#if defined(Q_OS_WINDOWS)
+#include <qt_windows.h>
+#endif // defined(Q_OS_WINDOWS)
 
 #if defined(Q_OS_LINUX)
 #include "base/linux/x11_headers.h"
 #endif // defined(Q_OS_LINUX)
 
 #if defined(Q_OS_MACOS)
-#include <Carbon/Carbon.h>
 #include <CoreGraphics/CGEventSource.h>
 #endif // defined(Q_OS_MACOS)
 
@@ -48,60 +52,44 @@ constexpr quint32 kWheelMask =
     proto::input::MouseEvent::WHEEL_DOWN | proto::input::MouseEvent::WHEEL_UP |
     proto::input::MouseEvent::WHEEL_LEFT | proto::input::MouseEvent::WHEEL_RIGHT;
 
-QSet<quint32> g_local_pressed_keys;
-
 //--------------------------------------------------------------------------------------------------
-bool isNumLockActivated()
+quint32 lockKeyFlags()
 {
+    quint32 flags = 0;
+
 #if defined(Q_OS_WINDOWS)
-    return GetKeyState(VK_NUMLOCK) != 0;
+    if (GetKeyState(VK_CAPITAL) != 0)
+        flags |= proto::input::KeyEvent::CAPSLOCK;
+    if (GetKeyState(VK_NUMLOCK) != 0)
+        flags |= proto::input::KeyEvent::NUMLOCK;
 #elif defined(Q_OS_LINUX)
     Display* display = XOpenDisplay(nullptr);
     if (!display)
     {
         LOG(ERROR) << "XOpenDisplay failed";
-        return false;
+        return flags;
     }
 
     unsigned state = 0;
     XkbGetIndicatorState(display, XkbUseCoreKbd, &state);
     XCloseDisplay(display);
 
-    return (state & 2) != 0;
-#elif defined(Q_OS_MACOS)
-    // Without NumLock.
-    return true;
-#else
-#warning Platform support not implemented
-    return false;
-#endif
-}
-
-//--------------------------------------------------------------------------------------------------
-bool isCapsLockActivated()
-{
-#if defined(Q_OS_WINDOWS)
-    return GetKeyState(VK_CAPITAL) != 0;
-#elif defined(Q_OS_LINUX)
-    Display* display = XOpenDisplay(nullptr);
-    if (!display)
-    {
-        LOG(ERROR) << "XOpenDisplay failed";
-        return false;
-    }
-
-    unsigned state = 0;
-    XkbGetIndicatorState(display, XkbUseCoreKbd, &state);
-    XCloseDisplay(display);
-
-    return (state & 1) != 0;
+    if (state & 1)
+        flags |= proto::input::KeyEvent::CAPSLOCK;
+    if (state & 2)
+        flags |= proto::input::KeyEvent::NUMLOCK;
 #elif defined(Q_OS_MACOS)
     CGEventFlags event_flags = CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState);
-    return (event_flags & kCGEventFlagMaskAlphaShift) != 0;
+    if (event_flags & kCGEventFlagMaskAlphaShift)
+        flags |= proto::input::KeyEvent::CAPSLOCK;
+
+    // Without NumLock.
+    flags |= proto::input::KeyEvent::NUMLOCK;
 #else
 #warning Platform support not implemented
-    return false;
 #endif
+
+    return flags;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -115,6 +103,7 @@ bool isModifierKey(int key)
 //--------------------------------------------------------------------------------------------------
 DesktopWidget::DesktopWidget(QWidget* parent)
     : QWidget(parent),
+      keyboard_hook_(KeyboardHook::create(this)),
       error_timer_(new QTimer(this))
 {
     LOG(INFO) << "Ctor";
@@ -125,7 +114,8 @@ DesktopWidget::DesktopWidget(QWidget* parent)
     setAttribute(Qt::WA_NoSystemBackground);
     setMouseTracking(true);
 
-    enableKeyHooks(true);
+    if (keyboard_hook_)
+        connect(keyboard_hook_, &KeyboardHook::sig_keyEvent, this, &DesktopWidget::onHookKeyEvent);
 
     connect(error_timer_, &QTimer::timeout, this, [this]()
     {
@@ -389,19 +379,20 @@ void DesktopWidget::doKeyEvent(QKeyEvent* event)
     if (key == Qt::Key_CapsLock || key == Qt::Key_NumLock)
         return;
 
-    if (!enable_key_sequenses_ && isModifierKey(key))
-        return;
-
-    quint32 flags = ((event->type() == QEvent::KeyPress) ? proto::input::KeyEvent::PRESSED : 0);
-
-    flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-    flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
+    const quint32 flags = ((event->type() == QEvent::KeyPress) ? proto::input::KeyEvent::PRESSED : 0) | lockKeyFlags();
 
     quint32 usb_keycode;
 
 #if !defined(Q_OS_MACOS)
-    usb_keycode = KeycodeConverter::nativeKeycodeToUsbKeycode(
-        static_cast<int>(event->nativeScanCode()));
+    quint32 scan_code = event->nativeScanCode();
+
+#if defined(Q_OS_WINDOWS)
+    // Qt reports the scan code of an extended key as 0xE0xx, the table has it as 0x01xx.
+    if ((scan_code & 0xFF00) == 0xE000)
+        scan_code = (scan_code & 0xFF) | 0x100;
+#endif // defined(Q_OS_WINDOWS)
+
+    usb_keycode = KeycodeConverter::nativeKeycodeToUsbKeycode(static_cast<int>(scan_code));
 #else
     if (isModifierKey(key))
         usb_keycode = KeycodeConverter::qtKeycodeToUsbKeycode(key);
@@ -412,32 +403,23 @@ void DesktopWidget::doKeyEvent(QKeyEvent* event)
     if (usb_keycode == KeycodeConverter::invalidUsbKeycode())
         return;
 
+    if (!enable_key_sequenses_ &&
+        (usb_keycode == KeycodeConverter::kUsbLeftMeta || usb_keycode == KeycodeConverter::kUsbRightMeta))
+        return;
+
     executeKeyEvent(usb_keycode, flags);
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::doKeyEvent(quint32 usb_keycode, bool pressed)
 {
-    quint32 flags = (pressed ? proto::input::KeyEvent::PRESSED : 0);
-
-    flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-    flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
-
-    executeKeyEvent(usb_keycode, flags);
+    executeKeyEvent(usb_keycode, (pressed ? proto::input::KeyEvent::PRESSED : 0) | lockKeyFlags());
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::executeKeyCombination(QKeyCombination key_sequence)
 {
-    const quint32 kUsbCodeLeftAlt = 0x0700e2;
-    const quint32 kUsbCodeLeftCtrl = 0x0700e0;
-    const quint32 kUsbCodeLeftShift = 0x0700e1;
-    const quint32 kUsbCodeLeftMeta = 0x0700e3;
-
-    quint32 flags = 0;
-
-    flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-    flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
+    const quint32 flags = lockKeyFlags();
 
     int combined_key_sequence = key_sequence.toCombined();
 
@@ -451,25 +433,25 @@ void DesktopWidget::executeKeyCombination(QKeyCombination key_sequence)
 
     if (combined_key_sequence & Qt::AltModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftAlt);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftAlt);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::ControlModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftCtrl);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::ShiftModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftShift);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftShift);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::MetaModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftMeta);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftMeta);
         emit sig_keyEvent(event);
     }
 
@@ -483,25 +465,25 @@ void DesktopWidget::executeKeyCombination(QKeyCombination key_sequence)
 
     if (combined_key_sequence & Qt::MetaModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftMeta);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftMeta);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::ShiftModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftShift);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftShift);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::ControlModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftCtrl);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
         emit sig_keyEvent(event);
     }
 
     if (combined_key_sequence & Qt::AltModifier)
     {
-        event.set_usb_keycode(kUsbCodeLeftAlt);
+        event.set_usb_keycode(KeycodeConverter::kUsbLeftAlt);
         emit sig_keyEvent(event);
     }
 }
@@ -510,6 +492,7 @@ void DesktopWidget::executeKeyCombination(QKeyCombination key_sequence)
 void DesktopWidget::enableKeyCombinations(bool enable)
 {
     enable_key_sequenses_ = enable;
+    enableKeyHooks(enable && hasFocus());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -524,6 +507,19 @@ void DesktopWidget::userLeftFromWindow()
 {
     releaseMouseButtons();
     releaseKeyboardButtons();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DesktopWidget::event(QEvent* event)
+{
+    // An accepted override keeps the key away from the shortcuts and the menu bar of the window.
+    if (event->type() == QEvent::ShortcutOverride)
+    {
+        event->accept();
+        return true;
+    }
+
+    return QWidget::event(event);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -694,14 +690,28 @@ void DesktopWidget::leaveEvent(QEvent* event)
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::focusInEvent(QFocusEvent* event)
 {
+    enableKeyHooks(enable_key_sequenses_);
     QWidget::focusInEvent(event);
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::focusOutEvent(QFocusEvent* event)
 {
+    enableKeyHooks(false);
     userLeftFromWindow();
     QWidget::focusOutEvent(event);
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWidget::onHookKeyEvent(quint32 usb_keycode, bool pressed, const QList<quint32>& modifiers)
+{
+    for (const quint32 modifier : modifiers)
+    {
+        if (!remote_pressed_keys_.contains(modifier))
+            executeKeyEvent(modifier, proto::input::KeyEvent::PRESSED | lockKeyFlags());
+    }
+
+    executeKeyEvent(usb_keycode, (pressed ? proto::input::KeyEvent::PRESSED : 0) | lockKeyFlags());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -722,54 +732,8 @@ void DesktopWidget::executeKeyEvent(quint32 usb_keycode, quint32 flags)
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::enableKeyHooks(bool enable)
 {
-#if defined(Q_OS_WINDOWS)
-    if (enable)
-        keyboard_hook_.reset(SetWindowsHookExW(WH_KEYBOARD_LL, keyboardHookProc, nullptr, 0));
-    else
-        keyboard_hook_.reset();
-#elif defined(Q_OS_MACOS)
-    if (enable)
-    {
-        const CGEventMask keyboard_mask =
-            CGEventMaskBit(kCGEventKeyDown) | CGEventMaskBit(kCGEventKeyUp);
-
-        event_tap_ = CGEventTapCreate(kCGHIDEventTap,
-                                      kCGHeadInsertEventTap,
-                                      kCGEventTapOptionDefault,
-                                      keyboard_mask,
-                                      keyboardFilterProc,
-                                      this);
-        if (!event_tap_)
-        {
-            LOG(ERROR) << "CGEventTapCreate failed";
-            return;
-        }
-
-        event_tap_source_ =
-            CFMachPortCreateRunLoopSource(kCFAllocatorDefault, event_tap_.get(), 0);
-        if (!event_tap_source_)
-        {
-            LOG(ERROR) << "CFMachPortCreateRunLoopSource failed";
-            event_tap_.reset(nullptr);
-            return;
-        }
-
-        CFRunLoopAddSource(CFRunLoopGetCurrent(), event_tap_source_.get(), kCFRunLoopCommonModes);
-        CGEventTapEnable(event_tap_.get(), true);
-    }
-    else
-    {
-        if (!event_tap_)
-            return;
-
-        CGEventTapEnable(event_tap_.get(), false);
-        CFRunLoopRemoveSource(CFRunLoopGetCurrent(), event_tap_source_.get(), kCFRunLoopCommonModes);
-        event_tap_source_.reset(nullptr);
-        event_tap_.reset(nullptr);
-    }
-#else
-    Q_UNUSED(enable)
-#endif
+    if (keyboard_hook_)
+        keyboard_hook_->setEnabled(enable);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -792,11 +756,29 @@ void DesktopWidget::releaseKeyboardButtons()
     if (remote_pressed_keys_.empty())
         return;
 
-    quint32 flags = 0;
-    flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-    flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
+    const quint32 flags = lockKeyFlags();
 
     proto::input::KeyEvent key_event;
+
+    const bool ctrl_pressed = remote_pressed_keys_.contains(KeycodeConverter::kUsbLeftCtrl) ||
+                              remote_pressed_keys_.contains(KeycodeConverter::kUsbRightCtrl);
+    const bool alt_or_meta_pressed = remote_pressed_keys_.contains(KeycodeConverter::kUsbLeftAlt) ||
+                                     remote_pressed_keys_.contains(KeycodeConverter::kUsbRightAlt) ||
+                                     remote_pressed_keys_.contains(KeycodeConverter::kUsbLeftMeta) ||
+                                     remote_pressed_keys_.contains(KeycodeConverter::kUsbRightMeta);
+
+    if (alt_or_meta_pressed && !ctrl_pressed)
+    {
+        LOG(INFO) << "Alt or Meta is released without Ctrl, Ctrl is pressed and released first";
+
+        key_event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
+        key_event.set_flags(flags | proto::input::KeyEvent::PRESSED);
+        emit sig_keyEvent(key_event);
+
+        key_event.set_flags(flags);
+        emit sig_keyEvent(key_event);
+    }
+
     key_event.set_flags(flags);
 
     auto it = remote_pressed_keys_.begin();
@@ -807,97 +789,3 @@ void DesktopWidget::releaseKeyboardButtons()
         it = remote_pressed_keys_.erase(it);
     }
 }
-
-#if defined(Q_OS_WINDOWS)
-//--------------------------------------------------------------------------------------------------
-// static
-LRESULT CALLBACK DesktopWidget::keyboardHookProc(INT code, WPARAM wparam, LPARAM lparam)
-{
-    if (code == HC_ACTION)
-    {
-        KBDLLHOOKSTRUCT* hook = reinterpret_cast<KBDLLHOOKSTRUCT*>(lparam);
-        if (hook->vkCode != VK_CAPITAL && hook->vkCode != VK_NUMLOCK)
-        {
-            quint32 flags = ((wparam == WM_KEYDOWN || wparam == WM_SYSKEYDOWN) ?
-                proto::input::KeyEvent::PRESSED : 0);
-            quint32 scan_code = hook->scanCode;
-
-            if (hook->flags & LLKHF_EXTENDED)
-                scan_code |= 0x100;
-
-            quint32 usb_keycode = KeycodeConverter::nativeKeycodeToUsbKeycode(
-                static_cast<int>(scan_code));
-            if (usb_keycode != KeycodeConverter::invalidUsbKeycode())
-            {
-                DesktopWidget* self = dynamic_cast<DesktopWidget*>(QApplication::focusWidget());
-                WId foreground_window = reinterpret_cast<WId>(GetForegroundWindow());
-                bool is_foreground = false;
-
-                if (self && self->parentWidget()->window()->winId() == foreground_window)
-                    is_foreground = true;
-
-                if (is_foreground && self->enable_key_sequenses_)
-                {
-                    flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-                    flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
-
-                    self->executeKeyEvent(usb_keycode, flags);
-
-                    if (flags & proto::input::KeyEvent::PRESSED)
-                        return TRUE;
-
-                    auto result = g_local_pressed_keys.find(usb_keycode);
-                    if (result == g_local_pressed_keys.end())
-                        return TRUE;
-
-                    g_local_pressed_keys.remove(usb_keycode);
-                }
-                else
-                {
-                    if (flags & proto::input::KeyEvent::PRESSED)
-                        g_local_pressed_keys.insert(usb_keycode);
-                    else
-                        g_local_pressed_keys.remove(usb_keycode);
-                }
-            }
-        }
-    }
-
-    return CallNextHookEx(nullptr, code, wparam, lparam);
-}
-#endif // defined(Q_OS_WINDOWS)
-
-#if defined(Q_OS_MACOS)
-//--------------------------------------------------------------------------------------------------
-// static
-CGEventRef DesktopWidget::keyboardFilterProc(
-    CGEventTapProxy /* proxy */, CGEventType type, CGEventRef event, void* user_info)
-{
-    DesktopWidget* self_widget = reinterpret_cast<DesktopWidget*>(user_info);
-    DesktopWidget* focus_widget = dynamic_cast<DesktopWidget*>(QApplication::focusWidget());
-
-    if (self_widget && focus_widget && self_widget == focus_widget &&
-        self_widget->enable_key_sequenses_)
-    {
-        quint32 flags = ((type == kCGEventKeyDown) ? proto::input::KeyEvent::PRESSED : 0);
-        flags |= (isCapsLockActivated() ? proto::input::KeyEvent::CAPSLOCK : 0);
-        flags |= (isNumLockActivated() ? proto::input::KeyEvent::NUMLOCK : 0);
-
-        CGKeyCode key_code = CGEventGetIntegerValueField(event, kCGKeyboardEventKeycode);
-
-        quint32 usb_keycode = KeycodeConverter::nativeKeycodeToUsbKeycode(
-            static_cast<int>(key_code));
-        if (usb_keycode != KeycodeConverter::invalidUsbKeycode())
-        {
-            self_widget->executeKeyEvent(usb_keycode, flags);
-            return nullptr;
-        }
-        else
-        {
-            LOG(ERROR) << "Unable to convert key code:" << key_code;
-        }
-    }
-
-    return event;
-}
-#endif // defined(Q_OS_MACOS)

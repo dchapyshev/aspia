@@ -24,6 +24,7 @@
 
 #include "base/logging.h"
 #include "base/time_types.h"
+#include "common/keycode_converter.h"
 #include "proto/desktop_input.h"
 
 namespace {
@@ -136,20 +137,20 @@ int modifierBit(quint32 usb_keycode)
 {
     switch (usb_keycode)
     {
-        case 0x0700E1: // Left Shift.
-        case 0x0700E5: // Right Shift.
+        case KeycodeConverter::kUsbLeftShift:
+        case KeycodeConverter::kUsbRightShift:
             return kMetaShiftOn;
 
-        case 0x0700E0: // Left Ctrl.
-        case 0x0700E4: // Right Ctrl.
+        case KeycodeConverter::kUsbLeftCtrl:
+        case KeycodeConverter::kUsbRightCtrl:
             return kMetaCtrlOn;
 
-        case 0x0700E2: // Left Alt.
-        case 0x0700E6: // Right Alt.
+        case KeycodeConverter::kUsbLeftAlt:
+        case KeycodeConverter::kUsbRightAlt:
             return kMetaAltOn;
 
-        case 0x0700E3: // Left GUI (Meta).
-        case 0x0700E7: // Right GUI (Meta).
+        case KeycodeConverter::kUsbLeftMeta:
+        case KeycodeConverter::kUsbRightMeta:
             return kMetaMetaOn;
 
         default:

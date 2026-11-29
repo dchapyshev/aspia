@@ -258,6 +258,12 @@
     <string>Always on Top</string>
    </property>
   </action>
+  <action name="action_find">
+   <property name="text">
+    <string notr="true">Find</string>
+   </property>
+  </action>
+  <addaction name="action_find"/>
  </widget>
  <customwidgets>
   <customwidget>

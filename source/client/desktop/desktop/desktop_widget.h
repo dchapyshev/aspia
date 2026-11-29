@@ -30,19 +30,12 @@
 #include "base/desktop/shared_frame.h"
 #include "proto/desktop_video.h"
 
+class KeyboardHook;
+
 namespace proto::input {
 class KeyEvent;
 class MouseEvent;
 } // namespace proto::input
-
-#if defined(Q_OS_WINDOWS)
-#include "base/win/scoped_user_object.h"
-#endif // defined(Q_OS_WINDOWS)
-
-#if defined(Q_OS_MACOS)
-#include "base/mac/scoped_cftyperef.h"
-#include <CoreGraphics/CGEventTypes.h>
-#endif // defined(Q_OS_MACOS)
 
 class DesktopWidget final : public QWidget
 {
@@ -85,6 +78,7 @@ signals:
 
 protected:
     // QWidget implementation.
+    bool event(QEvent* event) final;
     void paintEvent(QPaintEvent* event) final;
     void mouseMoveEvent(QMouseEvent* event) final;
     void mousePressEvent(QMouseEvent* event) final;
@@ -96,23 +90,16 @@ protected:
     void focusInEvent(QFocusEvent* event) final;
     void focusOutEvent(QFocusEvent* event) final;
 
+private slots:
+    void onHookKeyEvent(quint32 usb_keycode, bool pressed, const QList<quint32>& modifiers);
+
 private:
     void executeKeyEvent(quint32 usb_keycode, quint32 flags);
     void enableKeyHooks(bool enable);
     void releaseMouseButtons();
     void releaseKeyboardButtons();
 
-#if defined(Q_OS_WINDOWS)
-    static LRESULT CALLBACK keyboardHookProc(INT code, WPARAM wparam, LPARAM lparam);
-    ScopedHHOOK keyboard_hook_;
-#endif // defined(Q_OS_WINDOWS)
-
-#if defined(Q_OS_MACOS)
-    static CGEventRef keyboardFilterProc(
-        CGEventTapProxy proxy, CGEventType type, CGEventRef event, void* user_info);
-    ScopedCFTypeRef<CFMachPortRef> event_tap_;
-    ScopedCFTypeRef<CFRunLoopSourceRef> event_tap_source_;
-#endif // defined(Q_OS_MACOS)
+    KeyboardHook* keyboard_hook_ = nullptr;
 
     QTimer* error_timer_ = nullptr;
     proto::video::ErrorCode last_error_code_ = proto::video::ERROR_CODE_OK;

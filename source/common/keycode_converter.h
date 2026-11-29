@@ -43,6 +43,27 @@ typedef struct
 class KeycodeConverter
 {
 public:
+    static constexpr quint32 kUsbLeftCtrl   = 0x0700e0;
+    static constexpr quint32 kUsbLeftShift  = 0x0700e1;
+    static constexpr quint32 kUsbLeftAlt    = 0x0700e2;
+    static constexpr quint32 kUsbLeftMeta   = 0x0700e3;
+    static constexpr quint32 kUsbRightCtrl  = 0x0700e4;
+    static constexpr quint32 kUsbRightShift = 0x0700e5;
+    static constexpr quint32 kUsbRightAlt   = 0x0700e6;
+    static constexpr quint32 kUsbRightMeta  = 0x0700e7;
+
+    static constexpr quint32 kUsbEscape   = 0x070029;
+    static constexpr quint32 kUsbTab      = 0x07002b;
+    static constexpr quint32 kUsbHome     = 0x07004a;
+    static constexpr quint32 kUsbPageUp   = 0x07004b;
+    static constexpr quint32 kUsbDelete   = 0x07004c;
+    static constexpr quint32 kUsbEnd      = 0x07004d;
+    static constexpr quint32 kUsbPageDown = 0x07004e;
+    static constexpr quint32 kUsbRight    = 0x07004f;
+    static constexpr quint32 kUsbLeft     = 0x070050;
+    static constexpr quint32 kUsbDown     = 0x070051;
+    static constexpr quint32 kUsbUp       = 0x070052;
+
     // Return the value that identifies an invalid native keycode.
     static int invalidNativeKeycode();
 

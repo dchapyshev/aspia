@@ -22,7 +22,6 @@
 #include <QDesktopServices>
 #include <QLineEdit>
 #include <QScreen>
-#include <QShortcut>
 #include <QSignalBlocker>
 #include <QStyle>
 #include <QTabBar>
@@ -191,8 +190,7 @@ MainWindow::MainWindow(QWidget* parent)
     // Search field.
     connect(search_field_, &QLineEdit::textChanged, this, &MainWindow::onSearchTextChanged);
 
-    QShortcut* find_shortcut = new QShortcut(QKeySequence::Find, this);
-    connect(find_shortcut, &QShortcut::activated, this, &MainWindow::onFindAction);
+    connect(ui->action_find, &QAction::triggered, this, &MainWindow::onFindAction);
 
     connect(GuiApplication::findWorker<UpdateWorker>(), &UpdateWorker::sig_updateAvailable,
             this, [this](const UpdateInfo& /* update_info */)
@@ -596,6 +594,7 @@ void MainWindow::onCurrentTabChanged(int index)
     ui->action_help->setShortcut(is_session ? QKeySequence() : QKeySequence(Qt::Key_F1));
     ui->action_quick_connect->setShortcut(is_session ? QKeySequence() : QKeySequence(Qt::Key_F8));
     ui->action_lock->setShortcut(is_session ? QKeySequence() : QKeySequence(Qt::CTRL | Qt::Key_L));
+    ui->action_find->setShortcut(is_session ? QKeySequence() : QKeySequence(QKeySequence::Find));
 
     active_tab_ = tab;
     installTabActions(active_tab_);

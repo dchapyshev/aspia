@@ -143,9 +143,11 @@ DesktopWindow::DesktopWindow(const proto::control::Config& desktop_config, QWidg
     connect(mouse_timer_, &QTimer::timeout, this, &DesktopWindow::onMouseFlushTimer);
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
+    toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
     desktop_->enableRemoteCursorPosition(desktop_config_.cursor_position());
 
     connect(toolbar_, &DesktopToolBar::sig_keyCombination, desktop_, &DesktopWidget::executeKeyCombination);
+    connect(toolbar_, &DesktopToolBar::sig_sendKeyCombinationsChanged, desktop_, &DesktopWidget::enableKeyCombinations);
     connect(toolbar_, &DesktopToolBar::sig_switchToAutosize, this, &DesktopWindow::onAutosizeWindow);
     connect(toolbar_, &DesktopToolBar::sig_takeScreenshot, this, &DesktopWindow::onTakeScreenshot);
     connect(toolbar_, &DesktopToolBar::sig_scaleChanged, this, &DesktopWindow::onScaleDesktop);
@@ -279,6 +281,7 @@ void DesktopWindow::applySettings()
         desktop_->setCursorShape(QPixmap(), QPoint());
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
+    toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
 
     if (desktop_config_.disable_preferred_size())
         resize_timer_->stop();
@@ -512,7 +515,7 @@ bool DesktopWindow::eventFilter(QObject* object, QEvent* event)
         if (event->type() == QEvent::KeyPress || event->type() == QEvent::KeyRelease)
         {
             QKeyEvent* key_event = static_cast<QKeyEvent*>(event);
-            if (key_event->key() == Qt::Key_Tab)
+            if (key_event->key() == Qt::Key_Tab || key_event->key() == Qt::Key_Backtab)
             {
                 desktop_->doKeyEvent(key_event);
                 return true;
@@ -1587,7 +1590,10 @@ void DesktopWindow::onCapabilitiesChanged(const proto::control::Capabilities& ca
         {
             toolbar_->enableCtrlAltDelFeature(true);
             toolbar_->enableRebootInSafeMode(true);
+            toolbar_->setHostOs(name);
         }
+        else if (name == kFlagOSMacOS || name == kFlagOSLinux)
+            toolbar_->setHostOs(name);
         else if (name == kFlagPasteAsKeystrokes)
             toolbar_->enablePasteAsKeystrokesFeature(value);
         else if (name == kFlagPowerControl)

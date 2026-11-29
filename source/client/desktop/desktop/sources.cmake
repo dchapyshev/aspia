@@ -24,6 +24,8 @@ collect_sources(SOURCE_CLIENT_CORE_DESKTOP_DESKTOP
     desktop_toolbar.ui
     desktop_widget.cc
     desktop_widget.h
+    keyboard_hook.cc
+    keyboard_hook.h
     script_output_dialog.cc
     script_output_dialog.h
     script_output_dialog.ui
@@ -36,3 +38,21 @@ collect_sources(SOURCE_CLIENT_CORE_DESKTOP_DESKTOP
     task_manager_window.cc
     task_manager_window.h
     task_manager_window.ui)
+
+if (WIN32)
+    collect_sources(SOURCE_CLIENT_CORE_DESKTOP_DESKTOP
+        keyboard_hook_win.cc
+        keyboard_hook_win.h)
+endif()
+
+if (LINUX)
+    collect_sources(SOURCE_CLIENT_CORE_DESKTOP_DESKTOP
+        keyboard_hook_linux.cc
+        keyboard_hook_linux.h)
+endif()
+
+if (APPLE)
+    collect_sources(SOURCE_CLIENT_CORE_DESKTOP_DESKTOP
+        keyboard_hook_mac.cc
+        keyboard_hook_mac.h)
+endif()

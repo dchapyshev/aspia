@@ -72,6 +72,8 @@ public:
     void setToolList(const proto::tools::ToolList& tool_list);
     QString scriptName(qint32 script_id) const;
     void startRecording(bool enable);
+    void setSendKeyCombinations(bool enable);
+    void setHostOs(const std::string& os);
 
     // Switches the toolbar between floating mode (used in a top-level desktop window) and tabbed
     // mode (used when the session is embedded in MainWindow's tab widget). In tabbed mode the
@@ -97,6 +99,7 @@ public:
 signals:
     void sig_pasteAsKeystrokes();
     void sig_keyCombination(QKeyCombination key_secuence);
+    void sig_sendKeyCombinationsChanged(bool enable);
     void sig_switchToFullscreen(bool fullscreen);
     void sig_switchToAutosize();
     void sig_screenSelected(const proto::screen::Screen& screen);
@@ -132,6 +135,7 @@ private slots:
     void onChangeResolutionAction(QAction* action);
     void onChangeScreenAction(QAction* action);
     void onSwitchSessionAction(QAction* action);
+    void onKeyCombinationAction(QAction* action);
     void onMenuShow();
     void onMenuHide();
 
@@ -140,6 +144,7 @@ private:
     void showFullScreenButtons(bool show);
     void updateScaleMenu();
     void updateSize();
+    void updateKeyCombinationsVisibility();
     void delayedHide();
     QString formatSessionText(int index, const QString& user_name, bool is_console) const;
 
@@ -166,6 +171,8 @@ private:
     QMenu* sessions_menu_ = nullptr;
     QActionGroup* sessions_group_ = nullptr;
     QList<QAction*> sessions_actions_;
+
+    QMenu* key_combinations_menu_ = nullptr;
 
     QTimer* hide_timer_ = nullptr;
 

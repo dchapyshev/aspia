@@ -32,6 +32,7 @@
 #include "base/time_types.h"
 #include "client/desktop/desktop/select_screen_action.h"
 #include "client/desktop/desktop/ui_desktop_toolbar.h"
+#include "common/desktop_session_constants.h"
 #include "common/desktop/msg_box.h"
 #include "proto/desktop_control.h"
 #include "proto/desktop_power.h"
@@ -49,6 +50,12 @@ const char kScaleKey[] = "scale";
 const char kAutoScrollKey[] = "autoscroll";
 const char kPinnedKey[] = "pinned";
 const char kWaitForHostKey[] = "wait_for_host";
+
+struct KeyCombination
+{
+    const char* text;
+    QKeyCombination keys;
+};
 
 //--------------------------------------------------------------------------------------------------
 QIcon toolIcon(const std::string& data)
@@ -69,6 +76,54 @@ QIcon toolIcon(const std::string& data)
         return GuiApplication::svgIcon(":/img/application-window.svg");
 
     return QIcon(QPixmap::fromImage(image));
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<KeyCombination> keyCombinations(const std::string& os)
+{
+    if (os == kFlagOSWindows)
+    {
+        return
+        {
+            { "Ctrl+Shift+Esc",  Qt::ControlModifier | Qt::ShiftModifier | Qt::Key_Escape },
+            { "Alt+Tab",         Qt::AltModifier | Qt::Key_Tab                            },
+            { "Alt+F4",          Qt::AltModifier | Qt::Key_F4                             },
+            { "Win",             Qt::Key_Meta                                             },
+            { "Win+R",           Qt::MetaModifier | Qt::Key_R                             },
+            { "Win+D",           Qt::MetaModifier | Qt::Key_D                             },
+            { "Win+E",           Qt::MetaModifier | Qt::Key_E                             },
+            { "PrintScreen",     Qt::Key_Print                                            },
+            { "Alt+PrintScreen", Qt::AltModifier | Qt::Key_Print                          }
+        };
+    }
+
+    if (os == kFlagOSMacOS)
+    {
+        return
+        {
+            { "Cmd+Tab",        Qt::MetaModifier | Qt::Key_Tab                      },
+            { "Cmd+Space",      Qt::MetaModifier | Qt::Key_Space                    },
+            { "Cmd+Q",          Qt::MetaModifier | Qt::Key_Q                        },
+            { "Cmd+Option+Esc", Qt::MetaModifier | Qt::AltModifier | Qt::Key_Escape },
+            { "Ctrl+Cmd+Q",     Qt::ControlModifier | Qt::MetaModifier | Qt::Key_Q  },
+            { "Cmd+Shift+3",    Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_3    },
+            { "Cmd+Shift+4",    Qt::MetaModifier | Qt::ShiftModifier | Qt::Key_4    }
+        };
+    }
+
+    if (os == kFlagOSLinux)
+    {
+        return
+        {
+            { "Alt+Tab",    Qt::AltModifier | Qt::Key_Tab                     },
+            { "Super",      Qt::Key_Meta                                      },
+            { "Alt+F2",     Qt::AltModifier | Qt::Key_F2                      },
+            { "Alt+F4",     Qt::AltModifier | Qt::Key_F4                      },
+            { "Ctrl+Alt+T", Qt::ControlModifier | Qt::AltModifier | Qt::Key_T }
+        };
+    }
+
+    return {};
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -128,6 +183,17 @@ DesktopToolBar::DesktopToolBar(QWidget* parent)
     connect(sessions_menu_, &QMenu::aboutToHide, this, &DesktopToolBar::onMenuHide);
     connect(sessions_group_, &QActionGroup::triggered, this, &DesktopToolBar::onSwitchSessionAction);
 
+    key_combinations_menu_ = new QMenu(this);
+    ui->action_key_combinations->setMenu(key_combinations_menu_);
+
+    QToolButton* key_combinations_button = qobject_cast<QToolButton*>(
+        ui->toolbar->widgetForAction(ui->action_key_combinations));
+    key_combinations_button->setPopupMode(QToolButton::InstantPopup);
+
+    connect(key_combinations_menu_, &QMenu::aboutToShow, this, &DesktopToolBar::onMenuShow);
+    connect(key_combinations_menu_, &QMenu::aboutToHide, this, &DesktopToolBar::onMenuHide);
+    connect(key_combinations_menu_, &QMenu::triggered, this, &DesktopToolBar::onKeyCombinationAction);
+
     connect(ui->action_autosize, &QAction::triggered, this, &DesktopToolBar::onAutosizeButton);
     connect(ui->action_fullscreen, &QAction::triggered, this, &DesktopToolBar::onFullscreenButton);
     connect(ui->action_system_info, &QAction::triggered, this, [this]()
@@ -159,6 +225,12 @@ DesktopToolBar::DesktopToolBar(QWidget* parent)
     createAdditionalMenu();
 
     connect(ui->action_cad, &QAction::triggered, this, &DesktopToolBar::onCtrlAltDel);
+    connect(ui->action_send_key_combinations, &QAction::triggered, this, [this](bool checked)
+    {
+        LOG(INFO) << "[ACTION] Send key combinations:" << checked;
+        updateKeyCombinationsVisibility();
+        emit sig_sendKeyCombinationsChanged(checked);
+    });
 
     connect(ui->action_terminal, &QAction::triggered, this, [this]()
     {
@@ -634,6 +706,29 @@ void DesktopToolBar::startRecording(bool enable)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopToolBar::setSendKeyCombinations(bool enable)
+{
+    ui->action_send_key_combinations->setChecked(enable);
+    updateKeyCombinationsVisibility();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::setHostOs(const std::string& os)
+{
+    LOG(INFO) << "setHostOs:" << os.c_str();
+
+    key_combinations_menu_->clear();
+
+    for (const KeyCombination& combination : keyCombinations(os))
+    {
+        QAction* action = key_combinations_menu_->addAction(QString::fromLatin1(combination.text));
+        action->setData(combination.keys.toCombined());
+    }
+
+    updateKeyCombinationsVisibility();
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::setTabbedMode(bool tabbed)
 {
     LOG(INFO) << "setTabbedMode:" << tabbed;
@@ -671,6 +766,7 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> DesktopToolBar::tabActionGroups()
     ui->action_statistics->setProperty(Tab::kMenuOnlyProperty, true);
     ui->action_screenshot->setProperty(Tab::kMenuOnlyProperty, true);
     ui->action_autoscroll->setProperty(Tab::kMenuOnlyProperty, true);
+    ui->action_send_key_combinations->setProperty(Tab::kMenuOnlyProperty, true);
     scale_menu_->menuAction()->setProperty(Tab::kMenuOnlyProperty, true);
 
     QList<QPair<Tab::ActionRole, QList<QAction*>>> groups;
@@ -679,13 +775,14 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> DesktopToolBar::tabActionGroups()
     actions.append(ui->action_switch_session);
     actions.append(ui->action_power_control);
     actions.append(ui->action_tools);
+    actions.append(ui->action_key_combinations);
     actions.append(ui->action_cad);
     actions.append(ui->action_paste_clipboard_as_keystrokes);
 
     groups.append({ Tab::ActionRole::ACTION, actions});
     groups.append({ Tab::ActionRole::VIEW,
     {
-        ui->action_fullscreen, scale_menu_->menuAction(), ui->action_autoscroll,
+        ui->action_fullscreen, scale_menu_->menuAction(), ui->action_autoscroll, ui->action_send_key_combinations,
     }});
     groups.append({ Tab::ActionRole::ACTION,
     {
@@ -987,6 +1084,13 @@ void DesktopToolBar::onSwitchSessionAction(QAction* action)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopToolBar::onKeyCombinationAction(QAction* action)
+{
+    LOG(INFO) << "[ACTION] Key combination:" << action->text();
+    emit sig_keyCombination(QKeyCombination::fromCombined(action->data().toInt()));
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::onMenuShow()
 {
     allow_hide_ = false;
@@ -1034,6 +1138,8 @@ void DesktopToolBar::createAdditionalMenu()
     updateScaleMenu();
 
     additional_menu_->addAction(ui->action_autoscroll);
+    additional_menu_->addSeparator();
+    additional_menu_->addAction(ui->action_send_key_combinations);
     additional_menu_->addSeparator();
     additional_menu_->addAction(ui->action_screenshot);
     additional_menu_->addAction(ui->action_start_recording);
@@ -1188,6 +1294,17 @@ void DesktopToolBar::updateSize()
 {
     ui->toolbar->adjustSize();
     adjustSize();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::updateKeyCombinationsVisibility()
+{
+    const bool visible =
+        !key_combinations_menu_->isEmpty() && !ui->action_send_key_combinations->isChecked();
+
+    ui->action_key_combinations->setVisible(visible);
+    ui->action_key_combinations->setEnabled(visible);
+    updateSize();
 }
 
 //--------------------------------------------------------------------------------------------------

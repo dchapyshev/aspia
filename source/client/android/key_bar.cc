@@ -23,6 +23,7 @@
 
 #include <utility>
 
+#include "common/keycode_converter.h"
 #include "common/android/button.h"
 #include "common/android/controls.h"
 #include "common/android/scroll_area.h"
@@ -32,23 +33,6 @@ namespace {
 // Compact height for the bar keys. Smaller than the shared Button height to keep this auxiliary bar
 // from eating too much screen above the on-screen keyboard.
 constexpr int kKeyHeight = 32;
-
-// USB HID usage codes (page 0x07) for the keys offered by the bar.
-const quint32 kUsbLeftCtrl  = 0x0700e0;
-const quint32 kUsbLeftShift = 0x0700e1;
-const quint32 kUsbLeftAlt   = 0x0700e2;
-const quint32 kUsbLeftMeta  = 0x0700e3;
-const quint32 kUsbEscape    = 0x070029;
-const quint32 kUsbTab       = 0x07002b;
-const quint32 kUsbDelete    = 0x07004c;
-const quint32 kUsbHome      = 0x07004a;
-const quint32 kUsbEnd       = 0x07004d;
-const quint32 kUsbPageUp    = 0x07004b;
-const quint32 kUsbPageDown  = 0x07004e;
-const quint32 kUsbRight     = 0x07004f;
-const quint32 kUsbLeft      = 0x070050;
-const quint32 kUsbDown      = 0x070051;
-const quint32 kUsbUp        = 0x070052;
 
 } // namespace
 
@@ -75,21 +59,21 @@ KeyBar::KeyBar(QWidget* parent)
     row->setSpacing(4);
     row->setSizeConstraint(QLayout::SetMinimumSize);
 
-    addSpecialKey(row, "Esc", kUsbEscape);
-    addSpecialKey(row, "Tab", kUsbTab);
-    addModifier(row, "Ctrl", kUsbLeftCtrl);
-    addModifier(row, "Alt", kUsbLeftAlt);
-    addModifier(row, "Shift", kUsbLeftShift);
-    addModifier(row, "Win", kUsbLeftMeta);
-    addSpecialKey(row, "Left", kUsbLeft);
-    addSpecialKey(row, "Up", kUsbUp);
-    addSpecialKey(row, "Down", kUsbDown);
-    addSpecialKey(row, "Right", kUsbRight);
-    addSpecialKey(row, "Home", kUsbHome);
-    addSpecialKey(row, "End", kUsbEnd);
-    addSpecialKey(row, "PgUp", kUsbPageUp);
-    addSpecialKey(row, "PgDn", kUsbPageDown);
-    addSpecialKey(row, "Del", kUsbDelete);
+    addSpecialKey(row, "Esc", KeycodeConverter::kUsbEscape);
+    addSpecialKey(row, "Tab", KeycodeConverter::kUsbTab);
+    addModifier(row, "Ctrl", KeycodeConverter::kUsbLeftCtrl);
+    addModifier(row, "Alt", KeycodeConverter::kUsbLeftAlt);
+    addModifier(row, "Shift", KeycodeConverter::kUsbLeftShift);
+    addModifier(row, "Win", KeycodeConverter::kUsbLeftMeta);
+    addSpecialKey(row, "Left", KeycodeConverter::kUsbLeft);
+    addSpecialKey(row, "Up", KeycodeConverter::kUsbUp);
+    addSpecialKey(row, "Down", KeycodeConverter::kUsbDown);
+    addSpecialKey(row, "Right", KeycodeConverter::kUsbRight);
+    addSpecialKey(row, "Home", KeycodeConverter::kUsbHome);
+    addSpecialKey(row, "End", KeycodeConverter::kUsbEnd);
+    addSpecialKey(row, "PgUp", KeycodeConverter::kUsbPageUp);
+    addSpecialKey(row, "PgDn", KeycodeConverter::kUsbPageDown);
+    addSpecialKey(row, "Del", KeycodeConverter::kUsbDelete);
 
     scroll->setWidget(content);
 

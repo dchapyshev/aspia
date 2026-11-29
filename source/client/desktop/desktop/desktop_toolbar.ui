@@ -66,6 +66,7 @@
      <addaction name="action_switch_session"/>
      <addaction name="action_power_control"/>
      <addaction name="action_tools"/>
+     <addaction name="action_key_combinations"/>
      <addaction name="action_cad"/>
      <addaction name="action_paste_clipboard_as_keystrokes"/>
      <addaction name="separator"/>
@@ -158,6 +159,17 @@
    </property>
    <property name="text">
     <string>Automatic scrolling</string>
+   </property>
+  </action>
+  <action name="action_send_key_combinations">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="checked">
+    <bool>true</bool>
+   </property>
+   <property name="text">
+    <string>Send key combinations</string>
    </property>
   </action>
   <action name="action_cad">
@@ -463,6 +475,24 @@
    </property>
    <property name="toolTip">
     <string>Tools</string>
+   </property>
+   <property name="visible">
+    <bool>false</bool>
+   </property>
+  </action>
+  <action name="action_key_combinations">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="../../../common/resources/common.qrc">
+     <normaloff>:/img/hashtag-key.svg</normaloff>:/img/hashtag-key.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Key combinations</string>
+   </property>
+   <property name="toolTip">
+    <string>Send key combination</string>
    </property>
    <property name="visible">
     <bool>false</bool>

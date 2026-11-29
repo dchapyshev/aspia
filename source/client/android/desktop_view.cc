@@ -63,11 +63,6 @@ constexpr qreal kScrollStep = 40.0;
 // focused field at the very bottom is not flush against the keyboard.
 constexpr qreal kKeyboardCursorMargin = 48.0;
 
-// USB HID usage codes (page 0x07) used to synthesize the Ctrl+Alt+Del shortcut.
-const quint32 kUsbLeftCtrl = 0x0700e0;
-const quint32 kUsbLeftAlt  = 0x0700e2;
-const quint32 kUsbDelete   = 0x07004c;
-
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -199,12 +194,12 @@ void DesktopView::setKeyBarHeight(int height)
 //--------------------------------------------------------------------------------------------------
 void DesktopView::sendCtrlAltDelete()
 {
-    sendRawKey(kUsbLeftCtrl, true);
-    sendRawKey(kUsbLeftAlt, true);
-    sendRawKey(kUsbDelete, true);
-    sendRawKey(kUsbDelete, false);
-    sendRawKey(kUsbLeftAlt, false);
-    sendRawKey(kUsbLeftCtrl, false);
+    sendRawKey(KeycodeConverter::kUsbLeftCtrl, true);
+    sendRawKey(KeycodeConverter::kUsbLeftAlt, true);
+    sendRawKey(KeycodeConverter::kUsbDelete, true);
+    sendRawKey(KeycodeConverter::kUsbDelete, false);
+    sendRawKey(KeycodeConverter::kUsbLeftAlt, false);
+    sendRawKey(KeycodeConverter::kUsbLeftCtrl, false);
 }
 
 //--------------------------------------------------------------------------------------------------

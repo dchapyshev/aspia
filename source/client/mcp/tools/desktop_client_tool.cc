@@ -47,13 +47,13 @@ const struct
     quint32 usb_keycode;
 } kModifiers[] =
 {
-    { "ctrl", 0x0700e0 },
-    { "shift", 0x0700e1 },
-    { "alt", 0x0700e2 },
-    { "win", 0x0700e3 },
-    { "meta", 0x0700e3 },
-    { "super", 0x0700e3 },
-    { "cmd", 0x0700e3 }
+    { "ctrl", KeycodeConverter::kUsbLeftCtrl },
+    { "shift", KeycodeConverter::kUsbLeftShift },
+    { "alt", KeycodeConverter::kUsbLeftAlt },
+    { "win", KeycodeConverter::kUsbLeftMeta },
+    { "meta", KeycodeConverter::kUsbLeftMeta },
+    { "super", KeycodeConverter::kUsbLeftMeta },
+    { "cmd", KeycodeConverter::kUsbLeftMeta }
 };
 
 const struct

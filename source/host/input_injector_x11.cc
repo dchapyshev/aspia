@@ -50,14 +50,10 @@ bool ignoreXServerGrabs(Display* display, bool ignore)
 //--------------------------------------------------------------------------------------------------
 bool isModifierKey(uint32_t usbKeycode)
 {
-    return usbKeycode == 0x0700e0 || // Left Control
-           usbKeycode == 0x0700e1 || // Left Shift
-           usbKeycode == 0x0700e2 || // Left Alt
-           usbKeycode == 0x0700e3 || // Left Meta
-           usbKeycode == 0x0700e4 || // Right Control
-           usbKeycode == 0x0700e5 || // Right Shift
-           usbKeycode == 0x0700e6 || // Right Alt
-           usbKeycode == 0x0700e7;   // Right Meta
+    return usbKeycode == KeycodeConverter::kUsbLeftCtrl || usbKeycode == KeycodeConverter::kUsbLeftShift ||
+           usbKeycode == KeycodeConverter::kUsbLeftAlt || usbKeycode == KeycodeConverter::kUsbLeftMeta ||
+           usbKeycode == KeycodeConverter::kUsbRightCtrl || usbKeycode == KeycodeConverter::kUsbRightShift ||
+           usbKeycode == KeycodeConverter::kUsbRightAlt || usbKeycode == KeycodeConverter::kUsbRightMeta;
 }
 
 } // namespace

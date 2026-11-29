@@ -31,12 +31,6 @@
 
 namespace {
 
-const quint32 kUsbCodeDelete = 0x07004c;
-const quint32 kUsbCodeLeftCtrl = 0x0700e0;
-const quint32 kUsbCodeRightCtrl = 0x0700e4;
-const quint32 kUsbCodeLeftAlt = 0x0700e2;
-const quint32 kUsbCodeRightAlt = 0x0700e6;
-
 const char kSoftwareSASGenerationPath[] =
     "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System";
 
@@ -253,7 +247,7 @@ void InputInjectorWin::injectKeyEvent(const proto::input::KeyEvent& event)
     {
         pressed_keys_.insert(event.usb_keycode());
 
-        if (event.usb_keycode() == kUsbCodeDelete && isCtrlAndAltPressed())
+        if (event.usb_keycode() == KeycodeConverter::kUsbDelete && isCtrlAndAltPressed())
         {
             LOG(INFO) << "CTRL+ALT+DEL detected";
             injectSAS();
@@ -535,10 +529,10 @@ bool InputInjectorWin::isCtrlAndAltPressed()
 
     for (const auto& key : std::as_const(pressed_keys_))
     {
-        if (key == kUsbCodeLeftCtrl || key == kUsbCodeRightCtrl)
+        if (key == KeycodeConverter::kUsbLeftCtrl || key == KeycodeConverter::kUsbRightCtrl)
             ctrl_pressed = true;
 
-        if (key == kUsbCodeLeftAlt || key == kUsbCodeRightAlt)
+        if (key == KeycodeConverter::kUsbLeftAlt || key == KeycodeConverter::kUsbRightAlt)
             alt_pressed = true;
     }
 
