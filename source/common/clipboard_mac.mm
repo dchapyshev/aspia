@@ -438,7 +438,15 @@ void ClipboardMac::setDataContent(const proto::clipboard::Event& event)
     };
 
     set_string(kMimeTypeTextUtf8, NSPasteboardTypeString);
-    set_string(kMimeTypeTextHtml, NSPasteboardTypeHTML);
+
+    const proto::clipboard::Event::Format* html_format = findFormat(event, kMimeTypeTextHtml);
+    if (html_format && !html_format->data().empty())
+    {
+        const std::string html = "<meta charset='utf-8'>" + html_format->data();
+        [item setString:QString::fromStdString(html).toNSString() forType:NSPasteboardTypeHTML];
+        has_content = true;
+    }
+
     set_bytes(kMimeTypeTextRtf, NSPasteboardTypeRTF);
     set_string(kMimeTypeTextCsv, @"public.comma-separated-values-text");
     set_bytes(kMimeTypeImageSvg, @"public.svg-image");
