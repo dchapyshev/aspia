@@ -325,28 +325,41 @@ void DesktopWindow::onCursorPositionChanged(const proto::cursor::Position& posit
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onMouseEvent(const proto::input::MouseEvent& event)
+void DesktopWindow::onMouseEvent(const QPoint& pos, const QSize& frame_size, quint32 mask)
 {
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_mouse()->CopyFrom(event);
+    proto::input::MouseEvent* event = message.mutable_mouse();
+    event->set_x(pos.x());
+    event->set_y(pos.y());
+    event->set_frame_width(frame_size.width());
+    event->set_frame_height(frame_size.height());
+    event->set_mask(mask);
+
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onKeyEvent(const proto::input::KeyEvent& event)
+void DesktopWindow::onKeyEvent(quint32 usb_keycode, quint32 flags)
 {
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_key()->CopyFrom(event);
+    proto::input::KeyEvent* event = message.mutable_key();
+    event->set_usb_keycode(usb_keycode);
+    event->set_flags(flags);
+
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onTextEvent(const proto::input::TextEvent& event)
+void DesktopWindow::onTextEvent(const QString& text)
 {
+    qsizetype length = qMin(text.size(), kMaxTextEventLength);
+    if (length < text.size() && text.at(length - 1).isHighSurrogate())
+        --length;
+
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_text()->CopyFrom(event);
+    message.mutable_text()->set_text(text.left(length).toStdString());
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }

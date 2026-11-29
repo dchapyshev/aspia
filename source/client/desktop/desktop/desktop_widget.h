@@ -33,12 +33,6 @@
 
 class KeyboardHook;
 
-namespace proto::input {
-class KeyEvent;
-class MouseEvent;
-class TextEvent;
-} // namespace proto::input
-
 class DesktopWidget final : public QWidget
 {
     Q_OBJECT
@@ -76,9 +70,9 @@ public slots:
     void userLeftFromWindow();
 
 signals:
-    void sig_mouseEvent(const proto::input::MouseEvent& event);
-    void sig_keyEvent(const proto::input::KeyEvent& event);
-    void sig_textEvent(const proto::input::TextEvent& event);
+    void sig_mouseEvent(const QPoint& pos, quint32 mask);
+    void sig_keyEvent(quint32 usb_keycode, quint32 flags);
+    void sig_textEvent(const QString& text);
 
 protected:
     // QWidget implementation.

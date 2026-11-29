@@ -135,10 +135,10 @@ private slots:
     void onClipboardFileDataRequest(int file_index);
     void onMetricsRequest();
 
-    void onMouseEvent(const proto::input::MouseEvent& event);
+    void onMouseEvent(const QPoint& pos, quint32 mask);
     void onMouseFlushTimer();
-    void onKeyEvent(const proto::input::KeyEvent& event);
-    void onTextEvent(const proto::input::TextEvent& event);
+    void onKeyEvent(quint32 usb_keycode, quint32 flags);
+    void onTextEvent(const QString& text);
     void onAutosizeWindow();
     void onTakeScreenshot();
     void onScaleDesktop();
@@ -152,7 +152,6 @@ private:
     void sendCapabilities();
     void sendSessionListRequest();
     void sendMouseEvent(const proto::input::MouseEvent& event);
-    void sendText(const QString& text);
     void onDesktopConfigChanged(const proto::control::Config& config);
     void readCapabilities(const proto::control::Capabilities& capabilities);
     void readClipboardEvent(const proto::clipboard::Event& event);

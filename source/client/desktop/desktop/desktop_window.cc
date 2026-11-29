@@ -653,7 +653,7 @@ void DesktopWindow::mcpSendKeyEvent(quint32 usb_keycode, bool pressed)
 //--------------------------------------------------------------------------------------------------
 void DesktopWindow::mcpSendText(const QString& text)
 {
-    sendText(text);
+    onTextEvent(text);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -993,10 +993,8 @@ void DesktopWindow::onMetricsRequest()
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onMouseEvent(const proto::input::MouseEvent& event)
+void DesktopWindow::onMouseEvent(const QPoint& pos, quint32 mask)
 {
-    QPoint pos(event.x(), event.y());
-
     if (toolbar_->autoScrolling() && toolbar_->scale() != -1)
     {
         QPoint cursor = desktop_->mapTo(scroll_area_, pos);
@@ -1055,7 +1053,7 @@ void DesktopWindow::onMouseEvent(const proto::input::MouseEvent& event)
 
         proto::input::MouseEvent out_event;
 
-        out_event.set_mask(event.mask());
+        out_event.set_mask(mask);
         out_event.set_x(toFramePosition(pos.x(), widget_size.width(), frame_size.width()));
         out_event.set_y(toFramePosition(pos.y(), widget_size.height(), frame_size.height()));
         out_event.set_frame_width(frame_size.width());
@@ -1116,23 +1114,30 @@ void DesktopWindow::onMouseFlushTimer()
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onKeyEvent(const proto::input::KeyEvent& event)
+void DesktopWindow::onKeyEvent(quint32 usb_keycode, quint32 flags)
 {
     ++send_key_count_;
 
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_key()->CopyFrom(event);
+    proto::input::KeyEvent* event = message.mutable_key();
+    event->set_usb_keycode(usb_keycode);
+    event->set_flags(flags);
+
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onTextEvent(const proto::input::TextEvent& event)
+void DesktopWindow::onTextEvent(const QString& text)
 {
     ++send_text_count_;
 
+    qsizetype length = qMin(text.size(), kMaxTextEventLength);
+    if (length < text.size() && text.at(length - 1).isHighSurrogate())
+        --length;
+
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_text()->CopyFrom(event);
+    message.mutable_text()->set_text(text.left(length).toStdString());
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }
@@ -1319,7 +1324,7 @@ void DesktopWindow::onPasteKeystrokes()
             return;
         }
 
-        sendText(text);
+        onTextEvent(text);
     }
     else
     {
@@ -1398,17 +1403,6 @@ void DesktopWindow::sendMouseEvent(const proto::input::MouseEvent& event)
 
     proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
     message.mutable_mouse()->CopyFrom(event);
-    sendMessage(proto::desktop::CHANNEL_ID_INPUT,
-                outgoing_message_.serialize<proto::input::ClientToHost>());
-}
-
-//--------------------------------------------------------------------------------------------------
-void DesktopWindow::sendText(const QString& text)
-{
-    ++send_text_count_;
-
-    proto::input::ClientToHost& message = outgoing_message_.newMessage<proto::input::ClientToHost>();
-    message.mutable_text()->set_text(text.toStdString());
     sendMessage(proto::desktop::CHANNEL_ID_INPUT,
                 outgoing_message_.serialize<proto::input::ClientToHost>());
 }

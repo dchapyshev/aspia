@@ -298,9 +298,7 @@ void DesktopView::inputMethodEvent(QInputMethodEvent* event)
         if (sticky_modifiers_.isEmpty())
         {
             // Forward the text as is so any layout/unicode is preserved.
-            proto::input::TextEvent text_event;
-            text_event.set_text(commit.toStdString());
-            emit sig_textEvent(text_event);
+            emit sig_textEvent(commit);
         }
         else
         {
@@ -635,11 +633,7 @@ void DesktopView::sendKey(QKeyEvent* event, bool pressed)
 //--------------------------------------------------------------------------------------------------
 void DesktopView::sendRawKey(quint32 usb_keycode, bool pressed)
 {
-    proto::input::KeyEvent key_event;
-    key_event.set_usb_keycode(usb_keycode);
-    key_event.set_flags(pressed ? proto::input::KeyEvent::PRESSED : 0);
-
-    emit sig_keyEvent(key_event);
+    emit sig_keyEvent(usb_keycode, pressed ? proto::input::KeyEvent::PRESSED : 0);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -668,14 +662,7 @@ void DesktopView::sendMouse(quint32 mask)
     if (image_.isNull())
         return;
 
-    proto::input::MouseEvent event;
-    event.set_x(qRound(cursor_pos_.x()));
-    event.set_y(qRound(cursor_pos_.y()));
-    event.set_frame_width(image_.width());
-    event.set_frame_height(image_.height());
-    event.set_mask(mask);
-
-    emit sig_mouseEvent(event);
+    emit sig_mouseEvent(cursor_pos_.toPoint(), image_.size(), mask);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -695,16 +682,12 @@ void DesktopView::sendWheel(int steps)
     const quint32 wheel = (steps > 0) ?
         proto::input::MouseEvent::WHEEL_DOWN : proto::input::MouseEvent::WHEEL_UP;
 
-    proto::input::MouseEvent event;
-    event.set_x(qRound(cursor_pos_.x()));
-    event.set_y(qRound(cursor_pos_.y()));
-    event.set_frame_width(image_.width());
-    event.set_frame_height(image_.height());
-    event.set_mask(wheel);
+    const QPoint pos = cursor_pos_.toPoint();
+    const QSize frame_size = image_.size();
 
     const int count = qAbs(steps);
     for (int i = 0; i < count; ++i)
-        emit sig_mouseEvent(event);
+        emit sig_mouseEvent(pos, frame_size, wheel);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -100,9 +100,9 @@ private slots:
     void onFrameChanged(const QSize& screen_size, SharedFrame frame);
     void onCursorPositionChanged(const proto::cursor::Position& position);
 
-    void onMouseEvent(const proto::input::MouseEvent& event);
-    void onKeyEvent(const proto::input::KeyEvent& event);
-    void onTextEvent(const proto::input::TextEvent& event);
+    void onMouseEvent(const QPoint& pos, const QSize& frame_size, quint32 mask);
+    void onKeyEvent(quint32 usb_keycode, quint32 flags);
+    void onTextEvent(const QString& text);
     void onCurrentScreenChanged(const proto::screen::Screen& screen);
     void onPowerControl(proto::power::Control::Action action);
     void onSwitchSession(quint32 session_id);

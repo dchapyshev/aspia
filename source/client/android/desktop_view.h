@@ -33,12 +33,6 @@
 #include "base/time_types.h"
 #include "base/desktop/shared_frame.h"
 
-namespace proto::input {
-class KeyEvent;
-class MouseEvent;
-class TextEvent;
-} // namespace proto::input
-
 class MouseCursor;
 class QInputMethodEvent;
 class QKeyEvent;
@@ -76,9 +70,9 @@ public slots:
     void onSpecialKey(quint32 usb_keycode);
 
 signals:
-    void sig_keyEvent(const proto::input::KeyEvent& event);
-    void sig_textEvent(const proto::input::TextEvent& event);
-    void sig_mouseEvent(const proto::input::MouseEvent& event);
+    void sig_keyEvent(quint32 usb_keycode, quint32 flags);
+    void sig_textEvent(const QString& text);
+    void sig_mouseEvent(const QPoint& pos, const QSize& frame_size, quint32 mask);
     void sig_keyboardInsetChanged(int inset);
     void sig_modifiersCleared();
 

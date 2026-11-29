@@ -363,19 +363,14 @@ void DesktopWidget::doMouseEvent(QEvent::Type event_type,
         prev_pos_ = pos;
         prev_mask_ = mask & ~kWheelMask;
 
-        proto::input::MouseEvent event;
-        event.set_x(pos.x());
-        event.set_y(pos.y());
-        event.set_mask(mask);
-
         if (mask & kWheelMask)
         {
             for (int i = 0; i < wheel_steps; ++i)
-                emit sig_mouseEvent(event);
+                emit sig_mouseEvent(pos, mask);
         }
         else
         {
-            emit sig_mouseEvent(event);
+            emit sig_mouseEvent(pos, mask);
         }
     }
 }
@@ -392,9 +387,7 @@ void DesktopWidget::doKeyEvent(QKeyEvent* event)
         const QString text = KeycodeConverter::printableText(event);
         if (!text.isEmpty())
         {
-            proto::input::TextEvent text_event;
-            text_event.set_text(text.toStdString());
-            emit sig_textEvent(text_event);
+            emit sig_textEvent(text);
             return;
         }
     }
@@ -448,64 +441,34 @@ void DesktopWidget::executeKeyCombination(QKeyCombination key_sequence)
     if (key == KeycodeConverter::invalidUsbKeycode())
         return;
 
-    proto::input::KeyEvent event;
-    event.set_flags(flags | proto::input::KeyEvent::PRESSED);
+    const quint32 pressed_flags = flags | proto::input::KeyEvent::PRESSED;
 
     if (combined_key_sequence & Qt::AltModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftAlt);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftAlt, pressed_flags);
 
     if (combined_key_sequence & Qt::ControlModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftCtrl, pressed_flags);
 
     if (combined_key_sequence & Qt::ShiftModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftShift);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftShift, pressed_flags);
 
     if (combined_key_sequence & Qt::MetaModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftMeta);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftMeta, pressed_flags);
 
-    event.set_usb_keycode(key);
-    emit sig_keyEvent(event);
-
-    event.set_flags(flags);
-
-    event.set_usb_keycode(key);
-    emit sig_keyEvent(event);
+    emit sig_keyEvent(key, pressed_flags);
+    emit sig_keyEvent(key, flags);
 
     if (combined_key_sequence & Qt::MetaModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftMeta);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftMeta, flags);
 
     if (combined_key_sequence & Qt::ShiftModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftShift);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftShift, flags);
 
     if (combined_key_sequence & Qt::ControlModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftCtrl, flags);
 
     if (combined_key_sequence & Qt::AltModifier)
-    {
-        event.set_usb_keycode(KeycodeConverter::kUsbLeftAlt);
-        emit sig_keyEvent(event);
-    }
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftAlt, flags);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -704,11 +667,7 @@ void DesktopWidget::inputMethodEvent(QInputMethodEvent* event)
 {
     const QString text = event->commitString();
     if (!text.isEmpty())
-    {
-        proto::input::TextEvent text_event;
-        text_event.set_text(text.toStdString());
-        emit sig_textEvent(text_event);
-    }
+        emit sig_textEvent(text);
 
     event->accept();
 }
@@ -756,11 +715,7 @@ void DesktopWidget::executeKeyEvent(quint32 usb_keycode, quint32 flags)
     else
         remote_pressed_keys_.remove(usb_keycode);
 
-    proto::input::KeyEvent event;
-    event.set_usb_keycode(usb_keycode);
-    event.set_flags(flags);
-
-    emit sig_keyEvent(event);
+    emit sig_keyEvent(usb_keycode, flags);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -776,11 +731,7 @@ void DesktopWidget::releaseMouseButtons()
     if (prev_mask_ == 0)
         return;
 
-    proto::input::MouseEvent mouse_event;
-    mouse_event.set_x(prev_pos_.x());
-    mouse_event.set_y(prev_pos_.y());
-
-    emit sig_mouseEvent(mouse_event);
+    emit sig_mouseEvent(prev_pos_, 0);
     prev_mask_ = 0;
 }
 
@@ -791,8 +742,6 @@ void DesktopWidget::releaseKeyboardButtons()
         return;
 
     const quint32 flags = lockKeyFlags();
-
-    proto::input::KeyEvent key_event;
 
     const bool ctrl_pressed = remote_pressed_keys_.contains(KeycodeConverter::kUsbLeftCtrl) ||
                               remote_pressed_keys_.contains(KeycodeConverter::kUsbRightCtrl);
@@ -805,21 +754,14 @@ void DesktopWidget::releaseKeyboardButtons()
     {
         LOG(INFO) << "Alt or Meta is released without Ctrl, Ctrl is pressed and released first";
 
-        key_event.set_usb_keycode(KeycodeConverter::kUsbLeftCtrl);
-        key_event.set_flags(flags | proto::input::KeyEvent::PRESSED);
-        emit sig_keyEvent(key_event);
-
-        key_event.set_flags(flags);
-        emit sig_keyEvent(key_event);
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftCtrl, flags | proto::input::KeyEvent::PRESSED);
+        emit sig_keyEvent(KeycodeConverter::kUsbLeftCtrl, flags);
     }
-
-    key_event.set_flags(flags);
 
     auto it = remote_pressed_keys_.begin();
     while (it != remote_pressed_keys_.end())
     {
-        key_event.set_usb_keycode(*it);
-        emit sig_keyEvent(key_event);
+        emit sig_keyEvent(*it, flags);
         it = remote_pressed_keys_.erase(it);
     }
 }
