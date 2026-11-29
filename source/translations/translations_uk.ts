@@ -2527,248 +2527,263 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopToolBar</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="119"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="122"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="120"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="123"/>
         <source>Lock toolbar</source>
         <translation>Закріпити панель інструментів</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="131"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="132"/>
         <source>Auto size</source>
         <translation>Автоматичний розмір</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="134"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="135"/>
         <source>Automatic window size</source>
         <translation>Автоматичний розмір вікна</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="146"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="147"/>
         <source>Full screen</source>
         <translation>Повний екран</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="149"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="150"/>
         <source>Switch to full screen mode or back</source>
         <translation>Перемкнутися на повний екран (або назад)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="160"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="161"/>
         <source>Automatic scrolling</source>
         <translation>Автоматична прокрутка</translation>
     </message>
     <message>
         <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="172"/>
+        <source>Send key combinations</source>
+        <translation>Надсилати комбінації клавіш</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="184"/>
         <source>Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="175"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
         <source>Send Ctrl+Alt+Delete</source>
         <translation>Надіслати Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="190"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="199"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="202"/>
         <source>Advanced menu</source>
         <translation>Розширене меню</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="195"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="198"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="201"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="207"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
         <source>Save screenshot...</source>
         <translation>Зберегти знімок екрана...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
         <source>Terminal</source>
         <translation>Термінал</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="234"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="237"/>
         <source>File transfer</source>
         <translation>Передача файлів</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="233"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1029"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1133"/>
         <source>Scale</source>
         <translation>Масштаб</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="242"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="254"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
         <source>Power control</source>
         <translation>Керування живленням</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="269"/>
         <source>Shutdown</source>
         <translation>Вимкнення</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="266"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="278"/>
         <source>Reboot</source>
         <translation>Перезавантаження</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="275"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="287"/>
         <source>Logoff</source>
         <translation>Завершити сеанс</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="284"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="296"/>
         <source>Lock</source>
         <translation>Блокування</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="293"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
         <source>System Information</source>
         <translation>Інформація про систему</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="302"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="314"/>
         <source>Close</source>
         <translation>Закрити</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="317"/>
         <source>Close session</source>
         <translation>Закрити сесію</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="364"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
         <source>Fit window</source>
         <translation>За розміром вікна</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="373"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="385"/>
         <source>Minimize</source>
         <translation>Згорнути</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="388"/>
         <source>Minimize window</source>
         <translation>Згорнути вікно</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="381"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="384"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
         <source>Statistics</source>
         <translation>Статистика</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="408"/>
         <source>Reboot (Safe mode)</source>
         <translation>Перезавантаження (безпечний режим)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="399"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
         <source>Reboot in safe mode</source>
         <translation>Перезавантаження в безпечному режимі</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>Вставити буфер обміну як натискання клавіш</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="420"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
         <source>Chat</source>
         <translation>Чат</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="438"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="629"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>Почати запис</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="459"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
         <source>Task Manager</source>
         <translation>Диспетчер завдань</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="465"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="474"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
         <source>Tools</source>
         <translation>Інструменти</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="492"/>
+        <source>Key combinations</source>
+        <translation>Комбінації клавіш</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <source>Send key combination</source>
+        <translation>Надіслати комбінацію клавіш</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="507"/>
         <source>Switch Session</source>
         <translation>Перемикання сесії</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="400"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
         <source>Resolution selection</source>
         <translation>Вибір роздільної здатності</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1204"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
         <source>Session %1</source>
         <translation>Сесія %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1204"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
         <source>Session %1 (%2)</source>
         <translation>Сесія %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="624"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Stop recording</source>
         <translation>Зупинити запис</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="513"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
         <source>Scripts</source>
         <translation>Скрипти</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="576"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>Ви дійсно хочете запустити скрипт &quot;%1&quot; на віддаленому комп&apos;ютері?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="844"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="941"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Ви дійсно хочете вимкнути віддалений комп&apos;ютер?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="859"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="892"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="956"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="989"/>
         <source>Confirmation</source>
         <translation>Підтвердження</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="860"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="957"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Ви дійсно хочете перезавантажити віддалений комп&apos;ютер?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="868"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="901"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="965"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="998"/>
         <source>Wait for host</source>
         <translation>Очікування хоста</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="893"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="990"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Ви дійсно хочете перезавантажити віддалений комп&apos;ютер у безпечному режимі?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="925"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1022"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Ви дійсно хочете завершити сеанс користувача на віддаленому комп&apos;ютері?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="940"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1037"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Ви дійсно хочете заблокувати сеанс користувача на віддаленому комп&apos;ютері?</translation>
     </message>
@@ -2776,32 +2791,32 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="627"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="623"/>
         <source>The session was paused by a remote user</source>
         <translation>Сесію призупинено віддаленим користувачем</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="630"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="626"/>
         <source>The session is temporarily unavailable</source>
         <translation>Сесія тимчасово недоступна</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="633"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="629"/>
         <source>The session is permanently unavailable</source>
         <translation>Сесія недоступна</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="636"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="632"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>Очікування підтвердження захоплення екрана віддаленим користувачем</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="639"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="635"/>
         <source>The remote device screen is locked</source>
         <translation>Екран віддаленого пристрою заблоковано</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="642"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="638"/>
         <source>Error while receiving video stream: %1</source>
         <translation>Помилка при отриманні відеопотоку: %1</translation>
     </message>
@@ -2809,52 +2824,52 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1171"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1174"/>
         <source>Save File</source>
         <translation>Зберегти файл</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1172"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1175"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>PNG зображення (*.png);;BMP зображення (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1203"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1206"/>
         <source>Could not save image</source>
         <translation>Не вдалося зберегти зображення</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1456"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
         <source>Invalid user name or password.</source>
         <translation>Неправильне ім&apos;я користувача або пароль.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
         <source>The password has expired.</source>
         <translation>Термін дії пароля закінчився.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
         <source>The account is locked out.</source>
         <translation>Обліковий запис заблоковано.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
         <source>The account is disabled.</source>
         <translation>Обліковий запис відключено.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1516"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Не вдалося запустити скрипт на віддаленому комп&apos;ютері.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>На віддаленому комп&apos;ютері вже виконується інший скрипт. Дочекайтеся його завершення і повторіть спробу.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1545"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
         <source>Script</source>
         <translation>Скрипт</translation>
     </message>
@@ -4913,7 +4928,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/main_window.ui" line="20"/>
-        <location filename="../client/desktop/main_window.cc" line="574"/>
+        <location filename="../client/desktop/main_window.cc" line="572"/>
         <source>Aspia Client</source>
         <translation>Клієнт Aspia</translation>
     </message>
@@ -4993,72 +5008,72 @@ Credentials replaced: %2</source>
         <translation>Налаштування...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="129"/>
+        <location filename="../client/desktop/main_window.cc" line="128"/>
         <source>Search...</source>
         <translation>Пошук...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="220"/>
+        <location filename="../client/desktop/main_window.cc" line="218"/>
         <source>The MCP connector is already in use by another window of the application.</source>
         <translation>MCP-конектор вже використовується іншим вікном застосунку.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="222"/>
+        <location filename="../client/desktop/main_window.cc" line="220"/>
         <source>Unable to turn on the MCP connector.</source>
         <translation>Не вдалося увімкнути MCP-конектор.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="245"/>
+        <location filename="../client/desktop/main_window.cc" line="243"/>
         <source>Management</source>
         <translation>Керування</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="288"/>
+        <location filename="../client/desktop/main_window.cc" line="286"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Ви дійсно хочете закрити застосунок?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="529"/>
+        <location filename="../client/desktop/main_window.cc" line="527"/>
         <source>Close all sessions to change the database.</source>
         <translation>Закрийте всі сесії, щоб змінити базу даних.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="535"/>
+        <location filename="../client/desktop/main_window.cc" line="533"/>
         <source>Close all dialogs to change the database.</source>
         <translation>Закрийте всі діалоги, щоб змінити базу даних.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="550"/>
+        <location filename="../client/desktop/main_window.cc" line="548"/>
         <source>Close all sessions to lock the application.</source>
         <translation>Закрийте всі сесії, щоб заблокувати застосунок.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="556"/>
+        <location filename="../client/desktop/main_window.cc" line="554"/>
         <source>Close all dialogs to lock the application.</source>
         <translation>Закрийте всі діалоги, щоб заблокувати застосунок.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="917"/>
+        <location filename="../client/desktop/main_window.cc" line="916"/>
         <source>Unknown application</source>
         <translation>Невідомий застосунок</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="920"/>
+        <location filename="../client/desktop/main_window.cc" line="919"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP-конектор. Підключено: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="921"/>
+        <location filename="../client/desktop/main_window.cc" line="920"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - ШІ підключений</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="482"/>
+        <location filename="../client/desktop/main_window.cc" line="480"/>
         <source>Credentials</source>
         <translation>Облікові дані</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="519"/>
+        <location filename="../client/desktop/main_window.cc" line="517"/>
         <source>Settings</source>
         <translation>Налаштування</translation>
     </message>
@@ -8998,75 +9013,74 @@ Credentials replaced: %2</source>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="207"/>
+        <location filename="../client/android/settings_widget.cc" line="210"/>
         <location filename="../host/android/settings_widget.cc" line="216"/>
         <source>Update</source>
         <translation>Оновлення</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="250"/>
+        <location filename="../client/android/settings_widget.cc" line="253"/>
         <source>Credentials</source>
         <translation>Облікові дані</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="259"/>
-        <location filename="../client/android/settings_widget.cc" line="470"/>
+        <location filename="../client/android/settings_widget.cc" line="262"/>
         <source>Profiles</source>
         <translation>Профілі</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="267"/>
-        <location filename="../client/android/settings_widget.cc" line="277"/>
+        <location filename="../client/android/settings_widget.cc" line="270"/>
+        <location filename="../client/android/settings_widget.cc" line="280"/>
         <location filename="../host/android/settings_widget.cc" line="174"/>
         <source>About</source>
         <translation>Про програму</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="393"/>
+        <location filename="../client/android/settings_widget.cc" line="395"/>
         <location filename="../host/android/settings_widget.cc" line="360"/>
         <source>Interface</source>
         <translation>Інтерфейс</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="396"/>
+        <location filename="../client/android/settings_widget.cc" line="398"/>
         <location filename="../host/android/settings_widget.cc" line="365"/>
         <source>Theme</source>
         <translation>Тема</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="409"/>
+        <location filename="../client/android/settings_widget.cc" line="411"/>
         <source>Display name when connected</source>
         <translation>Відображуване ім&apos;я при підключенні</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="424"/>
         <location filename="../host/android/settings_widget.cc" line="381"/>
         <source>Security</source>
         <translation>Безпека</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="315"/>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
+        <location filename="../client/android/settings_widget.cc" line="318"/>
+        <location filename="../client/android/settings_widget.cc" line="426"/>
         <source>Change Master Password</source>
         <translation>Зміна майстер-пароля</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="278"/>
+        <location filename="../client/android/settings_widget.cc" line="281"/>
         <source>Change Database</source>
         <translation>Змінити базу даних</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="296"/>
-        <location filename="../client/android/settings_widget.cc" line="500"/>
+        <location filename="../client/android/settings_widget.cc" line="299"/>
+        <location filename="../client/android/settings_widget.cc" line="492"/>
         <location filename="../host/android/settings_widget.cc" line="288"/>
         <location filename="../host/android/settings_widget.cc" line="523"/>
         <source>Add folder</source>
         <translation>Додати каталог</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="302"/>
-        <location filename="../client/android/settings_widget.cc" line="480"/>
-        <location filename="../client/android/settings_widget.cc" line="638"/>
+        <location filename="../client/android/settings_widget.cc" line="305"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
+        <location filename="../client/android/settings_widget.cc" line="630"/>
         <location filename="../host/android/settings_widget.cc" line="294"/>
         <location filename="../host/android/settings_widget.cc" line="503"/>
         <location filename="../host/android/settings_widget.cc" line="629"/>
@@ -9074,114 +9088,109 @@ Credentials replaced: %2</source>
         <translation>Передача файлів</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="303"/>
+        <location filename="../client/android/settings_widget.cc" line="306"/>
         <location filename="../host/android/settings_widget.cc" line="295"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>Цей каталог неможливо додати. Виберіть каталог у внутрішньому сховищі або на SD-карті.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="432"/>
+        <location filename="../client/android/settings_widget.cc" line="434"/>
         <source>Unlock with biometrics</source>
         <translation>Розблокувати за допомогою біометрії</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="457"/>
+        <location filename="../client/android/settings_widget.cc" line="459"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>Налаштуйте відбиток пальця в параметрах системи, щоб використовувати цю функцію.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="459"/>
+        <location filename="../client/android/settings_widget.cc" line="461"/>
         <source>Biometrics are not available on this device.</source>
         <translation>Біометрична автентифікація недоступна на цьому пристрої.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="472"/>
-        <source>Manage Profiles</source>
-        <translation>Керування профілями</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="504"/>
+        <location filename="../client/android/settings_widget.cc" line="496"/>
         <location filename="../host/android/settings_widget.cc" line="527"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>Передавати файли можна лише в доданих тут каталогах.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="513"/>
+        <location filename="../client/android/settings_widget.cc" line="505"/>
         <location filename="../host/android/settings_widget.cc" line="536"/>
         <source>Updates</source>
         <translation>Оновлення</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="515"/>
+        <location filename="../client/android/settings_widget.cc" line="507"/>
         <source>Check for updates on startup</source>
         <translation>Перевіряти оновлення при запуску</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="522"/>
+        <location filename="../client/android/settings_widget.cc" line="514"/>
         <location filename="../host/android/settings_widget.cc" line="539"/>
         <source>Update channel</source>
         <translation>Канал оновлень</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="523"/>
+        <location filename="../client/android/settings_widget.cc" line="515"/>
         <location filename="../host/android/settings_widget.cc" line="540"/>
         <source>Stable</source>
         <translation>Стабільний</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="524"/>
+        <location filename="../client/android/settings_widget.cc" line="516"/>
         <location filename="../host/android/settings_widget.cc" line="541"/>
         <source>Beta</source>
         <translation>Бета</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="525"/>
+        <location filename="../client/android/settings_widget.cc" line="517"/>
         <location filename="../host/android/settings_widget.cc" line="542"/>
         <source>Alpha</source>
         <translation>Альфа</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="536"/>
+        <location filename="../client/android/settings_widget.cc" line="528"/>
         <location filename="../host/android/settings_widget.cc" line="556"/>
         <source>Update server</source>
         <translation>Сервер оновлень</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="541"/>
+        <location filename="../client/android/settings_widget.cc" line="533"/>
         <location filename="../host/android/settings_widget.cc" line="561"/>
         <source>Public key</source>
         <translation>Публічний ключ</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="547"/>
+        <location filename="../client/android/settings_widget.cc" line="539"/>
         <location filename="../host/android/settings_widget.cc" line="567"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>Якщо сервер оновлень не вказано, використовується сервер за замовчуванням. Якщо публічний ключ не вказано, використовується вбудований ключ.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="601"/>
+        <location filename="../client/android/settings_widget.cc" line="593"/>
         <location filename="../host/android/settings_widget.cc" line="621"/>
         <source>Check for updates</source>
         <translation>Перевірити оновлення</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="624"/>
+        <location filename="../client/android/settings_widget.cc" line="616"/>
         <source>Enable biometric unlock</source>
         <translation>Увімкнути розблокування за допомогою біометрії</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="625"/>
+        <location filename="../client/android/settings_widget.cc" line="617"/>
         <source>Cancel</source>
         <translation>Скасувати</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="639"/>
+        <location filename="../client/android/settings_widget.cc" line="631"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>Прибрати каталог %1 з передачі файлів?</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="639"/>
+        <location filename="../client/android/settings_widget.cc" line="631"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove</source>
         <translation>Прибрати</translation>

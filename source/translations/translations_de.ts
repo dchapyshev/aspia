@@ -2516,248 +2516,263 @@ Ersetzte Anmeldedaten: %2</translation>
 <context>
     <name>DesktopToolBar</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="119"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="122"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="120"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="123"/>
         <source>Lock toolbar</source>
         <translation>Symbolleiste fixieren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="131"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="132"/>
         <source>Auto size</source>
         <translation>Automatische Größe</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="134"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="135"/>
         <source>Automatic window size</source>
         <translation>Automatische Fenstergröße</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="146"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="147"/>
         <source>Full screen</source>
         <translation>Vollbild</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="149"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="150"/>
         <source>Switch to full screen mode or back</source>
         <translation>In den Vollbildmodus wechseln oder zurück</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="160"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="161"/>
         <source>Automatic scrolling</source>
         <translation>Automatisches Scrollen</translation>
     </message>
     <message>
         <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="172"/>
+        <source>Send key combinations</source>
+        <translation>Tastenkombinationen senden</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="184"/>
         <source>Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="175"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
         <source>Send Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete senden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="190"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="199"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="202"/>
         <source>Advanced menu</source>
         <translation>Erweitertes Menü</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="195"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="198"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="201"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="207"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
         <source>Save screenshot...</source>
         <translation>Screenshot speichern...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="234"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="237"/>
         <source>File transfer</source>
         <translation>Dateiübertragung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="233"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1029"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1133"/>
         <source>Scale</source>
         <translation>Skalierung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="242"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="254"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
         <source>Power control</source>
         <translation>Energiesteuerung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="269"/>
         <source>Shutdown</source>
         <translation>Herunterfahren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="266"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="278"/>
         <source>Reboot</source>
         <translation>Neu starten</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="275"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="287"/>
         <source>Logoff</source>
         <translation>Abmelden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="284"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="296"/>
         <source>Lock</source>
         <translation>Sperren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="293"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
         <source>System Information</source>
         <translation>Systeminformationen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="302"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="314"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="317"/>
         <source>Close session</source>
         <translation>Sitzung schließen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="364"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
         <source>Fit window</source>
         <translation>An Fenster anpassen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="373"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="385"/>
         <source>Minimize</source>
         <translation>Minimieren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="388"/>
         <source>Minimize window</source>
         <translation>Fenster minimieren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="381"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="384"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
         <source>Statistics</source>
         <translation>Statistiken</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="408"/>
         <source>Reboot (Safe mode)</source>
         <translation>Neu starten (abgesicherter Modus)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="399"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
         <source>Reboot in safe mode</source>
         <translation>Im abgesicherten Modus neu starten</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>Zwischenablage als Tastatureingaben einfügen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="420"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="438"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="629"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>Aufzeichnung starten</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="459"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
         <source>Task Manager</source>
         <translation>Task-Manager</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="465"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="474"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
         <source>Tools</source>
         <translation>Extras</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="492"/>
+        <source>Key combinations</source>
+        <translation>Tastenkombinationen</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <source>Send key combination</source>
+        <translation>Tastenkombination senden</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="507"/>
         <source>Switch Session</source>
         <translation>Sitzung wechseln</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="400"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
         <source>Resolution selection</source>
         <translation>Auflösungsauswahl</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1204"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
         <source>Session %1</source>
         <translation>Sitzung %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1204"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
         <source>Session %1 (%2)</source>
         <translation>Sitzung %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="624"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Stop recording</source>
         <translation>Aufzeichnung beenden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="513"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
         <source>Scripts</source>
         <translation>Skripte</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="576"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>Möchten Sie das Skript &quot;%1&quot; wirklich auf dem Remotecomputer ausführen?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="844"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="941"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Möchten Sie den Remotecomputer wirklich herunterfahren?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="859"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="892"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="956"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="989"/>
         <source>Confirmation</source>
         <translation>Bestätigung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="860"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="957"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Möchten Sie den Remotecomputer wirklich neu starten?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="868"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="901"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="965"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="998"/>
         <source>Wait for host</source>
         <translation>Auf Host warten</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="893"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="990"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Möchten Sie den Remotecomputer wirklich im abgesicherten Modus neu starten?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="925"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1022"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Möchten Sie die Benutzersitzung auf dem Remotecomputer wirklich beenden?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="940"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1037"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Möchten Sie die Benutzersitzung auf dem Remotecomputer wirklich sperren?</translation>
     </message>
@@ -2765,32 +2780,32 @@ Ersetzte Anmeldedaten: %2</translation>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="627"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="623"/>
         <source>The session was paused by a remote user</source>
         <translation>Die Sitzung wurde von einem Remote-Benutzer pausiert</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="630"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="626"/>
         <source>The session is temporarily unavailable</source>
         <translation>Die Sitzung ist vorübergehend nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="633"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="629"/>
         <source>The session is permanently unavailable</source>
         <translation>Die Sitzung ist dauerhaft nicht verfügbar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="636"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="632"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>Warten auf die Bestätigung der Bildschirmaufnahme durch den Remote-Benutzer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="639"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="635"/>
         <source>The remote device screen is locked</source>
         <translation>Der Bildschirm des Remote-Geräts ist gesperrt</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="642"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="638"/>
         <source>Error while receiving video stream: %1</source>
         <translation>Fehler beim Empfangen des Videostreams: %1</translation>
     </message>
@@ -2798,52 +2813,52 @@ Ersetzte Anmeldedaten: %2</translation>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1171"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1174"/>
         <source>Save File</source>
         <translation>Datei speichern</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1172"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1175"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>PNG-Bild (*.png);;BMP-Bild (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1203"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1206"/>
         <source>Could not save image</source>
         <translation>Bild konnte nicht gespeichert werden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1456"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
         <source>Invalid user name or password.</source>
         <translation>Falscher Benutzername oder falsches Kennwort.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
         <source>The password has expired.</source>
         <translation>Das Kennwort ist abgelaufen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
         <source>The account is locked out.</source>
         <translation>Das Konto ist gesperrt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
         <source>The account is disabled.</source>
         <translation>Das Konto ist deaktiviert.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1516"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Das Skript konnte auf dem Remotecomputer nicht ausgeführt werden.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>Auf dem Remotecomputer wird bereits ein anderes Skript ausgeführt. Warten Sie, bis es beendet ist, und versuchen Sie es erneut.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1545"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
         <source>Script</source>
         <translation>Skript</translation>
     </message>
@@ -4890,7 +4905,7 @@ Ersetzte Anmeldedaten: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/main_window.ui" line="20"/>
-        <location filename="../client/desktop/main_window.cc" line="574"/>
+        <location filename="../client/desktop/main_window.cc" line="572"/>
         <source>Aspia Client</source>
         <translation>Aspia Client</translation>
     </message>
@@ -4970,72 +4985,72 @@ Ersetzte Anmeldedaten: %2</translation>
         <translation>Immer im Vordergrund</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="129"/>
+        <location filename="../client/desktop/main_window.cc" line="128"/>
         <source>Search...</source>
         <translation>Suchen...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="220"/>
+        <location filename="../client/desktop/main_window.cc" line="218"/>
         <source>The MCP connector is already in use by another window of the application.</source>
         <translation>Der MCP-Connector wird bereits von einem anderen Fenster der Anwendung verwendet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="222"/>
+        <location filename="../client/desktop/main_window.cc" line="220"/>
         <source>Unable to turn on the MCP connector.</source>
         <translation>Der MCP-Connector kann nicht aktiviert werden.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="245"/>
+        <location filename="../client/desktop/main_window.cc" line="243"/>
         <source>Management</source>
         <translation>Verwaltung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="288"/>
+        <location filename="../client/desktop/main_window.cc" line="286"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Möchten Sie die Anwendung wirklich schließen?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="529"/>
+        <location filename="../client/desktop/main_window.cc" line="527"/>
         <source>Close all sessions to change the database.</source>
         <translation>Schließen Sie alle Sitzungen, um die Datenbank zu wechseln.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="535"/>
+        <location filename="../client/desktop/main_window.cc" line="533"/>
         <source>Close all dialogs to change the database.</source>
         <translation>Schließen Sie alle Dialoge, um die Datenbank zu wechseln.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="550"/>
+        <location filename="../client/desktop/main_window.cc" line="548"/>
         <source>Close all sessions to lock the application.</source>
         <translation>Schließen Sie alle Sitzungen, um die Anwendung zu sperren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="556"/>
+        <location filename="../client/desktop/main_window.cc" line="554"/>
         <source>Close all dialogs to lock the application.</source>
         <translation>Schließen Sie alle Dialoge, um die Anwendung zu sperren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="917"/>
+        <location filename="../client/desktop/main_window.cc" line="916"/>
         <source>Unknown application</source>
         <translation>Unbekannte Anwendung</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="920"/>
+        <location filename="../client/desktop/main_window.cc" line="919"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP-Connector. Verbunden: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="921"/>
+        <location filename="../client/desktop/main_window.cc" line="920"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - KI ist verbunden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="482"/>
+        <location filename="../client/desktop/main_window.cc" line="480"/>
         <source>Credentials</source>
         <translation>Anmeldedaten</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="519"/>
+        <location filename="../client/desktop/main_window.cc" line="517"/>
         <source>Settings</source>
         <translation>Einstellungen</translation>
     </message>
@@ -8947,75 +8962,74 @@ Ersetzte Anmeldedaten: %2</translation>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="207"/>
+        <location filename="../client/android/settings_widget.cc" line="210"/>
         <location filename="../host/android/settings_widget.cc" line="216"/>
         <source>Update</source>
         <translation>Aktualisieren</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="250"/>
+        <location filename="../client/android/settings_widget.cc" line="253"/>
         <source>Credentials</source>
         <translation>Anmeldedaten</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="259"/>
-        <location filename="../client/android/settings_widget.cc" line="470"/>
+        <location filename="../client/android/settings_widget.cc" line="262"/>
         <source>Profiles</source>
         <translation>Profile</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="267"/>
-        <location filename="../client/android/settings_widget.cc" line="277"/>
+        <location filename="../client/android/settings_widget.cc" line="270"/>
+        <location filename="../client/android/settings_widget.cc" line="280"/>
         <location filename="../host/android/settings_widget.cc" line="174"/>
         <source>About</source>
         <translation>Über das Programm</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="393"/>
+        <location filename="../client/android/settings_widget.cc" line="395"/>
         <location filename="../host/android/settings_widget.cc" line="360"/>
         <source>Interface</source>
         <translation>Oberfläche</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="396"/>
+        <location filename="../client/android/settings_widget.cc" line="398"/>
         <location filename="../host/android/settings_widget.cc" line="365"/>
         <source>Theme</source>
         <translation>Design</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="409"/>
+        <location filename="../client/android/settings_widget.cc" line="411"/>
         <source>Display name when connected</source>
         <translation>Anzeigename bei Verbindung</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="424"/>
         <location filename="../host/android/settings_widget.cc" line="381"/>
         <source>Security</source>
         <translation>Sicherheit</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="315"/>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
+        <location filename="../client/android/settings_widget.cc" line="318"/>
+        <location filename="../client/android/settings_widget.cc" line="426"/>
         <source>Change Master Password</source>
         <translation>Master-Kennwort ändern</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="278"/>
+        <location filename="../client/android/settings_widget.cc" line="281"/>
         <source>Change Database</source>
         <translation>Datenbank wechseln</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="296"/>
-        <location filename="../client/android/settings_widget.cc" line="500"/>
+        <location filename="../client/android/settings_widget.cc" line="299"/>
+        <location filename="../client/android/settings_widget.cc" line="492"/>
         <location filename="../host/android/settings_widget.cc" line="288"/>
         <location filename="../host/android/settings_widget.cc" line="523"/>
         <source>Add folder</source>
         <translation>Ordner hinzufügen</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="302"/>
-        <location filename="../client/android/settings_widget.cc" line="480"/>
-        <location filename="../client/android/settings_widget.cc" line="638"/>
+        <location filename="../client/android/settings_widget.cc" line="305"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
+        <location filename="../client/android/settings_widget.cc" line="630"/>
         <location filename="../host/android/settings_widget.cc" line="294"/>
         <location filename="../host/android/settings_widget.cc" line="503"/>
         <location filename="../host/android/settings_widget.cc" line="629"/>
@@ -9023,114 +9037,109 @@ Ersetzte Anmeldedaten: %2</translation>
         <translation>Dateiübertragung</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="303"/>
+        <location filename="../client/android/settings_widget.cc" line="306"/>
         <location filename="../host/android/settings_widget.cc" line="295"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>Dieser Ordner kann nicht hinzugefügt werden. Wählen Sie einen Ordner im internen Speicher oder auf der SD-Karte.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="432"/>
+        <location filename="../client/android/settings_widget.cc" line="434"/>
         <source>Unlock with biometrics</source>
         <translation>Mit Biometrie entsperren</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="457"/>
+        <location filename="../client/android/settings_widget.cc" line="459"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>Richten Sie in den Systemeinstellungen einen Fingerabdruck ein, um diese Funktion zu nutzen.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="459"/>
+        <location filename="../client/android/settings_widget.cc" line="461"/>
         <source>Biometrics are not available on this device.</source>
         <translation>Biometrie ist auf diesem Gerät nicht verfügbar.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="472"/>
-        <source>Manage Profiles</source>
-        <translation>Profile verwalten</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="504"/>
+        <location filename="../client/android/settings_widget.cc" line="496"/>
         <location filename="../host/android/settings_widget.cc" line="527"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>Dateien können nur in den hier hinzugefügten Ordnern übertragen werden.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="513"/>
+        <location filename="../client/android/settings_widget.cc" line="505"/>
         <location filename="../host/android/settings_widget.cc" line="536"/>
         <source>Updates</source>
         <translation>Updates</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="515"/>
+        <location filename="../client/android/settings_widget.cc" line="507"/>
         <source>Check for updates on startup</source>
         <translation>Beim Start nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="522"/>
+        <location filename="../client/android/settings_widget.cc" line="514"/>
         <location filename="../host/android/settings_widget.cc" line="539"/>
         <source>Update channel</source>
         <translation>Updatekanal</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="523"/>
+        <location filename="../client/android/settings_widget.cc" line="515"/>
         <location filename="../host/android/settings_widget.cc" line="540"/>
         <source>Stable</source>
         <translation>Stabil</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="524"/>
+        <location filename="../client/android/settings_widget.cc" line="516"/>
         <location filename="../host/android/settings_widget.cc" line="541"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="525"/>
+        <location filename="../client/android/settings_widget.cc" line="517"/>
         <location filename="../host/android/settings_widget.cc" line="542"/>
         <source>Alpha</source>
         <translation>Alpha</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="536"/>
+        <location filename="../client/android/settings_widget.cc" line="528"/>
         <location filename="../host/android/settings_widget.cc" line="556"/>
         <source>Update server</source>
         <translation>Updateserver</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="541"/>
+        <location filename="../client/android/settings_widget.cc" line="533"/>
         <location filename="../host/android/settings_widget.cc" line="561"/>
         <source>Public key</source>
         <translation>Öffentlicher Schlüssel</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="547"/>
+        <location filename="../client/android/settings_widget.cc" line="539"/>
         <location filename="../host/android/settings_widget.cc" line="567"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>Wenn kein Updateserver angegeben ist, wird der Standardserver verwendet. Wenn kein öffentlicher Schlüssel angegeben ist, wird der integrierte verwendet.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="601"/>
+        <location filename="../client/android/settings_widget.cc" line="593"/>
         <location filename="../host/android/settings_widget.cc" line="621"/>
         <source>Check for updates</source>
         <translation>Nach Updates suchen</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="624"/>
+        <location filename="../client/android/settings_widget.cc" line="616"/>
         <source>Enable biometric unlock</source>
         <translation>Biometrische Entsperrung aktivieren</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="625"/>
+        <location filename="../client/android/settings_widget.cc" line="617"/>
         <source>Cancel</source>
         <translation>Abbrechen</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="639"/>
+        <location filename="../client/android/settings_widget.cc" line="631"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>Ordner %1 aus der Dateiübertragung entfernen?</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="639"/>
+        <location filename="../client/android/settings_widget.cc" line="631"/>
         <location filename="../host/android/settings_widget.cc" line="630"/>
         <source>Remove</source>
         <translation>Entfernen</translation>
