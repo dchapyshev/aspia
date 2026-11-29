@@ -22,7 +22,6 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
-import android.os.Build;
 import android.os.PowerManager;
 
 // Reports display on/off to the native Server. Locking the screen does not change the Qt application
@@ -57,12 +56,9 @@ public final class ScreenMonitor
         filter.addAction(Intent.ACTION_SCREEN_OFF);
         filter.addAction(Intent.ACTION_SCREEN_ON);
 
-        // Both actions are protected system broadcasts, so no exported flag is required; it is passed
-        // on API 33+ anyway to satisfy the stricter registration checks.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
-        else
-            context.registerReceiver(receiver, filter);
+        // Both actions are protected system broadcasts and need no exported flag. It is passed anyway
+        // to satisfy the stricter registration checks.
+        context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED);
 
         // The broadcasts only report transitions, so push the current state: the screen may already be
         // off by the time the monitor starts (both run on the main thread, so this cannot interleave

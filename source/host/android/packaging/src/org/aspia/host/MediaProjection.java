@@ -274,18 +274,11 @@ public final class MediaProjection
             };
             sScreenOffContext = context.getApplicationContext();
 
-            // SCREEN_OFF is a protected system broadcast, so no exported flag is required; it is passed
-            // on API 33+ anyway to satisfy the stricter registration checks.
+            // SCREEN_OFF is a protected system broadcast and needs no exported flag. It is passed anyway
+            // to satisfy the stricter registration checks.
             IntentFilter filter = new IntentFilter(Intent.ACTION_SCREEN_OFF);
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            {
-                sScreenOffContext.registerReceiver(
-                    sScreenOffReceiver, filter, null, sHandler, Context.RECEIVER_NOT_EXPORTED);
-            }
-            else
-            {
-                sScreenOffContext.registerReceiver(sScreenOffReceiver, filter, null, sHandler);
-            }
+            sScreenOffContext.registerReceiver(
+                sScreenOffReceiver, filter, null, sHandler, Context.RECEIVER_NOT_EXPORTED);
 
             DisplayMetrics metrics = realMetrics(context);
             final int width = metrics.widthPixels;
@@ -538,12 +531,6 @@ public final class MediaProjection
     {
         if (sRecord != null)
             return;
-
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
-        {
-            Log.w(TAG, "Playback capture requires Android 10; audio unavailable");
-            return;
-        }
 
         if (sProjection == null)
         {

@@ -27,7 +27,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
 import android.graphics.Path;
-import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
@@ -159,19 +158,16 @@ public final class InputService extends AccessibilityService
         //    is used as a literal; the details fragment reads the target service from EXTRA_COMPONENT_NAME.
         //    Requires OPEN_ACCESSIBILITY_DETAILS_SETTINGS (declared in the manifest, Android 14+).
         //    resolveActivity avoids throwing on builds that do not handle the action.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-        {
-            Bundle details_args = new Bundle();
-            details_args.putString(Intent.EXTRA_COMPONENT_NAME, component);
+        Bundle details_args = new Bundle();
+        details_args.putString(Intent.EXTRA_COMPONENT_NAME, component);
 
-            Intent details = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
-            details.putExtra(Intent.EXTRA_COMPONENT_NAME, component);
-            details.putExtra(":settings:show_fragment_args", details_args);
-            details.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        Intent details = new Intent("android.settings.ACCESSIBILITY_DETAILS_SETTINGS");
+        details.putExtra(Intent.EXTRA_COMPONENT_NAME, component);
+        details.putExtra(":settings:show_fragment_args", details_args);
+        details.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
 
-            if (details.resolveActivity(context.getPackageManager()) != null && startSafely(context, details))
-                return;
-        }
+        if (details.resolveActivity(context.getPackageManager()) != null && startSafely(context, details))
+            return;
 
         // 2. Accessibility list, asking it to scroll to the service.
         Intent list = new Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS);

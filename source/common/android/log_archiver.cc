@@ -31,9 +31,6 @@ namespace {
 
 const qint64 kChunkSize = 64 * 1024;
 
-// The version of Android the downloads of the device became writable through the store of the media in.
-const int kMediaStoreVersion = 29;
-
 //--------------------------------------------------------------------------------------------------
 QString archiveName()
 {
@@ -70,32 +67,7 @@ QJniObject openStream(const QString& name, QString* location)
     QJniEnvironment env;
 
     // The downloads are storage shared by the whole device, and an application reaches them through
-    // the store of the media. Before Android 10 there is no such way in, so the archive is left in
-    // the directory of the application, where its logs already are.
-    if (QJniObject::getStaticField<jint>("android/os/Build$VERSION", "SDK_INT") < kMediaStoreVersion)
-    {
-        QJniObject dir = context.callObjectMethod(
-            "getExternalFilesDir", "(Ljava/lang/String;)Ljava/io/File;", nullptr);
-        if (env.checkAndClearExceptions() || !dir.isValid())
-        {
-            LOG(ERROR) << "Unable to get the directory of the application";
-            return QJniObject();
-        }
-
-        QString path = dir.callObjectMethod<jstring>("getAbsolutePath").toString() + "/" + name;
-
-        QJniObject stream("java/io/FileOutputStream", "(Ljava/lang/String;)V",
-                          QJniObject::fromString(path).object<jstring>());
-        if (env.checkAndClearExceptions() || !stream.isValid())
-        {
-            LOG(ERROR) << "Unable to create file:" << path;
-            return QJniObject();
-        }
-
-        *location = path;
-        return stream;
-    }
-
+    // the store of the media.
     QJniObject values("android/content/ContentValues");
     putValue(values, "_display_name", name);
     putValue(values, "mime_type", "application/zip");

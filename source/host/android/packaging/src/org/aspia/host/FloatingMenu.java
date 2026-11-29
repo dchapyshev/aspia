@@ -32,7 +32,6 @@ import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Handler;
 import android.os.HandlerThread;
 import android.os.Looper;
@@ -202,9 +201,7 @@ public final class FloatingMenu
             }
 
             overlay_context = app_context;
-            sWindowType = (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
-                    ? WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
-                    : WindowManager.LayoutParams.TYPE_PHONE;
+            sWindowType = WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY;
         }
 
         final Context context = overlay_context;
@@ -343,13 +340,10 @@ public final class FloatingMenu
         filter.addAction(Intent.ACTION_SCREEN_ON);
         filter.addAction(Intent.ACTION_USER_PRESENT);
 
-        // All the actions are protected system broadcasts, so no exported flag is required; it is
-        // passed on API 33+ anyway to satisfy the stricter registration checks.
+        // All the actions are protected system broadcasts and need no exported flag. It is passed
+        // anyway to satisfy the stricter registration checks.
         Handler handler = new Handler(Looper.myLooper());
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            context.registerReceiver(sLockReceiver, filter, null, handler, Context.RECEIVER_NOT_EXPORTED);
-        else
-            context.registerReceiver(sLockReceiver, filter, null, handler);
+        context.registerReceiver(sLockReceiver, filter, null, handler, Context.RECEIVER_NOT_EXPORTED);
 
         // The broadcasts only report transitions; the device may be locked already.
         updateLockVisibility(context, false);

@@ -25,7 +25,6 @@ import android.app.NotificationManager;
 import android.app.Service;
 import android.content.Intent;
 import android.content.pm.ServiceInfo;
-import android.os.Build;
 import android.os.IBinder;
 
 // Foreground service of type mediaProjection. Obtaining a MediaProjection on modern Android requires
@@ -57,23 +56,11 @@ public final class MediaProjectionService extends Service
                 .setOngoing(true)
                 .build();
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
-        {
-            startForeground(NOTIFICATION_ID, notification,
-                            ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
-        }
-        else
-        {
-            startForeground(NOTIFICATION_ID, notification);
-        }
+        startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROJECTION);
 
         final int result_code = intent.getIntExtra(EXTRA_RESULT_CODE, Activity.RESULT_CANCELED);
 
-        Intent result_data;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU)
-            result_data = intent.getParcelableExtra(EXTRA_RESULT_DATA, Intent.class);
-        else
-            result_data = intent.getParcelableExtra(EXTRA_RESULT_DATA);
+        Intent result_data = intent.getParcelableExtra(EXTRA_RESULT_DATA, Intent.class);
 
         MediaProjection.startProjection(this, result_code, result_data);
 

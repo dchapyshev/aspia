@@ -23,7 +23,6 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.hardware.biometrics.BiometricManager;
 import android.hardware.biometrics.BiometricPrompt;
-import android.os.Build;
 import android.os.CancellationSignal;
 import android.security.keystore.KeyGenParameterSpec;
 import android.security.keystore.KeyProperties;
@@ -66,24 +65,13 @@ public final class BiometricGate
     private BiometricGate() {}
 
     // Reports whether a strong biometric is currently usable for key-bound authentication.
-    @SuppressWarnings("deprecation")
     public static int status(Context context)
     {
-        // BiometricManager is only available from API 29; on older devices the feature stays off.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
-            return STATUS_UNAVAILABLE;
-
         BiometricManager manager = context.getSystemService(BiometricManager.class);
         if (manager == null)
             return STATUS_UNAVAILABLE;
 
-        int result;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-            result = manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG);
-        else
-            result = manager.canAuthenticate();
-
-        switch (result)
+        switch (manager.canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG))
         {
             case BiometricManager.BIOMETRIC_SUCCESS:
                 return STATUS_AVAILABLE;
