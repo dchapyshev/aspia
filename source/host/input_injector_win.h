@@ -19,11 +19,15 @@
 #ifndef HOST_INPUT_INJECTOR_WIN_H
 #define HOST_INPUT_INJECTOR_WIN_H
 
+#include <QQueue>
 #include <QSet>
 
 #include "base/win/scoped_thread_desktop.h"
 #include "host/input_injector.h"
 #include "host/win/touch_injector.h"
+#include "proto/desktop_input.h"
+
+class QTimer;
 
 class InputInjectorWin final : public InputInjector
 {
@@ -42,7 +46,18 @@ public:
     void injectTouchEvent(const proto::input::TouchEvent& event) final;
     void releaseAllInput() final;
 
+private slots:
+    void onTextTimer();
+
 private:
+    // Text that is being typed, or a key event that waits behind it when |text| is empty.
+    struct PendingInput
+    {
+        QString text;
+        proto::input::KeyEvent key;
+    };
+
+    void injectKey(const proto::input::KeyEvent& event);
     void switchToInputDesktop();
     bool isCtrlAndAltPressed();
     void setBlockInputImpl(bool enable);
@@ -58,6 +73,9 @@ private:
     quint32 last_mouse_mask_ = 0;
 
     TouchInjector touch_injector_;
+
+    QTimer* text_timer_ = nullptr;
+    QQueue<PendingInput> pending_input_;
 
     Q_DISABLE_COPY_MOVE(InputInjectorWin)
 };

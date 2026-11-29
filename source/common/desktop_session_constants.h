@@ -44,7 +44,7 @@ extern const char kFlagPortable[];
 extern const char kFlagElevated[];
 
 // The longest text of a text input event, in characters.
-[[maybe_unused]] constexpr qsizetype kMaxTextEventLength = 4096;
+[[maybe_unused]] constexpr qsizetype kMaxTextEventLength = 128;
 
 enum class HostOs
 {

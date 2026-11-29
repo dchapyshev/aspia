@@ -27,7 +27,6 @@
 #include "base/time_types.h"
 #include "base/win/registry.h"
 #include "common/keycode_converter.h"
-#include "proto/desktop_input.h"
 
 namespace {
 
@@ -35,6 +34,8 @@ const char kSoftwareSASGenerationPath[] =
     "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System";
 
 const char kSoftwareSASGeneration[] = "SoftwareSASGeneration";
+
+const MilliSeconds kTextInterval{ 25 };
 
 //--------------------------------------------------------------------------------------------------
 class ScopedSasPolicy
@@ -200,9 +201,14 @@ void sendKeyboardUnicodeChar(WORD unicode_char, DWORD flags)
 
 //--------------------------------------------------------------------------------------------------
 InputInjectorWin::InputInjectorWin(QObject* parent)
-    : InputInjector(Type::WINDOWS, parent)
+    : InputInjector(Type::WINDOWS, parent),
+      text_timer_(new QTimer(this))
 {
     LOG(INFO) << "Ctor";
+
+    text_timer_->setInterval(kTextInterval);
+    text_timer_->setTimerType(Qt::PreciseTimer);
+    connect(text_timer_, &QTimer::timeout, this, &InputInjectorWin::onTextTimer);
 
     QTimer* repeated_timer = new QTimer(this);
 
@@ -241,87 +247,32 @@ void InputInjectorWin::setBlockInput(bool enable)
 //--------------------------------------------------------------------------------------------------
 void InputInjectorWin::injectKeyEvent(const proto::input::KeyEvent& event)
 {
-    switchToInputDesktop();
-
-    if (event.flags() & proto::input::KeyEvent::PRESSED)
+    if (pending_input_.isEmpty())
     {
-        pressed_keys_.insert(event.usb_keycode());
-
-        if (event.usb_keycode() == KeycodeConverter::kUsbDelete && isCtrlAndAltPressed())
-        {
-            LOG(INFO) << "CTRL+ALT+DEL detected";
-            injectSAS();
-            return;
-        }
-    }
-    else
-    {
-        if (!pressed_keys_.contains(event.usb_keycode()))
-        {
-            LOG(INFO) << "No pressed key in the list";
-            return;
-        }
-
-        pressed_keys_.remove(event.usb_keycode());
-    }
-
-    int scancode = KeycodeConverter::usbKeycodeToNativeKeycode(event.usb_keycode());
-    if (scancode == KeycodeConverter::invalidNativeKeycode())
-    {
-        LOG(ERROR) << "Invalid key code:" << event.usb_keycode();
+        injectKey(event);
         return;
     }
 
-    // The toggle (on/off) state is the low-order bit of GetKeyState; the high bit is the pressed
-    // state, which must not be mistaken for the lock being on.
-    bool prev_state = (GetKeyState(VK_CAPITAL) & 0x0001) != 0;
-    bool curr_state = (event.flags() & proto::input::KeyEvent::CAPSLOCK) != 0;
-
-    if (prev_state != curr_state)
-    {
-        sendKeyboardVirtualKey(VK_CAPITAL, 0);
-        sendKeyboardVirtualKey(VK_CAPITAL, KEYEVENTF_KEYUP);
-    }
-
-    prev_state = (GetKeyState(VK_NUMLOCK) & 0x0001) != 0;
-    curr_state = (event.flags() & proto::input::KeyEvent::NUMLOCK) != 0;
-
-    if (prev_state != curr_state)
-    {
-        sendKeyboardVirtualKey(VK_NUMLOCK, 0);
-        sendKeyboardVirtualKey(VK_NUMLOCK, KEYEVENTF_KEYUP);
-    }
-
-    DWORD flags = KEYEVENTF_SCANCODE;
-
-    if (!(event.flags() & proto::input::KeyEvent::PRESSED))
-        flags |= KEYEVENTF_KEYUP;
-
-    sendKeyboardScancode(static_cast<WORD>(scancode), flags);
+    PendingInput input;
+    input.key = event;
+    pending_input_.enqueue(input);
 }
 
 //--------------------------------------------------------------------------------------------------
 void InputInjectorWin::injectTextEvent(const proto::input::TextEvent& event)
 {
-    switchToInputDesktop();
-
-    QString text = truncatedText(event.text());
-    if (text.isEmpty())
+    PendingInput input;
+    input.text = truncatedText(event.text());
+    if (input.text.isEmpty())
         return;
 
-    for (auto it = text.cbegin(), it_end = text.cend(); it != it_end; ++it)
-    {
-        if (*it == '\n')
-        {
-            // The WM_CHAR event generated for carriage return is '\r', not '\n', and some
-            // applications may check for VK_RETURN explicitly, so handle newlines specially.
-            sendKeyboardVirtualKey(VK_RETURN, 0);
-            sendKeyboardVirtualKey(VK_RETURN, KEYEVENTF_KEYUP);
-        }
+    pending_input_.enqueue(input);
 
-        sendKeyboardUnicodeChar(it->unicode(), 0);
-        sendKeyboardUnicodeChar(it->unicode(), KEYEVENTF_KEYUP);
-    }
+    if (text_timer_->isActive())
+        return;
+
+    text_timer_->start();
+    onTextTimer();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -464,6 +415,9 @@ void InputInjectorWin::injectTouchEvent(const proto::input::TouchEvent& event)
 //--------------------------------------------------------------------------------------------------
 void InputInjectorWin::releaseAllInput()
 {
+    pending_input_.clear();
+    text_timer_->stop();
+
     for (const auto& key : std::as_const(pressed_keys_))
     {
         int scancode = KeycodeConverter::usbKeycodeToNativeKeycode(key);
@@ -504,6 +458,108 @@ void InputInjectorWin::releaseAllInput()
         sendMouseButtons(MOUSEEVENTF_XUP, XBUTTON2);
 
     last_mouse_mask_ = 0;
+}
+
+//--------------------------------------------------------------------------------------------------
+void InputInjectorWin::onTextTimer()
+{
+    if (pending_input_.isEmpty())
+    {
+        text_timer_->stop();
+        return;
+    }
+
+    switchToInputDesktop();
+
+    QString& text = pending_input_.head().text;
+    const qsizetype length = (text.size() > 1 && text.at(0).isHighSurrogate()) ? 2 : 1;
+
+    for (qsizetype i = 0; i < length; ++i)
+    {
+        const QChar character = text.at(i);
+
+        if (character == u'\n')
+        {
+            // The WM_CHAR event generated for carriage return is '\r', not '\n', and some
+            // applications may check for VK_RETURN explicitly, so handle newlines specially.
+            sendKeyboardVirtualKey(VK_RETURN, 0);
+            sendKeyboardVirtualKey(VK_RETURN, KEYEVENTF_KEYUP);
+        }
+
+        sendKeyboardUnicodeChar(character.unicode(), 0);
+        sendKeyboardUnicodeChar(character.unicode(), KEYEVENTF_KEYUP);
+    }
+
+    text.remove(0, length);
+    if (!text.isEmpty())
+        return;
+
+    pending_input_.dequeue();
+
+    while (!pending_input_.isEmpty() && pending_input_.head().text.isEmpty())
+        injectKey(pending_input_.dequeue().key);
+}
+
+//--------------------------------------------------------------------------------------------------
+void InputInjectorWin::injectKey(const proto::input::KeyEvent& event)
+{
+    switchToInputDesktop();
+
+    if (event.flags() & proto::input::KeyEvent::PRESSED)
+    {
+        pressed_keys_.insert(event.usb_keycode());
+
+        if (event.usb_keycode() == KeycodeConverter::kUsbDelete && isCtrlAndAltPressed())
+        {
+            LOG(INFO) << "CTRL+ALT+DEL detected";
+            injectSAS();
+            return;
+        }
+    }
+    else
+    {
+        if (!pressed_keys_.contains(event.usb_keycode()))
+        {
+            LOG(INFO) << "No pressed key in the list";
+            return;
+        }
+
+        pressed_keys_.remove(event.usb_keycode());
+    }
+
+    int scancode = KeycodeConverter::usbKeycodeToNativeKeycode(event.usb_keycode());
+    if (scancode == KeycodeConverter::invalidNativeKeycode())
+    {
+        LOG(ERROR) << "Invalid key code:" << event.usb_keycode();
+        return;
+    }
+
+    // The toggle (on/off) state is the low-order bit of GetKeyState; the high bit is the pressed
+    // state, which must not be mistaken for the lock being on.
+    bool prev_state = (GetKeyState(VK_CAPITAL) & 0x0001) != 0;
+    bool curr_state = (event.flags() & proto::input::KeyEvent::CAPSLOCK) != 0;
+
+    if (prev_state != curr_state)
+    {
+        sendKeyboardVirtualKey(VK_CAPITAL, 0);
+        sendKeyboardVirtualKey(VK_CAPITAL, KEYEVENTF_KEYUP);
+    }
+
+    prev_state = (GetKeyState(VK_NUMLOCK) & 0x0001) != 0;
+    curr_state = (event.flags() & proto::input::KeyEvent::NUMLOCK) != 0;
+
+    if (prev_state != curr_state)
+    {
+        sendKeyboardVirtualKey(VK_NUMLOCK, 0);
+        sendKeyboardVirtualKey(VK_NUMLOCK, KEYEVENTF_KEYUP);
+    }
+
+    DWORD flags = KEYEVENTF_SCANCODE;
+
+    if (!(event.flags() & proto::input::KeyEvent::PRESSED))
+        flags |= KEYEVENTF_KEYUP;
+
+    sendKeyboardScancode(static_cast<WORD>(scancode), flags);
 }
 
 //--------------------------------------------------------------------------------------------------
