@@ -258,6 +258,10 @@ set_property(TARGET aspia_client PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_client PROPERTY AUTORCC ON)
 qt_import_plugins(aspia_client INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE imageformats iconengines EXCLUDE_BY_TYPE "")
 
+if (LINUX)
+    qt_import_plugins(aspia_client INCLUDE Qt6::QComposePlatformInputContextPlugin)
+endif()
+
 if (ANDROID)
     set_target_properties(aspia_client PROPERTIES
         QT_ANDROID_PACKAGE_NAME "org.aspia.client"

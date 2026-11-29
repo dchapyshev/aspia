@@ -378,6 +378,10 @@ set_property(TARGET aspia_host PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_host PROPERTY AUTORCC ON)
 qt_import_plugins(aspia_host INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE imageformats iconengines EXCLUDE_BY_TYPE "")
 
+if (LINUX)
+    qt_import_plugins(aspia_host INCLUDE Qt6::QComposePlatformInputContextPlugin)
+endif()
+
 add_executable(aspia_host_tests ${SOURCE_HOST_TESTS} ${SOURCE_HOST_WORKERS_TESTS})
 
 target_link_libraries(aspia_host_tests
