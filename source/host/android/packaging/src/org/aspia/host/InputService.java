@@ -21,6 +21,7 @@ package org.aspia.host;
 import android.accessibilityservice.AccessibilityService;
 import android.accessibilityservice.AccessibilityServiceInfo;
 import android.accessibilityservice.GestureDescription;
+import android.accessibilityservice.InputMethod;
 import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
@@ -32,13 +33,12 @@ import android.os.Handler;
 import android.os.Looper;
 import android.os.SystemClock;
 import android.provider.Settings;
-import android.text.InputType;
 import android.util.Log;
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityManager;
-import android.view.accessibility.AccessibilityNodeInfo;
-import android.widget.EditText;
+import android.view.inputmethod.EditorInfo;
 
 // Accessibility service backing InputInjectorAndroid. It is bound by the system once the user enables it
 // in the accessibility settings; the native side calls the static entry points to dispatch gestures and
@@ -51,19 +51,11 @@ public final class InputService extends AccessibilityService
     private static volatile InputService sInstance = null;
     private static final Handler sHandler = new Handler(Looper.getMainLooper());
 
-    // Off-window EditText used to turn injected key events into text edits: it applies Android's own key
-    // character map and text editing (characters, backspace, cursor movement), and the result is copied
-    // back to the focused field. Never attached to a window.
-    private EditText fake_edit_text = null;
-
     @Override
     public void onServiceConnected()
     {
         super.onServiceConnected();
         sInstance = this;
-
-        fake_edit_text = new EditText(this);
-        fake_edit_text.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_MULTI_LINE);
 
         Log.i(TAG, "Accessibility input service connected");
     }
@@ -231,129 +223,68 @@ public final class InputService extends AccessibilityService
         sHandler.post(() -> service.performGlobalAction(action));
     }
 
-    // Commits |text| into the focused editable field at the caret. ACTION_SET_TEXT replaces the whole
-    // field, so the current content is spliced with the new text over the current selection.
+    // Commits |text| into the editor in focus the way a keyboard does.
     public static void commitText(String text)
     {
         final InputService service = sInstance;
         if (service == null || text == null || text.isEmpty())
             return;
 
-        sHandler.post(() -> insertText(service, text));
+        sHandler.post(() ->
+        {
+            InputMethod input_method = service.getInputMethod();
+            if (input_method == null)
+                return;
+
+            InputMethod.AccessibilityInputConnection connection = input_method.getCurrentInputConnection();
+            if (connection != null)
+                connection.commitText(text, 1, null);
+        });
     }
 
-    // Injects a key (Android KeyEvent.KEYCODE_* with a meta state) into the focused editable field. The
-    // key is dispatched to an off-window EditText so Android applies its key character map and editing
-    // behavior, then the resulting text and caret are copied back to the field.
+    // Sends a key (Android KeyEvent.KEYCODE_* with a meta state) to the editor in focus the way a keyboard
+    // does.
     public static void injectKey(int keyCode, int metaState)
     {
         final InputService service = sInstance;
         if (service == null)
             return;
 
-        sHandler.post(() -> service.processKey(keyCode, metaState));
+        sHandler.post(() -> service.sendKey(keyCode, metaState));
     }
 
-    private void processKey(int keyCode, int metaState)
+    private void sendKey(int keyCode, int metaState)
     {
-        if (fake_edit_text == null)
+        InputMethod input_method = getInputMethod();
+        if (input_method == null)
             return;
 
-        AccessibilityNodeInfo root = getRootInActiveWindow();
-        if (root == null)
+        InputMethod.AccessibilityInputConnection connection = input_method.getCurrentInputConnection();
+        if (connection == null)
             return;
 
-        AccessibilityNodeInfo node = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-        if (node == null || !node.isEditable())
-            return;
-
-        // Enter on a single-line field submits it (Go/Search/Done in address bars, search boxes, etc.)
-        // instead of typing a newline. Multi-line fields fall through and get a real newline.
-        if (keyCode == KeyEvent.KEYCODE_ENTER && !node.isMultiLine())
+        // Enter performs the action of the editor (Go, Search, Done) unless the editor takes it as a key.
+        if (keyCode == KeyEvent.KEYCODE_ENTER && KeyEvent.metaStateHasNoModifiers(metaState))
         {
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R)
-                node.performAction(AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.getId());
-            return;
+            EditorInfo editor = input_method.getCurrentInputEditorInfo();
+            if (editor != null && (editor.imeOptions & EditorInfo.IME_FLAG_NO_ENTER_ACTION) == 0)
+            {
+                int action = editor.imeOptions & EditorInfo.IME_MASK_ACTION;
+                if (action != EditorInfo.IME_ACTION_NONE)
+                {
+                    connection.performEditorAction(action);
+                    return;
+                }
+            }
         }
 
-        // An empty field can report its placeholder as the text; treat that as empty so typing replaces
-        // the hint instead of appending to it.
-        String current = node.isShowingHintText() ? "" : textOf(node);
-
-        int start = node.getTextSelectionStart();
-        int end = node.getTextSelectionEnd();
-        if (start < 0 || end < 0 || start > current.length() || end > current.length())
-        {
-            start = current.length();
-            end = current.length();
-        }
-
-        // Seed the off-window editor with the field's current state, then let it process the key.
-        fake_edit_text.setText(current);
-        fake_edit_text.setSelection(Math.min(start, end), Math.max(start, end));
-
+        final int flags = KeyEvent.FLAG_SOFT_KEYBOARD | KeyEvent.FLAG_KEEP_TOUCH_MODE;
         long now = SystemClock.uptimeMillis();
-        KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, metaState);
-        KeyEvent up = new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, metaState);
-        fake_edit_text.onKeyDown(keyCode, down);
-        fake_edit_text.onKeyUp(keyCode, up);
 
-        writeText(node, fake_edit_text.getText().toString(), fake_edit_text.getSelectionEnd());
-    }
-
-    private static void insertText(InputService service, String text)
-    {
-        AccessibilityNodeInfo root = service.getRootInActiveWindow();
-        if (root == null)
-            return;
-
-        AccessibilityNodeInfo node = root.findFocus(AccessibilityNodeInfo.FOCUS_INPUT);
-        if (node == null)
-            return;
-
-        // An empty field can report its placeholder as the text; treat that as empty.
-        String current = node.isShowingHintText() ? "" : textOf(node);
-
-        int start = node.getTextSelectionStart();
-        int end = node.getTextSelectionEnd();
-
-        // No usable selection reported: append at the end.
-        if (start < 0 || end < 0 || start > current.length() || end > current.length())
-        {
-            start = current.length();
-            end = current.length();
-        }
-        if (start > end)
-        {
-            int tmp = start;
-            start = end;
-            end = tmp;
-        }
-
-        String updated = current.substring(0, start) + text + current.substring(end);
-
-        // Place the caret just after the inserted text.
-        writeText(node, updated, start + text.length());
-    }
-
-    // Replaces the field's whole text (ACTION_SET_TEXT replaces everything) and places the caret.
-    private static void writeText(AccessibilityNodeInfo node, String text, int caret)
-    {
-        Bundle text_args = new Bundle();
-        text_args.putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text);
-        if (!node.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, text_args))
-            Log.w(TAG, "ACTION_SET_TEXT was not accepted by the focused node");
-
-        Bundle selection_args = new Bundle();
-        selection_args.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_START_INT, caret);
-        selection_args.putInt(AccessibilityNodeInfo.ACTION_ARGUMENT_SELECTION_END_INT, caret);
-        node.performAction(AccessibilityNodeInfo.ACTION_SET_SELECTION, selection_args);
-    }
-
-    private static String textOf(AccessibilityNodeInfo node)
-    {
-        CharSequence text = node.getText();
-        return (text != null) ? text.toString() : "";
+        connection.sendKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0, metaState,
+            KeyCharacterMap.VIRTUAL_KEYBOARD, 0, flags));
+        connection.sendKeyEvent(new KeyEvent(now, now, KeyEvent.ACTION_UP, keyCode, 0, metaState,
+            KeyCharacterMap.VIRTUAL_KEYBOARD, 0, flags));
     }
 
     private static GestureDescription.StrokeDescription buildStroke(float x1, float y1, float x2,
