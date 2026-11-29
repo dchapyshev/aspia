@@ -20,6 +20,8 @@
 
 #include <limits>
 
+#include "common/desktop_session_constants.h"
+
 //--------------------------------------------------------------------------------------------------
 // static
 QPoint InputInjector::mapToScreen(const QPoint& position, const QSize& frame_size, const QSize& screen_size)
@@ -41,4 +43,18 @@ QPoint InputInjector::mapToScreen(const QPoint& position, const QSize& frame_siz
 
     return QPoint(map(position.x(), frame_size.width(), screen_size.width()),
                   map(position.y(), frame_size.height(), screen_size.height()));
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+QString InputInjector::truncatedText(const std::string& text)
+{
+    QString result = QString::fromStdString(text);
+
+    qsizetype length = qMin(result.size(), kMaxTextEventLength);
+    if (length < result.size() && result.at(length - 1).isHighSurrogate())
+        --length;
+
+    result.truncate(length);
+    return result;
 }

@@ -271,7 +271,7 @@ void InputInjectorUinput::injectTextEvent(const proto::input::TextEvent& event)
 
     // Committed Unicode text (on-screen keyboard, IME). uinput delivers key codes interpreted by the
     // host layout, so each character is typed as its US-layout key sequence.
-    for (char32_t ch : QString::fromStdString(event.text()).toUcs4())
+    for (char32_t ch : truncatedText(event.text()).toUcs4())
     {
         quint16 code = 0;
         bool shift = false;

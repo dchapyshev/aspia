@@ -58,6 +58,7 @@ public:
     Type type() const { return type_; }
 
     static QPoint mapToScreen(const QPoint& position, const QSize& frame_size, const QSize& screen_size);
+    static QString truncatedText(const std::string& text);
 
     virtual void setScreenInfo(const QSize& desktop_size, const QPoint& screen_offset) = 0;
     virtual void setBlockInput(bool enable) = 0;

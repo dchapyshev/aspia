@@ -237,7 +237,7 @@ void InputInjectorMac::injectKeyEvent(const proto::input::KeyEvent& event)
 //--------------------------------------------------------------------------------------------------
 void InputInjectorMac::injectTextEvent(const proto::input::TextEvent& event)
 {
-    const QString text = QString::fromStdString(event.text());
+    const QString text = truncatedText(event.text());
 
     QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, text);
     qsizetype begin = 0;

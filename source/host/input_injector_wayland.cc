@@ -107,7 +107,7 @@ void InputInjectorWayland::injectTextEvent(const proto::input::TextEvent& event)
     if (!source_)
         return;
 
-    QString text = QString::fromStdString(event.text());
+    QString text = truncatedText(event.text());
     if (text.isEmpty())
         return;
 

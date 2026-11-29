@@ -309,7 +309,7 @@ void InputInjectorAndroid::injectTextEvent(const proto::input::TextEvent& event)
         return;
 
     // Committed Unicode text (on-screen keyboard, IME) is inserted into the focused editable field.
-    commitText(QString::fromStdString(event.text()));
+    commitText(truncatedText(event.text()));
 }
 
 //--------------------------------------------------------------------------------------------------

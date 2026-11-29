@@ -22,6 +22,8 @@
 
 #include <limits>
 
+#include "common/desktop_session_constants.h"
+
 //--------------------------------------------------------------------------------------------------
 TEST(input_injector_test, map_to_screen_same_size)
 {
@@ -67,4 +69,17 @@ TEST(input_injector_test, map_to_screen_untrusted_position)
         QPoint(max, min), QSize(2, 2), QSize(1920, 1080));
 
     EXPECT_EQ(result, QPoint(max, min));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(input_injector_test, truncated_text)
+{
+    EXPECT_EQ(InputInjector::truncatedText("abc"), QStringLiteral("abc"));
+
+    const std::string long_text(kMaxTextEventLength + 10, 'a');
+    EXPECT_EQ(InputInjector::truncatedText(long_text).size(), kMaxTextEventLength);
+
+    std::string pair_text(kMaxTextEventLength - 1, 'a');
+    pair_text += "\xF0\x9F\x98\x80";
+    EXPECT_EQ(InputInjector::truncatedText(pair_text).size(), kMaxTextEventLength - 1);
 }

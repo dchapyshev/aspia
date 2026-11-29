@@ -305,7 +305,7 @@ void InputInjectorWin::injectTextEvent(const proto::input::TextEvent& event)
 {
     switchToInputDesktop();
 
-    QString text = QString::fromStdString(event.text());
+    QString text = truncatedText(event.text());
     if (text.isEmpty())
         return;
 
