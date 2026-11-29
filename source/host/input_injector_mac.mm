@@ -18,11 +18,14 @@
 
 #include "host/input_injector_mac.h"
 
+#include <QTextBoundaryFinder>
+
 #import <AppKit/AppKit.h>
 #include <CoreGraphics/CoreGraphics.h>
 
 #include "base/logging.h"
 #include "base/mac/login_utils.h"
+#include "base/mac/scoped_cftyperef.h"
 #include "common/keycode_converter.h"
 #include "proto/desktop_input.h"
 
@@ -56,6 +59,12 @@ const quint32 kButtonsMask = proto::input::MouseEvent::LEFT_BUTTON |
     proto::input::MouseEvent::RIGHT_BUTTON | proto::input::MouseEvent::MIDDLE_BUTTON |
     proto::input::MouseEvent::BACK_BUTTON | proto::input::MouseEvent::FORWARD_BUTTON;
 
+const CGKeyCode kReturnKey = 0x24;
+const CGKeyCode kSpaceKey = 0x31;
+
+// A keyboard event carries no more than 20 UTF-16 units of text.
+const qsizetype kMaxEventTextLength = 20;
+
 //--------------------------------------------------------------------------------------------------
 bool needsEventNumber()
 {
@@ -70,7 +79,8 @@ bool needsEventNumber()
 void postMouseEvent(CGEventType type, const QPoint& pos, CGMouseButton button, qint64 event_number,
                     qint64 click_state, const QPoint& delta)
 {
-    CGEventRef event = CGEventCreateMouseEvent(nullptr, type, CGPointMake(pos.x(), pos.y()), button);
+    ScopedCFTypeRef<CGEventRef> event(
+        CGEventCreateMouseEvent(nullptr, type, CGPointMake(pos.x(), pos.y()), button));
     if (!event)
     {
         LOG(ERROR) << "CGEventCreateMouseEvent failed";
@@ -78,17 +88,37 @@ void postMouseEvent(CGEventType type, const QPoint& pos, CGMouseButton button, q
     }
 
     if (type != kCGEventMouseMoved && needsEventNumber())
-        CGEventSetIntegerValueField(event, kCGMouseEventNumber, event_number);
+        CGEventSetIntegerValueField(event.get(), kCGMouseEventNumber, event_number);
 
-    CGEventSetIntegerValueField(event, kCGMouseEventClickState, click_state);
-    CGEventSetIntegerValueField(event, kCGMouseEventDeltaX, delta.x());
-    CGEventSetIntegerValueField(event, kCGMouseEventDeltaY, delta.y());
+    CGEventSetIntegerValueField(event.get(), kCGMouseEventClickState, click_state);
+    CGEventSetIntegerValueField(event.get(), kCGMouseEventDeltaX, delta.x());
+    CGEventSetIntegerValueField(event.get(), kCGMouseEventDeltaY, delta.y());
 
     // Modifiers are injected as separate key events, so a click takes them from the system state.
-    CGEventSetFlags(event, CGEventSourceFlagsState(kCGEventSourceStateHIDSystemState));
+    CGEventSetFlags(event.get(), CGEventSourceFlagsState(kCGEventSourceStateHIDSystemState));
 
-    CGEventPost(kCGHIDEventTap, event);
-    CFRelease(event);
+    CGEventPost(kCGHIDEventTap, event.get());
+}
+
+//--------------------------------------------------------------------------------------------------
+void postTextEvent(CGKeyCode key, bool down, QStringView text)
+{
+    ScopedCFTypeRef<CGEventRef> event(CGEventCreateKeyboardEvent(nullptr, key, down));
+    if (!event)
+    {
+        LOG(ERROR) << "CGEventCreateKeyboardEvent failed";
+        return;
+    }
+
+    CGEventSetFlags(event.get(), static_cast<CGEventFlags>(0));
+
+    if (!text.isEmpty())
+    {
+        CGEventKeyboardSetUnicodeString(event.get(), static_cast<UniCharCount>(text.size()),
+                                        reinterpret_cast<const UniChar*>(text.utf16()));
+    }
+
+    CGEventPost(kCGSessionEventTap, event.get());
 }
 
 // The login window enables Secure Event Input to protect the password field, which suppresses events
@@ -115,13 +145,6 @@ void postLegacyMouseEvent(CGPoint position, quint32 mask)
 void postKeyEvent(int virtual_key, bool down)
 {
     CGPostKeyboardEvent(0, static_cast<CGKeyCode>(virtual_key), down);
-}
-
-//--------------------------------------------------------------------------------------------------
-void postCharEvent(CGCharCode character)
-{
-    CGPostKeyboardEvent(character, 0, true);
-    CGPostKeyboardEvent(character, 0, false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -216,10 +239,34 @@ void InputInjectorMac::injectTextEvent(const proto::input::TextEvent& event)
 {
     const QString text = QString::fromStdString(event.text());
 
-    // CGPostKeyboardEvent carries the character in its char-code argument, independent of the active
-    // keyboard layout.
-    for (int i = 0; i < text.size(); ++i)
-        postCharEvent(static_cast<CGCharCode>(text.at(i).unicode()));
+    QTextBoundaryFinder finder(QTextBoundaryFinder::Grapheme, text);
+    qsizetype begin = 0;
+
+    for (qsizetype end = finder.toNextBoundary(); end != -1; end = finder.toNextBoundary())
+    {
+        QStringView grapheme = QStringView(text).sliced(begin, end - begin);
+        begin = end;
+
+        if (grapheme.front() == u'\r' || grapheme.front() == u'\n')
+        {
+            postTextEvent(kReturnKey, true, QStringView());
+            postTextEvent(kReturnKey, false, QStringView());
+            continue;
+        }
+
+        while (!grapheme.isEmpty())
+        {
+            qsizetype length = qMin(grapheme.size(), kMaxEventTextLength);
+            if (length < grapheme.size() && grapheme.at(length - 1).isHighSurrogate())
+                --length;
+
+            const QStringView part = grapheme.first(length);
+            postTextEvent(kSpaceKey, true, part);
+            postTextEvent(kSpaceKey, false, part);
+
+            grapheme = grapheme.sliced(length);
+        }
+    }
 }
 
 //--------------------------------------------------------------------------------------------------
