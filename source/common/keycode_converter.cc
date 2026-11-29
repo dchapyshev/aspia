@@ -109,3 +109,22 @@ quint32 KeycodeConverter::qtKeycodeToUsbKeycode(int qt_keycode)
 
     return invalidUsbKeycode();
 }
+
+//--------------------------------------------------------------------------------------------------
+// static
+QString KeycodeConverter::printableText(const QKeyEvent* event)
+{
+    const Qt::KeyboardModifiers modifiers = event->modifiers();
+    if ((modifiers & (Qt::ControlModifier | Qt::MetaModifier)) && !(modifiers & Qt::AltModifier))
+        return QString();
+
+    const QString text = event->text();
+    const QList<uint> characters = text.toUcs4();
+    for (const uint character : characters)
+    {
+        if (!QChar::isPrint(character))
+            return QString();
+    }
+
+    return text;
+}

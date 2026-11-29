@@ -179,7 +179,7 @@ void DesktopWindow::onShowActions()
         action_sheet_->addItem(tr("Keyboard"), ":/img/material/keyboard.svg");
 
         // The portable host with the rights of the user cannot send Ctrl+Alt+Del.
-        if (host_is_windows_ && (!host_is_portable_ || host_is_elevated_))
+        if (host_os_ == HostOs::WINDOWS && (!host_is_portable_ || host_is_elevated_))
         {
             ctrl_alt_del_index = next_index++;
             action_sheet_->addItem(tr("Ctrl+Alt+Del"), ":/img/material/lock.svg");
@@ -671,7 +671,7 @@ void DesktopWindow::showPowerActions()
     sheet->addItem(tr("Reboot"), ":/img/material/restart.svg");
 
     // Safe mode is a Windows-only feature, and the portable host does not run in it.
-    const bool safe_mode = host_is_windows_ && !host_is_portable_;
+    const bool safe_mode = host_os_ == HostOs::WINDOWS && !host_is_portable_;
     if (safe_mode)
         sheet->addItem(tr("Safe Mode"), ":/img/material/restart.svg");
     sheet->addItem(tr("Logoff"), ":/img/material/logout.svg");
@@ -854,7 +854,13 @@ void DesktopWindow::onCapabilitiesChanged(const proto::control::Capabilities& ca
     {
         const std::string& name = capabilities.flag(i).name();
         if (name == kFlagOSWindows)
-            host_is_windows_ = true;
+            host_os_ = HostOs::WINDOWS;
+        else if (name == kFlagOSMacOS)
+            host_os_ = HostOs::MACOS;
+        else if (name == kFlagOSLinux)
+            host_os_ = HostOs::LINUX;
+        else if (name == kFlagOSAndroid)
+            host_os_ = HostOs::ANDROID_OS;
         else if (name == kFlagPowerControl)
             power_control_available_ = capabilities.flag(i).value();
         else if (name == kFlagPortable)

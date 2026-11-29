@@ -279,6 +279,14 @@ void DesktopWidget::setCursorPosition(const QPointF& relative_position)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopWidget::setHostOs(HostOs os)
+{
+    host_os_ = os;
+    setAttribute(Qt::WA_InputMethodEnabled, os == HostOs::ANDROID_OS);
+    enableKeyHooks(enable_key_sequenses_ && hasFocus());
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopWidget::doMouseEvent(QEvent::Type event_type,
                                  const Qt::MouseButtons& buttons,
                                  const QPoint& pos,
@@ -378,6 +386,18 @@ void DesktopWidget::doKeyEvent(QKeyEvent* event)
     int key = event->key();
     if (key == Qt::Key_CapsLock || key == Qt::Key_NumLock)
         return;
+
+    if (event->type() == QEvent::KeyPress && host_os_ == HostOs::ANDROID_OS)
+    {
+        const QString text = KeycodeConverter::printableText(event);
+        if (!text.isEmpty())
+        {
+            proto::input::TextEvent text_event;
+            text_event.set_text(text.toStdString());
+            emit sig_textEvent(text_event);
+            return;
+        }
+    }
 
     const quint32 flags = ((event->type() == QEvent::KeyPress) ? proto::input::KeyEvent::PRESSED : 0) | lockKeyFlags();
 
@@ -680,6 +700,20 @@ void DesktopWidget::keyReleaseEvent(QKeyEvent* event)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopWidget::inputMethodEvent(QInputMethodEvent* event)
+{
+    const QString text = event->commitString();
+    if (!text.isEmpty())
+    {
+        proto::input::TextEvent text_event;
+        text_event.set_text(text.toStdString());
+        emit sig_textEvent(text_event);
+    }
+
+    event->accept();
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopWidget::leaveEvent(QEvent* event)
 {
     // When the mouse cursor leaves the widget area, release all the mouse buttons.
@@ -733,7 +767,7 @@ void DesktopWidget::executeKeyEvent(quint32 usb_keycode, quint32 flags)
 void DesktopWidget::enableKeyHooks(bool enable)
 {
     if (keyboard_hook_)
-        keyboard_hook_->setEnabled(enable);
+        keyboard_hook_->setEnabled(enable && host_os_ != HostOs::ANDROID_OS);
 }
 
 //--------------------------------------------------------------------------------------------------

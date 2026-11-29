@@ -35,6 +35,7 @@
 #include "client/workers/network_worker.h"
 #include "client/workers/video_worker.h"
 #include "common/clipboard.h"
+#include "common/desktop_session_constants.h"
 #include "proto/desktop_control.h"
 #include "proto/desktop_cursor.h"
 #include "proto/desktop_input.h"
@@ -172,7 +173,7 @@ private:
     // True once a session has been established at least once, so a connection lost in the background
     // is auto-reconnected when the app returns to the foreground.
     bool was_connected_ = false;
-    bool host_is_windows_ = false;
+    HostOs host_os_ = HostOs::UNKNOWN;
     bool host_is_portable_ = false;
     bool host_is_elevated_ = false;
     bool power_control_available_ = false;

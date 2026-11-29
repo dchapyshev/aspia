@@ -138,6 +138,7 @@ private slots:
     void onMouseEvent(const proto::input::MouseEvent& event);
     void onMouseFlushTimer();
     void onKeyEvent(const proto::input::KeyEvent& event);
+    void onTextEvent(const proto::input::TextEvent& event);
     void onAutosizeWindow();
     void onTakeScreenshot();
     void onScaleDesktop();

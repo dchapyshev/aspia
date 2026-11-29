@@ -19,8 +19,9 @@
 #ifndef COMMON_KEYCODE_CONVERTER_H
 #define COMMON_KEYCODE_CONVERTER_H
 
-#include <QtClassHelperMacros>
-#include <QtTypes>
+#include <QString>
+
+class QKeyEvent;
 
 // This structure is used to define the keycode mapping table.
 // It is defined here because the unittests need access to it.
@@ -81,6 +82,9 @@ public:
 
     // Convert a Qt keycode into an equivalent USB keycode.
     static quint32 qtKeycodeToUsbKeycode(int qt_keycode);
+
+    // Return the printable characters typed by a key press, or an empty string for a shortcut.
+    static QString printableText(const QKeyEvent* event);
 
 private:
     Q_DISABLE_COPY_MOVE(KeycodeConverter)

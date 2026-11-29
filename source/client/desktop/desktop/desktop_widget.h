@@ -28,6 +28,7 @@
 #include <memory>
 
 #include "base/desktop/shared_frame.h"
+#include "common/desktop_session_constants.h"
 #include "proto/desktop_video.h"
 
 class KeyboardHook;
@@ -35,6 +36,7 @@ class KeyboardHook;
 namespace proto::input {
 class KeyEvent;
 class MouseEvent;
+class TextEvent;
 } // namespace proto::input
 
 class DesktopWidget final : public QWidget
@@ -53,6 +55,7 @@ public:
     void drawDesktopFrame(const QList<QRect>& dirty_rects);
     void setCursorShape(QPixmap&& cursor_shape, const QPoint& hotspot);
     void setCursorPosition(const QPointF& relative_position);
+    void setHostOs(HostOs os);
 
     void doMouseEvent(QEvent::Type event_type,
                       const Qt::MouseButtons& buttons,
@@ -75,6 +78,7 @@ public slots:
 signals:
     void sig_mouseEvent(const proto::input::MouseEvent& event);
     void sig_keyEvent(const proto::input::KeyEvent& event);
+    void sig_textEvent(const proto::input::TextEvent& event);
 
 protected:
     // QWidget implementation.
@@ -86,6 +90,7 @@ protected:
     void mouseDoubleClickEvent(QMouseEvent* event) final;
     void keyPressEvent(QKeyEvent* event) final;
     void keyReleaseEvent(QKeyEvent* event) final;
+    void inputMethodEvent(QInputMethodEvent* event) final;
     void leaveEvent(QEvent *event) final;
     void focusInEvent(QFocusEvent* event) final;
     void focusOutEvent(QFocusEvent* event) final;
@@ -108,6 +113,8 @@ private:
 
     SharedFrame frame_;
     QImage frame_image_;
+
+    HostOs host_os_ = HostOs::UNKNOWN;
 
     bool enable_key_sequenses_ = true;
     bool enable_remote_cursor_pos_ = false;

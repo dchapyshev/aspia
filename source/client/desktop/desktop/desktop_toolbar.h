@@ -48,6 +48,8 @@ namespace proto::tools {
 class ToolList;
 } // namespace proto::tools
 
+enum class HostOs;
+
 class DesktopToolBar final : public QFrame
 {
     Q_OBJECT
@@ -73,7 +75,7 @@ public:
     QString scriptName(qint32 script_id) const;
     void startRecording(bool enable);
     void setSendKeyCombinations(bool enable);
-    void setHostOs(const std::string& os);
+    void setHostOs(HostOs os);
 
     // Switches the toolbar between floating mode (used in a top-level desktop window) and tabbed
     // mode (used when the session is embedded in MainWindow's tab widget). In tabbed mode the

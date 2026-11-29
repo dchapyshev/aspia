@@ -41,4 +41,13 @@ extern const char kFlagFileClipboard[];
 extern const char kFlagPortable[];
 extern const char kFlagElevated[];
 
+enum class HostOs
+{
+    UNKNOWN,
+    WINDOWS,
+    MACOS,
+    LINUX,
+    ANDROID_OS
+};
+
 #endif // COMMON_DESKTOP_SESSION_CONSTANTS_H
