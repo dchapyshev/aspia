@@ -132,7 +132,7 @@ Diagnostics::Result Diagnostics::checkZenbleed()
 {
     Result result;
     result.name = "Processor microcode without the Zenbleed fix (CVE-2023-20593)";
-    result.url = "https://aspia.org/docs/known-issues#zen2-colored-spots";
+    result.url = "https://aspia.org/docs/known-issues#zenbleed";
 #if defined(Q_OS_WINDOWS) && defined(Q_PROCESSOR_X86)
     result.detected = isZenbleedDetected();
 #endif // defined(Q_OS_WINDOWS) && defined(Q_PROCESSOR_X86)
