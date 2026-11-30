@@ -23,6 +23,7 @@
 
 #include "version.h"
 #include "base/logging.h"
+#include "common/desktop/diagnostics.h"
 #include "common/desktop/ui_about_dialog.h"
 
 #include <asio/version.hpp>
@@ -185,6 +186,22 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
         + QString("&bull; %1<br>").arg(tr("Compilation date: %1").arg(__DATE__))
         + QString("&bull; %1").arg(tr("Compilation time: %1").arg(__TIME__))
         + "</p>";
+
+    QStringList problems;
+
+    auto add_problem = [&problems](const Diagnostics::Result& result)
+    {
+        if (result.detected)
+            problems.append(QString("&bull; <a style='color:red' href='%1'>%2</a>").arg(result.url, result.name));
+    };
+
+    add_problem(Diagnostics::checkZenbleed());
+
+    QString problems_html = tr("No problems detected");
+    if (!problems.isEmpty())
+        problems_html = "<span style='color:red'>" + problems.join("<br>") + "</span>";
+
+    service_html += "<p><b>" + tr("Detected Problems") + "</b><br>" + problems_html + "</p>";
 
     QStringList versions;
 

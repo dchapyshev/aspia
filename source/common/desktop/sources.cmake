@@ -40,6 +40,8 @@ collect_sources(SOURCE_COMMON_DESKTOP
     date_edit.h
     dialog_button_box.cc
     dialog_button_box.h
+    diagnostics.cc
+    diagnostics.h
     elevate_util.cc
     elevate_util.h
     formatter.cc
