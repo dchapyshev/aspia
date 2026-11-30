@@ -29,117 +29,127 @@
         <translation>بستن</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="113"/>
+        <location filename="../common/desktop/about_dialog.cc" line="114"/>
         <source>Version: %1 (%2)</source>
         <translation>نسخه: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="118"/>
+        <location filename="../common/desktop/about_dialog.cc" line="119"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia نرم‌افزاری آزاد است که تحت مجوز GNU General Public License 3 منتشر شده است.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="120"/>
         <source>You can get a copy of license here:</source>
         <translation>می‌توانید نسخه‌ای از مجوز را از اینجا دریافت کنید:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="124"/>
+        <location filename="../common/desktop/about_dialog.cc" line="125"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>همچنین می‌توانید ترجمه مجوز GNU GPL را از اینجا دریافت کنید:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="128"/>
+        <location filename="../common/desktop/about_dialog.cc" line="129"/>
         <source>Links</source>
         <translation>پیوندها</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="130"/>
         <source>Home page:</source>
         <translation>صفحه اصلی:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="131"/>
         <source>GitHub page:</source>
         <translation>صفحه GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="133"/>
+        <location filename="../common/desktop/about_dialog.cc" line="134"/>
         <source>Developers</source>
         <translation>توسعه‌دهندگان</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="135"/>
+        <location filename="../common/desktop/about_dialog.cc" line="136"/>
         <source>Translators</source>
         <translation>مترجمان</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="137"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>Third-party components</source>
         <translation>اجزای شخص ثالث</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="139"/>
+        <location filename="../common/desktop/about_dialog.cc" line="140"/>
         <source>Graphics and images</source>
         <translation>گرافیک و تصاویر</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
+        <location filename="../common/desktop/about_dialog.cc" line="141"/>
         <source>Icons by %1</source>
         <translation>آیکون‌ها از %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="167"/>
+        <location filename="../common/desktop/about_dialog.cc" line="168"/>
         <source>Application</source>
         <translation>برنامه</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="169"/>
         <source>Path: %1</source>
         <translation>مسیر: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="170"/>
         <source>Logging directory: %1</source>
         <translation>پوشه گزارش‌ها: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="171"/>
+        <location filename="../common/desktop/about_dialog.cc" line="172"/>
         <source>Logging file: %1</source>
         <translation>فایل گزارش: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="176"/>
+        <location filename="../common/desktop/about_dialog.cc" line="177"/>
         <source>Build Information</source>
         <translation>اطلاعات ساخت</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="178"/>
         <source>Git branch: %1</source>
         <translation>شاخه Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="179"/>
+        <location filename="../common/desktop/about_dialog.cc" line="180"/>
         <source>Git commit: %1</source>
         <translation>کامیت Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="184"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Compilation</source>
         <translation>کامپایل</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Compilation date: %1</source>
         <translation>تاریخ کامپایل: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Compilation time: %1</source>
         <translation>زمان کامپایل: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="215"/>
+        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <source>No problems detected</source>
+        <translation>هیچ مشکلی شناسایی نشد</translation>
+    </message>
+    <message>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <source>Detected Problems</source>
+        <translation>مشکلات شناسایی‌شده</translation>
+    </message>
+    <message>
+        <location filename="../common/desktop/about_dialog.cc" line="232"/>
         <source>Version Information</source>
         <translation>اطلاعات نسخه</translation>
     </message>
@@ -2769,32 +2779,32 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="623"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="606"/>
         <source>The session was paused by a remote user</source>
         <translation>نشست توسط کاربر راه دور موقتاً متوقف شد</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="626"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="609"/>
         <source>The session is temporarily unavailable</source>
         <translation>نشست موقتاً در دسترس نیست</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="629"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="612"/>
         <source>The session is permanently unavailable</source>
         <translation>نشست برای همیشه در دسترس نیست</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="632"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="615"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>در انتظار تأیید تصویربرداری از صفحه توسط کاربر راه دور</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="635"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="618"/>
         <source>The remote device screen is locked</source>
         <translation>صفحه‌نمایش دستگاه راه دور قفل است</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="638"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="621"/>
         <source>Error while receiving video stream: %1</source>
         <translation>خطا هنگام دریافت جریان ویدئو: %1</translation>
     </message>
@@ -2802,67 +2812,67 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1174"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1191"/>
         <source>Save File</source>
         <translation>ذخیره فایل</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1175"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1192"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>تصویر PNG (*.png);;تصویر BMP (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1206"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
         <source>Could not save image</source>
         <translation>ذخیره تصویر ممکن نیست</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
         <source>Invalid user name or password.</source>
         <translation>نام کاربری یا گذرواژه اشتباه است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
         <source>The password has expired.</source>
         <translation>گذرواژه منقضی شده است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1471"/>
         <source>The account is locked out.</source>
         <translation>حساب کاربری قفل شده است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1474"/>
         <source>The account is disabled.</source>
         <translation>حساب کاربری غیرفعال است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>اجرای اسکریپت در رایانه راه دور ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>اسکریپت دیگری هم‌اکنون در رایانه راه دور در حال اجرا است. صبر کنید تا به پایان برسد و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1554"/>
         <source>Script</source>
         <translation>اسکریپت</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="522"/>
+        <location filename="../client/android/desktop_window.cc" line="535"/>
         <source>Connecting...</source>
         <translation>در حال اتصال...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="546"/>
+        <location filename="../client/android/desktop_window.cc" line="559"/>
         <source>The specified router is unavailable.</source>
         <translation>روتر مشخص‌شده در دسترس نیست.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="573"/>
+        <location filename="../client/android/desktop_window.cc" line="586"/>
         <source>Requesting connection to the host...</source>
         <translation>در حال درخواست اتصال به میزبان...</translation>
     </message>
@@ -2877,32 +2887,32 @@ Credentials replaced: %2</source>
         <translation>نشست %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="545"/>
+        <location filename="../client/android/desktop_window.cc" line="558"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>داده‌های روتر آسیب دیده است. روتر را ویرایش کنید و دوباره آن را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="552"/>
+        <location filename="../client/android/desktop_window.cc" line="565"/>
         <source>Connecting to router...</source>
         <translation>در حال اتصال به روتر...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="782"/>
+        <location filename="../client/android/desktop_window.cc" line="795"/>
         <source>Connecting to host %1...</source>
         <translation>در حال اتصال به میزبان %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="788"/>
+        <location filename="../client/android/desktop_window.cc" line="801"/>
         <source>Connection established.</source>
         <translation>اتصال برقرار شد.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="801"/>
+        <location filename="../client/android/desktop_window.cc" line="814"/>
         <source>The connection to the host has been lost.</source>
         <translation>اتصال به میزبان قطع شد.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="814"/>
+        <location filename="../client/android/desktop_window.cc" line="827"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>نسخه میزبان از کلاینت جدیدتر است. لطفاً برنامه را به‌روزرسانی کنید.</translation>
     </message>
@@ -2937,68 +2947,68 @@ Credentials replaced: %2</source>
         <translation>قطع اتصال</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="669"/>
-        <location filename="../client/android/desktop_window.cc" line="726"/>
+        <location filename="../client/android/desktop_window.cc" line="682"/>
+        <location filename="../client/android/desktop_window.cc" line="739"/>
         <source>Back</source>
         <translation>بازگشت</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="670"/>
+        <location filename="../client/android/desktop_window.cc" line="683"/>
         <source>Shutdown</source>
         <translation>خاموش کردن</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="671"/>
+        <location filename="../client/android/desktop_window.cc" line="684"/>
         <source>Reboot</source>
         <translation>راه‌اندازی مجدد</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="676"/>
+        <location filename="../client/android/desktop_window.cc" line="689"/>
         <source>Safe Mode</source>
         <translation>حالت امن</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="677"/>
+        <location filename="../client/android/desktop_window.cc" line="690"/>
         <source>Logoff</source>
         <translation>خروج از سیستم</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="678"/>
+        <location filename="../client/android/desktop_window.cc" line="691"/>
         <source>Lock</source>
         <translation>قفل</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="694"/>
+        <location filename="../client/android/desktop_window.cc" line="707"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>آیا مطمئن هستید که می‌خواهید رایانه راه دور را خاموش کنید؟</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="698"/>
+        <location filename="../client/android/desktop_window.cc" line="711"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>آیا مطمئن هستید که می‌خواهید رایانه راه دور را راه‌اندازی مجدد کنید؟</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="702"/>
+        <location filename="../client/android/desktop_window.cc" line="715"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>آیا مطمئن هستید که می‌خواهید رایانه راه دور را در حالت امن راه‌اندازی مجدد کنید؟</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="706"/>
+        <location filename="../client/android/desktop_window.cc" line="719"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>آیا مطمئن هستید که می‌خواهید نشست کاربر را در رایانه راه دور پایان دهید؟</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="710"/>
+        <location filename="../client/android/desktop_window.cc" line="723"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>آیا مطمئن هستید که می‌خواهید نشست کاربر را در رایانه راه دور قفل کنید؟</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="765"/>
+        <location filename="../client/android/desktop_window.cc" line="778"/>
         <source>Confirmation</source>
         <translation>تأیید</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="765"/>
+        <location filename="../client/android/desktop_window.cc" line="778"/>
         <source>Yes</source>
         <translation>بله</translation>
     </message>

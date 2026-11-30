@@ -29,117 +29,127 @@
         <translation>Κλείσιμο</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="113"/>
+        <location filename="../common/desktop/about_dialog.cc" line="114"/>
         <source>Version: %1 (%2)</source>
         <translation>Έκδοση: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="118"/>
+        <location filename="../common/desktop/about_dialog.cc" line="119"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Το Aspia είναι ελεύθερο λογισμικό που διατίθεται υπό την άδεια GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="120"/>
         <source>You can get a copy of license here:</source>
         <translation>Μπορείτε να βρείτε αντίγραφο της άδειας εδώ:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="124"/>
+        <location filename="../common/desktop/about_dialog.cc" line="125"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>Μπορείτε επίσης να βρείτε μετάφραση της άδειας GNU GPL εδώ:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="128"/>
+        <location filename="../common/desktop/about_dialog.cc" line="129"/>
         <source>Links</source>
         <translation>Σύνδεσμοι</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="130"/>
         <source>Home page:</source>
         <translation>Αρχική σελίδα:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="131"/>
         <source>GitHub page:</source>
         <translation>Σελίδα GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="133"/>
+        <location filename="../common/desktop/about_dialog.cc" line="134"/>
         <source>Developers</source>
         <translation>Προγραμματιστές</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="135"/>
+        <location filename="../common/desktop/about_dialog.cc" line="136"/>
         <source>Translators</source>
         <translation>Μεταφραστές</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="137"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>Third-party components</source>
         <translation>Στοιχεία τρίτων</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="139"/>
+        <location filename="../common/desktop/about_dialog.cc" line="140"/>
         <source>Graphics and images</source>
         <translation>Γραφικά και εικόνες</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
+        <location filename="../common/desktop/about_dialog.cc" line="141"/>
         <source>Icons by %1</source>
         <translation>Εικονίδια από %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="167"/>
+        <location filename="../common/desktop/about_dialog.cc" line="168"/>
         <source>Application</source>
         <translation>Εφαρμογή</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="169"/>
         <source>Path: %1</source>
         <translation>Διαδρομή: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="170"/>
         <source>Logging directory: %1</source>
         <translation>Κατάλογος καταγραφής: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="171"/>
+        <location filename="../common/desktop/about_dialog.cc" line="172"/>
         <source>Logging file: %1</source>
         <translation>Αρχείο καταγραφής: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="176"/>
+        <location filename="../common/desktop/about_dialog.cc" line="177"/>
         <source>Build Information</source>
         <translation>Πληροφορίες δόμησης</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="178"/>
         <source>Git branch: %1</source>
         <translation>Κλάδος Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="179"/>
+        <location filename="../common/desktop/about_dialog.cc" line="180"/>
         <source>Git commit: %1</source>
         <translation>Commit Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="184"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Compilation</source>
         <translation>Μεταγλώττιση</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Compilation date: %1</source>
         <translation>Ημερομηνία μεταγλώττισης: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Compilation time: %1</source>
         <translation>Ώρα μεταγλώττισης: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="215"/>
+        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <source>No problems detected</source>
+        <translation>Δεν εντοπίστηκαν προβλήματα</translation>
+    </message>
+    <message>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <source>Detected Problems</source>
+        <translation>Προβλήματα που εντοπίστηκαν</translation>
+    </message>
+    <message>
+        <location filename="../common/desktop/about_dialog.cc" line="232"/>
         <source>Version Information</source>
         <translation>Πληροφορίες έκδοσης</translation>
     </message>
@@ -2780,32 +2790,32 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="623"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="606"/>
         <source>The session was paused by a remote user</source>
         <translation>Η περίοδος λειτουργίας τέθηκε σε παύση από απομακρυσμένο χρήστη</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="626"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="609"/>
         <source>The session is temporarily unavailable</source>
         <translation>Η περίοδος λειτουργίας δεν είναι διαθέσιμη προσωρινά</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="629"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="612"/>
         <source>The session is permanently unavailable</source>
         <translation>Η περίοδος λειτουργίας δεν είναι διαθέσιμη οριστικά</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="632"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="615"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>Αναμονή για επιβεβαίωση της καταγραφής οθόνης από τον απομακρυσμένο χρήστη</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="635"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="618"/>
         <source>The remote device screen is locked</source>
         <translation>Η οθόνη της απομακρυσμένης συσκευής είναι κλειδωμένη</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="638"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="621"/>
         <source>Error while receiving video stream: %1</source>
         <translation>Σφάλμα κατά τη λήψη της ροής βίντεο: %1</translation>
     </message>
@@ -2813,67 +2823,67 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1174"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1191"/>
         <source>Save File</source>
         <translation>Αποθήκευση αρχείου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1175"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1192"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>Εικόνα PNG (*.png);;Εικόνα BMP (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1206"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
         <source>Could not save image</source>
         <translation>Δεν ήταν δυνατή η αποθήκευση της εικόνας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1459"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
         <source>Invalid user name or password.</source>
         <translation>Εσφαλμένο όνομα χρήστη ή κωδικός πρόσβασης.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1462"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
         <source>The password has expired.</source>
         <translation>Ο κωδικός πρόσβασης έχει λήξει.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1471"/>
         <source>The account is locked out.</source>
         <translation>Ο λογαριασμός έχει κλειδωθεί.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1474"/>
         <source>The account is disabled.</source>
         <translation>Ο λογαριασμός είναι απενεργοποιημένος.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Δεν ήταν δυνατή η εκτέλεση της δέσμης ενεργειών στον απομακρυσμένο υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>Εκτελείται ήδη άλλη δέσμη ενεργειών στον απομακρυσμένο υπολογιστή. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1554"/>
         <source>Script</source>
         <translation>Δέσμη ενεργειών</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="522"/>
+        <location filename="../client/android/desktop_window.cc" line="535"/>
         <source>Connecting...</source>
         <translation>Σύνδεση...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="546"/>
+        <location filename="../client/android/desktop_window.cc" line="559"/>
         <source>The specified router is unavailable.</source>
         <translation>Ο καθορισμένος δρομολογητής δεν είναι διαθέσιμος.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="573"/>
+        <location filename="../client/android/desktop_window.cc" line="586"/>
         <source>Requesting connection to the host...</source>
         <translation>Αίτηση σύνδεσης με τον κεντρικό υπολογιστή...</translation>
     </message>
@@ -2888,32 +2898,32 @@ Credentials replaced: %2</source>
         <translation>Περίοδος λειτουργίας %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="545"/>
+        <location filename="../client/android/desktop_window.cc" line="558"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Τα δεδομένα του δρομολογητή είναι κατεστραμμένα. Επεξεργαστείτε τον δρομολογητή και εισαγάγετέ τα ξανά.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="552"/>
+        <location filename="../client/android/desktop_window.cc" line="565"/>
         <source>Connecting to router...</source>
         <translation>Σύνδεση με τον δρομολογητή...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="782"/>
+        <location filename="../client/android/desktop_window.cc" line="795"/>
         <source>Connecting to host %1...</source>
         <translation>Σύνδεση με τον κεντρικό υπολογιστή %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="788"/>
+        <location filename="../client/android/desktop_window.cc" line="801"/>
         <source>Connection established.</source>
         <translation>Η σύνδεση δημιουργήθηκε.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="801"/>
+        <location filename="../client/android/desktop_window.cc" line="814"/>
         <source>The connection to the host has been lost.</source>
         <translation>Η σύνδεση με τον κεντρικό υπολογιστή χάθηκε.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="814"/>
+        <location filename="../client/android/desktop_window.cc" line="827"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>Η έκδοση του κεντρικού υπολογιστή είναι νεότερη από αυτήν του προγράμματος-πελάτη. Ενημερώστε την εφαρμογή.</translation>
     </message>
@@ -2948,68 +2958,68 @@ Credentials replaced: %2</source>
         <translation>Αποσύνδεση</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="669"/>
-        <location filename="../client/android/desktop_window.cc" line="726"/>
+        <location filename="../client/android/desktop_window.cc" line="682"/>
+        <location filename="../client/android/desktop_window.cc" line="739"/>
         <source>Back</source>
         <translation>Πίσω</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="670"/>
+        <location filename="../client/android/desktop_window.cc" line="683"/>
         <source>Shutdown</source>
         <translation>Τερματισμός λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="671"/>
+        <location filename="../client/android/desktop_window.cc" line="684"/>
         <source>Reboot</source>
         <translation>Επανεκκίνηση</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="676"/>
+        <location filename="../client/android/desktop_window.cc" line="689"/>
         <source>Safe Mode</source>
         <translation>Ασφαλής λειτουργία</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="677"/>
+        <location filename="../client/android/desktop_window.cc" line="690"/>
         <source>Logoff</source>
         <translation>Αποσύνδεση χρήστη</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="678"/>
+        <location filename="../client/android/desktop_window.cc" line="691"/>
         <source>Lock</source>
         <translation>Κλείδωμα</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="694"/>
+        <location filename="../client/android/desktop_window.cc" line="707"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να τερματίσετε τη λειτουργία του απομακρυσμένου υπολογιστή;</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="698"/>
+        <location filename="../client/android/desktop_window.cc" line="711"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να επανεκκινήσετε τον απομακρυσμένο υπολογιστή;</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="702"/>
+        <location filename="../client/android/desktop_window.cc" line="715"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να επανεκκινήσετε τον απομακρυσμένο υπολογιστή σε ασφαλή λειτουργία;</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="706"/>
+        <location filename="../client/android/desktop_window.cc" line="719"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να τερματίσετε την περίοδο λειτουργίας χρήστη στον απομακρυσμένο υπολογιστή;</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="710"/>
+        <location filename="../client/android/desktop_window.cc" line="723"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Είστε βέβαιοι ότι θέλετε να κλειδώσετε την περίοδο λειτουργίας χρήστη στον απομακρυσμένο υπολογιστή;</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="765"/>
+        <location filename="../client/android/desktop_window.cc" line="778"/>
         <source>Confirmation</source>
         <translation>Επιβεβαίωση</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="765"/>
+        <location filename="../client/android/desktop_window.cc" line="778"/>
         <source>Yes</source>
         <translation>Ναι</translation>
     </message>
