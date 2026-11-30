@@ -73,6 +73,7 @@ private slots:
     void onPageChanged(int index);
     void onPrevClicked();
     void onNextClicked();
+    void onSortChanged();
     void onHeaderContextMenu(const QPoint& pos);
     void onHostContextMenu(const QPoint& pos);
 
@@ -91,6 +92,7 @@ private:
 
     HostListModel* model_ = nullptr;
     PageModel hosts_page_;
+    quint64 last_request_ = 0;
 
     Q_DISABLE_COPY_MOVE(RouterGroupWidget)
 };

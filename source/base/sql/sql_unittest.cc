@@ -441,6 +441,29 @@ TEST(SqliteTest, CaseFoldFunctionFoldsValue)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST(SqliteTest, NaturalCollationComparesNumbersByValueInAnyCase)
+{
+    SqlDatabase db;
+    ASSERT_TRUE(db.open(":memory:"));
+    ASSERT_TRUE(createSchema(db));
+
+    for (std::string_view name : { "host10", "Host2", "host1", "HOST3" })
+    {
+        SqlQuery insert(db, "INSERT INTO t (name, data, value) VALUES (?, ?, ?)");
+        insert.addText(name).addBlob(QByteArray()).addInt64(0);
+        ASSERT_TRUE(insert.exec());
+    }
+
+    SqlQuery select(db, "SELECT name FROM t ORDER BY name COLLATE natural_nocase");
+
+    QStringList names;
+    while (select.next() == SqlQuery::StepResult::ROW)
+        names.append(select.columnText(0));
+
+    EXPECT_EQ(names, QStringList({ "host1", "Host2", "HOST3", "host10" }));
+}
+
+//--------------------------------------------------------------------------------------------------
 // A double-quoted name that matches no column is a string literal to a stock SQLite connection.
 // Our SQL quotes identifiers that way, so the fallback only ever hides a mistake - an index
 // declared before its column exists silently indexes a constant. The connection refuses it.

@@ -154,7 +154,7 @@ protected:
     proto::router::Host findHost(HostId host_id)
     {
         proto::router::HostList list;
-        hosts_.list(proto::router::HostFilter(), 0, proto::router::kMaxHostPageSize, &list);
+        hosts_.list(proto::router::HostFilter(), proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
 
         for (int i = 0; i < list.host_size(); ++i)
         {

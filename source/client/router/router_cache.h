@@ -40,20 +40,24 @@ public:
     RouterCache() = default;
     ~RouterCache() = default;
 
-    // Identifies a cached host list. The page is part of the identity: two pages of the same
-    // selection are different answers, and serving one for the other would show the wrong rows.
+    // Identifies a cached host list. The page and the order of the hosts are part of the identity,
+    // because two pages of the same selection are different answers and serving one for the other
+    // would show the wrong rows.
     struct HostKey
     {
         qint64 workspace_id = 0;
         qint64 group_id = 0;
         qint64 offset = 0;
         qint64 count = 0;
+        int sort_field = 0;
+        bool sort_descending = false;
 
         bool operator==(const HostKey& other) const = default;
 
         friend size_t qHash(const HostKey& key, size_t seed = 0)
         {
-            return qHashMulti(seed, key.workspace_id, key.group_id, key.offset, key.count);
+            return qHashMulti(seed, key.workspace_id, key.group_id, key.offset, key.count, key.sort_field,
+                              key.sort_descending);
         }
     };
 

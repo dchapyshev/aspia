@@ -20,6 +20,7 @@
 #define ROUTER_STORAGE_HOST_STORE_H
 
 #include <set>
+#include <unordered_set>
 
 #include "base/peer/host_id.h"
 #include "router/storage/database_store.h"
@@ -28,6 +29,7 @@ namespace proto::router {
 class HostFilter;
 class HostList;
 class HostSearchResult;
+class HostSort;
 } // namespace proto::router
 
 class HostStore final : public DatabaseStore
@@ -41,10 +43,16 @@ public:
     std::string_view findByKey(std::string_view key_hash, HostId* host_id) const;
     bool add(std::string_view key_hash, std::string_view hwid);
 
-    // Called on every host connection to refresh the host's last-seen metadata.
+    // Called on every host connection to refresh the host's last-seen metadata and mark it online.
     bool updateInfo(HostId host_id, std::string_view hwid, std::string_view computer_name,
         std::string_view cpu_arch, std::string_view version, std::string_view os_name,
         std::string_view address);
+
+    // Whether the host has a session with the router right now. Only the order of the host list
+    // reads it. A router that starts marks every host offline. |host_ids| are written as one
+    // transaction.
+    bool setOffline(const std::unordered_set<HostId>& host_ids);
+    bool setAllOffline();
 
     // Replaces the telemetry the host reported last.
     bool updateTelemetry(HostId host_id, std::string_view telemetry);
@@ -77,19 +85,20 @@ public:
 
     // Appends every host in the database (admin-only call site) that passes |filter| to |out| and
     // sets its error_code, reading rows straight into the protobuf message. A filter with more
-    // workspaces than kMaxHostFilterWorkspaces or with a negative one is refused.
+    // workspaces than kMaxHostFilterWorkspaces or with a negative one is refused, as is |sort| with
+    // an unknown field.
     // |offset| and |count| give the requested page; it is mandatory, so a zero count is refused
     // along with a negative offset or a count over the cap. The Host.online field is left unset,
     // because it reflects runtime session state the database does not track. The caller fills it.
-    void list(const proto::router::HostFilter& filter, qint64 offset, qint64 count,
-        proto::router::HostList* out) const;
+    void list(const proto::router::HostFilter& filter, const proto::router::HostSort& sort,
+        qint64 offset, qint64 count, proto::router::HostList* out) const;
 
     // Appends hosts in the given workspace and group to |out| and sets its error_code. A negative
     // group_id takes every group of the workspace; otherwise the match on the column is exact.
-    // |offset| and |count| give the page; it is mandatory and bounded the same way as in the
-    // overload above.
-    void list(qint64 workspace_id, qint64 group_id, qint64 offset, qint64 count,
-        proto::router::HostList* out) const;
+    // |sort| and the page given by |offset| and |count| are checked the same way as in the overload
+    // above.
+    void list(qint64 workspace_id, qint64 group_id, const proto::router::HostSort& sort, qint64 offset,
+        qint64 count, proto::router::HostList* out) const;
 
     // Reads into |count| the host count in the same scope as the matching list() overload. Used
     // by the client to drive pagination UI without fetching the full list. Returns

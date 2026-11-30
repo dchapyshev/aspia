@@ -95,10 +95,6 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
     ui->tree_hosts->setSelectionMode(QAbstractItemView::ExtendedSelection);
     ui->tree_hosts->setModel(model_);
 
-    // Turned on again after the model is set: the view wires the header up to the sort of whatever
-    // model it has, and at the time the generated setup ran there was none.
-    ui->tree_hosts->setSortingEnabled(true);
-
     connect(ui->tree_hosts->selectionModel(), &QItemSelectionModel::selectionChanged,
             this, &RouterHostsWidget::sig_currentChanged);
     connect(ui->tree_hosts, &QAbstractItemView::activated, this, &RouterHostsWidget::sig_activated);
@@ -109,6 +105,9 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
 
     QHeaderView* header = ui->tree_hosts->header();
     header->setContextMenuPolicy(Qt::CustomContextMenu);
+    header->setSectionsClickable(true);
+    header->setSortIndicatorShown(true);
+    header->setSortIndicator(model_->sectionOf(HostListModel::Column::HOST_ID), Qt::AscendingOrder);
     header->setSectionHidden(model_->sectionOf(HostListModel::Column::COMMENT), true);
     header->setSectionHidden(model_->sectionOf(HostListModel::Column::ARCH), true);
 
@@ -123,6 +122,7 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
     header->resizeSection(model_->sectionOf(HostListModel::Column::LAST_MODIFY), 150);
 
     connect(header, &QHeaderView::customContextMenuRequested, this, &RouterHostsWidget::onHeaderContextMenu);
+    connect(header, &QHeaderView::sortIndicatorChanged, this, &RouterHostsWidget::onHostsSortChanged);
 
     ui->tree_hosts->installEventFilter(this);
     ui->tree_hosts->viewport()->installEventFilter(this);
@@ -248,6 +248,29 @@ HostConfig RouterHostsWidget::selectedHostConfig() const
         name = host.computer_name;
 
     return HostConfig::forRouterHost(host.host_id, name);
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<RouterHost> RouterHostsWidget::selectedHosts() const
+{
+    const QModelIndexList rows = ui->tree_hosts->selectionModel()->selectedRows();
+
+    QList<RouterHost> hosts;
+    for (const QModelIndex& index : rows)
+    {
+        if (const RouterHost* host = model_->hostAt(index.row()))
+            hosts.append(*host);
+    }
+
+    return hosts;
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<RouterHost> RouterHostsWidget::selectedOnlineHosts() const
+{
+    QList<RouterHost> hosts = selectedHosts();
+    hosts.removeIf([](const RouterHost& host) { return !host.online; });
+    return hosts;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -618,6 +641,16 @@ void RouterHostsWidget::onHostsNextClicked()
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterHostsWidget::onHostsSortChanged()
+{
+    if (!shown_)
+        return;
+
+    hosts_page_.setCurrentPage(0);
+    fetchHosts();
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterHostsWidget::onFilterChanged()
 {
     filter_timer_->stop();
@@ -647,6 +680,10 @@ void RouterHostsWidget::fetchHosts()
     request.set_offset(hosts_page_.offset());
     request.set_count(hosts_page_.pageSize());
     *request.mutable_filter() = hostFilter();
+
+    const QHeaderView* header = ui->tree_hosts->header();
+    *request.mutable_sort() = model_->hostSort(header->sortIndicatorSection(), header->sortIndicatorOrder());
+
     session->listHosts(RouterSession::CachePolicy::RELOAD, std::move(request),
                        { this, &RouterHostsWidget::onHostListReceived });
 }
@@ -780,29 +817,6 @@ QString RouterHostsWidget::workspaceNameById(qint64 workspace_id) const
         return QString();
 
     return workspace_names_.value(workspace_id);
-}
-
-//--------------------------------------------------------------------------------------------------
-QList<RouterHost> RouterHostsWidget::selectedHosts() const
-{
-    const QModelIndexList rows = ui->tree_hosts->selectionModel()->selectedRows();
-
-    QList<RouterHost> hosts;
-    for (const QModelIndex& index : rows)
-    {
-        if (const RouterHost* host = model_->hostAt(index.row()))
-            hosts.append(*host);
-    }
-
-    return hosts;
-}
-
-//--------------------------------------------------------------------------------------------------
-QList<RouterHost> RouterHostsWidget::selectedOnlineHosts() const
-{
-    QList<RouterHost> hosts = selectedHosts();
-    hosts.removeIf([](const RouterHost& host) { return !host.online; });
-    return hosts;
 }
 
 //--------------------------------------------------------------------------------------------------

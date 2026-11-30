@@ -862,6 +862,26 @@ TEST_F(HostListTest, FilterIsRejectedInFilteredMode)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(HostListTest, FilteredListFollowsTheSort)
+{
+    const HostId zulu = addHostTo("hash-1", workspace_id_, 0, "zulu");
+    const HostId alpha = addHostTo("hash-2", workspace_id_, 0, "alpha");
+    ASSERT_NE(zulu, kInvalidHostId);
+    ASSERT_NE(alpha, kInvalidHostId);
+
+    proto::router::HostListRequest request =
+        hostListRequest(proto::router::HostListRequest::MODE_FILTERED, workspace_id_, 0);
+    request.mutable_sort()->set_field(proto::router::HostSort::FIELD_NAME);
+
+    const proto::router::HostList list = hostList(request);
+
+    ASSERT_EQ(list.error_code(), proto::router::kErrorOk);
+    ASSERT_EQ(list.host_size(), 2);
+    EXPECT_EQ(list.host(0).host_id(), alpha);
+    EXPECT_EQ(list.host(1).host_id(), zulu);
+}
+
+//--------------------------------------------------------------------------------------------------
 // A full page of hosts whose every field takes the most bytes its limit allows still fits what the
 // channel can carry.
 // This is what picks the value of kMaxHostPageSize, and it is the assumption that quietly breaks

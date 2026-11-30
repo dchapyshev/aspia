@@ -147,6 +147,40 @@ void bindHostFilter(const proto::router::HostFilter& filter, SqlQuery* query)
         query->addText(substringPattern(filter.host_id()));
 }
 
+//--------------------------------------------------------------------------------------------------
+const char* hostSortExpression(proto::router::HostSort::Field field)
+{
+    switch (field)
+    {
+        case proto::router::HostSort::FIELD_HOST_ID:
+            return "id";
+        case proto::router::HostSort::FIELD_NAME:
+            return "(CASE WHEN display_name='' THEN computer_name ELSE display_name END) COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_COMPUTER_NAME:
+            return "computer_name COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_ADDRESS:
+            return "address COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_COMMENT:
+            return "comment COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_WORKSPACE:
+            return "(SELECT name FROM workspaces WHERE workspaces.id=hosts.workspace_id) COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_OS_NAME:
+            return "os_name COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_VERSION:
+            return "version COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_CPU_ARCH:
+            return "cpu_arch COLLATE natural_nocase";
+        case proto::router::HostSort::FIELD_LAST_CONNECT:
+            return "last_connect";
+        case proto::router::HostSort::FIELD_LAST_MODIFY:
+            return "last_modify";
+        case proto::router::HostSort::FIELD_STATUS:
+            return "online";
+        default:
+            return nullptr;
+    }
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -331,7 +365,7 @@ bool HostStore::updateInfo(HostId host_id, std::string_view hwid, std::string_vi
     const char kSql[] =
         "UPDATE hosts SET "
         "display_name = CASE WHEN display_name='' THEN ? ELSE display_name END, "
-        "hwid=?, computer_name=?, cpu_arch=?, version=?, os_name=?, address=?, last_connect=? "
+        "hwid=?, computer_name=?, cpu_arch=?, version=?, os_name=?, address=?, last_connect=?, online=1 "
         "WHERE id=?";
     SqlQuery query(db(), kSql);
     query.addText(computer_name);
@@ -353,6 +387,68 @@ bool HostStore::updateInfo(HostId host_id, std::string_view hwid, std::string_vi
     // The row is expected to exist (add() runs first); a zero-row update means it was removed
     // in between, so report that instead of a silent success.
     return db().changes() > 0;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool HostStore::setOffline(const std::unordered_set<HostId>& host_ids)
+{
+    if (!isValid())
+    {
+        LOG(ERROR) << "Database is not valid";
+        return false;
+    }
+
+    SqlTransaction transaction(db());
+    if (!transaction.begin(SqlTransaction::Mode::IMMEDIATE))
+    {
+        LOG(ERROR) << "Unable to start transaction:" << db().lastError();
+        return false;
+    }
+
+    SqlQuery query(db(), "UPDATE hosts SET online=0 WHERE id=?");
+
+    for (HostId host_id : host_ids)
+    {
+        query.reset();
+        query.addUInt64(host_id);
+
+        if (!query.exec())
+        {
+            LOG(ERROR) << "Unable to mark offline host_id:" << host_id << "error:" << db().lastError();
+            return false;
+        }
+    }
+
+    if (!transaction.commit())
+    {
+        LOG(ERROR) << "Unable to commit transaction:" << db().lastError();
+        return false;
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool HostStore::setAllOffline()
+{
+    if (!isValid())
+    {
+        LOG(ERROR) << "Database is not valid";
+        return false;
+    }
+
+    SqlQuery query(db(), "UPDATE hosts SET online=0 WHERE online!=0");
+    if (!query.exec())
+    {
+        LOG(ERROR) << "Unable to mark all hosts offline:" << db().lastError();
+        return false;
+    }
+
+    const int count = db().changes();
+    if (count > 0)
+        LOG(INFO) << "Marked" << count << "hosts offline";
+
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -566,8 +662,8 @@ std::string_view HostStore::modify(HostId host_id, qint64 base_revision, qint64 
 }
 
 //--------------------------------------------------------------------------------------------------
-void HostStore::list(const proto::router::HostFilter& filter, qint64 offset, qint64 count,
-    proto::router::HostList* out) const
+void HostStore::list(const proto::router::HostFilter& filter, const proto::router::HostSort& sort,
+    qint64 offset, qint64 count, proto::router::HostList* out) const
 {
     if (!isValid())
     {
@@ -590,11 +686,19 @@ void HostStore::list(const proto::router::HostFilter& filter, qint64 offset, qin
         return;
     }
 
+    const char* sort_expression = hostSortExpression(sort.field());
+    if (!sort_expression)
+    {
+        LOG(ERROR) << "Unknown host sort field:" << sort.field();
+        out->set_error_code(proto::router::kErrorInvalidRequest);
+        return;
+    }
+
     const std::string sql = strCat({
         "SELECT id, revision, workspace_id, group_id, display_name, computer_name, cpu_arch, "
         "version, os_name, address, comment, last_connect, last_modify FROM hosts",
         hostFilterClause(filter),
-        " ORDER BY id LIMIT ? OFFSET ?"});
+        " ORDER BY ", sort_expression, sort.descending() ? " DESC" : "", ", id LIMIT ? OFFSET ?"});
 
     SqlQuery query(db(), sql);
     if (!query.isValid())
@@ -643,8 +747,8 @@ void HostStore::list(const proto::router::HostFilter& filter, qint64 offset, qin
 }
 
 //--------------------------------------------------------------------------------------------------
-void HostStore::list(qint64 workspace_id, qint64 group_id, qint64 offset,
-    qint64 count, proto::router::HostList* out) const
+void HostStore::list(qint64 workspace_id, qint64 group_id, const proto::router::HostSort& sort,
+    qint64 offset, qint64 count, proto::router::HostList* out) const
 {
     if (!isValid())
     {
@@ -659,6 +763,15 @@ void HostStore::list(qint64 workspace_id, qint64 group_id, qint64 offset,
         out->set_error_code(proto::router::kErrorInvalidRequest);
         return;
     }
+
+    const char* sort_expression = hostSortExpression(sort.field());
+    if (!sort_expression)
+    {
+        LOG(ERROR) << "Unknown host sort field:" << sort.field();
+        out->set_error_code(proto::router::kErrorInvalidRequest);
+        return;
+    }
+
     // A negative group_id asks for the hosts of the workspace whatever group they sit in.
     const bool any_group = group_id < 0;
     const std::string sql = strCat({
@@ -666,7 +779,7 @@ void HostStore::list(qint64 workspace_id, qint64 group_id, qint64 offset,
         "version, os_name, address, comment, last_connect, last_modify "
         "FROM hosts WHERE workspace_id=?",
         any_group ? "" : " AND group_id=?",
-        " ORDER BY id LIMIT ? OFFSET ?"});
+        " ORDER BY ", sort_expression, sort.descending() ? " DESC" : "", ", id LIMIT ? OFFSET ?"});
 
     SqlQuery query(db(), sql);
     if (!query.isValid())

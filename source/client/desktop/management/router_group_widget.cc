@@ -73,11 +73,11 @@ RouterGroupWidget::RouterGroupWidget(QWidget* parent)
                                  HostListModel::Column::STATUS }, this);
     ui->tree_host->setModel(model_);
 
-    // Turned on again after the model is set: the view wires the header up to the sort of whatever
-    // model it has, and at the time the generated setup ran there was none.
-    ui->tree_host->setSortingEnabled(true);
-
     ui->tree_host->header()->setContextMenuPolicy(Qt::CustomContextMenu);
+    ui->tree_host->header()->setSectionsClickable(true);
+    ui->tree_host->header()->setSortIndicatorShown(true);
+    ui->tree_host->header()->setSortIndicator(
+        model_->sectionOf(HostListModel::Column::DISPLAY_NAME), Qt::AscendingOrder);
     ui->tree_host->header()->setSectionHidden(
         model_->sectionOf(HostListModel::Column::ARCH), true);
     ui->tree_host->header()->setSectionHidden(
@@ -102,6 +102,7 @@ RouterGroupWidget::RouterGroupWidget(QWidget* parent)
 
     connect(ui->tree_host->header(), &QHeaderView::customContextMenuRequested,
             this, &RouterGroupWidget::onHeaderContextMenu);
+    connect(ui->tree_host->header(), &QHeaderView::sortIndicatorChanged, this, &RouterGroupWidget::onSortChanged);
 
     ui->tree_host->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->tree_host, &QWidget::customContextMenuRequested,
@@ -358,6 +359,13 @@ void RouterGroupWidget::onNextClicked()
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterGroupWidget::onSortChanged()
+{
+    hosts_page_.setCurrentPage(0);
+    fetchHosts(RouterSession::CachePolicy::USE_CACHE);
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterGroupWidget::onHeaderContextMenu(const QPoint& pos)
 {
     QPointer<QHeaderView> header = ui->tree_host->header();
@@ -405,7 +413,17 @@ void RouterGroupWidget::fetchHosts(RouterSession::CachePolicy policy)
     request.set_group_id(group_id_);
     request.set_offset(hosts_page_.offset());
     request.set_count(hosts_page_.pageSize());
-    session->listHosts(policy, std::move(request), { this, &RouterGroupWidget::onHostListReceived });
+
+    const QHeaderView* header = ui->tree_host->header();
+    *request.mutable_sort() = model_->hostSort(header->sortIndicatorSection(), header->sortIndicatorOrder());
+
+    const quint64 request_number = ++last_request_;
+
+    session->listHosts(policy, std::move(request), { this, [this, request_number](const RouterHostList& list)
+    {
+        if (request_number == last_request_)
+            onHostListReceived(list);
+    }});
 }
 
 //--------------------------------------------------------------------------------------------------

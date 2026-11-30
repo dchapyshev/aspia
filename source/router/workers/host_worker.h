@@ -24,6 +24,7 @@
 #include <functional>
 #include <string_view>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "base/scoped_qpointer.h"
@@ -106,6 +107,7 @@ private:
     void removeHostSession(Host* host);
     Host* hostByHostId(HostId host_id);
     void publishHostState(HostId host_id);
+    void flushOfflineHosts();
     proto::router::TempHostList doTempHostList(bool portable, qint64 offset, qint64 count) const;
     bool doDisconnectHost(HostId host_id);
     RemoveHostResult doRemoveHost(HostId host_id);
@@ -122,6 +124,10 @@ private:
     // host displaces its stale predecessor. Kept next to |hosts_| so that lookups and duplicate
     // detection stay O(1) when thousands of hosts reconnect at once.
     std::unordered_map<HostId, Host*> hosts_by_id_;
+
+    // The hosts that went away and are still marked online in the database. A storm of dropped
+    // connections is written as one transaction instead of one per host.
+    std::unordered_set<HostId> offline_hosts_;
 
     // When the queue of unacknowledged removals is swept next. Starts at the epoch, so the first
     // tick after the router comes up does it.

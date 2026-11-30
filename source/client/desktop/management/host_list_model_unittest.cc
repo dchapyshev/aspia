@@ -19,11 +19,12 @@
 #include "client/desktop/management/host_list_model.h"
 
 #include <QAbstractItemModelTester>
-#include <QItemSelectionModel>
 
 #include <gtest/gtest.h>
 
 #include <memory>
+
+#include "proto/router_client.h"
 
 namespace {
 
@@ -321,91 +322,32 @@ TEST_F(HostListModelTest, UnsetTimestampIsShownAsNothing)
 }
 
 //--------------------------------------------------------------------------------------------------
-// The id is a number, so 9 comes before 10. Sorting it as the text it is drawn as would not.
-TEST_F(HostListModelTest, IdIsSortedAsANumber)
+TEST_F(HostListModelTest, PageKeepsTheOrderItCameIn)
 {
     HostListModel* model = makeModel(kHostsLayout);
     model->setHosts(hosts());
 
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::AscendingOrder);
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(2), HostId(9), HostId(10) }));
-
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::DescendingOrder);
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(10), HostId(9), HostId(2) }));
+    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(9), HostId(10), HostId(2) }));
 }
 
 //--------------------------------------------------------------------------------------------------
-// A name is read by a person, so "host9" comes before "host10" there as well. The name of an
-// unnamed host is the one it is shown by.
-TEST_F(HostListModelTest, NameIsSortedTheWayItIsRead)
+TEST_F(HostListModelTest, HostSortFollowsTheColumnOfTheSection)
 {
-    HostListModel* model = makeModel(kHostsLayout);
-    model->setHosts(hosts());
+    HostListModel* hosts_model = makeModel(kHostsLayout);
+    HostListModel* group_model = makeModel(kGroupLayout);
 
-    model->sort(model->sectionOf(Column::DISPLAY_NAME), Qt::AscendingOrder);
+    const proto::router::HostSort by_name = group_model->hostSort(0, Qt::AscendingOrder);
+    EXPECT_EQ(by_name.field(), proto::router::HostSort::FIELD_NAME);
+    EXPECT_FALSE(by_name.descending());
 
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(2), HostId(9), HostId(10) }));
-    EXPECT_EQ(textAt(model, 0, Column::DISPLAY_NAME), QString("gamma"));
-}
+    const proto::router::HostSort by_status =
+        hosts_model->hostSort(hosts_model->sectionOf(Column::STATUS), Qt::DescendingOrder);
+    EXPECT_EQ(by_status.field(), proto::router::HostSort::FIELD_STATUS);
+    EXPECT_TRUE(by_status.descending());
 
-//--------------------------------------------------------------------------------------------------
-TEST_F(HostListModelTest, TimestampIsSortedAsATime)
-{
-    HostListModel* model = makeModel(kHostsLayout);
-    model->setHosts(hosts());
-
-    model->sort(model->sectionOf(Column::LAST_CONNECT), Qt::AscendingOrder);
-
-    // The host that never connected is the earliest of them.
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(2), HostId(9), HostId(10) }));
-}
-
-//--------------------------------------------------------------------------------------------------
-// A column with nothing special about it is sorted by what it shows.
-TEST_F(HostListModelTest, PlainColumnIsSortedByItsText)
-{
-    HostListModel* model = makeModel(kHostsLayout);
-    model->setHosts(hosts());
-
-    model->sort(model->sectionOf(Column::COMPUTER_NAME), Qt::DescendingOrder);
-
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(2), HostId(10), HostId(9) }));
-}
-
-//--------------------------------------------------------------------------------------------------
-// The next page of the list arrives sorted the way the user asked for, without another click on
-// the header.
-TEST_F(HostListModelTest, NewPageKeepsTheSortTheUserPicked)
-{
-    HostListModel* model = makeModel(kHostsLayout);
-
-    model->setHosts(hosts());
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::DescendingOrder);
-
-    model->setHosts(hosts());
-
-    EXPECT_EQ(rowIds(model), QList<HostId>({ HostId(10), HostId(9), HostId(2) }));
-}
-
-//--------------------------------------------------------------------------------------------------
-// A selection is a persistent index, and sorting moves the rows under it. Unless the model carries
-// the index over, the view keeps the selection on the row number and it lands on another host - the
-// one a context menu would then act on.
-TEST_F(HostListModelTest, SortingCarriesTheSelectionToItsHost)
-{
-    HostListModel* model = makeModel(kHostsLayout);
-    model->setHosts(hosts());
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::AscendingOrder);
-
-    QItemSelectionModel selection(model);
-    selection.setCurrentIndex(model->index(0, 0), QItemSelectionModel::SelectCurrent);
-
-    ASSERT_EQ(model->hostAt(selection.currentIndex().row())->host_id, HostId(2));
-
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::DescendingOrder);
-
-    ASSERT_TRUE(selection.currentIndex().isValid());
-    EXPECT_EQ(model->hostAt(selection.currentIndex().row())->host_id, HostId(2));
+    const proto::router::HostSort without_section = hosts_model->hostSort(-1, Qt::DescendingOrder);
+    EXPECT_EQ(without_section.field(), proto::router::HostSort::FIELD_HOST_ID);
+    EXPECT_FALSE(without_section.descending());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -414,10 +356,9 @@ TEST_F(HostListModelTest, HostIsFoundByItsId)
 {
     HostListModel* model = makeModel(kHostsLayout);
     model->setHosts(hosts());
-    model->sort(model->sectionOf(Column::HOST_ID), Qt::AscendingOrder);
 
-    EXPECT_EQ(model->rowOf(HostId(10)), 2);
-    EXPECT_EQ(model->hostAt(2)->host_id, HostId(10));
+    EXPECT_EQ(model->rowOf(HostId(10)), 1);
+    EXPECT_EQ(model->hostAt(1)->host_id, HostId(10));
     EXPECT_EQ(model->rowOf(HostId(777)), -1);
 }
 

@@ -119,5 +119,29 @@ TEST_F(RouterDatabaseTest, UsersTableOf342GainsTheGuidColumn)
 
     SqlQuery version(raw, "PRAGMA user_version");
     ASSERT_EQ(version.next(), SqlQuery::StepResult::ROW);
-    EXPECT_EQ(version.columnInt64(0), 1);
+    EXPECT_EQ(version.columnInt64(0), 2);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The hosts table of 3.5.2 has no online column. Opening such a database adds it, and every host
+// starts offline.
+TEST_F(RouterDatabaseTest, HostsTableOf352GainsTheOnlineColumn)
+{
+    ASSERT_TRUE(execRaw("INSERT INTO hosts (key) VALUES (X'01')"));
+    ASSERT_TRUE(execRaw("ALTER TABLE hosts DROP COLUMN online"));
+    ASSERT_TRUE(execRaw("PRAGMA user_version = 1"));
+
+    Database reopened;
+    ASSERT_TRUE(reopened.open(file_path_));
+
+    SqlDatabase raw;
+    ASSERT_TRUE(raw.open(file_path_));
+
+    SqlQuery online(raw, "SELECT online FROM hosts");
+    ASSERT_EQ(online.next(), SqlQuery::StepResult::ROW);
+    EXPECT_EQ(online.columnInt64(0), 0);
+
+    SqlQuery version(raw, "PRAGMA user_version");
+    ASSERT_EQ(version.next(), SqlQuery::StepResult::ROW);
+    EXPECT_EQ(version.columnInt64(0), 2);
 }

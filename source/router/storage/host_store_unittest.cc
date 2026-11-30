@@ -28,6 +28,29 @@ protected:
     {
         return hosts_.updateInfo(host_id, "hwid", "computer", "x86_64", version, "Windows 11", address);
     }
+
+    std::string_view renameHost(HostId host_id, std::string_view display_name)
+    {
+        const proto::router::Host host = findHost(host_id);
+        return hosts_.modify(host_id, host.revision(), host.workspace_id(), host.group_id(), display_name,
+                             host.comment());
+    }
+
+    // The ids of every host in the order of |sort|, read in pages of two.
+    QList<HostId> sortedHostIds(const proto::router::HostSort& sort)
+    {
+        QList<HostId> host_ids;
+        for (qint64 offset = 0;; offset += 2)
+        {
+            proto::router::HostList page;
+            hosts_.list(proto::router::HostFilter(), sort, offset, 2, &page);
+            if (page.error_code() != proto::router::kErrorOk || page.host_size() == 0)
+                return host_ids;
+
+            for (const proto::router::Host& host : page.host())
+                host_ids.append(host.host_id());
+        }
+    }
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -73,7 +96,7 @@ TEST_F(HostStoreTest, HostListTakesEveryGroupOfTheWorkspace)
     EXPECT_EQ(count, 2);
 
     proto::router::HostList list;
-    hosts_.list(workspace_id, -1, 0, proto::router::kMaxHostPageSize, &list);
+    hosts_.list(workspace_id, -1, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
     ASSERT_EQ(list.error_code(), proto::router::kErrorOk);
     EXPECT_EQ(list.host_size(), 2);
 
@@ -110,7 +133,7 @@ TEST_F(HostStoreTest, HostPagesTileTheTable)
     for (qint64 offset = 0; offset < ids.size(); offset += 2)
     {
         proto::router::HostList page;
-        hosts_.list(proto::router::HostFilter(), offset, 2, &page);
+        hosts_.list(proto::router::HostFilter(), proto::router::HostSort(), offset, 2, &page);
         ASSERT_EQ(page.error_code(), proto::router::kErrorOk);
         glued.append(collect(page));
     }
@@ -120,7 +143,7 @@ TEST_F(HostStoreTest, HostPagesTileTheTable)
     for (qint64 offset = 0; offset < ids.size(); offset += 2)
     {
         proto::router::HostList page;
-        hosts_.list(workspace_id, -1, offset, 2, &page);
+        hosts_.list(workspace_id, -1, proto::router::HostSort(), offset, 2, &page);
         ASSERT_EQ(page.error_code(), proto::router::kErrorOk);
         glued.append(collect(page));
     }
@@ -156,13 +179,107 @@ TEST_F(HostStoreTest, FilteredHostPagesTileTheMatches)
     for (qint64 offset = 0; offset < matches.size(); offset += 3)
     {
         proto::router::HostList page;
-        hosts_.list(filter, offset, 3, &page);
+        hosts_.list(filter, proto::router::HostSort(), offset, 3, &page);
         ASSERT_EQ(page.error_code(), proto::router::kErrorOk);
 
         for (const proto::router::Host& host : page.host())
             glued.append(host.host_id());
     }
     EXPECT_EQ(glued, matches);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host without a display name is sorted by its computer name.
+TEST_F(HostStoreTest, HostPagesFollowTheSortByName)
+{
+    QList<HostId> host_ids;
+    for (int i = 0; i < 5; ++i)
+    {
+        const HostId host_id = addHost("hash-" + std::to_string(i));
+        ASSERT_NE(host_id, kInvalidHostId);
+        host_ids.append(host_id);
+    }
+
+    ASSERT_EQ(renameHost(host_ids[0], "host10"), proto::router::kErrorOk);
+    ASSERT_EQ(renameHost(host_ids[1], "Host2"), proto::router::kErrorOk);
+    ASSERT_EQ(renameHost(host_ids[2], "host1"), proto::router::kErrorOk);
+    ASSERT_EQ(renameHost(host_ids[3], "Host2"), proto::router::kErrorOk);
+    ASSERT_TRUE(hosts_.updateInfo(host_ids[4], "hwid", "host3", "x86_64", "3.0.4", "Windows 11", "10.0.0.1"));
+
+    proto::router::HostSort sort;
+    sort.set_field(proto::router::HostSort::FIELD_NAME);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[2], host_ids[1], host_ids[3], host_ids[4], host_ids[0] }));
+
+    sort.set_descending(true);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[0], host_ids[4], host_ids[1], host_ids[3], host_ids[2] }));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostStoreTest, HostsAreSortedByTheNameOfTheirWorkspace)
+{
+    const qint64 beta_id = addWorkspace("beta");
+    const qint64 alpha_id = addWorkspace("alpha");
+    ASSERT_GT(beta_id, 0);
+    ASSERT_GT(alpha_id, 0);
+
+    const HostId beta_host = addHost("hash-1");
+    const HostId alpha_host = addHost("hash-2");
+    const HostId free_host = addHost("hash-3");
+    ASSERT_NE(beta_host, kInvalidHostId);
+    ASSERT_NE(alpha_host, kInvalidHostId);
+    ASSERT_NE(free_host, kInvalidHostId);
+
+    ASSERT_EQ(moveHost(beta_host, beta_id), proto::router::kErrorOk);
+    ASSERT_EQ(moveHost(alpha_host, alpha_id), proto::router::kErrorOk);
+
+    proto::router::HostSort sort;
+    sort.set_field(proto::router::HostSort::FIELD_WORKSPACE);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ free_host, alpha_host, beta_host }));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostStoreTest, HostsAreSortedByTheirStatus)
+{
+    QList<HostId> host_ids;
+    for (int i = 0; i < 3; ++i)
+    {
+        const HostId host_id = addHost("hash-" + std::to_string(i));
+        ASSERT_NE(host_id, kInvalidHostId);
+        host_ids.append(host_id);
+    }
+
+    ASSERT_TRUE(setHostInfo(host_ids[1], "3.6.0", "10.0.0.1"));
+    ASSERT_TRUE(setHostInfo(host_ids[2], "3.6.0", "10.0.0.2"));
+
+    proto::router::HostSort sort;
+    sort.set_field(proto::router::HostSort::FIELD_STATUS);
+    sort.set_descending(true);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[1], host_ids[2], host_ids[0] }));
+
+    ASSERT_TRUE(hosts_.setOffline({ host_ids[1] }));
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[2], host_ids[0], host_ids[1] }));
+
+    ASSERT_TRUE(hosts_.setAllOffline());
+    EXPECT_EQ(sortedHostIds(sort), host_ids);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostStoreTest, HostListRefusesAnUnknownSortField)
+{
+    ASSERT_NE(addHost("hash-1"), kInvalidHostId);
+
+    proto::router::HostSort sort;
+    sort.set_field(static_cast<proto::router::HostSort::Field>(100));
+
+    proto::router::HostList list;
+    hosts_.list(proto::router::HostFilter(), sort, 0, proto::router::kMaxHostPageSize, &list);
+    EXPECT_EQ(list.error_code(), proto::router::kErrorInvalidRequest);
+    EXPECT_EQ(list.host_size(), 0);
+
+    proto::router::HostList unassigned;
+    hosts_.list(0, 0, sort, 0, proto::router::kMaxHostPageSize, &unassigned);
+    EXPECT_EQ(unassigned.error_code(), proto::router::kErrorInvalidRequest);
+    EXPECT_EQ(unassigned.host_size(), 0);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -184,7 +301,7 @@ TEST_F(HostStoreTest, HostsRefusesAnInvalidFilter)
     at_limit.set_host_id(std::string(proto::router::kMaxHostIdLength, '9'));
 
     proto::router::HostList accepted;
-    hosts_.list(at_limit, 0, proto::router::kMaxHostPageSize, &accepted);
+    hosts_.list(at_limit, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &accepted);
     EXPECT_EQ(accepted.error_code(), proto::router::kErrorOk);
 
     proto::router::HostFilter over_limit = at_limit;
@@ -221,7 +338,7 @@ TEST_F(HostStoreTest, HostsRefusesAnInvalidFilter)
                                                      non_digit_host_id })
     {
         proto::router::HostList list;
-        hosts_.list(filter, 0, proto::router::kMaxHostPageSize, &list);
+        hosts_.list(filter, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
         EXPECT_EQ(list.error_code(), proto::router::kErrorInvalidRequest);
         EXPECT_EQ(list.host_size(), 0);
 
@@ -263,7 +380,7 @@ TEST_F(HostStoreTest, HostFilterMatchesTheAddressLiterally)
         EXPECT_EQ(count, test_case.count) << test_case.address;
 
         proto::router::HostList list;
-        hosts_.list(filter, 0, proto::router::kMaxHostPageSize, &list);
+        hosts_.list(filter, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
         ASSERT_EQ(list.error_code(), proto::router::kErrorOk) << test_case.address;
         ASSERT_EQ(list.host_size(), test_case.count) << test_case.address;
 
@@ -309,7 +426,7 @@ TEST_F(HostStoreTest, HostFilterMatchesTheDisplayNameInAnyCase)
         EXPECT_EQ(count, 1) << test_case.name;
 
         proto::router::HostList list;
-        hosts_.list(filter, 0, proto::router::kMaxHostPageSize, &list);
+        hosts_.list(filter, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
         ASSERT_EQ(list.error_code(), proto::router::kErrorOk) << test_case.name;
         ASSERT_EQ(list.host_size(), 1) << test_case.name;
         EXPECT_EQ(list.host(0).host_id(), test_case.host_id) << test_case.name;
@@ -345,7 +462,7 @@ TEST_F(HostStoreTest, HostFilterMatchesAPartOfTheId)
         EXPECT_EQ(count, matches.size()) << text;
 
         proto::router::HostList list;
-        hosts_.list(filter, 0, proto::router::kMaxHostPageSize, &list);
+        hosts_.list(filter, proto::router::HostSort(), 0, proto::router::kMaxHostPageSize, &list);
         ASSERT_EQ(list.error_code(), proto::router::kErrorOk) << text;
 
         QList<HostId> found;

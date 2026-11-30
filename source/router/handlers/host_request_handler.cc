@@ -217,9 +217,9 @@ void handleHostList(Database& database, const RequestCaller& caller,
     out->set_total_count(total_count);
 
     if (mode == proto::router::HostListRequest::MODE_ALL)
-        store.list(request.filter(), request.offset(), request.count(), out);
+        store.list(request.filter(), request.sort(), request.offset(), request.count(), out);
     else
-        store.list(workspace_id, group_id, request.offset(), request.count(), out);
+        store.list(workspace_id, group_id, request.sort(), request.offset(), request.count(), out);
 
     // HostStore::list() drops the partial list from an error reply; the count computed up front
     // must not survive it either.

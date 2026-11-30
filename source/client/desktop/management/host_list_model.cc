@@ -22,9 +22,8 @@
 #include <QIcon>
 #include <QLocale>
 
-#include <algorithm>
-
 #include "base/logging.h"
+#include "proto/router_client.h"
 
 namespace {
 
@@ -52,9 +51,6 @@ HostListModel::HostListModel(QList<Column> columns, QObject* parent)
     : QAbstractTableModel(parent),
       columns_(std::move(columns))
 {
-    collator_.setCaseSensitivity(Qt::CaseInsensitive);
-    collator_.setNumericMode(true);
-
     // Whether the host is connected is drawn once, on the leftmost of the two columns that name
     // the host.
     const int host_id_section = static_cast<int>(columns_.indexOf(Column::HOST_ID));
@@ -76,7 +72,6 @@ void HostListModel::setHosts(const QList<RouterHost>& hosts)
 {
     beginResetModel();
     hosts_ = hosts;
-    applySort();
     endResetModel();
 }
 
@@ -126,6 +121,57 @@ HostListModel::Column HostListModel::columnAt(int section) const
 int HostListModel::sectionOf(Column column) const
 {
     return static_cast<int>(columns_.indexOf(column));
+}
+
+//--------------------------------------------------------------------------------------------------
+proto::router::HostSort HostListModel::hostSort(int section, Qt::SortOrder order) const
+{
+    proto::router::HostSort sort;
+    if (section < 0 || section >= columns_.size())
+        return sort;
+
+    switch (columns_[section])
+    {
+        case Column::HOST_ID:
+            sort.set_field(proto::router::HostSort::FIELD_HOST_ID);
+            break;
+        case Column::DISPLAY_NAME:
+            sort.set_field(proto::router::HostSort::FIELD_NAME);
+            break;
+        case Column::COMPUTER_NAME:
+            sort.set_field(proto::router::HostSort::FIELD_COMPUTER_NAME);
+            break;
+        case Column::ADDRESS:
+            sort.set_field(proto::router::HostSort::FIELD_ADDRESS);
+            break;
+        case Column::COMMENT:
+            sort.set_field(proto::router::HostSort::FIELD_COMMENT);
+            break;
+        case Column::WORKSPACE:
+            sort.set_field(proto::router::HostSort::FIELD_WORKSPACE);
+            break;
+        case Column::OS:
+            sort.set_field(proto::router::HostSort::FIELD_OS_NAME);
+            break;
+        case Column::VERSION:
+            sort.set_field(proto::router::HostSort::FIELD_VERSION);
+            break;
+        case Column::ARCH:
+            sort.set_field(proto::router::HostSort::FIELD_CPU_ARCH);
+            break;
+        case Column::LAST_CONNECT:
+            sort.set_field(proto::router::HostSort::FIELD_LAST_CONNECT);
+            break;
+        case Column::LAST_MODIFY:
+            sort.set_field(proto::router::HostSort::FIELD_LAST_MODIFY);
+            break;
+        case Column::STATUS:
+            sort.set_field(proto::router::HostSort::FIELD_STATUS);
+            break;
+    }
+
+    sort.set_descending(order == Qt::DescendingOrder);
+    return sort;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -223,46 +269,6 @@ QVariant HostListModel::headerData(int section, Qt::Orientation orientation, int
 }
 
 //--------------------------------------------------------------------------------------------------
-void HostListModel::sort(int column, Qt::SortOrder order)
-{
-    if (column < 0 || column >= columns_.size())
-        return;
-
-    sort_column_ = column;
-    sort_order_ = order;
-
-    emit layoutAboutToBeChanged();
-
-    // What the persistent indexes point at is read before the rows move. Without this the selection
-    // of the view stays on the row number and ends up on whatever host sorted into it.
-    const QModelIndexList old_indexes = persistentIndexList();
-
-    QList<HostId> selected_ids;
-    selected_ids.reserve(old_indexes.size());
-
-    for (const QModelIndex& old_index : old_indexes)
-    {
-        const RouterHost* host = hostAt(old_index.row());
-        selected_ids.append(host ? host->host_id : kInvalidHostId);
-    }
-
-    applySort();
-
-    QModelIndexList new_indexes;
-    new_indexes.reserve(old_indexes.size());
-
-    for (int i = 0; i < old_indexes.size(); ++i)
-    {
-        const int row = rowOf(selected_ids[i]);
-        new_indexes.append(row < 0 ? QModelIndex() : index(row, old_indexes[i].column()));
-    }
-
-    changePersistentIndexList(old_indexes, new_indexes);
-
-    emit layoutChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
 QString HostListModel::textAt(const RouterHost& host, Column column) const
 {
     switch (column)
@@ -308,45 +314,4 @@ QString HostListModel::textAt(const RouterHost& host, Column column) const
     }
 
     return QString();
-}
-
-//--------------------------------------------------------------------------------------------------
-void HostListModel::applySort()
-{
-    if (sort_column_ < 0 || sort_column_ >= columns_.size())
-        return;
-
-    const Column column = columns_[sort_column_];
-
-    // An id and a timestamp are compared as the numbers they are and not as the text they are drawn
-    // as, or 10 would come before 9 and a date would sort by the order its parts are written in.
-    // A name is compared the way the user reads it, so "host2" comes before "host10".
-    auto less = [&](const RouterHost& first, const RouterHost& second)
-    {
-        switch (column)
-        {
-            case Column::HOST_ID:
-                return first.host_id < second.host_id;
-
-            case Column::LAST_CONNECT:
-                return first.last_connect < second.last_connect;
-
-            case Column::LAST_MODIFY:
-                return first.last_modify < second.last_modify;
-
-            case Column::DISPLAY_NAME:
-                return collator_.compare(hostName(first), hostName(second)) < 0;
-
-            default:
-                return textAt(first, column) < textAt(second, column);
-        }
-    };
-
-    const bool ascending = sort_order_ == Qt::AscendingOrder;
-
-    std::stable_sort(hosts_.begin(), hosts_.end(),
-                     [&](const RouterHost& first, const RouterHost& second)
-    {
-        return ascending ? less(first, second) : less(second, first);
-    });
 }

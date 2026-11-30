@@ -169,12 +169,20 @@ void HostWorker::onStart()
     {
         LOG(ERROR) << "Unable to start host listener";
         server_.reset();
+        return;
     }
+
+    Database& database = Database::instance();
+    if (!database.isValid())
+        LOG(ERROR) << "Failed to connect to database";
+    else if (!HostStore(database).setAllOffline())
+        LOG(ERROR) << "Failed to mark all hosts offline";
 }
 
 //--------------------------------------------------------------------------------------------------
 void HostWorker::onStop()
 {
+    const bool listening = server_ != nullptr;
     server_.reset();
 
     for (auto* host : std::as_const(hosts_))
@@ -185,7 +193,17 @@ void HostWorker::onStop()
 
     hosts_.clear();
     hosts_by_id_.clear();
+    offline_hosts_.clear();
     SharedHosts::instance().clear();
+
+    if (!listening)
+        return;
+
+    Database& database = Database::instance();
+    if (!database.isValid())
+        LOG(ERROR) << "Failed to connect to database";
+    else if (!HostStore(database).setAllOffline())
+        LOG(ERROR) << "Failed to mark all hosts offline";
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -207,6 +225,8 @@ void HostWorker::onTimer(TimePoint now)
         LOG(WARNING) << "Connection without a host id dropped (id" << host->sessionId() << ")";
         removeHostSession(host);
     }
+
+    flushOfflineHosts();
 
     if (now < next_removal_sweep_)
         return;
@@ -310,9 +330,42 @@ void HostWorker::publishHostState(HostId host_id)
         host = nullptr;
 
     if (host)
+    {
         SharedHosts::instance().add(host_id, host->version(), host->address(), host->computerName());
+        offline_hosts_.erase(host_id);
+    }
     else
+    {
         SharedHosts::instance().remove(host_id);
+
+        if (!isTempHostId(host_id))
+            offline_hosts_.insert(host_id);
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void HostWorker::flushOfflineHosts()
+{
+    if (offline_hosts_.empty())
+        return;
+
+    Database& database = Database::instance();
+    if (!database.isValid())
+    {
+        LOG(ERROR) << "Failed to connect to database";
+        return;
+    }
+
+    if (!HostStore(database).setOffline(offline_hosts_))
+    {
+        LOG(ERROR) << "Failed to mark" << offline_hosts_.size() << "hosts offline";
+        return;
+    }
+
+    LOG(INFO) << "Marked" << offline_hosts_.size() << "hosts offline";
+    offline_hosts_.clear();
+
+    emit sig_notify(ClientWorker::NOTIFY_HOSTS);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -373,14 +426,17 @@ bool HostWorker::doDisconnectHost(HostId host_id)
     {
         while (!hosts_.empty())
             removeHostSession(hosts_.front());
-        return true;
+    }
+    else
+    {
+        Host* host = hostByHostId(host_id);
+        if (!host)
+            return false;
+
+        removeHostSession(host);
     }
 
-    Host* host = hostByHostId(host_id);
-    if (!host)
-        return false;
-
-    removeHostSession(host);
+    flushOfflineHosts();
     return true;
 }
 

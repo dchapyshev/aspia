@@ -34,6 +34,8 @@
 #include "base/crypto/key_pair.h"
 #include "base/net/tcp_channel_native.h"
 #include "base/peer/client_authenticator.h"
+#include "base/sql/sql_database.h"
+#include "base/sql/sql_query.h"
 #include "proto/key_exchange.h"
 #include "proto/router.h"
 #include "proto/router_constants.h"
@@ -165,6 +167,11 @@ protected:
         HostStore store(database_);
         ASSERT_TRUE(store.add(keyHash(kHostKey), kHardwareId));
         ASSERT_EQ(store.findByKey(keyHash(kHostKey), &host_id_), proto::router::kErrorOk);
+
+        // The record says the host is connected, the way a router that was killed leaves it.
+        ASSERT_TRUE(raw_database_.open(db_path_));
+        ASSERT_TRUE(store.updateInfo(host_id_, kHardwareId, "computer", "x86_64", "3.6.0", "Windows 11", "127.0.0.1"));
+        ASSERT_TRUE(isMarkedOnline());
 
         std::unique_ptr<RouterTestWorker> peer_worker = std::make_unique<RouterTestWorker>(db_path_);
         peer_worker_ = peer_worker.get();
@@ -374,6 +381,33 @@ protected:
         });
     }
 
+    // Disconnects the host the way the administrator console does, from another worker thread.
+    [[nodiscard]] bool disconnectHost()
+    {
+        std::atomic<bool> done { false };
+        std::atomic<bool> disconnected { false };
+
+        peer_worker_->invoke([&]()
+        {
+            host_worker_->disconnectHost(host_id_, peer_worker_, [&](bool result)
+            {
+                disconnected = result;
+                done = true;
+            });
+        });
+
+        return waitFor([&]() { return done.load(); }) && disconnected.load();
+    }
+
+    // Whether the record of the host says it is connected.
+    [[nodiscard]] bool isMarkedOnline()
+    {
+        SqlQuery query(raw_database_, "SELECT online FROM hosts WHERE id=?");
+        query.addUInt64(host_id_);
+
+        return query.next() == SqlQuery::StepResult::ROW && query.columnInt64(0) != 0;
+    }
+
     // Removes the host the way the administrator console does, from another worker thread.
     void removeHost()
     {
@@ -422,6 +456,7 @@ protected:
     QTemporaryDir temp_dir_;
     QString db_path_;
     Database database_;
+    SqlDatabase raw_database_;
 
     KeyPair router_keys_;
     quint16 host_port_ = 0;
@@ -454,6 +489,84 @@ TEST_F(HostWorkerTest, ReconnectedHostDisplacesItsStalePredecessor)
 
     EXPECT_TRUE(waitFor([first]() { return first->disconnected.load(); }));
     EXPECT_TRUE(SharedHosts::instance().contains(host_id_));
+
+    HostWorkerTestPeer timer(host_worker_);
+    timer.fireTimer(Clock::now());
+    EXPECT_TRUE(isMarkedOnline());
+}
+
+//--------------------------------------------------------------------------------------------------
+// The records of a router that was killed say its hosts are still connected.
+TEST_F(HostWorkerTest, StartedRouterMarksEveryHostOffline)
+{
+    EXPECT_TRUE(waitFor([this]() { return !isMarkedOnline(); }));
+}
+
+//--------------------------------------------------------------------------------------------------
+// A second router started by mistake does not get the port of the first, and the records of the
+// hosts the first one serves are not its to reset.
+TEST_F(HostWorkerTest, SecondRouterLeavesTheRecordsAlone)
+{
+    ASSERT_TRUE(connectHost());
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+    ASSERT_TRUE(isMarkedOnline());
+
+    {
+        WorkerManager second_router;
+        second_router.add(std::make_unique<HostWorker>());
+        second_router.start();
+    }
+
+    EXPECT_TRUE(isMarkedOnline());
+}
+
+//--------------------------------------------------------------------------------------------------
+// A lost connection is not written at once: the hosts that went away are marked offline together,
+// on the tick of the worker.
+TEST_F(HostWorkerTest, LostHostIsMarkedOfflineOnTheTick)
+{
+    Peer* peer = connectHost();
+    ASSERT_TRUE(peer);
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+    EXPECT_TRUE(isMarkedOnline());
+
+    closePeer(peer);
+    ASSERT_TRUE(waitFor([this]() { return !SharedHosts::instance().contains(host_id_); }));
+
+    HostWorkerTestPeer timer(host_worker_);
+    timer.fireTimer(Clock::now());
+    EXPECT_FALSE(isMarkedOnline());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostWorkerTest, HostThatCameBackBeforeTheTickStaysMarkedOnline)
+{
+    Peer* first = connectHost();
+    ASSERT_TRUE(first);
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+
+    closePeer(first);
+    ASSERT_TRUE(waitFor([this]() { return !SharedHosts::instance().contains(host_id_); }));
+
+    ASSERT_TRUE(connectHost());
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+
+    HostWorkerTestPeer timer(host_worker_);
+    timer.fireTimer(Clock::now());
+    EXPECT_TRUE(isMarkedOnline());
+}
+
+//--------------------------------------------------------------------------------------------------
+// The client that disconnects a host rereads the list as soon as it gets the answer, so the record
+// does not wait for the tick.
+TEST_F(HostWorkerTest, DisconnectedHostIsMarkedOfflineAtOnce)
+{
+    ASSERT_TRUE(connectHost());
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+    ASSERT_TRUE(isMarkedOnline());
+
+    ASSERT_TRUE(disconnectHost());
+    EXPECT_FALSE(isMarkedOnline());
 }
 
 //--------------------------------------------------------------------------------------------------

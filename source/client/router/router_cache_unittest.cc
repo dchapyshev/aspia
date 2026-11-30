@@ -94,6 +94,20 @@ TEST_F(RouterCacheTest, HostPagesAreCachedApart)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(RouterCacheTest, HostPagesInAnotherOrderAreCachedApart)
+{
+    const RouterCache::HostKey by_id{ kWorkspaceId, 0, 0, 100 };
+    const RouterCache::HostKey by_name{ kWorkspaceId, 0, 0, 100, proto::router::HostSort::FIELD_NAME };
+    const RouterCache::HostKey by_id_descending{ kWorkspaceId, 0, 0, 100, 0, true };
+
+    cache_.storeHosts(by_id, hostList());
+
+    EXPECT_NE(cache_.hostList(by_id), nullptr);
+    EXPECT_EQ(cache_.hostList(by_name), nullptr);
+    EXPECT_EQ(cache_.hostList(by_id_descending), nullptr);
+}
+
+//--------------------------------------------------------------------------------------------------
 // A network reply always carries an error code, so a handler is allowed to check it and the
 // synthesized reply must not look like an error.
 TEST_F(RouterCacheTest, CachedWorkspaceListLooksLikeASuccessfulReply)

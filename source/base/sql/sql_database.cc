@@ -18,6 +18,8 @@
 
 #include "base/sql/sql_database.h"
 
+#include <QCollator>
+
 #include <sqlite3.h>
 
 #if defined(Q_OS_WINDOWS)
@@ -121,6 +123,21 @@ void caseFold(sqlite3_context* context, int argc, sqlite3_value** argv)
                           folded_length * static_cast<int>(sizeof(char16_t)), SQLITE_TRANSIENT);
 }
 
+//--------------------------------------------------------------------------------------------------
+int naturalCompare(void* collator, int first_size, const void* first, int second_size, const void* second)
+{
+    const int char_size = static_cast<int>(sizeof(char16_t));
+    return static_cast<const QCollator*>(collator)->compare(
+        QStringView(static_cast<const char16_t*>(first), first_size / char_size),
+        QStringView(static_cast<const char16_t*>(second), second_size / char_size));
+}
+
+//--------------------------------------------------------------------------------------------------
+void destroyCollator(void* collator)
+{
+    delete static_cast<QCollator*>(collator);
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -182,6 +199,21 @@ bool SqlDatabase::open(const QString& file_path, OpenMode mode, MilliSeconds bus
     // A connection without it would break every search query later, so the failure is fatal.
     if (!createScalarFunction("casefold", 1, &caseFold))
     {
+        close();
+        return false;
+    }
+
+    // The locale is not left to the system, because in the C locale the numeric mode is ignored.
+    auto* collator = new QCollator(QLocale(QLocale::English));
+    collator->setCaseSensitivity(Qt::CaseInsensitive);
+    collator->setNumericMode(true);
+
+    const int collation_result =
+        sqlite3_create_collation_v2(db_, "natural_nocase", SQLITE_UTF16, collator, &naturalCompare, &destroyCollator);
+    if (collation_result != SQLITE_OK)
+    {
+        LOG(ERROR) << "Unable to create collation:" << sqlite3_errstr(collation_result);
+        delete collator;
         close();
         return false;
     }

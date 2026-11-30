@@ -20,10 +20,13 @@
 #define CLIENT_DESKTOP_MANAGEMENT_HOST_LIST_MODEL_H
 
 #include <QAbstractTableModel>
-#include <QCollator>
 #include <QHash>
 
 #include "client/router/router_types.h"
+
+namespace proto::router {
+class HostSort;
+} // namespace proto::router
 
 // The page of hosts a view is showing. The list itself comes from the router a page at a time, so
 // the model holds exactly what was answered and nothing more.
@@ -54,7 +57,7 @@ public:
     HostListModel(QList<Column> columns, QObject* parent = nullptr);
     ~HostListModel() final;
 
-    // Replaces the page. The sort the user picked is applied to it.
+    // Replaces the page.
     void setHosts(const QList<RouterHost>& hosts);
 
     // Names for the workspace column, by workspace entry_id. Views without that column do not
@@ -73,30 +76,26 @@ public:
     // Section the column is shown at, or -1 when this view does not show it.
     int sectionOf(Column column) const;
 
+    // The order the router lists the hosts in for a sort indicator on |section|. The pages come
+    // sorted, so the model never reorders its rows.
+    proto::router::HostSort hostSort(int section, Qt::SortOrder order) const;
+
     // QAbstractTableModel implementation.
     int rowCount(const QModelIndex& parent = QModelIndex()) const final;
     int columnCount(const QModelIndex& parent = QModelIndex()) const final;
     QVariant data(const QModelIndex& index, int role) const final;
     QVariant headerData(int section, Qt::Orientation orientation, int role) const final;
-    void sort(int column, Qt::SortOrder order = Qt::AscendingOrder) final;
 
 private:
     QString textAt(const RouterHost& host, Column column) const;
-    void applySort();
 
     const QList<Column> columns_;
     QList<RouterHost> hosts_;
     QHash<qint64, QString> workspace_names_;
 
-    // Kept here rather than built per comparison: it carries an ICU collator.
-    QCollator collator_;
-
     // The section the state of the host is drawn on, or -1 when the view names the host by neither
     // its id nor its name.
     int icon_section_ = -1;
-
-    int sort_column_ = -1;
-    Qt::SortOrder sort_order_ = Qt::AscendingOrder;
 
     Q_DISABLE_COPY_MOVE(HostListModel)
 };

@@ -139,6 +139,28 @@ message HostFilter
     string host_id              = 7;
 }
 
+message HostSort
+{
+    enum Field
+    {
+        FIELD_HOST_ID       = 0;
+        FIELD_NAME          = 1;
+        FIELD_COMPUTER_NAME = 2;
+        FIELD_ADDRESS       = 3;
+        FIELD_COMMENT       = 4;
+        FIELD_WORKSPACE     = 5;
+        FIELD_OS_NAME       = 6;
+        FIELD_VERSION       = 7;
+        FIELD_CPU_ARCH      = 8;
+        FIELD_LAST_CONNECT  = 9;
+        FIELD_LAST_MODIFY   = 10;
+        FIELD_STATUS        = 11;
+    }
+
+    Field field     = 1;
+    bool descending = 2;
+}
+
 // A page of hosts. The page is mandatory in both modes: a reply carrying every host of the scope
 // grows past the message limit, and such a reply ends the session instead of being sent.
 message HostListRequest
@@ -163,6 +185,7 @@ message HostListRequest
     int64 workspace_id = 5;
     int64 group_id     = 6;
     HostFilter filter  = 7;
+    HostSort sort      = 8;
 }
 
 message HostList
