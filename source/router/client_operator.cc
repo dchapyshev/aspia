@@ -25,6 +25,7 @@
 #include "proto/router_client.h"
 #include "proto/router_constants.h"
 #include "proto/router_sync.h"
+#include "router/settings.h"
 #include "router/shared_hosts.h"
 #include "router/shared_key_pool.h"
 #include "router/handlers/connection_request_handler.h"
@@ -143,12 +144,6 @@ proto::router::SessionType ClientOperator::sessionType() const
 void ClientOperator::sendMessage(quint8 channel_id, const QByteArray& message)
 {
     tcp_channel_->send(channel_id, message);
-}
-
-//--------------------------------------------------------------------------------------------------
-void ClientOperator::setStunInfo(quint16 port)
-{
-    stun_port_ = port;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -428,7 +423,10 @@ void ClientOperator::sendConnectionOffer(const proto::router::ConnectionRequest&
     client.computer_name = computerName();
     client.os_name = osName();
     client.version = version().toString().toStdString();
-    client.stun_port = stun_port_;
+
+    const Settings& settings = Settings::instance();
+    if (settings.isStunEnabled())
+        client.stun_port = settings.stunPort();
 
     ConnectionRequestResult built = handleConnectionRequest(
         access_log_, SharedHosts::instance(), SharedKeyPool::instance(), client);

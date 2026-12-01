@@ -87,9 +87,6 @@ private:
     proto::router::RelayList doRelayList() const;
     bool doStopRelay(qint64 relay_id);
 
-    QString listen_interface_;
-    quint16 listen_port_ = 0;
-
     ScopedQPointer<TcpServer> server_;
     std::vector<Relay*> relays_;
 

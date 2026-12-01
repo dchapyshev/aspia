@@ -114,6 +114,30 @@ TEST_F(RouterSettingsTest, AccessLogDaysThatAreNotANumberAreTheDefault)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, InstanceKeepsWhatLoadRead)
+{
+    {
+        Settings settings;
+        settings.setAccessLogDays(30);
+        ASSERT_TRUE(settings.sync());
+    }
+
+    Settings::load();
+    EXPECT_EQ(Settings::instance().accessLogDays(), 30);
+
+    {
+        Settings settings;
+        settings.setAccessLogDays(60);
+        ASSERT_TRUE(settings.sync());
+    }
+
+    EXPECT_EQ(Settings::instance().accessLogDays(), 30);
+
+    Settings::load();
+    EXPECT_EQ(Settings::instance().accessLogDays(), 60);
+}
+
+//--------------------------------------------------------------------------------------------------
 // --create-config writes the section with an empty server, so the emails stay off until an
 // administrator fills it in.
 TEST_F(RouterSettingsTest, ResetWritesTheSmtpDefaults)

@@ -50,7 +50,7 @@ StunWorker::~StunWorker()
 //--------------------------------------------------------------------------------------------------
 void StunWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
     if (!settings.isStunEnabled())
     {
         LOG(INFO) << "STUN server is disabled";

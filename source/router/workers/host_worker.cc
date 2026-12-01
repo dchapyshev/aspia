@@ -111,7 +111,7 @@ void HostWorker::sendConnectionOffer(HostId host_id, const proto::router::Connec
 //--------------------------------------------------------------------------------------------------
 void HostWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     SecureByteArray private_key(settings.hostPrivateKey());
     if (private_key.isEmpty())
@@ -154,9 +154,6 @@ void HostWorker::onPrepare()
     server_->setMaxPendingConnections(kMaxPendingConnections);
     server_->setMaxConnectionsPerMinute(kMaxConnectionsPerMinute);
     server_->setWhiteList(host_white_list);
-
-    listen_interface_ = listen_interface;
-    listen_port_ = port;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -165,7 +162,8 @@ void HostWorker::onStart()
     if (!server_)
         return;
 
-    if (!server_->start(listen_port_, listen_interface_))
+    const Settings& settings = Settings::instance();
+    if (!server_->start(settings.hostPort(), settings.hostListenInterface()))
     {
         LOG(ERROR) << "Unable to start host listener";
         server_.reset();

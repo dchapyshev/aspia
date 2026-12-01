@@ -129,11 +129,6 @@ public:
         return worker.isUserLimitReached(user_id);
     }
 
-    // What onPrepare takes from the configuration, which the stand does not run.
-    static void setAccessLogDays(ClientWorker& worker, quint16 days)
-    {
-        worker.access_log_days_ = days;
-    }
     static AccessLog& accessLog(ClientWorker& worker) { return worker.access_log_; }
 
     // The announcement of a change in the synchronized data, wired the way onNewConnection does
@@ -510,6 +505,13 @@ TEST_F(ClientWorkerAccessLogTest, LogIsPrunedOnStartAndThenHourly)
     addEntry(31);
     addEntry(29);
 
+    {
+        Settings settings;
+        settings.setAccessLogDays(30);
+        ASSERT_TRUE(settings.sync());
+    }
+    Settings::load();
+
     std::unique_ptr<ClientWorker> worker;
     const TimePoint start = Clock::now();
 
@@ -517,7 +519,6 @@ TEST_F(ClientWorkerAccessLogTest, LogIsPrunedOnStartAndThenHourly)
     {
         worker = std::make_unique<ClientWorker>();
         ASSERT_TRUE(ClientWorkerTestPeer::accessLog(*worker).open(access_log_file_path_));
-        ClientWorkerTestPeer::setAccessLogDays(*worker, 30);
         ClientWorkerTestPeer::fireTimer(*worker, start);
     });
     EXPECT_EQ(entryCount(), 1);
@@ -536,23 +537,6 @@ TEST_F(ClientWorkerAccessLogTest, LogIsPrunedOnStartAndThenHourly)
         EXPECT_FALSE(ClientWorkerTestPeer::accessLog(*worker).isValid());
         worker.reset();
     });
-}
-
-//--------------------------------------------------------------------------------------------------
-// A worker whose configuration was not read, or was refused, leaves the log alone.
-TEST_F(ClientWorkerAccessLogTest, LogIsNotPrunedWithoutTheConfiguration)
-{
-    addEntry(400);
-
-    worker_->invoke([&]()
-    {
-        ClientWorker worker;
-        ASSERT_TRUE(ClientWorkerTestPeer::accessLog(worker).open(access_log_file_path_));
-        ClientWorkerTestPeer::fireTimer(worker, Clock::now());
-        ClientWorkerTestPeer::stop(worker);
-    });
-
-    EXPECT_EQ(entryCount(), 1);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -129,7 +129,7 @@ void EmailWorker::send(const QString& to, const EmailMessages::Message& message)
 //--------------------------------------------------------------------------------------------------
 void EmailWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     const QString server = settings.smtpServer();
     if (server.isEmpty())
@@ -171,8 +171,6 @@ void EmailWorker::onPrepare()
     const SecureByteArray password = settings.smtpPassword().toUtf8();
     const QByteArray envelope_sender = "<" + from.toLatin1() + ">";
 
-    from_ = from.toLatin1();
-
     if (!queue_.open(EmailQueue::filePath()))
     {
         LOG(ERROR) << "Unable to open the email queue, emails are not sent";
@@ -180,7 +178,7 @@ void EmailWorker::onPrepare()
     }
 
     LOG(INFO) << "Emails are sent through" << encoded_url
-              << (use_ssl == CURLUSESSL_ALL ? "with TLS" : "without TLS") << "from" << from_;
+              << (use_ssl == CURLUSESSL_ALL ? "with TLS" : "without TLS") << "from" << from;
 
     multi_ = std::make_unique<ScopedCURLM>();
     curl_ = std::make_unique<ScopedCURL>();
@@ -338,7 +336,8 @@ void EmailWorker::sendNext()
     Email& email = current_.emplace();
     email.id = record.id;
     email.to = record.to;
-    email.data = makeMessage(from_, recipient, record.subject, record.text, record.time);
+    email.data = makeMessage(
+        Settings::instance().smtpFrom().toLatin1(), recipient, record.subject, record.text, record.time);
 
     if (!email.recipients.append(envelope_recipient.constData()))
     {

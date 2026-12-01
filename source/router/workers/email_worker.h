@@ -84,7 +84,6 @@ private:
     std::unique_ptr<ScopedCURL> curl_;
     std::unique_ptr<asio::steady_timer> multi_timer_;
 
-    QByteArray from_;
     char error_[CURL_ERROR_SIZE] = {};
 
     EmailQueue queue_;

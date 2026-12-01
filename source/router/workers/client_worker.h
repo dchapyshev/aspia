@@ -118,17 +118,12 @@ private:
     // Removes the storages of the users |database| no longer has.
     static void removeUnusedSyncStorages(Database& database);
 
-    QString listen_interface_;
-    quint16 listen_port_ = 0;
-
     ScopedQPointer<TcpServer> server_;
     quint32 clients_mask_ = 0;
     quint32 dirty_mask_ = 0;
     TimePoint next_notify_time_;
-    quint16 stun_port_ = 0;
 
     AccessLog access_log_;
-    quint16 access_log_days_ = 0;
     TimePoint next_access_log_prune_;
 
     std::vector<ClientOperator*> clients_;

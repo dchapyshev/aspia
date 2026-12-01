@@ -48,6 +48,8 @@ constexpr quint16 kDefaultAccessLogDays = 45;
 constexpr quint16 kDefaultSmtpPort = 587;
 constexpr Settings::SmtpSecurity kDefaultSmtpSecurity = Settings::SmtpSecurity::STARTTLS;
 
+std::unique_ptr<const Settings> g_instance;
+
 //--------------------------------------------------------------------------------------------------
 const char* smtpSecurityName(Settings::SmtpSecurity security)
 {
@@ -92,6 +94,21 @@ Settings::Settings()
 
 //--------------------------------------------------------------------------------------------------
 Settings::~Settings() = default;
+
+//--------------------------------------------------------------------------------------------------
+// static
+void Settings::load()
+{
+    g_instance = std::make_unique<const Settings>();
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+const Settings& Settings::instance()
+{
+    CHECK(g_instance) << "The configuration is not loaded";
+    return *g_instance;
+}
 
 //--------------------------------------------------------------------------------------------------
 QString Settings::filePath()

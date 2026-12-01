@@ -33,6 +33,10 @@ public:
     Settings();
     ~Settings();
 
+    // The configuration of the running router, shared by every thread.
+    static void load();
+    static const Settings& instance();
+
     QString filePath();
 
     bool isEmpty() const;

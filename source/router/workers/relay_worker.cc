@@ -106,7 +106,7 @@ void RelayWorker::onClientsChanged(quint32 clients_mask)
 //--------------------------------------------------------------------------------------------------
 void RelayWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     SecureByteArray private_key(settings.relayPrivateKey());
     if (private_key.isEmpty())
@@ -150,9 +150,6 @@ void RelayWorker::onPrepare()
     server_->setMaxPendingConnections(kMaxPendingConnections);
     server_->setMaxConnectionsPerMinute(kMaxConnectionsPerMinute);
     server_->setWhiteList(white_list);
-
-    listen_interface_ = listen_interface;
-    listen_port_ = port;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -161,7 +158,8 @@ void RelayWorker::onStart()
     if (!server_)
         return;
 
-    if (!server_->start(listen_port_, listen_interface_))
+    const Settings& settings = Settings::instance();
+    if (!server_->start(settings.relayPort(), settings.relayListenInterface()))
     {
         LOG(ERROR) << "Unable to start relay listener";
         server_.reset();

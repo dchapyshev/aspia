@@ -114,9 +114,6 @@ private:
     bool doUpdateHost(HostId host_id);
     std::string_view doApproveHost(HostId host_id);
 
-    QString listen_interface_;
-    quint16 listen_port_ = 0;
-
     ScopedQPointer<TcpServer> server_;
     std::vector<Host*> hosts_;
 

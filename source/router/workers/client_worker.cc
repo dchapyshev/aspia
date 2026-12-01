@@ -84,10 +84,9 @@ void ClientWorker::onPrepare()
     connect(this, &ClientWorker::sig_clientsChanged,
             relay_worker, &RelayWorker::onClientsChanged, Qt::QueuedConnection);
 
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     access_log_.open(AccessLog::filePath());
-    access_log_days_ = settings.accessLogDays();
 
     removeUnusedSyncStorages(Database::instance());
 
@@ -116,8 +115,9 @@ void ClientWorker::onPrepare()
     if (seed_key.isEmpty())
     {
         LOG(INFO) << "Seed key is not set; generating a new one";
-        settings.setSeedKey(Random::byteArray(64));
-        settings.sync();
+        Settings writable_settings;
+        writable_settings.setSeedKey(Random::byteArray(64));
+        writable_settings.sync();
 
         // Re-read from disk to confirm the value was actually persisted.
         seed_key = Settings().seedKey();
@@ -138,9 +138,6 @@ void ClientWorker::onPrepare()
 
     user_list->setSeedKey(seed_key);
 
-    if (settings.isStunEnabled())
-        stun_port_ = settings.stunPort();
-
     // Clients (admins/managers/clients) are interactive operators: bursty but human-bounded, and
     // each connection runs the heavier SRP + 2FA handshake, so the caps sit in between the host
     // and relay listeners of the sibling workers.
@@ -156,9 +153,6 @@ void ClientWorker::onPrepare()
     server_->setMaxPendingConnections(kMaxPendingConnections);
     server_->setMaxConnectionsPerMinute(kMaxConnectionsPerMinute);
     server_->setWhiteList(white_list);
-
-    listen_interface_ = listen_interface;
-    listen_port_ = port;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -167,7 +161,8 @@ void ClientWorker::onStart()
     if (!server_)
         return;
 
-    if (!server_->start(listen_port_, listen_interface_))
+    const Settings& settings = Settings::instance();
+    if (!server_->start(settings.clientPort(), settings.clientListenInterface()))
     {
         LOG(ERROR) << "Unable to start client listener";
         server_.reset();
@@ -207,12 +202,12 @@ void ClientWorker::onTimer(TimePoint now)
             LOG(INFO) << "Session" << client_id << "left at the two-factor stage. Stopped";
     }
 
-    if (access_log_days_ && now >= next_access_log_prune_)
+    if (now >= next_access_log_prune_)
     {
         next_access_log_prune_ = now + kAccessLogPruneInterval;
 
         if (access_log_.isValid())
-            access_log_.prune(access_log_days_);
+            access_log_.prune(Settings::instance().accessLogDays());
     }
 
     if (now < next_notify_time_)
@@ -342,9 +337,6 @@ void ClientWorker::onNewConnection()
             LOG(ERROR) << "Connection is rejected for" << channel->peerAddress();
             continue;
         }
-
-        if (stun_port_)
-            client->setStunInfo(stun_port_);
 
         clients_.emplace_back(client);
         connect(client, &ClientOperator::sig_twoFactorCompleted, this, &ClientWorker::updateClientsMask);

@@ -160,6 +160,7 @@ protected:
         settings.setHostListenInterface("127.0.0.1");
         settings.setHostPort(host_port_);
         settings.sync();
+        Settings::load();
 
         // The host is already approved, so it presents its key and gets its permanent id.
         ASSERT_TRUE(database_.open(db_path_));

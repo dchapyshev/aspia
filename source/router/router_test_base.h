@@ -35,6 +35,7 @@
 #include "proto/router_constants.h"
 #include "base/sql/sql_database.h"
 #include "base/sql/sql_query.h"
+#include "router/settings.h"
 #include "router/handlers/request_caller.h"
 #include "router/storage/access_log.h"
 #include "router/storage/device_token_store.h"
@@ -66,6 +67,8 @@ protected:
         ASSERT_TRUE(access_log_.open(access_log_file_path_));
 
         SyncStorage::setDirectoryPathForTesting(temp_dir_.path() + "/sync");
+        qputenv("ASPIA_ROUTER_CONFIG_FILE", (temp_dir_.path() + "/router.conf").toLocal8Bit());
+        Settings::load();
 
         ASSERT_EQ(users_.add(makeUser("admin", kAllSessions)), proto::router::kErrorOk);
         ASSERT_EQ(users_.find("admin", &admin_), proto::router::kErrorOk);
