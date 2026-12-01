@@ -39,6 +39,7 @@
 #include "router/client_operator.h"
 #include "router/router_user_list.h"
 #include "router/settings.h"
+#include "router/storage/device_token_store.h"
 #include "router/storage/sync_storage.h"
 #include "router/storage/user_store.h"
 #include "router/workers/host_worker.h"
@@ -52,7 +53,7 @@ const Seconds kNotifyInterval{ 5 };
 // How long a session may sit at the two-factor stage.
 const Minutes kTwoFactorStageTimeout{ 2 };
 
-const Hours kAccessLogPruneInterval{ 1 };
+const Hours kPruneInterval{ 1 };
 
 } // namespace
 
@@ -166,7 +167,12 @@ void ClientWorker::onStart()
     {
         LOG(ERROR) << "Unable to start client listener";
         server_.reset();
+        return;
     }
+
+    Database& database = Database::instance();
+    if (database.isValid())
+        DeviceTokenStore(database).prune(settings.deviceTokenDays());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -202,12 +208,18 @@ void ClientWorker::onTimer(TimePoint now)
             LOG(INFO) << "Session" << client_id << "left at the two-factor stage. Stopped";
     }
 
-    if (now >= next_access_log_prune_)
+    if (now >= next_prune_)
     {
-        next_access_log_prune_ = now + kAccessLogPruneInterval;
+        next_prune_ = now + kPruneInterval;
+
+        const Settings& settings = Settings::instance();
 
         if (access_log_.isValid())
-            access_log_.prune(Settings::instance().accessLogDays());
+            access_log_.prune(settings.accessLogDays());
+
+        Database& database = Database::instance();
+        if (database.isValid())
+            DeviceTokenStore(database).prune(settings.deviceTokenDays());
     }
 
     if (now < next_notify_time_)

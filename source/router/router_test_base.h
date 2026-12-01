@@ -68,6 +68,7 @@ protected:
 
         SyncStorage::setDirectoryPathForTesting(temp_dir_.path() + "/sync");
         qputenv("ASPIA_ROUTER_CONFIG_FILE", (temp_dir_.path() + "/router.conf").toLocal8Bit());
+        qputenv("ASPIA_ROUTER_DB_FILE", file_path_.toLocal8Bit());
         Settings::load();
 
         ASSERT_EQ(users_.add(makeUser("admin", kAllSessions)), proto::router::kErrorOk);

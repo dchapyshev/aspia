@@ -97,8 +97,8 @@ TwoFactorHandler::Result TwoFactorHandler::handleResponse(
     if (!enroll && !response.token().empty())
     {
         // One token per session. The client was already told to drop it and ask the user for a
-        // code, so a second one is not the flow going wrong but a peer spinning a lookup that
-        // takes a write lock of the database.
+        // code, so a second one is not the flow going wrong but a peer spinning lookups of the
+        // database.
         if (token_rejected_)
         {
             LOG(INFO) << "Repeated device token from user" << caller.name << ". Closing connection";

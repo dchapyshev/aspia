@@ -181,10 +181,10 @@ bool ensureSchema(SqlDatabase& db)
     // Bearer "remember this device" tokens issued during client sessions (host and relay
     // sessions do not use this flow). The raw token never reaches the database - only its SHA-256
     // hash is stored, so a leak of |router.db3| does not yield usable tokens.
-    // Tokens use a sliding |kClientDeviceTokenTtlSec| TTL: every successful presentation
-    // refreshes |last_used_at|, and rows whose last use predates the TTL are pruned lazily
-    // on the next lookup attempt. Explicit revocation (admin action, password change, user
-    // removal cascade) still wipes rows out-of-band.
+    // Tokens use a sliding TTL from the router configuration. Every successful presentation
+    // refreshes |last_used_at|, and rows whose last use predates the TTL are pruned periodically.
+    // Explicit revocation (admin action, password change, user removal cascade) still wipes rows
+    // out-of-band.
     if (!run("CREATE TABLE IF NOT EXISTS \"client_device_tokens\" ("
              "\"token_id\" INTEGER PRIMARY KEY AUTOINCREMENT,"
              "\"token_hash\" BLOB NOT NULL UNIQUE,"

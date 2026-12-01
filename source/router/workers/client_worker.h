@@ -124,7 +124,7 @@ private:
     TimePoint next_notify_time_;
 
     AccessLog access_log_;
-    TimePoint next_access_log_prune_;
+    TimePoint next_prune_;
 
     std::vector<ClientOperator*> clients_;
 

@@ -95,6 +95,9 @@ public:
     void setAccessLogDays(quint16 days);
     quint16 accessLogDays() const;
 
+    void setDeviceTokenDays(quint16 days);
+    quint16 deviceTokenDays() const;
+
     enum class SmtpSecurity { NONE, STARTTLS, TLS };
 
     void setSmtpServer(const QString& server);

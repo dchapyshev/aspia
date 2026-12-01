@@ -100,3 +100,49 @@ TEST_F(DeviceTokenStoreTest, TouchOfAMissingTokenReportsFalse)
 
     EXPECT_FALSE(device_tokens_.touch(token, "127.0.0.2"));
 }
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DeviceTokenStoreTest, PruneDropsTheTokensUnusedForLongerThanTheLifetime)
+{
+    const RouterUser other = addUser("client", proto::router::SESSION_TYPE_OPERATOR);
+    ASSERT_TRUE(other.isValid());
+
+    std::string dead_token;
+    qint64 dead_token_id = 0;
+    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &dead_token, &dead_token_id));
+
+    std::string foreign_dead_token;
+    qint64 foreign_dead_token_id = 0;
+    ASSERT_TRUE(device_tokens_.issue(other.entry_id, "127.0.0.1", &foreign_dead_token, &foreign_dead_token_id));
+
+    std::string live_token;
+    qint64 live_token_id = 0;
+    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.2", &live_token, &live_token_id));
+
+    const char kAgeSql[] = "UPDATE client_device_tokens SET last_used_at=last_used_at-%1 WHERE token_id=%2";
+    ASSERT_TRUE(execRaw(QString(kAgeSql).arg(15 * 86400).arg(dead_token_id)));
+    ASSERT_TRUE(execRaw(QString(kAgeSql).arg(15 * 86400).arg(foreign_dead_token_id)));
+    ASSERT_TRUE(execRaw(QString(kAgeSql).arg(13 * 86400).arg(live_token_id)));
+
+    ASSERT_TRUE(device_tokens_.prune(14));
+
+    qint64 user_id = 0;
+    EXPECT_EQ(device_tokens_.find(dead_token, &user_id), proto::router::kErrorNotFound);
+    EXPECT_EQ(device_tokens_.find(foreign_dead_token, &user_id), proto::router::kErrorNotFound);
+    EXPECT_EQ(device_tokens_.find(live_token, &user_id), proto::router::kErrorOk);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DeviceTokenStoreTest, PruneRefusesAZeroLifetime)
+{
+    std::string token;
+    qint64 token_id = 0;
+    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &token, &token_id));
+    ASSERT_TRUE(execRaw(QString("UPDATE client_device_tokens SET last_used_at=last_used_at-86400 "
+                                "WHERE token_id=%1").arg(token_id)));
+
+    EXPECT_FALSE(device_tokens_.prune(0));
+
+    qint64 user_id = 0;
+    EXPECT_EQ(device_tokens_.find(token, &user_id), proto::router::kErrorOk);
+}

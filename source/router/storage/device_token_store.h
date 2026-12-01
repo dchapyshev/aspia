@@ -47,8 +47,7 @@ public:
 
     // Looks up a token by its opaque value. On success writes the owner user_id into |user_id|
     // and, when not null, the router-side row id into |token_id|. Returns kErrorNotFound for a
-    // token that is absent or expired (the expired row is dropped), kErrorInternalError when the
-    // database did not answer.
+    // token that is absent, kErrorInternalError when the database did not answer.
     std::string_view find(std::string_view token, qint64* user_id, qint64* token_id = nullptr);
 
     // Updates the token's last_used_at timestamp and last seen |address|. Called after a
@@ -67,11 +66,12 @@ public:
     // with no tokens, but returns kErrorNotFound if the user row is absent.
     std::string_view revokeAll(qint64 user_id);
 
-    // Fills |tokens| with the device tokens of |user_id| that are still inside their lifetime;
-    // an expired row is not a credential any more and is not listed. The router never exposes
-    // token material to admins - only the opaque numeric id and timestamp metadata. Returns
-    // kErrorNotFound if the user row is absent; a user with no tokens answers kErrorOk and an
-    // empty list.
+    // Removes the tokens of every user that nobody presented for longer than |ttl_days|.
+    bool prune(quint16 ttl_days);
+
+    // Fills |tokens| with the device tokens of |user_id|. The router never exposes token material
+    // to admins, only the opaque numeric id and timestamp metadata. Returns kErrorNotFound if the
+    // user row is absent, and kErrorOk with an empty list for a user with no tokens.
     std::string_view list(qint64 user_id, std::vector<DeviceToken>* tokens) const;
 };
 

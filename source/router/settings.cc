@@ -44,6 +44,7 @@ const QByteArray kWhiteListKey = "white_list"_ba;
 constexpr auto kWhiteListSeparator = ',';
 
 constexpr quint16 kDefaultAccessLogDays = 45;
+constexpr quint16 kDefaultDeviceTokenDays = 14;
 
 constexpr quint16 kDefaultSmtpPort = 587;
 constexpr Settings::SmtpSecurity kDefaultSmtpSecurity = Settings::SmtpSecurity::STARTTLS;
@@ -146,6 +147,7 @@ void Settings::reset()
     setEnableStun(true);
     setStunPort(kDefaultStunPort);
     setAccessLogDays(kDefaultAccessLogDays);
+    setDeviceTokenDays(kDefaultDeviceTokenDays);
     setSmtpServer(QString());
     setSmtpPort(kDefaultSmtpPort);
     setSmtpSecurity(kDefaultSmtpSecurity);
@@ -356,6 +358,26 @@ quint16 Settings::accessLogDays() const
     const qint64 clamped = std::clamp(days, kMinAccessLogDays, kMaxAccessLogDays);
     if (clamped != days)
         LOG(WARNING) << "Access log days" << days << "out of range, using" << clamped;
+
+    return static_cast<quint16>(clamped);
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setDeviceTokenDays(quint16 days)
+{
+    ini_.setUInt16Value(kRouterSection, "device_token_days", days);
+}
+
+//--------------------------------------------------------------------------------------------------
+quint16 Settings::deviceTokenDays() const
+{
+    static constexpr qint64 kMinDeviceTokenDays = 1;
+    static constexpr qint64 kMaxDeviceTokenDays = 30;
+
+    const qint64 days = ini_.int64Value(kRouterSection, "device_token_days", kDefaultDeviceTokenDays);
+    const qint64 clamped = std::clamp(days, kMinDeviceTokenDays, kMaxDeviceTokenDays);
+    if (clamped != days)
+        LOG(WARNING) << "Device token days" << days << "out of range, using" << clamped;
 
     return static_cast<quint16>(clamped);
 }

@@ -104,12 +104,6 @@ protected:
         return tokens.size();
     }
 
-    // Rows in the table, whether they are still usable or not.
-    qint64 storedTokenCount()
-    {
-        return countRaw("SELECT COUNT(*) FROM client_device_tokens");
-    }
-
     // Moves the last use of a token |days| into the past.
     bool ageToken(qint64 token_id, int days)
     {
@@ -1033,30 +1027,6 @@ TEST_F(TwoFactorHandlerTest, CodeIsAcceptedAfterATokenWasRejected)
 }
 
 //--------------------------------------------------------------------------------------------------
-// The token lives on a sliding window: one that has not been used within its lifetime is not a
-// credential any more, and the row goes with it instead of lingering in the table.
-TEST_F(TwoFactorHandlerTest, ExpiredTokenIsRejectedAndDropped)
-{
-    ASSERT_TRUE(users_.setOtp(admin_.entry_id, Totp::generateSecret(), 0));
-
-    std::string token;
-    qint64 token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &token, &token_id));
-
-    // Fifteen days without a single use - one more than the lifetime of a token.
-    ASSERT_TRUE(ageToken(token_id, 15));
-
-    TwoFactorHandler handler;
-    ASSERT_EQ(start(handler).action, TwoFactorHandler::Action::SEND_CHALLENGE);
-
-    const TwoFactorHandler::Result rejected = submitToken(handler, token);
-
-    ASSERT_EQ(rejected.action, TwoFactorHandler::Action::SEND_CHALLENGE);
-    EXPECT_TRUE(rejected.challenge.token_rejected);
-    EXPECT_EQ(storedTokenCount(), 0);
-}
-
-//--------------------------------------------------------------------------------------------------
 // Every use pushes the lifetime forward, so a device in daily use is never asked for a code again.
 TEST_F(TwoFactorHandlerTest, TokenUseRefreshesItsLifetime)
 {
@@ -1075,6 +1045,7 @@ TEST_F(TwoFactorHandlerTest, TokenUseRefreshesItsLifetime)
 
     // The use moved the window: three more days must not expire it.
     ASSERT_TRUE(ageToken(token_id, 3));
+    ASSERT_TRUE(device_tokens_.prune(14));
 
     TwoFactorHandler second;
     ASSERT_EQ(start(second).action, TwoFactorHandler::Action::SEND_CHALLENGE);
@@ -1097,76 +1068,6 @@ TEST_F(TwoFactorHandlerTest, TokenIsIgnoredDuringEnrollment)
     // The token alone leaves the response without a code: the enrollment cannot be confirmed.
     EXPECT_EQ(submitToken(handler, token).action, TwoFactorHandler::Action::CLOSE);
     EXPECT_TRUE(findUser(admin_.entry_id).otp_secret.isEmpty());
-}
-
-//--------------------------------------------------------------------------------------------------
-// The token list answers "which devices can log in as this user without a code". A token past its
-// lifetime cannot, so listing it would answer that question wrongly - and an administrator reading
-// it would see access that nobody has.
-TEST_F(TwoFactorHandlerTest, ExpiredTokenIsNotListed)
-{
-    std::string token;
-    qint64 token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &token, &token_id));
-    ASSERT_EQ(tokenCount(admin_.entry_id), 1u);
-
-    ASSERT_TRUE(ageToken(token_id, 15));
-
-    EXPECT_EQ(tokenCount(admin_.entry_id), 0u);
-}
-
-//--------------------------------------------------------------------------------------------------
-// A device that is never used again leaves a row nobody can ever present. Issuing the next token
-// of the same user is the moment to drop those: without it the table only grows.
-TEST_F(TwoFactorHandlerTest, IssuingATokenDropsTheDeadOnesOfTheSameUser)
-{
-    std::string dead_token;
-    qint64 dead_token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &dead_token, &dead_token_id));
-    ASSERT_TRUE(ageToken(dead_token_id, 15));
-
-    std::string token;
-    qint64 token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.2", &token, &token_id));
-
-    EXPECT_EQ(storedTokenCount(), 1);
-    EXPECT_EQ(tokenCount(admin_.entry_id), 1u);
-}
-
-//--------------------------------------------------------------------------------------------------
-// Only the dead ones: a user with several devices in use keeps all of them.
-TEST_F(TwoFactorHandlerTest, IssuingATokenKeepsTheLiveOnesOfTheSameUser)
-{
-    std::string first;
-    qint64 first_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &first, &first_id));
-    ASSERT_TRUE(ageToken(first_id, 13));
-
-    std::string second;
-    qint64 second_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.2", &second, &second_id));
-
-    EXPECT_EQ(tokenCount(admin_.entry_id), 2u);
-}
-
-//--------------------------------------------------------------------------------------------------
-// The sweep stays inside the account being served: one login must not turn into a pass over the
-// whole table, and a row of somebody else is invisible to them anyway.
-TEST_F(TwoFactorHandlerTest, PruningIsLimitedToTheUserBeingIssuedAToken)
-{
-    const RouterUser other = addUser("client", proto::router::SESSION_TYPE_OPERATOR);
-    ASSERT_TRUE(other.isValid());
-
-    std::string foreign_token;
-    qint64 foreign_token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(other.entry_id, "127.0.0.1", &foreign_token, &foreign_token_id));
-    ASSERT_TRUE(ageToken(foreign_token_id, 15));
-
-    std::string token;
-    qint64 token_id = 0;
-    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.2", &token, &token_id));
-
-    EXPECT_EQ(storedTokenCount(), 2);
 }
 
 //--------------------------------------------------------------------------------------------------

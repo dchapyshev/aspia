@@ -25,12 +25,6 @@
 #include "base/sql/sql_transaction.h"
 #include "proto/router_constants.h"
 
-namespace {
-
-constexpr qint64 kClientDeviceTokenTtlSec = 14 * 24 * 3600; // 14 days, sliding window.
-
-} // namespace
-
 //--------------------------------------------------------------------------------------------------
 DeviceTokenStore::DeviceTokenStore(Database& db)
     : DatabaseStore(db)
@@ -69,23 +63,9 @@ bool DeviceTokenStore::issue(qint64 user_id, std::string_view address, std::stri
         return false;
     }
 
-    // A device that is never used again leaves behind a row nobody can ever present. Issuing the
-    // next token of the same user is the one moment its rows are guaranteed to be touched, so the
-    // dead ones go here; without it the table only grows. Only this user is swept: a single login
-    // must not turn into a pass over the whole table.
-    SqlQuery prune(db(), "DELETE FROM client_device_tokens WHERE user_id=? AND last_used_at < ?");
-    prune.addInt64(user_id);
-    prune.addInt64(now - kClientDeviceTokenTtlSec);
-
-    if (!prune.exec())
-    {
-        LOG(ERROR) << "Unable to prune expired client device tokens:" << db().lastError();
-        return false;
-    }
-
     // The TTL alone bounds nothing, because a user that logs in from a new device every day keeps
-    // every token of the last week alive. The least recently used ones make room for the new one,
-    // so the list stays within the cap the protocol counts on.
+    // all of those tokens alive until they expire. The least recently used ones make room for the
+    // new one, so the list stays within the cap the protocol counts on.
     const char kTrimSql[] =
         "DELETE FROM client_device_tokens WHERE user_id=? AND token_id NOT IN "
         "(SELECT token_id FROM client_device_tokens WHERE user_id=? "
@@ -151,16 +131,7 @@ std::string_view DeviceTokenStore::find(std::string_view token, qint64* user_id,
 
     const QByteArray token_hash = GenericHash::hash(GenericHash::SHA256, token);
 
-    SqlTransaction transaction(db());
-    if (!transaction.begin(SqlTransaction::Mode::IMMEDIATE))
-    {
-        LOG(ERROR) << "Unable to start transaction:" << db().lastError();
-        return proto::router::kErrorInternalError;
-    }
-
-    const char kSql[] =
-        "SELECT user_id, last_used_at, token_id FROM client_device_tokens WHERE token_hash=?";
-    SqlQuery query(db(), kSql);
+    SqlQuery query(db(), "SELECT user_id, token_id FROM client_device_tokens WHERE token_hash=?");
     query.addBlob(token_hash);
 
     const SqlQuery::StepResult step = query.next();
@@ -175,27 +146,9 @@ std::string_view DeviceTokenStore::find(std::string_view token, qint64* user_id,
     if (step != SqlQuery::StepResult::ROW)
         return proto::router::kErrorNotFound;
 
-    const qint64 last_used_at = query.columnInt64(1);
-    const qint64 now = secondsSinceEpoch();
-    if (now - last_used_at > kClientDeviceTokenTtlSec)
-    {
-        // Lazy GC. The row is dropped so the table does not accumulate stale entries, and the
-        // caller sees the same kErrorNotFound an absent token yields.
-        SqlQuery prune(db(), "DELETE FROM client_device_tokens WHERE token_hash=?");
-        prune.addBlob(token_hash);
-        if (!prune.exec())
-            LOG(WARNING) << "Unable to prune expired client device token:" << db().lastError();
-        else if (!transaction.commit())
-            LOG(WARNING) << "Unable to commit transaction:" << db().lastError();
-        return proto::router::kErrorNotFound;
-    }
-
     *user_id = query.columnInt64(0);
     if (token_id)
-        *token_id = query.columnInt64(2);
-
-    if (!transaction.commit())
-        LOG(WARNING) << "Unable to commit transaction:" << db().lastError();
+        *token_id = query.columnInt64(1);
 
     return proto::router::kErrorOk;
 }
@@ -328,6 +281,37 @@ std::string_view DeviceTokenStore::revokeAll(qint64 user_id)
 }
 
 //--------------------------------------------------------------------------------------------------
+bool DeviceTokenStore::prune(quint16 ttl_days)
+{
+    if (!isValid())
+    {
+        LOG(ERROR) << "Database is not valid";
+        return false;
+    }
+
+    if (!ttl_days)
+    {
+        LOG(ERROR) << "Invalid client device token lifetime:" << ttl_days;
+        return false;
+    }
+
+    SqlQuery query(db(), "DELETE FROM client_device_tokens WHERE last_used_at < ?");
+    query.addInt64(secondsSinceEpoch() - static_cast<qint64>(ttl_days) * 24 * 3600);
+
+    if (!query.exec())
+    {
+        LOG(ERROR) << "Unable to prune client device tokens:" << db().lastError();
+        return false;
+    }
+
+    const int count = db().changes();
+    if (count > 0)
+        LOG(INFO) << "Dropped" << count << "client device tokens unused for" << ttl_days << "days";
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 std::string_view DeviceTokenStore::list(qint64 user_id, std::vector<DeviceToken>* tokens) const
 {
     CHECK(tokens);
@@ -367,16 +351,11 @@ std::string_view DeviceTokenStore::list(qint64 user_id, std::vector<DeviceToken>
     if (exists.columnInt64(0) == 0)
         return proto::router::kErrorNotFound;
 
-    // The list answers "which devices can log in as this user without a code", so it must hold
-    // exactly what find() would still accept: a token past its lifetime is not a
-    // credential any more, and reporting it would show access that nobody has. The boundary is the
-    // same one the presentation path uses.
     const char kSql[] =
         "SELECT token_id, created_at, last_used_at, address "
-        "FROM client_device_tokens WHERE user_id=? AND last_used_at >= ? ORDER BY created_at";
+        "FROM client_device_tokens WHERE user_id=? ORDER BY created_at";
     SqlQuery query(db(), kSql);
     query.addInt64(user_id);
-    query.addInt64(secondsSinceEpoch() - kClientDeviceTokenTtlSec);
 
     for (;;)
     {

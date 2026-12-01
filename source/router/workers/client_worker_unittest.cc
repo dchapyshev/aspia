@@ -463,7 +463,7 @@ TEST_F(ClientWorkerStopTest, ClientsMaskWaitsForTheSecondFactor)
     });
 }
 
-class ClientWorkerAccessLogTest : public RouterTestBase
+class ClientWorkerPruneTest : public RouterTestBase
 {
 protected:
     void SetUp() override
@@ -500,7 +500,7 @@ protected:
 
 //--------------------------------------------------------------------------------------------------
 // The first tick prunes the log right after the start, and the next prune waits an hour.
-TEST_F(ClientWorkerAccessLogTest, LogIsPrunedOnStartAndThenHourly)
+TEST_F(ClientWorkerPruneTest, LogIsPrunedOnStartAndThenHourly)
 {
     addEntry(31);
     addEntry(29);
@@ -537,6 +537,30 @@ TEST_F(ClientWorkerAccessLogTest, LogIsPrunedOnStartAndThenHourly)
         EXPECT_FALSE(ClientWorkerTestPeer::accessLog(*worker).isValid());
         worker.reset();
     });
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(ClientWorkerPruneTest, ExpiredDeviceTokensArePrunedOnTheTick)
+{
+    std::string dead_token;
+    qint64 dead_token_id = 0;
+    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.1", &dead_token, &dead_token_id));
+    ASSERT_TRUE(execRaw(QString("UPDATE client_device_tokens SET last_used_at=last_used_at-%1 "
+                                "WHERE token_id=%2").arg(15 * 86400).arg(dead_token_id)));
+
+    std::string live_token;
+    ASSERT_TRUE(device_tokens_.issue(admin_.entry_id, "127.0.0.2", &live_token));
+
+    worker_->invoke([&]()
+    {
+        ClientWorker worker;
+        ClientWorkerTestPeer::fireTimer(worker, Clock::now());
+        ClientWorkerTestPeer::stop(worker);
+    });
+
+    qint64 user_id = 0;
+    EXPECT_EQ(device_tokens_.find(dead_token, &user_id), proto::router::kErrorNotFound);
+    EXPECT_EQ(device_tokens_.find(live_token, &user_id), proto::router::kErrorOk);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -114,6 +114,67 @@ TEST_F(RouterSettingsTest, AccessLogDaysThatAreNotANumberAreTheDefault)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, DeviceTokenDaysDefaultToFourteen)
+{
+    EXPECT_EQ(Settings().deviceTokenDays(), 14);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, DeviceTokenDaysReadBack)
+{
+    {
+        Settings settings;
+        settings.setDeviceTokenDays(30);
+        ASSERT_TRUE(settings.sync());
+    }
+
+    EXPECT_EQ(Settings().deviceTokenDays(), 30);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, ResetWritesTheDefaultDeviceTokenDays)
+{
+    {
+        Settings settings;
+        settings.setDeviceTokenDays(30);
+        settings.reset();
+        ASSERT_TRUE(settings.sync());
+    }
+
+    EXPECT_EQ(Settings().deviceTokenDays(), 14);
+
+    QFile file(file_path_);
+    ASSERT_TRUE(file.open(QFile::ReadOnly));
+    EXPECT_TRUE(file.readAll().contains("device_token_days"));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, DeviceTokenDaysOutOfRangeAreClamped)
+{
+    const struct { const char* value; quint16 days; } kCases[] = {
+        { "0", 1 },
+        { "-5", 1 },
+        { "1", 1 },
+        { "30", 30 },
+        { "31", 30 },
+        { "100000", 30 }
+    };
+
+    for (const auto& test_case : kCases)
+    {
+        writeConfig(QByteArray("[router]\ndevice_token_days=") + test_case.value + "\n");
+        EXPECT_EQ(Settings().deviceTokenDays(), test_case.days) << test_case.value;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, DeviceTokenDaysThatAreNotANumberAreTheDefault)
+{
+    writeConfig("[router]\ndevice_token_days=abc\n");
+    EXPECT_EQ(Settings().deviceTokenDays(), 14);
+}
+
+//--------------------------------------------------------------------------------------------------
 TEST_F(RouterSettingsTest, InstanceKeepsWhatLoadRead)
 {
     {
