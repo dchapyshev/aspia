@@ -81,8 +81,6 @@ private:
     void removePendingSession(PendingSession* session);
     void removeSession(Session* session);
 
-    Minutes idle_timeout_;
-
     SharedPointer<bool> alive_guard_ { new bool(true) };
 
     // Created in the worker thread so the socket binds to its io_context.

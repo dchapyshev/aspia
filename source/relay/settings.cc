@@ -19,6 +19,7 @@
 #include "relay/settings.h"
 
 #include "base/build_config.h"
+#include "base/logging.h"
 #include "base/files/base_paths.h"
 
 namespace {
@@ -28,6 +29,8 @@ using namespace Qt::StringLiterals;
 // The literals hold their bytes statically, so naming a section costs no allocation.
 const QByteArray kPeerSection = "peer"_ba;
 const QByteArray kRouterSection = "router"_ba;
+
+std::unique_ptr<const Settings> g_instance;
 
 //--------------------------------------------------------------------------------------------------
 QString configFilePath()
@@ -52,6 +55,21 @@ Settings::Settings()
 
 //--------------------------------------------------------------------------------------------------
 Settings::~Settings() = default;
+
+//--------------------------------------------------------------------------------------------------
+// static
+void Settings::load()
+{
+    g_instance = std::make_unique<const Settings>();
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+const Settings& Settings::instance()
+{
+    CHECK(g_instance) << "The configuration is not loaded";
+    return *g_instance;
+}
 
 //--------------------------------------------------------------------------------------------------
 QString Settings::filePath()
@@ -183,5 +201,14 @@ void Settings::setMaxPeerCount(quint32 count)
 //--------------------------------------------------------------------------------------------------
 quint32 Settings::maxPeerCount() const
 {
-    return ini_.uint32Value(kPeerSection, "max_count", 100);
+    static constexpr quint32 kMaxPeerCount = 1000;
+
+    const quint32 count = ini_.uint32Value(kPeerSection, "max_count", 100);
+    if (count > kMaxPeerCount)
+    {
+        LOG(WARNING) << "Max peer count" << count << "exceeds limit" << kMaxPeerCount << ". Clamping";
+        return kMaxPeerCount;
+    }
+
+    return count;
 }

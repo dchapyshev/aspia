@@ -251,6 +251,8 @@ int main(int argc, char* argv[])
     if (isMigrationNeeded())
         doMigration();
 
+    Settings::load();
+
     application.addWorker(std::make_unique<RouterWorker>());
     application.addWorker(std::make_unique<RelayWorker>());
 

@@ -135,6 +135,7 @@ protected:
         settings.setPeerIdleTimeout(Minutes(1));
         settings.setMaxPeerCount(kMaxPeerCount);
         ASSERT_TRUE(settings.sync());
+        Settings::load();
 
         std::unique_ptr<RouterWorker> router_worker = std::make_unique<RouterWorker>();
         router_worker_ = router_worker.get();

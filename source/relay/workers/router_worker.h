@@ -21,7 +21,6 @@
 
 #include <map>
 #include <optional>
-#include <string>
 
 #include "base/serialization.h"
 #include "base/scoped_qpointer.h"
@@ -64,16 +63,6 @@ private:
     void delayedConnectToRouter();
     void expireKey(quint32 key_id);
     void refreshKeyPool();
-
-    // Router settings.
-    QString router_address_;
-    quint16 router_port_ = 0;
-    QByteArray router_public_key_;
-
-    // Peers settings.
-    std::string peer_address_;
-    quint16 peer_port_ = 0;
-    quint32 max_peer_count_ = 0;
 
     ScopedQPointer<TcpChannel> tcp_channel_;
 

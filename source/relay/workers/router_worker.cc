@@ -37,8 +37,6 @@ const Seconds kReconnectTimeout{ 15 };
 // the key is removed from the pool.
 constexpr Seconds kKeyUseTimeout{ 30 };
 
-constexpr quint32 kMaxPeerCount = 1000;
-
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -57,7 +55,7 @@ RouterWorker::~RouterWorker()
 //--------------------------------------------------------------------------------------------------
 void RouterWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     // Router settings.
     QString router_address = settings.routerAddress();
@@ -112,20 +110,6 @@ void RouterWorker::onPrepare()
         LOG(ERROR) << "Invalid max peer count";
         return;
     }
-
-    if (max_peer_count > kMaxPeerCount)
-    {
-        LOG(WARNING) << "Max peer count" << max_peer_count
-                     << "exceeds limit" << kMaxPeerCount << ". Clamping";
-        max_peer_count = kMaxPeerCount;
-    }
-
-    router_address_ = router_address;
-    router_port_ = router_port;
-    router_public_key_ = router_public_key;
-    peer_address_ = peer_address.toStdString();
-    peer_port_ = peer_port;
-    max_peer_count_ = max_peer_count;
 
     RelayWorker* relay_worker = findWorker<RelayWorker>();
     CHECK(relay_worker);
@@ -288,9 +272,11 @@ void RouterWorker::onSessionStatistics(const proto::router::RelayStatistics& sta
 //--------------------------------------------------------------------------------------------------
 void RouterWorker::onConnectToRouter()
 {
+    const Settings& settings = Settings::instance();
+
     ClientAuthenticator* authenticator = new ClientAuthenticator();
     authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
-    authenticator->setPeerPublicKey(router_public_key_);
+    authenticator->setPeerPublicKey(settings.routerPublicKey());
     authenticator->setSessionType(proto::router::SESSION_TYPE_RELAY);
 
     tcp_channel_ = new TcpChannelNative(TcpChannel::Type::DIRECT, authenticator, this);
@@ -300,7 +286,7 @@ void RouterWorker::onConnectToRouter()
     connect(tcp_channel_, &TcpChannel::sig_messageReceived, this, &RouterWorker::onTcpMessageReceived);
 
     LOG(INFO) << "Connecting to router...";
-    tcp_channel_->connectTo(router_address_, router_port_);
+    tcp_channel_->connectTo(settings.routerAddress(), settings.routerPort());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -332,24 +318,27 @@ void RouterWorker::refreshKeyPool()
         return;
     }
 
+    const Settings& settings = Settings::instance();
+    const quint32 max_peer_count = settings.maxPeerCount();
+
     // Every active session occupies one slot of the configured capacity; unused keys already in
     // the pool occupy their slots too. Top up the pool with the remaining capacity.
     const size_t pool_size = SharedKeyPool::instance().count();
     const size_t busy = static_cast<size_t>(session_count_) + pool_size;
-    if (busy >= max_peer_count_)
+    if (busy >= max_peer_count)
     {
         LOG(INFO) << "No free capacity for new keys (active:" << session_count_
-                  << "pool:" << pool_size << "max:" << max_peer_count_ << ")";
+                  << "pool:" << pool_size << "max:" << max_peer_count << ")";
         return;
     }
 
-    const quint32 key_count = max_peer_count_ - static_cast<quint32>(busy);
+    const quint32 key_count = max_peer_count - static_cast<quint32>(busy);
 
     proto::router::RelayKeyPool* relay_key_pool =
         outgoing_message_.newMessage<proto::router::RelayToRouter>().mutable_key_pool();
 
-    relay_key_pool->set_peer_host(peer_address_);
-    relay_key_pool->set_peer_port(peer_port_);
+    relay_key_pool->set_peer_host(settings.peerAddress().toStdString());
+    relay_key_pool->set_peer_port(settings.peerPort());
 
     // Add the requested number of keys to the pool.
     for (quint32 i = 0; i < key_count; ++i)

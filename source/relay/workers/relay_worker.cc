@@ -171,7 +171,7 @@ void RelayWorker::onStatisticsRequest()
 //--------------------------------------------------------------------------------------------------
 void RelayWorker::onPrepare()
 {
-    Settings settings;
+    const Settings& settings = Settings::instance();
 
     quint16 peer_port = settings.peerPort();
     Minutes idle_timeout = settings.peerIdleTimeout();
@@ -238,8 +238,6 @@ void RelayWorker::onPrepare()
         acceptor_.reset();
         return;
     }
-
-    idle_timeout_ = idle_timeout;
 
     flood_guard_ = std::make_unique<FloodGuard>();
     flood_guard_->setRateLimit(kPerAddressWindow, kPerAddressMax);
@@ -326,12 +324,14 @@ void RelayWorker::onTimer(TimePoint now)
     {
         next_idle_check_ = now + kIdleCheckInterval;
 
+        const Minutes idle_timeout = Settings::instance().peerIdleTimeout();
+
         int count = 0;
         for (auto it = active_sessions_.begin(); it != active_sessions_.end();)
         {
             Session* session = *it;
 
-            const bool idle_expired = session->idleTime(now) >= idle_timeout_;
+            const bool idle_expired = session->idleTime(now) >= idle_timeout;
             const bool duration_expired = session->duration(now) >= kMaxSessionDuration;
 
             if (idle_expired || duration_expired)

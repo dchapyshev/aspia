@@ -139,6 +139,7 @@ protected:
         settings.setPeerPort(peer_port_);
         settings.setPeerIdleTimeout(kIdleTimeout);
         ASSERT_TRUE(settings.sync());
+        Settings::load();
 
         std::unique_ptr<RelayWorker> worker = std::make_unique<RelayWorker>();
         worker_ = worker.get();
