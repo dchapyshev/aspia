@@ -3883,72 +3883,72 @@ Credentials replaced: %2</source>
 <context>
     <name>HostListModel</name>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="186"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="232"/>
         <source>Host ID</source>
         <translation>ホスト ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="189"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="235"/>
         <source>Display Name</source>
         <translation>表示名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="192"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="238"/>
         <source>Computer Name</source>
         <translation>コンピューター名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="195"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="241"/>
         <source>Address</source>
         <translation>アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="198"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="244"/>
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="201"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="247"/>
         <source>Space</source>
         <translation>スペース</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="250"/>
         <source>Operating System</source>
         <translation>オペレーティング システム</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="207"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="253"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="210"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="256"/>
         <source>Architecture</source>
         <translation>アーキテクチャ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="259"/>
         <source>Last Connection</source>
         <translation>最終接続</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="216"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="262"/>
         <source>Last Modify</source>
         <translation>最終更新</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="219"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="265"/>
         <source>Status</source>
         <translation>状態</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Offline</source>
         <translation>オフライン</translation>
     </message>
@@ -4866,7 +4866,7 @@ Credentials replaced: %2</source>
     <name>MainWindow</name>
     <message>
         <location filename="../client/desktop/main_window.ui" line="20"/>
-        <location filename="../client/desktop/main_window.cc" line="572"/>
+        <location filename="../client/desktop/main_window.cc" line="579"/>
         <source>Aspia Client</source>
         <translation>Aspia クライアント</translation>
     </message>
@@ -4876,168 +4876,178 @@ Credentials replaced: %2</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="82"/>
+        <location filename="../client/desktop/main_window.ui" line="83"/>
         <source>Help</source>
         <translation>ヘルプ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="89"/>
+        <location filename="../client/desktop/main_window.ui" line="90"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="94"/>
+        <location filename="../client/desktop/main_window.ui" line="95"/>
         <source>View</source>
         <translation>表示</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="105"/>
+        <location filename="../client/desktop/main_window.ui" line="106"/>
         <source>Session Type</source>
         <translation>セッションの種類</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="110"/>
+        <location filename="../client/desktop/main_window.ui" line="111"/>
         <source>Actions</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="122"/>
-        <location filename="../client/desktop/main_window.ui" line="226"/>
+        <location filename="../client/desktop/main_window.ui" line="123"/>
+        <location filename="../client/desktop/main_window.ui" line="237"/>
         <source>Tool Bar</source>
         <translation>ツール バー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="143"/>
+        <location filename="../client/desktop/main_window.ui" line="145"/>
         <source>Online Help...</source>
         <translation>オンライン ヘルプ...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="152"/>
+        <location filename="../client/desktop/main_window.ui" line="154"/>
         <source>About</source>
         <translation>バージョン情報</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="161"/>
+        <location filename="../client/desktop/main_window.ui" line="163"/>
         <source>Quick Connect...</source>
         <translation>クイック接続...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="170"/>
+        <location filename="../client/desktop/main_window.ui" line="172"/>
         <source>Credentials...</source>
         <translation>資格情報...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="179"/>
+        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <source>Profiles...</source>
+        <translation>プロファイル...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.ui" line="190"/>
         <source>Settings...</source>
         <translation>設定...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="191"/>
+        <location filename="../client/desktop/main_window.ui" line="202"/>
         <source>MCP Connector</source>
         <translation>MCP コネクタ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="200"/>
+        <location filename="../client/desktop/main_window.ui" line="211"/>
         <source>Change Database...</source>
         <translation>データベースの切り替え...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="209"/>
+        <location filename="../client/desktop/main_window.ui" line="220"/>
         <source>Lock</source>
         <translation>ロック</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="218"/>
+        <location filename="../client/desktop/main_window.ui" line="229"/>
         <source>Exit</source>
         <translation>終了</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="234"/>
+        <location filename="../client/desktop/main_window.ui" line="245"/>
         <source>Search Field</source>
         <translation>検索フィールド</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="242"/>
+        <location filename="../client/desktop/main_window.ui" line="253"/>
         <source>Large icons</source>
         <translation>大きいアイコン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="250"/>
+        <location filename="../client/desktop/main_window.ui" line="261"/>
         <source>Open Sessions in Tabs</source>
         <translation>セッションをタブで開く</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="258"/>
+        <location filename="../client/desktop/main_window.ui" line="269"/>
         <source>Always on Top</source>
         <translation>常に手前に表示</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="128"/>
+        <location filename="../client/desktop/main_window.cc" line="130"/>
         <source>Search...</source>
         <translation>検索...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="218"/>
+        <location filename="../client/desktop/main_window.cc" line="221"/>
         <source>The MCP connector is already in use by another window of the application.</source>
         <translation>MCP コネクタは、アプリケーションの別のウィンドウで既に使用されています。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="220"/>
+        <location filename="../client/desktop/main_window.cc" line="223"/>
         <source>Unable to turn on the MCP connector.</source>
         <translation>MCP コネクタを有効にできません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="243"/>
+        <location filename="../client/desktop/main_window.cc" line="246"/>
         <source>Management</source>
         <translation>管理</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="286"/>
+        <location filename="../client/desktop/main_window.cc" line="292"/>
         <source>Are you sure you want to close the application?</source>
         <translation>アプリケーションを閉じてもよろしいですか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="527"/>
+        <location filename="../client/desktop/main_window.cc" line="500"/>
+        <source>Profiles</source>
+        <translation>プロファイル</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.cc" line="534"/>
         <source>Close all sessions to change the database.</source>
         <translation>データベースを切り替えるには、すべてのセッションを閉じてください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="533"/>
+        <location filename="../client/desktop/main_window.cc" line="540"/>
         <source>Close all dialogs to change the database.</source>
         <translation>データベースを切り替えるには、すべてのダイアログを閉じてください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="548"/>
+        <location filename="../client/desktop/main_window.cc" line="555"/>
         <source>Close all sessions to lock the application.</source>
         <translation>アプリケーションをロックするには、すべてのセッションを閉じてください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="554"/>
+        <location filename="../client/desktop/main_window.cc" line="561"/>
         <source>Close all dialogs to lock the application.</source>
         <translation>アプリケーションをロックするには、すべてのダイアログを閉じてください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="916"/>
+        <location filename="../client/desktop/main_window.cc" line="923"/>
         <source>Unknown application</source>
         <translation>不明なアプリケーション</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="919"/>
+        <location filename="../client/desktop/main_window.cc" line="926"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP コネクタ。接続済み: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="920"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - AI が接続されています</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="480"/>
+        <location filename="../client/desktop/main_window.cc" line="486"/>
         <source>Credentials</source>
         <translation>資格情報</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="517"/>
+        <location filename="../client/desktop/main_window.cc" line="524"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -6173,6 +6183,248 @@ Credentials replaced: %2</source>
     </message>
 </context>
 <context>
+    <name>ProfilesTab</name>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <source>Desktop Features</source>
+        <translation>デスクトップ機能</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <source>Enable audio</source>
+        <translation>音声を有効にする</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <source>Enable clipboard</source>
+        <translation>クリップボードを有効にする</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <source>Show shape of remote cursor</source>
+        <translation>リモート カーソルの形状を表示</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <source>Show position of remote cursor</source>
+        <translation>リモート カーソルの位置を表示</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <source>Disable desktop effects</source>
+        <translation>デスクトップ効果を無効にする</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <source>Disable desktop wallpaper</source>
+        <translation>デスクトップの壁紙を無効にする</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <source>Lock computer at disconnect</source>
+        <translation>切断時にコンピューターをロック</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <source>Block remote input</source>
+        <translation>リモート入力をブロック</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <source>Send key combinations</source>
+        <translation>キーの組み合わせを送信</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <source>Desktop Screen</source>
+        <translation>デスクトップ画面</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <source>Preferred resolution:</source>
+        <translation>優先解像度:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <source>Quality:</source>
+        <translation>画質:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <source>Scale image to window size on the host side</source>
+        <translation>ホスト側で画像をウィンドウ サイズに合わせる</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <source>Desktop Recording</source>
+        <translation>デスクトップ録画</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <source>Automatically start recording sessions on connection</source>
+        <translation>接続時にセッションの録画を自動的に開始</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <source>Write path:</source>
+        <translation>書き込みパス:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <source>UDP Connections</source>
+        <translation>UDP 接続</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <source>Allow direct connections</source>
+        <translation>直接接続を許可</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <source>Allow UDP Hole Punching</source>
+        <translation>UDP ホール パンチングを許可</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <source>Allow PCP protocol</source>
+        <translation>PCP プロトコルを許可</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <source>Allow NAT-PMP protocol</source>
+        <translation>NAT-PMP プロトコルを許可</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <source>Allow UPnP protocol</source>
+        <translation>UPnP プロトコルを許可</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="332"/>
+        <source>Add Profile...</source>
+        <translation>プロファイルの追加...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <source>Rename Profile...</source>
+        <translation>プロファイル名の変更...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="350"/>
+        <source>Delete Profile</source>
+        <translation>プロファイルの削除</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="97"/>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="103"/>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="104"/>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="105"/>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="188"/>
+        <source>Add Profile</source>
+        <translation>プロファイルの追加</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="198"/>
+        <source>Unable to add profile.</source>
+        <translation>プロファイルを追加できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="220"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="231"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="389"/>
+        <source>Failed to read the profile.</source>
+        <translation>プロファイルを読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="224"/>
+        <source>Rename Profile</source>
+        <translation>プロファイル名の変更</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="239"/>
+        <source>Unable to rename profile.</source>
+        <translation>プロファイルの名前を変更できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="257"/>
+        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
+        <translation>プロファイル &quot;%1&quot; を削除してもよろしいですか？</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="265"/>
+        <source>Unable to delete profile.</source>
+        <translation>プロファイルを削除できません。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <source>Choose path</source>
+        <translation>パスの選択</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="326"/>
+        <source>Failed to read the list of profiles.</source>
+        <translation>プロファイルの一覧を読み取れませんでした。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="337"/>
+        <source>Default</source>
+        <translation>既定</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="387"/>
+        <source>The profile is damaged. Fix or delete it.</source>
+        <translation>プロファイルが破損しています。修正または削除してください。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="489"/>
+        <source>Name:</source>
+        <translation>名前:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
+        <source>Name cannot be empty.</source>
+        <translation>名前を空にすることはできません。</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/profiles_tab.cc" line="507"/>
+        <source>Too long name. The maximum length of the name is %n characters.</source>
+        <translation>
+            <numerusform>名前が長すぎます。名前の最大長は %n 文字です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="525"/>
+        <source>A profile with this name already exists.</source>
+        <translation>この名前のプロファイルは既に存在します。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="556"/>
+        <source>Unable to save profile.</source>
+        <translation>プロファイルを保存できません。</translation>
+    </message>
+</context>
+<context>
     <name>ProfilesWidget</name>
     <message>
         <location filename="../client/android/profiles_widget.cc" line="104"/>
@@ -6960,34 +7212,34 @@ Credentials replaced: %2</source>
 <context>
     <name>RouterGroupWidget</name>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_group_widget.cc" line="414"/>
+        <location filename="../client/desktop/management/router_group_widget.cc" line="432"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n 台のホスト</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="59"/>
         <source>Previous page</source>
         <translation>前のページ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="65"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
         <source>Previous</source>
         <translation>前へ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="80"/>
         <source>Next page</source>
         <translation>次のページ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="86"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
         <source>Next</source>
         <translation>次へ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="97"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="94"/>
         <source>Items per page:</source>
         <translation>1 ページあたりの項目数:</translation>
     </message>
@@ -7196,27 +7448,27 @@ Credentials replaced: %2</source>
         <translation>フィルターのリセット</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="207"/>
         <source>Previous page</source>
         <translation>前のページ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="213"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
         <source>Previous</source>
         <translation>前へ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="228"/>
         <source>Next page</source>
         <translation>次のページ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="234"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
         <source>Next</source>
         <translation>次へ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="245"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="242"/>
         <source>Items per page:</source>
         <translation>1 ページあたりの項目数:</translation>
     </message>
@@ -7231,74 +7483,74 @@ Credentials replaced: %2</source>
         <translation>スペース未割り当て</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="356"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="379"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>ホスト &quot;%1&quot; を切断してもよろしいですか？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="358"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="381"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>%n 台のホストを切断してもよろしいですか？</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="369"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="392"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を切断できませんでした。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="385"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="408"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>ホストを削除すると、ルーターへの接続に関するすべての構成が削除され、ホスト上のアプリケーションがアンインストールされます。この操作は元に戻せません。本当に実行しますか？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="390"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="413"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>%n 台のホストが削除されます。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="401"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="424"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を削除できませんでした。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="441"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台で更新を確認できませんでした。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="751"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n 台のホスト</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>Save File</source>
         <translation>ファイルの保存</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>JSON files (*.json)</source>
         <translation>JSON ファイル (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="826"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="840"/>
         <source>Could not open file for writing.</source>
         <translation>ファイルを書き込み用に開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="873"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="887"/>
         <source>Unable to write file.</source>
         <translation>ファイルに書き込めません。</translation>
     </message>
@@ -8247,66 +8499,6 @@ Credentials replaced: %2</source>
         <translation>設定の保存</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="612"/>
-        <source>Add...</source>
-        <translation>追加...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="625"/>
-        <source>Rename...</source>
-        <translation>名前の変更...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="638"/>
-        <source>Delete</source>
-        <translation>削除</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="653"/>
-        <source>Desktop Features</source>
-        <translation>デスクトップ機能</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="731"/>
-        <source>Desktop Screen</source>
-        <translation>デスクトップ画面</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="793"/>
-        <source>Desktop Recording</source>
-        <translation>デスクトップ録画</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="843"/>
-        <source>UDP Connections</source>
-        <translation>UDP 接続</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="849"/>
-        <source>Allow direct connections</source>
-        <translation>直接接続を許可</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="856"/>
-        <source>Allow UDP Hole Punching</source>
-        <translation>UDP ホール パンチングを許可</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="863"/>
-        <source>Allow PCP protocol</source>
-        <translation>PCP プロトコルを許可</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="870"/>
-        <source>Allow NAT-PMP protocol</source>
-        <translation>NAT-PMP プロトコルを許可</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="877"/>
-        <source>Allow UPnP protocol</source>
-        <translation>UPnP プロトコルを許可</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/settings_tab.ui" line="433"/>
         <source>Security</source>
         <translation>セキュリティ</translation>
@@ -8337,512 +8529,332 @@ Credentials replaced: %2</source>
         <translation>マスター パスワードの変更...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="659"/>
-        <source>Enable audio</source>
-        <translation>音声を有効にする</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="666"/>
-        <source>Enable clipboard</source>
-        <translation>クリップボードを有効にする</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="673"/>
-        <source>Show shape of remote cursor</source>
-        <translation>リモート カーソルの形状を表示</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="680"/>
-        <source>Show position of remote cursor</source>
-        <translation>リモート カーソルの位置を表示</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="687"/>
-        <source>Disable desktop effects</source>
-        <translation>デスクトップ効果を無効にする</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="694"/>
-        <source>Disable desktop wallpaper</source>
-        <translation>デスクトップの壁紙を無効にする</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="701"/>
-        <source>Lock computer at disconnect</source>
-        <translation>切断時にコンピューターをロック</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="708"/>
-        <source>Block remote input</source>
-        <translation>リモート入力をブロック</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="715"/>
-        <source>Send key combinations</source>
-        <translation>キーの組み合わせを送信</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="737"/>
-        <source>Preferred resolution:</source>
-        <translation>優先解像度:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="757"/>
-        <source>Quality:</source>
-        <translation>画質:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="777"/>
-        <source>Scale image to window size on the host side</source>
-        <translation>ホスト側で画像をウィンドウ サイズに合わせる</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="799"/>
-        <source>Automatically start recording sessions on connection</source>
-        <translation>接続時にセッションの録画を自動的に開始</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="808"/>
-        <source>Write path:</source>
-        <translation>書き込みパス:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="948"/>
+        <location filename="../client/desktop/settings_tab.ui" line="600"/>
         <source>MCP Connector</source>
         <translation>MCP コネクタ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="954"/>
+        <location filename="../client/desktop/settings_tab.ui" line="606"/>
         <source>Allow the use of MCP</source>
         <translation>MCP の使用を許可</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="961"/>
+        <location filename="../client/desktop/settings_tab.ui" line="613"/>
         <source>Add this command to the MCP servers of the AI application:</source>
         <translation>このコマンドを AI アプリケーションの MCP サーバーに追加してください:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="984"/>
+        <location filename="../client/desktop/settings_tab.ui" line="636"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1000"/>
+        <location filename="../client/desktop/settings_tab.ui" line="652"/>
         <source>Allowed Session Types</source>
         <translation>許可されたセッションの種類</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1014"/>
+        <location filename="../client/desktop/settings_tab.ui" line="666"/>
         <source>Actions</source>
         <translation>操作</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1020"/>
+        <location filename="../client/desktop/settings_tab.ui" line="672"/>
         <source>Confirm actions automatically</source>
         <translation>操作を自動的に承認</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1027"/>
+        <location filename="../client/desktop/settings_tab.ui" line="679"/>
         <source>Allow signing in with saved credentials</source>
         <translation>保存された資格情報でのサインインを許可</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1098"/>
-        <location filename="../client/desktop/settings_tab.cc" line="151"/>
+        <location filename="../client/desktop/settings_tab.ui" line="750"/>
+        <location filename="../client/desktop/settings_tab.cc" line="108"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1104"/>
+        <location filename="../client/desktop/settings_tab.ui" line="756"/>
         <source>Check for updates on startup</source>
         <translation>起動時に更新を確認</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1113"/>
+        <location filename="../client/desktop/settings_tab.ui" line="765"/>
         <source>Update channel:</source>
         <translation>更新チャネル:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1127"/>
+        <location filename="../client/desktop/settings_tab.ui" line="779"/>
         <source>Update server:</source>
         <translation>更新サーバー:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1141"/>
+        <location filename="../client/desktop/settings_tab.ui" line="793"/>
         <source>Public key:</source>
         <translation>公開キー:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1159"/>
+        <location filename="../client/desktop/settings_tab.ui" line="811"/>
         <source>Change Update Server...</source>
         <translation>更新サーバーの変更...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1179"/>
+        <location filename="../client/desktop/settings_tab.ui" line="831"/>
         <source>Check for updates</source>
         <translation>更新の確認</translation>
     </message>
     <message>
         <location filename="../client/desktop/settings_tab.ui" line="144"/>
-        <location filename="../client/desktop/settings_tab.cc" line="148"/>
+        <location filename="../client/desktop/settings_tab.cc" line="106"/>
         <source>General</source>
         <translation>全般</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="149"/>
-        <source>Profiles</source>
-        <translation>プロファイル</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="206"/>
+        <location filename="../client/desktop/settings_tab.cc" line="162"/>
         <source>1 week</source>
         <translation>1 週間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="207"/>
+        <location filename="../client/desktop/settings_tab.cc" line="163"/>
         <source>2 weeks</source>
         <translation>2 週間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="208"/>
+        <location filename="../client/desktop/settings_tab.cc" line="164"/>
         <source>1 month</source>
         <translation>1 か月</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="209"/>
+        <location filename="../client/desktop/settings_tab.cc" line="165"/>
         <source>6 months</source>
         <translation>6 か月</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="210"/>
+        <location filename="../client/desktop/settings_tab.cc" line="166"/>
         <source>1 year</source>
         <translation>1 年</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="224"/>
+        <location filename="../client/desktop/settings_tab.cc" line="180"/>
         <source>Do not lock</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="225"/>
+        <location filename="../client/desktop/settings_tab.cc" line="181"/>
         <source>1 minute</source>
         <translation>1 分</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="226"/>
+        <location filename="../client/desktop/settings_tab.cc" line="182"/>
         <source>5 minutes</source>
         <translation>5 分</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="227"/>
+        <location filename="../client/desktop/settings_tab.cc" line="183"/>
         <source>10 minutes</source>
         <translation>10 分</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="228"/>
+        <location filename="../client/desktop/settings_tab.cc" line="184"/>
         <source>30 minutes</source>
         <translation>30 分</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="229"/>
+        <location filename="../client/desktop/settings_tab.cc" line="185"/>
         <source>1 hour</source>
         <translation>1 時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="244"/>
+        <location filename="../client/desktop/settings_tab.cc" line="200"/>
         <source>No proxy</source>
         <translation>プロキシ サーバーなし</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="265"/>
-        <source>None</source>
-        <translation>なし</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="270"/>
-        <source>Automatic</source>
-        <translation>自動</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="271"/>
-        <source>Low</source>
-        <translation>低</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="272"/>
-        <source>Medium</source>
-        <translation>中</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="273"/>
-        <source>High</source>
-        <translation>高</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="310"/>
+        <location filename="../client/desktop/settings_tab.cc" line="253"/>
         <source>Stable</source>
         <translation>安定版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="311"/>
+        <location filename="../client/desktop/settings_tab.cc" line="254"/>
         <source>Beta</source>
         <translation>ベータ版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="312"/>
+        <location filename="../client/desktop/settings_tab.cc" line="255"/>
         <source>Alpha</source>
         <translation>アルファ版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="656"/>
+        <location filename="../client/desktop/settings_tab.cc" line="566"/>
         <source>Failed to save the settings.</source>
         <translation>設定を保存できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="673"/>
+        <location filename="../client/desktop/settings_tab.cc" line="583"/>
         <source>The new language will be applied after the application is restarted.</source>
         <translation>新しい言語はアプリケーションの再起動後に適用されます。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="546"/>
-        <location filename="../client/desktop/settings_tab.cc" line="809"/>
+        <location filename="../client/desktop/settings_tab.cc" line="456"/>
         <source>Choose path</source>
         <translation>パスの選択</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="458"/>
+        <location filename="../client/desktop/settings_tab.cc" line="368"/>
         <source>The settings have unsaved changes. Close the tab without saving?</source>
         <translation>設定に保存されていない変更があります。保存せずにタブを閉じますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="527"/>
+        <location filename="../client/desktop/settings_tab.cc" line="437"/>
         <source>The synchronized data on the router and on the other devices of the account will be replaced with the data of this device. Reset the synchronization?</source>
         <translation>ルーター上と、アカウントの他のデバイス上の同期済みデータは、このデバイスのデータに置き換えられます。同期をリセットしますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="537"/>
+        <location filename="../client/desktop/settings_tab.cc" line="447"/>
         <source>Failed to reset the synchronization.</source>
         <translation>同期をリセットできませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="688"/>
-        <source>Add Profile</source>
-        <translation>プロファイルの追加</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="698"/>
-        <source>Unable to add profile.</source>
-        <translation>プロファイルを追加できません。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="720"/>
-        <location filename="../client/desktop/settings_tab.cc" line="731"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1351"/>
-        <source>Failed to read the profile.</source>
-        <translation>プロファイルを読み取れませんでした。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="724"/>
-        <source>Rename Profile</source>
-        <translation>プロファイル名の変更</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="739"/>
-        <source>Unable to rename profile.</source>
-        <translation>プロファイルの名前を変更できません。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="757"/>
-        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
-        <translation>プロファイル &quot;%1&quot; を削除してもよろしいですか？</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="765"/>
-        <source>Unable to delete profile.</source>
-        <translation>プロファイルを削除できません。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="837"/>
+        <location filename="../client/desktop/settings_tab.cc" line="600"/>
         <source>The settings will be applied after the application is restarted.</source>
         <translation>設定はアプリケーションの再起動後に適用されます。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="884"/>
+        <location filename="../client/desktop/settings_tab.cc" line="647"/>
         <source>Change Master Password</source>
         <translation>マスター パスワードの変更</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="886"/>
+        <location filename="../client/desktop/settings_tab.cc" line="649"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>現在のパスワードを入力し、新しいパスワードを選択してください。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="894"/>
+        <location filename="../client/desktop/settings_tab.cc" line="657"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>パスワードは %n 文字以上でなければなりません。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="901"/>
+        <location filename="../client/desktop/settings_tab.cc" line="664"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>入力されたパスワードはセキュリティ要件を満たしていません！</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="902"/>
+        <location filename="../client/desktop/settings_tab.cc" line="665"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>パスワードには小文字、大文字、数字を含める必要があり、%n 文字以上でなければなりません。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="905"/>
+        <location filename="../client/desktop/settings_tab.cc" line="668"/>
         <source>Do you want to enter a different password?</source>
         <translation>別のパスワードを入力しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="918"/>
+        <location filename="../client/desktop/settings_tab.cc" line="681"/>
         <source>Invalid current password.</source>
         <translation>現在のパスワードが無効です。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="922"/>
+        <location filename="../client/desktop/settings_tab.cc" line="685"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>データベースの一部のレコードが破損しています。修正または削除してから、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="926"/>
+        <location filename="../client/desktop/settings_tab.cc" line="689"/>
         <source>Unable to change the password.</source>
         <translation>パスワードを変更できません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="959"/>
+        <location filename="../client/desktop/settings_tab.cc" line="722"/>
         <source>Unable to read the proxy settings.</source>
         <translation>プロキシ サーバーの設定を読み取れません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1073"/>
+        <location filename="../client/desktop/settings_tab.cc" line="836"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>データベースのキーはこのコンピューターに保存されます。お使いのアカウントで実行されているすべてのプログラムが、アプリケーションが実行されていないときでもこのキーを読み取れるようになります。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1076"/>
+        <location filename="../client/desktop/settings_tab.cc" line="839"/>
         <source>Do you want to continue?</source>
         <translation>続行しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1087"/>
+        <location filename="../client/desktop/settings_tab.cc" line="850"/>
         <source>Unlock Automatically</source>
         <translation>自動ロック解除</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1089"/>
+        <location filename="../client/desktop/settings_tab.cc" line="852"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>起動時にアプリケーションのロックを自動的に解除するには、マスター パスワードを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1099"/>
+        <location filename="../client/desktop/settings_tab.cc" line="862"/>
         <source>Invalid master password.</source>
         <translation>マスター パスワードが正しくありません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1103"/>
+        <location filename="../client/desktop/settings_tab.cc" line="866"/>
         <source>Unable to unlock the database.</source>
         <translation>データベースのロックを解除できません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1117"/>
+        <location filename="../client/desktop/settings_tab.cc" line="880"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>自動ロック解除を有効にできません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1133"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1176"/>
+        <location filename="../client/desktop/settings_tab.cc" line="896"/>
+        <location filename="../client/desktop/settings_tab.cc" line="939"/>
         <source>Failed to read the router.</source>
         <translation>ルーターを読み取れませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1185"/>
+        <location filename="../client/desktop/settings_tab.cc" line="948"/>
         <source>An invalid router address was entered.</source>
         <translation>無効なルーター アドレスが入力されました。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1193"/>
+        <location filename="../client/desktop/settings_tab.cc" line="956"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>ユーザー名は空にできず、英字、数字、および _、-、. の文字のみ使用できます。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1201"/>
+        <location filename="../client/desktop/settings_tab.cc" line="964"/>
         <source>Password cannot be empty.</source>
         <translation>パスワードを空にすることはできません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1228"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1252"/>
+        <location filename="../client/desktop/settings_tab.cc" line="991"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1015"/>
         <source>Failed to save the router.</source>
         <translation>ルーターを保存できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="214"/>
+        <location filename="../client/desktop/settings_tab.cc" line="170"/>
         <source>Administrator</source>
         <translation>管理者</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="215"/>
+        <location filename="../client/desktop/settings_tab.cc" line="171"/>
         <source>Manager</source>
         <translation>マネージャー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="216"/>
+        <location filename="../client/desktop/settings_tab.cc" line="172"/>
         <source>Operator</source>
         <translation>オペレーター</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1241"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1004"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>このデバイスの同期済みデータは、アカウント &quot;%1&quot; のストレージに送信されます。続行しますか？</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1288"/>
-        <source>Failed to read the list of profiles.</source>
-        <translation>プロファイルの一覧を読み取れませんでした。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1299"/>
-        <source>Default</source>
-        <translation>既定</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1349"/>
-        <source>The profile is damaged. Fix or delete it.</source>
-        <translation>プロファイルが破損しています。修正または削除してください。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1451"/>
-        <source>Name:</source>
-        <translation>名前:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1462"/>
-        <source>Name cannot be empty.</source>
-        <translation>名前を空にすることはできません。</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="1469"/>
-        <source>Too long name. The maximum length of the name is %n characters.</source>
-        <translation>
-            <numerusform>名前が長すぎます。名前の最大長は %n 文字です。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1487"/>
-        <source>A profile with this name already exists.</source>
-        <translation>この名前のプロファイルは既に存在します。</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1518"/>
-        <source>Unable to save profile.</source>
-        <translation>プロファイルを保存できません。</translation>
     </message>
 </context>
 <context>

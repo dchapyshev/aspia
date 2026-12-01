@@ -3898,72 +3898,72 @@ Credenziali sostituite: %2</translation>
 <context>
     <name>HostListModel</name>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="186"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="232"/>
         <source>Host ID</source>
         <translation>ID host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="189"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="235"/>
         <source>Display Name</source>
         <translation>Nome visualizzato</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="192"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="238"/>
         <source>Computer Name</source>
         <translation>Nome computer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="195"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="241"/>
         <source>Address</source>
         <translation>Indirizzo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="198"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="244"/>
         <source>Comment</source>
         <translation>Commento</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="201"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="247"/>
         <source>Space</source>
         <translation>Spazio</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="250"/>
         <source>Operating System</source>
         <translation>Sistema operativo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="207"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="253"/>
         <source>Version</source>
         <translation>Versione</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="210"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="256"/>
         <source>Architecture</source>
         <translation>Architettura</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="259"/>
         <source>Last Connection</source>
         <translation>Ultima connessione</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="216"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="262"/>
         <source>Last Modify</source>
         <translation>Ultima modifica</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="219"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="265"/>
         <source>Status</source>
         <translation>Stato</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Online</source>
         <translation>In linea</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Offline</source>
         <translation>Non in linea</translation>
     </message>
@@ -4888,29 +4888,29 @@ Credenziali sostituite: %2</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="122"/>
-        <location filename="../client/desktop/main_window.ui" line="226"/>
+        <location filename="../client/desktop/main_window.ui" line="123"/>
+        <location filename="../client/desktop/main_window.ui" line="237"/>
         <source>Tool Bar</source>
         <translation>Barra degli strumenti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="82"/>
+        <location filename="../client/desktop/main_window.ui" line="83"/>
         <source>Help</source>
         <translation>Aiuto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="218"/>
+        <location filename="../client/desktop/main_window.ui" line="229"/>
         <source>Exit</source>
         <translation>Uscita</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="143"/>
+        <location filename="../client/desktop/main_window.ui" line="145"/>
         <source>Online Help...</source>
         <translation>Aiuto in linea...</translation>
     </message>
     <message>
         <location filename="../client/desktop/main_window.ui" line="20"/>
-        <location filename="../client/desktop/main_window.cc" line="572"/>
+        <location filename="../client/desktop/main_window.cc" line="579"/>
         <source>Aspia Client</source>
         <translation>Aspia Client</translation>
     </message>
@@ -4920,147 +4920,157 @@ Credenziali sostituite: %2</translation>
         <translation>File</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="89"/>
+        <location filename="../client/desktop/main_window.ui" line="90"/>
         <source>Edit</source>
         <translation>Modifica</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="105"/>
+        <location filename="../client/desktop/main_window.ui" line="106"/>
         <source>Session Type</source>
         <translation>Tipo di sessione</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="161"/>
+        <location filename="../client/desktop/main_window.ui" line="163"/>
         <source>Quick Connect...</source>
         <translation>Connessione rapida...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="170"/>
+        <location filename="../client/desktop/main_window.ui" line="172"/>
         <source>Credentials...</source>
         <translation>Credenziali...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="191"/>
+        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <source>Profiles...</source>
+        <translation>Profili...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.ui" line="202"/>
         <source>MCP Connector</source>
         <translation>Connettore MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="200"/>
+        <location filename="../client/desktop/main_window.ui" line="211"/>
         <source>Change Database...</source>
         <translation>Cambia database...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="209"/>
+        <location filename="../client/desktop/main_window.ui" line="220"/>
         <source>Lock</source>
         <translation>Blocca</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="234"/>
+        <location filename="../client/desktop/main_window.ui" line="245"/>
         <source>Search Field</source>
         <translation>Campo di ricerca</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="242"/>
+        <location filename="../client/desktop/main_window.ui" line="253"/>
         <source>Large icons</source>
         <translation>Icone grandi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="250"/>
+        <location filename="../client/desktop/main_window.ui" line="261"/>
         <source>Open Sessions in Tabs</source>
         <translation>Apri le sessioni in schede</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="258"/>
+        <location filename="../client/desktop/main_window.ui" line="269"/>
         <source>Always on Top</source>
         <translation>Sempre in primo piano</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="152"/>
+        <location filename="../client/desktop/main_window.ui" line="154"/>
         <source>About</source>
         <translation>Informazioni</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="110"/>
+        <location filename="../client/desktop/main_window.ui" line="111"/>
         <source>Actions</source>
         <translation>Azioni</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="179"/>
+        <location filename="../client/desktop/main_window.ui" line="190"/>
         <source>Settings...</source>
         <translation>Impostazioni...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="94"/>
+        <location filename="../client/desktop/main_window.ui" line="95"/>
         <source>View</source>
         <translation>Visualizza</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="128"/>
+        <location filename="../client/desktop/main_window.cc" line="130"/>
         <source>Search...</source>
         <translation>Cerca...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="218"/>
+        <location filename="../client/desktop/main_window.cc" line="221"/>
         <source>The MCP connector is already in use by another window of the application.</source>
         <translation>Il connettore MCP è già utilizzato da un&apos;altra finestra dell&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="220"/>
+        <location filename="../client/desktop/main_window.cc" line="223"/>
         <source>Unable to turn on the MCP connector.</source>
         <translation>Impossibile attivare il connettore MCP.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="243"/>
+        <location filename="../client/desktop/main_window.cc" line="246"/>
         <source>Management</source>
         <translation>Gestione</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="286"/>
+        <location filename="../client/desktop/main_window.cc" line="292"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Chiudere l&apos;applicazione?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="527"/>
+        <location filename="../client/desktop/main_window.cc" line="500"/>
+        <source>Profiles</source>
+        <translation>Profili</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.cc" line="534"/>
         <source>Close all sessions to change the database.</source>
         <translation>Chiudi tutte le sessioni per cambiare database.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="533"/>
+        <location filename="../client/desktop/main_window.cc" line="540"/>
         <source>Close all dialogs to change the database.</source>
         <translation>Chiudi tutte le finestre di dialogo per cambiare database.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="548"/>
+        <location filename="../client/desktop/main_window.cc" line="555"/>
         <source>Close all sessions to lock the application.</source>
         <translation>Chiudi tutte le sessioni per bloccare l&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="554"/>
+        <location filename="../client/desktop/main_window.cc" line="561"/>
         <source>Close all dialogs to lock the application.</source>
         <translation>Chiudi tutte le finestre di dialogo per bloccare l&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="916"/>
+        <location filename="../client/desktop/main_window.cc" line="923"/>
         <source>Unknown application</source>
         <translation>Applicazione sconosciuta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="919"/>
+        <location filename="../client/desktop/main_window.cc" line="926"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>Connettore MCP. Applicazioni connesse: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="920"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - IA connessa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="480"/>
+        <location filename="../client/desktop/main_window.cc" line="486"/>
         <source>Credentials</source>
         <translation>Credenziali</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="517"/>
+        <location filename="../client/desktop/main_window.cc" line="524"/>
         <source>Settings</source>
         <translation>Impostazioni</translation>
     </message>
@@ -6200,6 +6210,249 @@ Credenziali sostituite: %2</translation>
     </message>
 </context>
 <context>
+    <name>ProfilesTab</name>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <source>Desktop Features</source>
+        <translation>Caratteristiche desktop</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <source>Enable audio</source>
+        <translation>Abilita audio</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <source>Enable clipboard</source>
+        <translation>Abilita appunti</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <source>Show shape of remote cursor</source>
+        <translation>Mostra la forma del cursore remoto</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <source>Show position of remote cursor</source>
+        <translation>Mostra la posizione del cursore remoto</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <source>Disable desktop effects</source>
+        <translation>Disabilita effetti del desktop</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <source>Disable desktop wallpaper</source>
+        <translation>Disabilita sfondo del desktop</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <source>Lock computer at disconnect</source>
+        <translation>Blocca il computer alla disconnessione</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <source>Block remote input</source>
+        <translation>Blocca input remoto</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <source>Send key combinations</source>
+        <translation>Invia combinazioni di tasti</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <source>Desktop Screen</source>
+        <translation>Schermo desktop</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <source>Preferred resolution:</source>
+        <translation>Risoluzione preferita:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <source>Quality:</source>
+        <translation>Qualità:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <source>Scale image to window size on the host side</source>
+        <translation>Ridimensiona l&apos;immagine in base alla finestra sul lato host</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <source>Desktop Recording</source>
+        <translation>Registrazione desktop</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <source>Automatically start recording sessions on connection</source>
+        <translation>Avvia automaticamente la registrazione delle sessioni alla connessione</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <source>Write path:</source>
+        <translation>Percorso di registrazione:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <source>UDP Connections</source>
+        <translation>Connessioni UDP</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <source>Allow direct connections</source>
+        <translation>Consenti connessioni dirette</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <source>Allow UDP Hole Punching</source>
+        <translation>Consenti UDP Hole Punching</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <source>Allow PCP protocol</source>
+        <translation>Consenti protocollo PCP</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <source>Allow NAT-PMP protocol</source>
+        <translation>Consenti protocollo NAT-PMP</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <source>Allow UPnP protocol</source>
+        <translation>Consenti protocollo UPnP</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="332"/>
+        <source>Add Profile...</source>
+        <translation>Aggiungi profilo...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <source>Rename Profile...</source>
+        <translation>Rinomina profilo...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="350"/>
+        <source>Delete Profile</source>
+        <translation>Elimina profilo</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="97"/>
+        <source>None</source>
+        <translation>Nessuno</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <source>Automatic</source>
+        <translation>Automatica</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="103"/>
+        <source>Low</source>
+        <translation>Bassa</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="104"/>
+        <source>Medium</source>
+        <translation>Media</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="105"/>
+        <source>High</source>
+        <translation>Alta</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="188"/>
+        <source>Add Profile</source>
+        <translation>Aggiungi profilo</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="198"/>
+        <source>Unable to add profile.</source>
+        <translation>Impossibile aggiungere il profilo.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="220"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="231"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="389"/>
+        <source>Failed to read the profile.</source>
+        <translation>Impossibile leggere il profilo.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="224"/>
+        <source>Rename Profile</source>
+        <translation>Rinomina profilo</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="239"/>
+        <source>Unable to rename profile.</source>
+        <translation>Impossibile rinominare il profilo.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="257"/>
+        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
+        <translation>Eliminare il profilo &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="265"/>
+        <source>Unable to delete profile.</source>
+        <translation>Impossibile eliminare il profilo.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <source>Choose path</source>
+        <translation>Scegli percorso</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="326"/>
+        <source>Failed to read the list of profiles.</source>
+        <translation>Impossibile leggere l&apos;elenco dei profili.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="337"/>
+        <source>Default</source>
+        <translation>Predefinito</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="387"/>
+        <source>The profile is damaged. Fix or delete it.</source>
+        <translation>Il profilo è danneggiato. Correggilo o eliminalo.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="489"/>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
+        <source>Name cannot be empty.</source>
+        <translation>Il nome non può essere vuoto.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/profiles_tab.cc" line="507"/>
+        <source>Too long name. The maximum length of the name is %n characters.</source>
+        <translation>
+            <numerusform>Nome troppo lungo. La lunghezza massima del nome è di %n carattere.</numerusform>
+            <numerusform>Nome troppo lungo. La lunghezza massima del nome è di %n caratteri.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="525"/>
+        <source>A profile with this name already exists.</source>
+        <translation>Un profilo con questo nome esiste già.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="556"/>
+        <source>Unable to save profile.</source>
+        <translation>Impossibile salvare il profilo.</translation>
+    </message>
+</context>
+<context>
     <name>ProfilesWidget</name>
     <message>
         <location filename="../client/android/profiles_widget.cc" line="104"/>
@@ -6991,7 +7244,7 @@ Credenziali sostituite: %2</translation>
 <context>
     <name>RouterGroupWidget</name>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_group_widget.cc" line="414"/>
+        <location filename="../client/desktop/management/router_group_widget.cc" line="432"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n host</numerusform>
@@ -6999,27 +7252,27 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="59"/>
         <source>Previous page</source>
         <translation>Pagina precedente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="65"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="80"/>
         <source>Next page</source>
         <translation>Pagina successiva</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="86"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="97"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="94"/>
         <source>Items per page:</source>
         <translation>Elementi per pagina:</translation>
     </message>
@@ -7228,27 +7481,27 @@ Credenziali sostituite: %2</translation>
         <translation>Reimposta filtro</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="207"/>
         <source>Previous page</source>
         <translation>Pagina precedente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="213"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
         <source>Previous</source>
         <translation>Precedente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="228"/>
         <source>Next page</source>
         <translation>Pagina successiva</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="234"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
         <source>Next</source>
         <translation>Successivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="245"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="242"/>
         <source>Items per page:</source>
         <translation>Elementi per pagina:</translation>
     </message>
@@ -7263,12 +7516,12 @@ Credenziali sostituite: %2</translation>
         <translation>In nessuno spazio</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="356"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="379"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>Disconnettere l&apos;host &quot;%1&quot;?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="358"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="381"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>Disconnettere %n host?</numerusform>
@@ -7276,7 +7529,7 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="369"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="392"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>Impossibile disconnettere %n degli host selezionati.</numerusform>
@@ -7284,12 +7537,12 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="385"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="408"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>L&apos;eliminazione di un host comporterà l&apos;eliminazione di tutta la sua configurazione di connessione al router e la disinstallazione dell&apos;applicazione sull&apos;host. Questa operazione è irreversibile. Procedere?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="390"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="413"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>%n host verrà eliminato.</numerusform>
@@ -7297,7 +7550,7 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="401"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="424"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>Impossibile eliminare %n degli host selezionati.</numerusform>
@@ -7305,7 +7558,7 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="441"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>Impossibile controllare gli aggiornamenti su %n degli host selezionati.</numerusform>
@@ -7313,7 +7566,7 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="751"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n host</numerusform>
@@ -7321,22 +7574,22 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>Save File</source>
         <translation>Salva file</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>JSON files (*.json)</source>
         <translation>File JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="826"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="840"/>
         <source>Could not open file for writing.</source>
         <translation>Impossibile aprire il file in scrittura.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="873"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="887"/>
         <source>Unable to write file.</source>
         <translation>Impossibile scrivere il file.</translation>
     </message>
@@ -8294,66 +8547,6 @@ Credenziali sostituite: %2</translation>
         <translation>Salva impostazioni</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="612"/>
-        <source>Add...</source>
-        <translation>Aggiungi...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="625"/>
-        <source>Rename...</source>
-        <translation>Rinomina...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="638"/>
-        <source>Delete</source>
-        <translation>Elimina</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="653"/>
-        <source>Desktop Features</source>
-        <translation>Caratteristiche desktop</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="731"/>
-        <source>Desktop Screen</source>
-        <translation>Schermo desktop</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="793"/>
-        <source>Desktop Recording</source>
-        <translation>Registrazione desktop</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="843"/>
-        <source>UDP Connections</source>
-        <translation>Connessioni UDP</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="849"/>
-        <source>Allow direct connections</source>
-        <translation>Consenti connessioni dirette</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="856"/>
-        <source>Allow UDP Hole Punching</source>
-        <translation>Consenti UDP Hole Punching</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="863"/>
-        <source>Allow PCP protocol</source>
-        <translation>Consenti protocollo PCP</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="870"/>
-        <source>Allow NAT-PMP protocol</source>
-        <translation>Consenti protocollo NAT-PMP</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="877"/>
-        <source>Allow UPnP protocol</source>
-        <translation>Consenti protocollo UPnP</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/settings_tab.ui" line="433"/>
         <source>Security</source>
         <translation>Sicurezza</translation>
@@ -8384,347 +8577,209 @@ Credenziali sostituite: %2</translation>
         <translation>Cambia password principale...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="659"/>
-        <source>Enable audio</source>
-        <translation>Abilita audio</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="666"/>
-        <source>Enable clipboard</source>
-        <translation>Abilita appunti</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="673"/>
-        <source>Show shape of remote cursor</source>
-        <translation>Mostra la forma del cursore remoto</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="680"/>
-        <source>Show position of remote cursor</source>
-        <translation>Mostra la posizione del cursore remoto</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="687"/>
-        <source>Disable desktop effects</source>
-        <translation>Disabilita effetti del desktop</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="694"/>
-        <source>Disable desktop wallpaper</source>
-        <translation>Disabilita sfondo del desktop</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="701"/>
-        <source>Lock computer at disconnect</source>
-        <translation>Blocca il computer alla disconnessione</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="708"/>
-        <source>Block remote input</source>
-        <translation>Blocca input remoto</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="715"/>
-        <source>Send key combinations</source>
-        <translation>Invia combinazioni di tasti</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="737"/>
-        <source>Preferred resolution:</source>
-        <translation>Risoluzione preferita:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="757"/>
-        <source>Quality:</source>
-        <translation>Qualità:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="777"/>
-        <source>Scale image to window size on the host side</source>
-        <translation>Ridimensiona l&apos;immagine in base alla finestra sul lato host</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="799"/>
-        <source>Automatically start recording sessions on connection</source>
-        <translation>Avvia automaticamente la registrazione delle sessioni alla connessione</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="808"/>
-        <source>Write path:</source>
-        <translation>Percorso di registrazione:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="948"/>
+        <location filename="../client/desktop/settings_tab.ui" line="600"/>
         <source>MCP Connector</source>
         <translation>Connettore MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="954"/>
+        <location filename="../client/desktop/settings_tab.ui" line="606"/>
         <source>Allow the use of MCP</source>
         <translation>Consenti l&apos;uso di MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="961"/>
+        <location filename="../client/desktop/settings_tab.ui" line="613"/>
         <source>Add this command to the MCP servers of the AI application:</source>
         <translation>Aggiungi questo comando ai server MCP dell&apos;applicazione di IA:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="984"/>
+        <location filename="../client/desktop/settings_tab.ui" line="636"/>
         <source>Copy</source>
         <translation>Copia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1000"/>
+        <location filename="../client/desktop/settings_tab.ui" line="652"/>
         <source>Allowed Session Types</source>
         <translation>Tipi di sessione consentiti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1014"/>
+        <location filename="../client/desktop/settings_tab.ui" line="666"/>
         <source>Actions</source>
         <translation>Azioni</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1020"/>
+        <location filename="../client/desktop/settings_tab.ui" line="672"/>
         <source>Confirm actions automatically</source>
         <translation>Conferma automaticamente le azioni</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1027"/>
+        <location filename="../client/desktop/settings_tab.ui" line="679"/>
         <source>Allow signing in with saved credentials</source>
         <translation>Consenti l&apos;accesso con credenziali salvate</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1098"/>
-        <location filename="../client/desktop/settings_tab.cc" line="151"/>
+        <location filename="../client/desktop/settings_tab.ui" line="750"/>
+        <location filename="../client/desktop/settings_tab.cc" line="108"/>
         <source>Update</source>
         <translation>Aggiornamento</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1104"/>
+        <location filename="../client/desktop/settings_tab.ui" line="756"/>
         <source>Check for updates on startup</source>
         <translation>Controlla aggiornamenti all&apos;avvio</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1113"/>
+        <location filename="../client/desktop/settings_tab.ui" line="765"/>
         <source>Update channel:</source>
         <translation>Canale di aggiornamento:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1127"/>
+        <location filename="../client/desktop/settings_tab.ui" line="779"/>
         <source>Update server:</source>
         <translation>Server di aggiornamento:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1141"/>
+        <location filename="../client/desktop/settings_tab.ui" line="793"/>
         <source>Public key:</source>
         <translation>Chiave pubblica:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1159"/>
+        <location filename="../client/desktop/settings_tab.ui" line="811"/>
         <source>Change Update Server...</source>
         <translation>Cambia server di aggiornamento...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1179"/>
+        <location filename="../client/desktop/settings_tab.ui" line="831"/>
         <source>Check for updates</source>
         <translation>Controlla aggiornamenti</translation>
     </message>
     <message>
         <location filename="../client/desktop/settings_tab.ui" line="144"/>
-        <location filename="../client/desktop/settings_tab.cc" line="148"/>
+        <location filename="../client/desktop/settings_tab.cc" line="106"/>
         <source>General</source>
         <translation>Generale</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="149"/>
-        <source>Profiles</source>
-        <translation>Profili</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="206"/>
+        <location filename="../client/desktop/settings_tab.cc" line="162"/>
         <source>1 week</source>
         <translation>1 settimana</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="207"/>
+        <location filename="../client/desktop/settings_tab.cc" line="163"/>
         <source>2 weeks</source>
         <translation>2 settimane</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="208"/>
+        <location filename="../client/desktop/settings_tab.cc" line="164"/>
         <source>1 month</source>
         <translation>1 mese</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="209"/>
+        <location filename="../client/desktop/settings_tab.cc" line="165"/>
         <source>6 months</source>
         <translation>6 mesi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="210"/>
+        <location filename="../client/desktop/settings_tab.cc" line="166"/>
         <source>1 year</source>
         <translation>1 anno</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="224"/>
+        <location filename="../client/desktop/settings_tab.cc" line="180"/>
         <source>Do not lock</source>
         <translation>Non bloccare</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="225"/>
+        <location filename="../client/desktop/settings_tab.cc" line="181"/>
         <source>1 minute</source>
         <translation>1 minuto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="226"/>
+        <location filename="../client/desktop/settings_tab.cc" line="182"/>
         <source>5 minutes</source>
         <translation>5 minuti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="227"/>
+        <location filename="../client/desktop/settings_tab.cc" line="183"/>
         <source>10 minutes</source>
         <translation>10 minuti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="228"/>
+        <location filename="../client/desktop/settings_tab.cc" line="184"/>
         <source>30 minutes</source>
         <translation>30 minuti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="229"/>
+        <location filename="../client/desktop/settings_tab.cc" line="185"/>
         <source>1 hour</source>
         <translation>1 ora</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="244"/>
+        <location filename="../client/desktop/settings_tab.cc" line="200"/>
         <source>No proxy</source>
         <translation>Nessun server proxy</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="265"/>
-        <source>None</source>
-        <translation>Nessuno</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="270"/>
-        <source>Automatic</source>
-        <translation>Automatica</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="271"/>
-        <source>Low</source>
-        <translation>Bassa</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="272"/>
-        <source>Medium</source>
-        <translation>Media</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="273"/>
-        <source>High</source>
-        <translation>Alta</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="310"/>
+        <location filename="../client/desktop/settings_tab.cc" line="253"/>
         <source>Stable</source>
         <translation>Stabile</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="311"/>
+        <location filename="../client/desktop/settings_tab.cc" line="254"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="312"/>
+        <location filename="../client/desktop/settings_tab.cc" line="255"/>
         <source>Alpha</source>
         <translation>Alpha</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="656"/>
+        <location filename="../client/desktop/settings_tab.cc" line="566"/>
         <source>Failed to save the settings.</source>
         <translation>Impossibile salvare le impostazioni.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="673"/>
+        <location filename="../client/desktop/settings_tab.cc" line="583"/>
         <source>The new language will be applied after the application is restarted.</source>
         <translation>La nuova lingua verrà applicata dopo il riavvio dell&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="546"/>
-        <location filename="../client/desktop/settings_tab.cc" line="809"/>
+        <location filename="../client/desktop/settings_tab.cc" line="456"/>
         <source>Choose path</source>
         <translation>Scegli percorso</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="458"/>
+        <location filename="../client/desktop/settings_tab.cc" line="368"/>
         <source>The settings have unsaved changes. Close the tab without saving?</source>
         <translation>Le impostazioni contengono modifiche non salvate. Chiudere la scheda senza salvare?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="527"/>
+        <location filename="../client/desktop/settings_tab.cc" line="437"/>
         <source>The synchronized data on the router and on the other devices of the account will be replaced with the data of this device. Reset the synchronization?</source>
         <translation>I dati sincronizzati sul router e sugli altri dispositivi dell&apos;account verranno sostituiti con i dati di questo dispositivo. Reimpostare la sincronizzazione?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="537"/>
+        <location filename="../client/desktop/settings_tab.cc" line="447"/>
         <source>Failed to reset the synchronization.</source>
         <translation>Impossibile reimpostare la sincronizzazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="688"/>
-        <source>Add Profile</source>
-        <translation>Aggiungi profilo</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="698"/>
-        <source>Unable to add profile.</source>
-        <translation>Impossibile aggiungere il profilo.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="720"/>
-        <location filename="../client/desktop/settings_tab.cc" line="731"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1351"/>
-        <source>Failed to read the profile.</source>
-        <translation>Impossibile leggere il profilo.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="724"/>
-        <source>Rename Profile</source>
-        <translation>Rinomina profilo</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="739"/>
-        <source>Unable to rename profile.</source>
-        <translation>Impossibile rinominare il profilo.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="757"/>
-        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
-        <translation>Eliminare il profilo &quot;%1&quot;?</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="765"/>
-        <source>Unable to delete profile.</source>
-        <translation>Impossibile eliminare il profilo.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="837"/>
+        <location filename="../client/desktop/settings_tab.cc" line="600"/>
         <source>The settings will be applied after the application is restarted.</source>
         <translation>Le impostazioni verranno applicate dopo il riavvio dell&apos;applicazione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="884"/>
+        <location filename="../client/desktop/settings_tab.cc" line="647"/>
         <source>Change Master Password</source>
         <translation>Cambia password principale</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="886"/>
+        <location filename="../client/desktop/settings_tab.cc" line="649"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>Inserisci la tua password attuale e scegline una nuova.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="894"/>
+        <location filename="../client/desktop/settings_tab.cc" line="657"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>La password non deve essere più corta di %n carattere.</numerusform>
@@ -8732,12 +8787,12 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="901"/>
+        <location filename="../client/desktop/settings_tab.cc" line="664"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>La password inserita non soddisfa i requisiti di sicurezza!</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="902"/>
+        <location filename="../client/desktop/settings_tab.cc" line="665"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>La password deve contenere lettere minuscole e maiuscole, numeri e non deve essere più corta di %n carattere.</numerusform>
@@ -8745,154 +8800,111 @@ Credenziali sostituite: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="905"/>
+        <location filename="../client/desktop/settings_tab.cc" line="668"/>
         <source>Do you want to enter a different password?</source>
         <translation>Vuoi inserire una password diversa?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="918"/>
+        <location filename="../client/desktop/settings_tab.cc" line="681"/>
         <source>Invalid current password.</source>
         <translation>La password attuale non è valida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="922"/>
+        <location filename="../client/desktop/settings_tab.cc" line="685"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Alcuni record del database sono danneggiati. Correggili o eliminali e riprova.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="926"/>
+        <location filename="../client/desktop/settings_tab.cc" line="689"/>
         <source>Unable to change the password.</source>
         <translation>Impossibile modificare la password.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="959"/>
+        <location filename="../client/desktop/settings_tab.cc" line="722"/>
         <source>Unable to read the proxy settings.</source>
         <translation>Impossibile leggere le impostazioni del server proxy.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1073"/>
+        <location filename="../client/desktop/settings_tab.cc" line="836"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>La chiave del database verrà memorizzata su questo computer. Qualsiasi programma in esecuzione con il tuo account potrà leggerla, anche quando l&apos;applicazione non è in esecuzione.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1076"/>
+        <location filename="../client/desktop/settings_tab.cc" line="839"/>
         <source>Do you want to continue?</source>
         <translation>Vuoi continuare?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1087"/>
+        <location filename="../client/desktop/settings_tab.cc" line="850"/>
         <source>Unlock Automatically</source>
         <translation>Sblocco automatico</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1089"/>
+        <location filename="../client/desktop/settings_tab.cc" line="852"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>Inserisci la password principale per sbloccare l&apos;applicazione automaticamente all&apos;avvio.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1099"/>
+        <location filename="../client/desktop/settings_tab.cc" line="862"/>
         <source>Invalid master password.</source>
         <translation>Password principale non valida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1103"/>
+        <location filename="../client/desktop/settings_tab.cc" line="866"/>
         <source>Unable to unlock the database.</source>
         <translation>Impossibile sbloccare il database.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1117"/>
+        <location filename="../client/desktop/settings_tab.cc" line="880"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>Impossibile attivare lo sblocco automatico.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1133"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1176"/>
+        <location filename="../client/desktop/settings_tab.cc" line="896"/>
+        <location filename="../client/desktop/settings_tab.cc" line="939"/>
         <source>Failed to read the router.</source>
         <translation>Impossibile leggere il router.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1185"/>
+        <location filename="../client/desktop/settings_tab.cc" line="948"/>
         <source>An invalid router address was entered.</source>
         <translation>È stato inserito un indirizzo router non valido.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1193"/>
+        <location filename="../client/desktop/settings_tab.cc" line="956"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>Il nome utente non può essere vuoto e può contenere solo lettere, numeri e i caratteri _, -, .</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1201"/>
+        <location filename="../client/desktop/settings_tab.cc" line="964"/>
         <source>Password cannot be empty.</source>
         <translation>La password non può essere vuota.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1228"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1252"/>
+        <location filename="../client/desktop/settings_tab.cc" line="991"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1015"/>
         <source>Failed to save the router.</source>
         <translation>Impossibile salvare il router.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="214"/>
+        <location filename="../client/desktop/settings_tab.cc" line="170"/>
         <source>Administrator</source>
         <translation>Amministratore</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="215"/>
+        <location filename="../client/desktop/settings_tab.cc" line="171"/>
         <source>Manager</source>
         <translation>Gestore</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="216"/>
+        <location filename="../client/desktop/settings_tab.cc" line="172"/>
         <source>Operator</source>
         <translation>Operatore</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1241"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1004"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>I dati sincronizzati di questo dispositivo verranno inviati all&apos;archivio dell&apos;account &quot;%1&quot;. Continuare?</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1288"/>
-        <source>Failed to read the list of profiles.</source>
-        <translation>Impossibile leggere l&apos;elenco dei profili.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1299"/>
-        <source>Default</source>
-        <translation>Predefinito</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1349"/>
-        <source>The profile is damaged. Fix or delete it.</source>
-        <translation>Il profilo è danneggiato. Correggilo o eliminalo.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1451"/>
-        <source>Name:</source>
-        <translation>Nome:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1462"/>
-        <source>Name cannot be empty.</source>
-        <translation>Il nome non può essere vuoto.</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="1469"/>
-        <source>Too long name. The maximum length of the name is %n characters.</source>
-        <translation>
-            <numerusform>Nome troppo lungo. La lunghezza massima del nome è di %n carattere.</numerusform>
-            <numerusform>Nome troppo lungo. La lunghezza massima del nome è di %n caratteri.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1487"/>
-        <source>A profile with this name already exists.</source>
-        <translation>Un profilo con questo nome esiste già.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1518"/>
-        <source>Unable to save profile.</source>
-        <translation>Impossibile salvare il profilo.</translation>
     </message>
 </context>
 <context>

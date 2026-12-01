@@ -3898,72 +3898,72 @@ Korvattuja kirjautumistietoja: %2</translation>
 <context>
     <name>HostListModel</name>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="186"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="232"/>
         <source>Host ID</source>
         <translation>Isäntä-ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="189"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="235"/>
         <source>Display Name</source>
         <translation>Näyttönimi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="192"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="238"/>
         <source>Computer Name</source>
         <translation>Tietokoneen nimi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="195"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="241"/>
         <source>Address</source>
         <translation>Osoite</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="198"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="244"/>
         <source>Comment</source>
         <translation>Kommentti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="201"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="247"/>
         <source>Space</source>
         <translation>Alue</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="250"/>
         <source>Operating System</source>
         <translation>Käyttöjärjestelmä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="207"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="253"/>
         <source>Version</source>
         <translation>Versio</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="210"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="256"/>
         <source>Architecture</source>
         <translation>Arkkitehtuuri</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="259"/>
         <source>Last Connection</source>
         <translation>Viimeisin yhteys</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="216"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="262"/>
         <source>Last Modify</source>
         <translation>Viimeksi muokattu</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="219"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="265"/>
         <source>Status</source>
         <translation>Tila</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Online</source>
         <translation>Online</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/host_list_model.cc" line="307"/>
+        <location filename="../client/desktop/management/host_list_model.cc" line="313"/>
         <source>Offline</source>
         <translation>Offline</translation>
     </message>
@@ -4888,34 +4888,34 @@ Korvattuja kirjautumistietoja: %2</translation>
 <context>
     <name>MainWindow</name>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="94"/>
+        <location filename="../client/desktop/main_window.ui" line="95"/>
         <source>View</source>
         <translation>Näytä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="122"/>
-        <location filename="../client/desktop/main_window.ui" line="226"/>
+        <location filename="../client/desktop/main_window.ui" line="123"/>
+        <location filename="../client/desktop/main_window.ui" line="237"/>
         <source>Tool Bar</source>
         <translation>Työkalurivi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="82"/>
+        <location filename="../client/desktop/main_window.ui" line="83"/>
         <source>Help</source>
         <translation>Ohje</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="218"/>
+        <location filename="../client/desktop/main_window.ui" line="229"/>
         <source>Exit</source>
         <translation>Lopeta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="143"/>
+        <location filename="../client/desktop/main_window.ui" line="145"/>
         <source>Online Help...</source>
         <translation>Verkko-ohje...</translation>
     </message>
     <message>
         <location filename="../client/desktop/main_window.ui" line="20"/>
-        <location filename="../client/desktop/main_window.cc" line="572"/>
+        <location filename="../client/desktop/main_window.cc" line="579"/>
         <source>Aspia Client</source>
         <translation>Aspia Client</translation>
     </message>
@@ -4925,142 +4925,152 @@ Korvattuja kirjautumistietoja: %2</translation>
         <translation>Tiedosto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="89"/>
+        <location filename="../client/desktop/main_window.ui" line="90"/>
         <source>Edit</source>
         <translation>Muokkaa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="105"/>
+        <location filename="../client/desktop/main_window.ui" line="106"/>
         <source>Session Type</source>
         <translation>Istuntotyyppi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="110"/>
+        <location filename="../client/desktop/main_window.ui" line="111"/>
         <source>Actions</source>
         <translation>Toiminnot</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="152"/>
+        <location filename="../client/desktop/main_window.ui" line="154"/>
         <source>About</source>
         <translation>Tietoja</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="161"/>
+        <location filename="../client/desktop/main_window.ui" line="163"/>
         <source>Quick Connect...</source>
         <translation>Pikayhteys...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="170"/>
+        <location filename="../client/desktop/main_window.ui" line="172"/>
         <source>Credentials...</source>
         <translation>Kirjautumistiedot...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="179"/>
+        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <source>Profiles...</source>
+        <translation>Profiilit...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.ui" line="190"/>
         <source>Settings...</source>
         <translation>Asetukset...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="191"/>
+        <location filename="../client/desktop/main_window.ui" line="202"/>
         <source>MCP Connector</source>
         <translation>MCP-liitin</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="200"/>
+        <location filename="../client/desktop/main_window.ui" line="211"/>
         <source>Change Database...</source>
         <translation>Vaihda tietokanta...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="209"/>
+        <location filename="../client/desktop/main_window.ui" line="220"/>
         <source>Lock</source>
         <translation>Lukitse</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="234"/>
+        <location filename="../client/desktop/main_window.ui" line="245"/>
         <source>Search Field</source>
         <translation>Hakukenttä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="242"/>
+        <location filename="../client/desktop/main_window.ui" line="253"/>
         <source>Large icons</source>
         <translation>Suuret kuvakkeet</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="250"/>
+        <location filename="../client/desktop/main_window.ui" line="261"/>
         <source>Open Sessions in Tabs</source>
         <translation>Avaa istunnot välilehdillä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="258"/>
+        <location filename="../client/desktop/main_window.ui" line="269"/>
         <source>Always on Top</source>
         <translation>Aina päällimmäisenä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="128"/>
+        <location filename="../client/desktop/main_window.cc" line="130"/>
         <source>Search...</source>
         <translation>Hae...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="218"/>
+        <location filename="../client/desktop/main_window.cc" line="221"/>
         <source>The MCP connector is already in use by another window of the application.</source>
         <translation>MCP-liitin on jo sovelluksen toisen ikkunan käytössä.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="220"/>
+        <location filename="../client/desktop/main_window.cc" line="223"/>
         <source>Unable to turn on the MCP connector.</source>
         <translation>MCP-liitintä ei voi ottaa käyttöön.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="243"/>
+        <location filename="../client/desktop/main_window.cc" line="246"/>
         <source>Management</source>
         <translation>Hallinta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="286"/>
+        <location filename="../client/desktop/main_window.cc" line="292"/>
         <source>Are you sure you want to close the application?</source>
         <translation>Haluatko varmasti sulkea sovelluksen?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="527"/>
+        <location filename="../client/desktop/main_window.cc" line="500"/>
+        <source>Profiles</source>
+        <translation>Profiilit</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/main_window.cc" line="534"/>
         <source>Close all sessions to change the database.</source>
         <translation>Sulje kaikki istunnot, jotta tietokanta voidaan vaihtaa.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="533"/>
+        <location filename="../client/desktop/main_window.cc" line="540"/>
         <source>Close all dialogs to change the database.</source>
         <translation>Sulje kaikki valintaikkunat, jotta tietokanta voidaan vaihtaa.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="548"/>
+        <location filename="../client/desktop/main_window.cc" line="555"/>
         <source>Close all sessions to lock the application.</source>
         <translation>Sulje kaikki istunnot, jotta sovellus voidaan lukita.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="554"/>
+        <location filename="../client/desktop/main_window.cc" line="561"/>
         <source>Close all dialogs to lock the application.</source>
         <translation>Sulje kaikki valintaikkunat, jotta sovellus voidaan lukita.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="916"/>
+        <location filename="../client/desktop/main_window.cc" line="923"/>
         <source>Unknown application</source>
         <translation>Tuntematon sovellus</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="919"/>
+        <location filename="../client/desktop/main_window.cc" line="926"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP-liitin. Yhdistetty: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="920"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - tekoäly on yhdistetty</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="480"/>
+        <location filename="../client/desktop/main_window.cc" line="486"/>
         <source>Credentials</source>
         <translation>Kirjautumistiedot</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="517"/>
+        <location filename="../client/desktop/main_window.cc" line="524"/>
         <source>Settings</source>
         <translation>Asetukset</translation>
     </message>
@@ -6200,6 +6210,249 @@ Korvattuja kirjautumistietoja: %2</translation>
     </message>
 </context>
 <context>
+    <name>ProfilesTab</name>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <source>Desktop Features</source>
+        <translation>Työpöydän ominaisuudet</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <source>Enable audio</source>
+        <translation>Ota ääni käyttöön</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <source>Enable clipboard</source>
+        <translation>Ota leikepöytä käyttöön</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <source>Show shape of remote cursor</source>
+        <translation>Näytä etäosoittimen muoto</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <source>Show position of remote cursor</source>
+        <translation>Näytä etäosoittimen sijainti</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <source>Disable desktop effects</source>
+        <translation>Poista työpöytätehosteet käytöstä</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <source>Disable desktop wallpaper</source>
+        <translation>Poista työpöydän taustakuva käytöstä</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <source>Lock computer at disconnect</source>
+        <translation>Lukitse tietokone yhteyden katketessa</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <source>Block remote input</source>
+        <translation>Estä etäsyöttö</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <source>Send key combinations</source>
+        <translation>Lähetä näppäinyhdistelmät</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <source>Desktop Screen</source>
+        <translation>Työpöydän näyttö</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <source>Preferred resolution:</source>
+        <translation>Ensisijainen tarkkuus:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <source>Quality:</source>
+        <translation>Laatu:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <source>Scale image to window size on the host side</source>
+        <translation>Skaalaa kuva ikkunan kokoon isännän puolella</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <source>Desktop Recording</source>
+        <translation>Työpöydän tallennus</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <source>Automatically start recording sessions on connection</source>
+        <translation>Aloita istuntojen tallennus automaattisesti yhdistettäessä</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <source>Write path:</source>
+        <translation>Tallennuspolku:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <source>UDP Connections</source>
+        <translation>UDP-yhteydet</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <source>Allow direct connections</source>
+        <translation>Salli suorat yhteydet</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <source>Allow UDP Hole Punching</source>
+        <translation>Salli UDP hole punching</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <source>Allow PCP protocol</source>
+        <translation>Salli PCP-protokolla</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <source>Allow NAT-PMP protocol</source>
+        <translation>Salli NAT-PMP-protokolla</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <source>Allow UPnP protocol</source>
+        <translation>Salli UPnP-protokolla</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="332"/>
+        <source>Add Profile...</source>
+        <translation>Lisää profiili...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <source>Rename Profile...</source>
+        <translation>Nimeä profiili uudelleen...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="350"/>
+        <source>Delete Profile</source>
+        <translation>Poista profiili</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="97"/>
+        <source>None</source>
+        <translation>Ei mitään</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <source>Automatic</source>
+        <translation>Automaattinen</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="103"/>
+        <source>Low</source>
+        <translation>Matala</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="104"/>
+        <source>Medium</source>
+        <translation>Keskitaso</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="105"/>
+        <source>High</source>
+        <translation>Korkea</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="188"/>
+        <source>Add Profile</source>
+        <translation>Lisää profiili</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="198"/>
+        <source>Unable to add profile.</source>
+        <translation>Profiilia ei voi lisätä.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="220"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="231"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="389"/>
+        <source>Failed to read the profile.</source>
+        <translation>Profiilin lukeminen epäonnistui.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="224"/>
+        <source>Rename Profile</source>
+        <translation>Nimeä profiili uudelleen</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="239"/>
+        <source>Unable to rename profile.</source>
+        <translation>Profiilia ei voi nimetä uudelleen.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="257"/>
+        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
+        <translation>Haluatko varmasti poistaa profiilin &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="265"/>
+        <source>Unable to delete profile.</source>
+        <translation>Profiilia ei voi poistaa.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <source>Choose path</source>
+        <translation>Valitse polku</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="326"/>
+        <source>Failed to read the list of profiles.</source>
+        <translation>Profiililuettelon lukeminen epäonnistui.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="337"/>
+        <source>Default</source>
+        <translation>Oletus</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="387"/>
+        <source>The profile is damaged. Fix or delete it.</source>
+        <translation>Profiili on vioittunut. Korjaa tai poista se.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="489"/>
+        <source>Name:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
+        <source>Name cannot be empty.</source>
+        <translation>Nimi ei voi olla tyhjä.</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/profiles_tab.cc" line="507"/>
+        <source>Too long name. The maximum length of the name is %n characters.</source>
+        <translation>
+            <numerusform>Liian pitkä nimi. Nimen enimmäispituus on %n merkki.</numerusform>
+            <numerusform>Liian pitkä nimi. Nimen enimmäispituus on %n merkkiä.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="525"/>
+        <source>A profile with this name already exists.</source>
+        <translation>Tämänniminen profiili on jo olemassa.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="556"/>
+        <source>Unable to save profile.</source>
+        <translation>Profiilia ei voi tallentaa.</translation>
+    </message>
+</context>
+<context>
     <name>ProfilesWidget</name>
     <message>
         <location filename="../client/android/profiles_widget.cc" line="104"/>
@@ -6991,7 +7244,7 @@ Korvattuja kirjautumistietoja: %2</translation>
 <context>
     <name>RouterGroupWidget</name>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_group_widget.cc" line="414"/>
+        <location filename="../client/desktop/management/router_group_widget.cc" line="432"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n isäntä</numerusform>
@@ -6999,27 +7252,27 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="59"/>
         <source>Previous page</source>
         <translation>Edellinen sivu</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="65"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="62"/>
         <source>Previous</source>
         <translation>Edellinen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="80"/>
         <source>Next page</source>
         <translation>Seuraava sivu</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="86"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="83"/>
         <source>Next</source>
         <translation>Seuraava</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_group_widget.ui" line="97"/>
+        <location filename="../client/desktop/management/router_group_widget.ui" line="94"/>
         <source>Items per page:</source>
         <translation>Kohteita sivulla:</translation>
     </message>
@@ -7228,27 +7481,27 @@ Korvattuja kirjautumistietoja: %2</translation>
         <translation>Nollaa suodatin</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="207"/>
         <source>Previous page</source>
         <translation>Edellinen sivu</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="213"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="210"/>
         <source>Previous</source>
         <translation>Edellinen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="228"/>
         <source>Next page</source>
         <translation>Seuraava sivu</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="234"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="231"/>
         <source>Next</source>
         <translation>Seuraava</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.ui" line="245"/>
+        <location filename="../client/desktop/management/router_hosts_widget.ui" line="242"/>
         <source>Items per page:</source>
         <translation>Kohteita sivulla:</translation>
     </message>
@@ -7263,12 +7516,12 @@ Korvattuja kirjautumistietoja: %2</translation>
         <translation>Ilman aluetta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="356"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="379"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>Haluatko varmasti katkaista isännän &quot;%1&quot; yhteyden?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="358"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="381"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>Haluatko varmasti katkaista %n isännän yhteyden?</numerusform>
@@ -7276,7 +7529,7 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="369"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="392"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>%n valitun isännän yhteyden katkaiseminen epäonnistui.</numerusform>
@@ -7284,12 +7537,12 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="385"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="408"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>Isännän poistaminen poistaa kaikki sen reititinyhteyden määritykset, ja sovellus poistetaan isännältä. Toimintoa ei voi perua. Haluatko varmasti tehdä tämän?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="390"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="413"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>%n isäntä poistetaan.</numerusform>
@@ -7297,7 +7550,7 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="401"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="424"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>%n valitun isännän poistaminen epäonnistui.</numerusform>
@@ -7305,7 +7558,7 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="441"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>%n valitun isännän päivitysten tarkistaminen epäonnistui.</numerusform>
@@ -7313,7 +7566,7 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="751"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n isäntä</numerusform>
@@ -7321,22 +7574,22 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>Save File</source>
         <translation>Tallenna tiedosto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="815"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
         <source>JSON files (*.json)</source>
         <translation>JSON-tiedostot (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="826"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="840"/>
         <source>Could not open file for writing.</source>
         <translation>Tiedostoa ei voitu avata kirjoittamista varten.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="873"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="887"/>
         <source>Unable to write file.</source>
         <translation>Tiedostoa ei voi kirjoittaa.</translation>
     </message>
@@ -8294,66 +8547,6 @@ Korvattuja kirjautumistietoja: %2</translation>
         <translation>Tallenna asetukset</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="612"/>
-        <source>Add...</source>
-        <translation>Lisää...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="625"/>
-        <source>Rename...</source>
-        <translation>Nimeä uudelleen...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="638"/>
-        <source>Delete</source>
-        <translation>Poista</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="653"/>
-        <source>Desktop Features</source>
-        <translation>Työpöydän ominaisuudet</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="731"/>
-        <source>Desktop Screen</source>
-        <translation>Työpöydän näyttö</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="793"/>
-        <source>Desktop Recording</source>
-        <translation>Työpöydän tallennus</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="843"/>
-        <source>UDP Connections</source>
-        <translation>UDP-yhteydet</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="849"/>
-        <source>Allow direct connections</source>
-        <translation>Salli suorat yhteydet</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="856"/>
-        <source>Allow UDP Hole Punching</source>
-        <translation>Salli UDP hole punching</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="863"/>
-        <source>Allow PCP protocol</source>
-        <translation>Salli PCP-protokolla</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="870"/>
-        <source>Allow NAT-PMP protocol</source>
-        <translation>Salli NAT-PMP-protokolla</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="877"/>
-        <source>Allow UPnP protocol</source>
-        <translation>Salli UPnP-protokolla</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/settings_tab.ui" line="433"/>
         <source>Security</source>
         <translation>Suojaus</translation>
@@ -8384,347 +8577,209 @@ Korvattuja kirjautumistietoja: %2</translation>
         <translation>Vaihda pääsalasana...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="659"/>
-        <source>Enable audio</source>
-        <translation>Ota ääni käyttöön</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="666"/>
-        <source>Enable clipboard</source>
-        <translation>Ota leikepöytä käyttöön</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="673"/>
-        <source>Show shape of remote cursor</source>
-        <translation>Näytä etäosoittimen muoto</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="680"/>
-        <source>Show position of remote cursor</source>
-        <translation>Näytä etäosoittimen sijainti</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="687"/>
-        <source>Disable desktop effects</source>
-        <translation>Poista työpöytätehosteet käytöstä</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="694"/>
-        <source>Disable desktop wallpaper</source>
-        <translation>Poista työpöydän taustakuva käytöstä</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="701"/>
-        <source>Lock computer at disconnect</source>
-        <translation>Lukitse tietokone yhteyden katketessa</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="708"/>
-        <source>Block remote input</source>
-        <translation>Estä etäsyöttö</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="715"/>
-        <source>Send key combinations</source>
-        <translation>Lähetä näppäinyhdistelmät</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="737"/>
-        <source>Preferred resolution:</source>
-        <translation>Ensisijainen tarkkuus:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="757"/>
-        <source>Quality:</source>
-        <translation>Laatu:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="777"/>
-        <source>Scale image to window size on the host side</source>
-        <translation>Skaalaa kuva ikkunan kokoon isännän puolella</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="799"/>
-        <source>Automatically start recording sessions on connection</source>
-        <translation>Aloita istuntojen tallennus automaattisesti yhdistettäessä</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="808"/>
-        <source>Write path:</source>
-        <translation>Tallennuspolku:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="948"/>
+        <location filename="../client/desktop/settings_tab.ui" line="600"/>
         <source>MCP Connector</source>
         <translation>MCP-liitin</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="954"/>
+        <location filename="../client/desktop/settings_tab.ui" line="606"/>
         <source>Allow the use of MCP</source>
         <translation>Salli MCP:n käyttö</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="961"/>
+        <location filename="../client/desktop/settings_tab.ui" line="613"/>
         <source>Add this command to the MCP servers of the AI application:</source>
         <translation>Lisää tämä komento tekoälysovelluksen MCP-palvelimiin:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="984"/>
+        <location filename="../client/desktop/settings_tab.ui" line="636"/>
         <source>Copy</source>
         <translation>Kopioi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1000"/>
+        <location filename="../client/desktop/settings_tab.ui" line="652"/>
         <source>Allowed Session Types</source>
         <translation>Sallitut istuntotyypit</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1014"/>
+        <location filename="../client/desktop/settings_tab.ui" line="666"/>
         <source>Actions</source>
         <translation>Toiminnot</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1020"/>
+        <location filename="../client/desktop/settings_tab.ui" line="672"/>
         <source>Confirm actions automatically</source>
         <translation>Vahvista toiminnot automaattisesti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1027"/>
+        <location filename="../client/desktop/settings_tab.ui" line="679"/>
         <source>Allow signing in with saved credentials</source>
         <translation>Salli kirjautuminen tallennetuilla kirjautumistiedoilla</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1098"/>
-        <location filename="../client/desktop/settings_tab.cc" line="151"/>
+        <location filename="../client/desktop/settings_tab.ui" line="750"/>
+        <location filename="../client/desktop/settings_tab.cc" line="108"/>
         <source>Update</source>
         <translation>Päivitä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1104"/>
+        <location filename="../client/desktop/settings_tab.ui" line="756"/>
         <source>Check for updates on startup</source>
         <translation>Tarkista päivitykset käynnistyksen yhteydessä</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1113"/>
+        <location filename="../client/desktop/settings_tab.ui" line="765"/>
         <source>Update channel:</source>
         <translation>Päivityskanava:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1127"/>
+        <location filename="../client/desktop/settings_tab.ui" line="779"/>
         <source>Update server:</source>
         <translation>Päivityspalvelin:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1141"/>
+        <location filename="../client/desktop/settings_tab.ui" line="793"/>
         <source>Public key:</source>
         <translation>Julkinen avain:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1159"/>
+        <location filename="../client/desktop/settings_tab.ui" line="811"/>
         <source>Change Update Server...</source>
         <translation>Vaihda päivityspalvelin...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="1179"/>
+        <location filename="../client/desktop/settings_tab.ui" line="831"/>
         <source>Check for updates</source>
         <translation>Tarkista päivitykset</translation>
     </message>
     <message>
         <location filename="../client/desktop/settings_tab.ui" line="144"/>
-        <location filename="../client/desktop/settings_tab.cc" line="148"/>
+        <location filename="../client/desktop/settings_tab.cc" line="106"/>
         <source>General</source>
         <translation>Yleiset</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="149"/>
-        <source>Profiles</source>
-        <translation>Profiilit</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="206"/>
+        <location filename="../client/desktop/settings_tab.cc" line="162"/>
         <source>1 week</source>
         <translation>1 viikko</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="207"/>
+        <location filename="../client/desktop/settings_tab.cc" line="163"/>
         <source>2 weeks</source>
         <translation>2 viikkoa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="208"/>
+        <location filename="../client/desktop/settings_tab.cc" line="164"/>
         <source>1 month</source>
         <translation>1 kuukausi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="209"/>
+        <location filename="../client/desktop/settings_tab.cc" line="165"/>
         <source>6 months</source>
         <translation>6 kuukautta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="210"/>
+        <location filename="../client/desktop/settings_tab.cc" line="166"/>
         <source>1 year</source>
         <translation>1 vuosi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="224"/>
+        <location filename="../client/desktop/settings_tab.cc" line="180"/>
         <source>Do not lock</source>
         <translation>Älä lukitse</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="225"/>
+        <location filename="../client/desktop/settings_tab.cc" line="181"/>
         <source>1 minute</source>
         <translation>1 minuutti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="226"/>
+        <location filename="../client/desktop/settings_tab.cc" line="182"/>
         <source>5 minutes</source>
         <translation>5 minuuttia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="227"/>
+        <location filename="../client/desktop/settings_tab.cc" line="183"/>
         <source>10 minutes</source>
         <translation>10 minuuttia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="228"/>
+        <location filename="../client/desktop/settings_tab.cc" line="184"/>
         <source>30 minutes</source>
         <translation>30 minuuttia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="229"/>
+        <location filename="../client/desktop/settings_tab.cc" line="185"/>
         <source>1 hour</source>
         <translation>1 tunti</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="244"/>
+        <location filename="../client/desktop/settings_tab.cc" line="200"/>
         <source>No proxy</source>
         <translation>Ei proxy-palvelinta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="265"/>
-        <source>None</source>
-        <translation>Ei mitään</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="270"/>
-        <source>Automatic</source>
-        <translation>Automaattinen</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="271"/>
-        <source>Low</source>
-        <translation>Matala</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="272"/>
-        <source>Medium</source>
-        <translation>Keskitaso</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="273"/>
-        <source>High</source>
-        <translation>Korkea</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="310"/>
+        <location filename="../client/desktop/settings_tab.cc" line="253"/>
         <source>Stable</source>
         <translation>Vakaa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="311"/>
+        <location filename="../client/desktop/settings_tab.cc" line="254"/>
         <source>Beta</source>
         <translation>Beeta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="312"/>
+        <location filename="../client/desktop/settings_tab.cc" line="255"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="656"/>
+        <location filename="../client/desktop/settings_tab.cc" line="566"/>
         <source>Failed to save the settings.</source>
         <translation>Asetusten tallentaminen epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="673"/>
+        <location filename="../client/desktop/settings_tab.cc" line="583"/>
         <source>The new language will be applied after the application is restarted.</source>
         <translation>Uusi kieli otetaan käyttöön, kun sovellus käynnistetään uudelleen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="546"/>
-        <location filename="../client/desktop/settings_tab.cc" line="809"/>
+        <location filename="../client/desktop/settings_tab.cc" line="456"/>
         <source>Choose path</source>
         <translation>Valitse polku</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="458"/>
+        <location filename="../client/desktop/settings_tab.cc" line="368"/>
         <source>The settings have unsaved changes. Close the tab without saving?</source>
         <translation>Asetuksissa on tallentamattomia muutoksia. Suljetaanko välilehti tallentamatta?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="527"/>
+        <location filename="../client/desktop/settings_tab.cc" line="437"/>
         <source>The synchronized data on the router and on the other devices of the account will be replaced with the data of this device. Reset the synchronization?</source>
         <translation>Reitittimellä ja tilin muilla laitteilla olevat synkronoidut tiedot korvataan tämän laitteen tiedoilla. Nollataanko synkronointi?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="537"/>
+        <location filename="../client/desktop/settings_tab.cc" line="447"/>
         <source>Failed to reset the synchronization.</source>
         <translation>Synkronoinnin nollaaminen epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="688"/>
-        <source>Add Profile</source>
-        <translation>Lisää profiili</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="698"/>
-        <source>Unable to add profile.</source>
-        <translation>Profiilia ei voi lisätä.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="720"/>
-        <location filename="../client/desktop/settings_tab.cc" line="731"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1351"/>
-        <source>Failed to read the profile.</source>
-        <translation>Profiilin lukeminen epäonnistui.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="724"/>
-        <source>Rename Profile</source>
-        <translation>Nimeä profiili uudelleen</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="739"/>
-        <source>Unable to rename profile.</source>
-        <translation>Profiilia ei voi nimetä uudelleen.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="757"/>
-        <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
-        <translation>Haluatko varmasti poistaa profiilin &quot;%1&quot;?</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="765"/>
-        <source>Unable to delete profile.</source>
-        <translation>Profiilia ei voi poistaa.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="837"/>
+        <location filename="../client/desktop/settings_tab.cc" line="600"/>
         <source>The settings will be applied after the application is restarted.</source>
         <translation>Asetukset otetaan käyttöön, kun sovellus käynnistetään uudelleen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="884"/>
+        <location filename="../client/desktop/settings_tab.cc" line="647"/>
         <source>Change Master Password</source>
         <translation>Vaihda pääsalasana</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="886"/>
+        <location filename="../client/desktop/settings_tab.cc" line="649"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>Syötä nykyinen salasanasi ja valitse uusi.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="894"/>
+        <location filename="../client/desktop/settings_tab.cc" line="657"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>Salasana ei saa olla lyhyempi kuin %n merkki.</numerusform>
@@ -8732,12 +8787,12 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="901"/>
+        <location filename="../client/desktop/settings_tab.cc" line="664"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>Syöttämäsi salasana ei täytä turvallisuusvaatimuksia!</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="902"/>
+        <location filename="../client/desktop/settings_tab.cc" line="665"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>Salasanassa on oltava pieniä ja isoja kirjaimia sekä numeroita, eikä se saa olla lyhyempi kuin %n merkki.</numerusform>
@@ -8745,154 +8800,111 @@ Korvattuja kirjautumistietoja: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="905"/>
+        <location filename="../client/desktop/settings_tab.cc" line="668"/>
         <source>Do you want to enter a different password?</source>
         <translation>Haluatko syöttää toisen salasanan?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="918"/>
+        <location filename="../client/desktop/settings_tab.cc" line="681"/>
         <source>Invalid current password.</source>
         <translation>Nykyinen salasana on virheellinen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="922"/>
+        <location filename="../client/desktop/settings_tab.cc" line="685"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Jotkin tietokannan tietueet ovat vioittuneet. Korjaa tai poista ne ja yritä uudelleen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="926"/>
+        <location filename="../client/desktop/settings_tab.cc" line="689"/>
         <source>Unable to change the password.</source>
         <translation>Salasanaa ei voi vaihtaa.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="959"/>
+        <location filename="../client/desktop/settings_tab.cc" line="722"/>
         <source>Unable to read the proxy settings.</source>
         <translation>Proxy-palvelimen asetuksia ei voi lukea.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1073"/>
+        <location filename="../client/desktop/settings_tab.cc" line="836"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>Tietokannan avain tallennetaan tälle tietokoneelle. Mikä tahansa käyttäjätililläsi suoritettava ohjelma voi lukea sen, myös silloin, kun sovellus ei ole käynnissä.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1076"/>
+        <location filename="../client/desktop/settings_tab.cc" line="839"/>
         <source>Do you want to continue?</source>
         <translation>Haluatko jatkaa?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1087"/>
+        <location filename="../client/desktop/settings_tab.cc" line="850"/>
         <source>Unlock Automatically</source>
         <translation>Automaattinen lukituksen avaus</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1089"/>
+        <location filename="../client/desktop/settings_tab.cc" line="852"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>Avaa sovelluksen lukitus automaattisesti käynnistyksen yhteydessä syöttämällä pääsalasana.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1099"/>
+        <location filename="../client/desktop/settings_tab.cc" line="862"/>
         <source>Invalid master password.</source>
         <translation>Virheellinen pääsalasana.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1103"/>
+        <location filename="../client/desktop/settings_tab.cc" line="866"/>
         <source>Unable to unlock the database.</source>
         <translation>Tietokantaa ei voi avata.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1117"/>
+        <location filename="../client/desktop/settings_tab.cc" line="880"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>Automaattista lukituksen avausta ei voi ottaa käyttöön.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1133"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1176"/>
+        <location filename="../client/desktop/settings_tab.cc" line="896"/>
+        <location filename="../client/desktop/settings_tab.cc" line="939"/>
         <source>Failed to read the router.</source>
         <translation>Reitittimen lukeminen epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1185"/>
+        <location filename="../client/desktop/settings_tab.cc" line="948"/>
         <source>An invalid router address was entered.</source>
         <translation>Syötetty reitittimen osoite on virheellinen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1193"/>
+        <location filename="../client/desktop/settings_tab.cc" line="956"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>Käyttäjänimi ei voi olla tyhjä ja voi sisältää vain kirjaimia, numeroita sekä merkkejä _, - ja .</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1201"/>
+        <location filename="../client/desktop/settings_tab.cc" line="964"/>
         <source>Password cannot be empty.</source>
         <translation>Salasana ei voi olla tyhjä.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1228"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1252"/>
+        <location filename="../client/desktop/settings_tab.cc" line="991"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1015"/>
         <source>Failed to save the router.</source>
         <translation>Reitittimen tallentaminen epäonnistui.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="214"/>
+        <location filename="../client/desktop/settings_tab.cc" line="170"/>
         <source>Administrator</source>
         <translation>Järjestelmänvalvoja</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="215"/>
+        <location filename="../client/desktop/settings_tab.cc" line="171"/>
         <source>Manager</source>
         <translation>Hallinnoija</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="216"/>
+        <location filename="../client/desktop/settings_tab.cc" line="172"/>
         <source>Operator</source>
         <translation>Operaattori</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1241"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1004"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>Tämän laitteen synkronoidut tiedot lähetetään tilin &quot;%1&quot; tallennustilaan. Jatketaanko?</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1288"/>
-        <source>Failed to read the list of profiles.</source>
-        <translation>Profiililuettelon lukeminen epäonnistui.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1299"/>
-        <source>Default</source>
-        <translation>Oletus</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1349"/>
-        <source>The profile is damaged. Fix or delete it.</source>
-        <translation>Profiili on vioittunut. Korjaa tai poista se.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1451"/>
-        <source>Name:</source>
-        <translation>Nimi:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1462"/>
-        <source>Name cannot be empty.</source>
-        <translation>Nimi ei voi olla tyhjä.</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="1469"/>
-        <source>Too long name. The maximum length of the name is %n characters.</source>
-        <translation>
-            <numerusform>Liian pitkä nimi. Nimen enimmäispituus on %n merkki.</numerusform>
-            <numerusform>Liian pitkä nimi. Nimen enimmäispituus on %n merkkiä.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1487"/>
-        <source>A profile with this name already exists.</source>
-        <translation>Tämänniminen profiili on jo olemassa.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1518"/>
-        <source>Unable to save profile.</source>
-        <translation>Profiilia ei voi tallentaa.</translation>
     </message>
 </context>
 <context>
