@@ -36,9 +36,10 @@
 #include "client/desktop/app_lock.h"
 #include "client/desktop/authorization_dialog.h"
 #include "client/desktop/client_tab.h"
-#include "client/desktop/credentials_tab.h"
 #include "client/desktop/client_window.h"
+#include "client/desktop/credentials_tab.h"
 #include "client/desktop/management_tab.h"
+#include "client/desktop/profiles_tab.h"
 #include "client/desktop/quick_connect_dialog.h"
 #include "client/desktop/settings_tab.h"
 #include "client/desktop/status_overlay.h"
@@ -52,6 +53,7 @@
 #include "client/desktop/sys_info/system_info_window.h"
 #include "client/desktop/terminal/terminal_window.h"
 #include "client/mcp/mcp_worker.h"
+#include "client/router/router_controller.h"
 #include "client/storage/instance_settings.h"
 #include "client/storage/profile_store.h"
 #include "client/storage/settings_store.h"
@@ -159,6 +161,7 @@ MainWindow::MainWindow(QWidget* parent)
 
     connect(ui->action_quick_connect, &QAction::triggered, this, &MainWindow::onQuickConnect);
     connect(ui->action_credentials, &QAction::triggered, this, &MainWindow::onCredentials);
+    connect(ui->action_profiles, &QAction::triggered, this, &MainWindow::onProfiles);
     connect(ui->action_settings, &QAction::triggered, this, &MainWindow::onSettings);
     connect(ui->action_mcp_connector, &QAction::toggled, this, &MainWindow::onMcpConnector);
     connect(ui->action_help, &QAction::triggered, this, &MainWindow::onHelp);
@@ -241,6 +244,9 @@ MainWindow::MainWindow(QWidget* parent)
 
     // Create default tabs.
     addTab(new ManagementTab(this), tr("Management"), QIcon(":/img/cms.svg"));
+
+    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
+            this, &MainWindow::onDesktopConfigChanged);
 
     app_lock_ = new AppLock(this);
     connect(app_lock_, &AppLock::sig_lockRequested, this, &MainWindow::onLockRequested);
@@ -481,6 +487,20 @@ void MainWindow::onCredentials()
 }
 
 //--------------------------------------------------------------------------------------------------
+void MainWindow::onProfiles()
+{
+    LOG(INFO) << "[ACTION] Profiles clicked";
+
+    if (activateTab(Tab::Type::PROFILES))
+        return;
+
+    ProfilesTab* profiles_tab = new ProfilesTab(this);
+    connect(profiles_tab, &ProfilesTab::sig_desktopConfigChanged, this, &MainWindow::onDesktopConfigChanged);
+
+    addTab(profiles_tab, tr("Profiles"), QIcon(":/img/dashboard-layout.svg"));
+}
+
+//--------------------------------------------------------------------------------------------------
 void MainWindow::onSettings()
 {
     LOG(INFO) << "[ACTION] Settings clicked";
@@ -499,19 +519,6 @@ void MainWindow::onSettings()
     {
         if (ManagementTab* management_tab = managementTab())
             management_tab->reloadRouter();
-    });
-
-    connect(settings_tab, &SettingsTab::sig_desktopConfigChanged, this, [this]()
-    {
-        for (int i = 0; i < ui->tabs->count(); ++i)
-        {
-            ClientTab* client_tab = dynamic_cast<ClientTab*>(ui->tabs->widget(i));
-            if (client_tab)
-            {
-                if (ClientWindow* client_window = client_tab->clientWindow())
-                    client_window->applySettings();
-            }
-        }
     });
 
     addTab(settings_tab, tr("Settings"), QIcon(":/img/settings.svg"));
@@ -927,6 +934,20 @@ void MainWindow::onLockRequested()
 
     saveWindowState();
     emit sig_lockRequested();
+}
+
+//--------------------------------------------------------------------------------------------------
+void MainWindow::onDesktopConfigChanged()
+{
+    for (int i = 0; i < ui->tabs->count(); ++i)
+    {
+        ClientTab* client_tab = dynamic_cast<ClientTab*>(ui->tabs->widget(i));
+        if (client_tab)
+        {
+            if (ClientWindow* client_window = client_tab->clientWindow())
+                client_window->applySettings();
+        }
+    }
 }
 
 //--------------------------------------------------------------------------------------------------

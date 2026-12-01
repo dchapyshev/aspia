@@ -27,12 +27,10 @@
 #include <QEvent>
 #include <QFileDialog>
 #include <QGuiApplication>
-#include <QInputDialog>
 #include <QLineEdit>
 #include <QPalette>
 #include <QPointer>
 #include <QPushButton>
-#include <QScreen>
 #include <QScrollArea>
 #include <QSignalBlocker>
 #include <QSpinBox>
@@ -46,7 +44,6 @@
 #include "base/process_util.h"
 #include "base/crypto/secure_string.h"
 #include "base/net/address.h"
-#include "base/net/udp_channel.h"
 #include "base/peer/user.h"
 #include "client/application.h"
 #include "client/mcp/mcp_worker.h"
@@ -54,7 +51,6 @@
 #include "client/desktop/update_server_dialog.h"
 #include "client/router/router_controller.h"
 #include "client/storage/master_password.h"
-#include "client/storage/profile_store.h"
 #include "client/storage/router_store.h"
 #include "client/storage/settings_store.h"
 #include "client/storage/system_settings.h"
@@ -64,50 +60,12 @@
 #include "common/desktop/msg_box.h"
 #include "common/desktop/session_type.h"
 #include "common/desktop/update_dialog.h"
-#include "proto/desktop_control.h"
 #include "proto/peer.h"
 #include "proto/router.h"
 
 namespace {
 
 const int kNoProxy = -1;
-
-// Most common screen resolutions offered in addition to the client's own monitors.
-const QSize kPredefinedResolutions[] =
-{
-    { 3840, 2160 }, { 2560, 1440 }, { 1920, 1200 }, { 1920, 1080 }, { 1680, 1050 },
-    { 1600, 900 }, { 1440, 900 }, { 1366, 768 }, { 1280, 1024 }, { 1280, 800 },
-    { 1280, 720 }, { 1024, 768 }, { 800, 600 },
-};
-
-//--------------------------------------------------------------------------------------------------
-QList<QSize> availableResolutions()
-{
-    QList<QSize> result;
-
-    auto add = [&](const QSize& size)
-    {
-        if (size.width() > 0 && size.height() > 0 && !result.contains(size))
-            result.append(size);
-    };
-
-    const QList<QScreen*> screens = QGuiApplication::screens();
-    for (QScreen* screen : std::as_const(screens))
-    {
-        qreal dpr = screen->devicePixelRatio();
-        add(QSize(qRound(screen->size().width() * dpr), qRound(screen->size().height() * dpr)));
-    }
-
-    for (const QSize& resolution : kPredefinedResolutions)
-        add(resolution);
-
-    std::sort(result.begin(), result.end(), [](const QSize& a, const QSize& b)
-    {
-        return a.width() * a.height() > b.width() * b.height();
-    });
-
-    return result;
-}
 
 } // namespace
 
@@ -146,7 +104,6 @@ SettingsTab::SettingsTab(QWidget* parent)
 
     int button_id = 0;
     add_button(button_id++, ":/img/gear.svg", tr("General"));
-    add_button(button_id++, ":/img/dashboard-layout.svg", tr("Profiles"));
     add_button(button_id++, ":/img/ai.svg", "MCP");
     add_button(button_id++, ":/img/restart.svg", tr("Update"));
 
@@ -167,12 +124,11 @@ SettingsTab::SettingsTab(QWidget* parent)
     };
     center(ui->layout_general_outer, ui->page_general_content, kMaxContentWidth);
     center(ui->layout_general_footer_outer, ui->page_general_footer_content, kMaxContentWidth);
-    center(ui->layout_desktop_outer, ui->page_desktop_content, kMaxContentWidth);
     center(ui->layout_mcp_outer, ui->page_mcp_content, kMaxContentWidth);
     center(ui->layout_update_outer, ui->page_update_content, kMaxContentWidth);
 
     // A scroll area fills the page with the window color, the pane of the tab has the base one.
-    for (QScrollArea* page : { ui->scroll_general, ui->page_desktop, ui->page_mcp, ui->page_update })
+    for (QScrollArea* page : { ui->scroll_general, ui->page_mcp, ui->page_update })
     {
         page->viewport()->setAutoFillBackground(false);
         page->widget()->setAutoFillBackground(false);
@@ -261,19 +217,6 @@ SettingsTab::SettingsTab(QWidget* parent)
     ui->edit_proxy_password->setPassword(proxy_settings.password);
     updateProxyFields();
 
-    // Profiles page.
-    ui->combo_resolution->addItem(tr("None"), QSize());
-    const QList<QSize> resolutions = availableResolutions();
-    for (const QSize& resolution : std::as_const(resolutions))
-        ui->combo_resolution->addItem(QString("%1x%2").arg(resolution.width()).arg(resolution.height()), resolution);
-
-    ui->combo_quality->addItem(tr("Automatic"), kAutoQuality);
-    ui->combo_quality->addItem(tr("Low"), kLowQuality);
-    ui->combo_quality->addItem(tr("Medium"), kMediumQuality);
-    ui->combo_quality->addItem(tr("High"), kHighQuality);
-
-    reloadProfiles(0);
-
     // MCP page.
     ui->checkbox_mcp_enabled->setChecked(settings.isMcpEnabled());
     ui->checkbox_mcp_auto_confirm->setChecked(settings.isMcpAutoConfirmEnabled());
@@ -350,8 +293,6 @@ SettingsTab::SettingsTab(QWidget* parent)
     connect(ui->button_router_sync_reset, &QPushButton::clicked, this, &SettingsTab::onResetSyncClicked);
     connect(&RouterController::instance(), &RouterController::sig_statusChanged,
             this, &SettingsTab::onRouterStatusChanged);
-    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
-            this, &SettingsTab::onProfilesChanged);
 
     connect(ui->spinbox_proxy_port, QOverload<int>::of(&QSpinBox::valueChanged),
             this, &SettingsTab::onGeneralChanged);
@@ -364,37 +305,6 @@ SettingsTab::SettingsTab(QWidget* parent)
             this, &SettingsTab::onChangeMasterPassword);
 
     ui->button_save_general->setEnabled(false);
-
-    connect(ui->combo_profile, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &SettingsTab::onProfileChanged);
-    connect(ui->button_add_profile, &QToolButton::clicked, this, &SettingsTab::onAddProfile);
-    connect(ui->button_rename_profile, &QToolButton::clicked, this, &SettingsTab::onRenameProfile);
-    connect(ui->button_delete_profile, &QToolButton::clicked, this, &SettingsTab::onDeleteProfile);
-
-    connect(ui->checkbox_audio, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_clipboard, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_cursor_shape, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_enable_cursor_pos, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_desktop_effects, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_desktop_wallpaper, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_lock_at_disconnect, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_block_remote_input, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_send_key_combinations, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->combo_resolution, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->combo_quality, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_preferred_size, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-
-    connect(ui->checkbox_record_autostart, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->edit_record_dir, &QLineEdit::editingFinished, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->button_select_record_dir, &QToolButton::clicked, this, &SettingsTab::onSelectRecordingPath);
-
-    connect(ui->checkbox_udp_direct, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_udp_hole_punching, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_udp_pcp, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_udp_natpmp, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_udp_upnp, &QCheckBox::toggled, this, &SettingsTab::onDesktopFeatureChanged);
 
     connect(ui->checkbox_mcp_enabled, &QCheckBox::toggled, this, &SettingsTab::onMcpEnabledChanged);
     connect(ui->checkbox_mcp_auto_confirm, &QCheckBox::toggled, this, &SettingsTab::onMcpAutoConfirmChanged);
@@ -671,153 +581,6 @@ void SettingsTab::onSaveGeneral()
 
     if (locale_changed)
         MsgBox::information(this, tr("The new language will be applied after the application is restarted."));
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onProfileChanged()
-{
-    LOG(INFO) << "[ACTION] Profile changed:" << ui->combo_profile->currentData().toLongLong();
-    showProfile();
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onAddProfile()
-{
-    LOG(INFO) << "[ACTION] Add profile";
-
-    const QString name = askProfileName(tr("Add Profile"), QString(), -1);
-    if (name.isEmpty())
-        return;
-
-    // A new profile starts with the parameters of the one shown.
-    ProfileConfig profile = profileFromUi();
-    profile.setName(name);
-
-    if (!ProfileStore().add(profile))
-    {
-        MsgBox::warning(this, tr("Unable to add profile."));
-        return;
-    }
-
-    RouterController::startSyncRecordExchange();
-    reloadProfiles(profile.id());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onRenameProfile()
-{
-    LOG(INFO) << "[ACTION] Rename profile";
-
-    const qint64 profile_id = ui->combo_profile->currentData().toLongLong();
-    if (profile_id <= 0)
-        return;
-
-    ProfileStore store;
-
-    ProfileConfig profile;
-    if (store.find(profile_id, &profile) != Database::FindResult::FOUND)
-    {
-        MsgBox::warning(this, tr("Failed to read the profile."));
-        return;
-    }
-
-    const QString name = askProfileName(tr("Rename Profile"), profile.name(), profile_id);
-    if (name.isEmpty())
-        return;
-
-    if (store.find(profile_id, &profile) != Database::FindResult::FOUND)
-    {
-        LOG(ERROR) << "Unable to read profile" << profile_id;
-        MsgBox::warning(this, tr("Failed to read the profile."));
-        return;
-    }
-
-    profile.setName(name);
-
-    if (!store.modify(profile))
-    {
-        MsgBox::warning(this, tr("Unable to rename profile."));
-        return;
-    }
-
-    RouterController::startSyncRecordExchange();
-    reloadProfiles(profile_id);
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onDeleteProfile()
-{
-    LOG(INFO) << "[ACTION] Delete profile";
-
-    const qint64 profile_id = ui->combo_profile->currentData().toLongLong();
-    if (profile_id <= 0)
-        return;
-
-    if (MsgBox::question(this,
-            tr("Are you sure you want to delete profile \"%1\"?").arg(ui->combo_profile->currentText()),
-            MsgBox::Yes | MsgBox::No) != MsgBox::Yes)
-    {
-        return;
-    }
-
-    if (!ProfileStore().remove(profile_id))
-    {
-        MsgBox::warning(this, tr("Unable to delete profile."));
-        return;
-    }
-
-    RouterController::startSyncRecordExchange();
-    reloadProfiles(0);
-    emit sig_desktopConfigChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onProfilesChanged()
-{
-    const qint64 shown_profile_id = ui->combo_profile->currentData().toLongLong();
-
-    loadProfileList(shown_profile_id, false);
-
-    const qint64 profile_id = ui->combo_profile->currentData().toLongLong();
-    ProfileStore store;
-    ProfileConfig profile;
-
-    if (profile_id <= 0)
-        profile = store.defaultProfile();
-    else if (store.find(profile_id, &profile) != Database::FindResult::FOUND)
-        LOG(ERROR) << "Profile" << profile_id << "is not read";
-
-    if (profile_id != shown_profile_id || profile.modifyTime() != profile_modify_time_)
-        showProfile(false);
-
-    emit sig_desktopConfigChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onDesktopFeatureChanged()
-{
-    LOG(INFO) << "[ACTION] Desktop feature changed";
-    saveProfile();
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onSelectRecordingPath()
-{
-    LOG(INFO) << "[ACTION] Select recording path";
-
-    QString path = QFileDialog::getExistingDirectory(
-        this, tr("Choose path"), ui->edit_record_dir->text(),
-        QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks);
-
-    if (path.isEmpty())
-    {
-        LOG(INFO) << "[ACTION] Recording path selection rejected";
-        return;
-    }
-
-    LOG(INFO) << "[ACTION] Recording path selected:" << path;
-    ui->edit_record_dir->setText(path);
-    onDesktopFeatureChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1278,249 +1041,4 @@ void SettingsTab::updateRouterFields()
 
     for (QWidget* widget : widgets)
         widget->setEnabled(enabled);
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::loadProfileList(qint64 profile_id, bool warn)
-{
-    QList<ProfileConfig> profiles;
-    if (ProfileStore().list(&profiles) == Database::ReadResult::FAILED && warn)
-        MsgBox::warning(this, tr("Failed to read the list of profiles."));
-
-    {
-        QSignalBlocker blocker(ui->combo_profile);
-
-        const QIcon icon(":/img/dashboard-layout.svg");
-
-        ui->combo_profile->clear();
-        for (const ProfileConfig& profile : std::as_const(profiles))
-        {
-            ui->combo_profile->addItem(icon,
-                                       profile.isDefault() ? tr("Default") : profile.name(),
-                                       profile.isDefault() ? qint64(0) : profile.id());
-        }
-
-        const int index = ui->combo_profile->findData(profile_id);
-        ui->combo_profile->setCurrentIndex(index >= 0 ? index : 0);
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::reloadProfiles(qint64 profile_id, bool warn)
-{
-    loadProfileList(profile_id, warn);
-    showProfile(warn);
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::showProfile(bool warn)
-{
-    ProfileStore store;
-    const qint64 profile_id = ui->combo_profile->currentData().toLongLong();
-
-    proto::control::Config desktop_config;
-    quint32 udp_methods = 0;
-
-    if (profile_id <= 0)
-    {
-        const ProfileConfig profile = store.defaultProfile();
-        desktop_config = profile.desktopConfig();
-        udp_methods = profile.udpMethods();
-        profile_modify_time_ = profile.modifyTime();
-    }
-    else
-    {
-        ProfileConfig profile;
-        const Database::FindResult result = store.find(profile_id, &profile);
-        profile_modify_time_ = profile.modifyTime();
-        if (result == Database::FindResult::FOUND)
-        {
-            desktop_config = profile.desktopConfig();
-            udp_methods = profile.udpMethods();
-        }
-        else
-        {
-            desktop_config = defaultDesktopConfig();
-            udp_methods = UDP_METHOD_ALL;
-
-            if (!warn)
-                LOG(ERROR) << "Profile" << profile_id << "is not read:" << result;
-            else if (result == Database::FindResult::UNREADABLE)
-                MsgBox::warning(this, tr("The profile is damaged. Fix or delete it."));
-            else
-                MsgBox::warning(this, tr("Failed to read the profile."));
-        }
-    }
-
-    ui->button_rename_profile->setEnabled(profile_id > 0);
-    ui->button_delete_profile->setEnabled(profile_id > 0);
-
-    const QList<QWidget*> controls = ui->page_desktop_content->findChildren<QWidget*>();
-    std::vector<QSignalBlocker> blockers;
-    blockers.reserve(static_cast<size_t>(controls.size()));
-    for (QWidget* control : controls)
-        blockers.emplace_back(control);
-
-    ui->checkbox_audio->setChecked(desktop_config.audio());
-    ui->checkbox_clipboard->setChecked(desktop_config.clipboard());
-    ui->checkbox_cursor_shape->setChecked(desktop_config.cursor_shape());
-    ui->checkbox_enable_cursor_pos->setChecked(desktop_config.cursor_position());
-    ui->checkbox_desktop_effects->setChecked(!desktop_config.effects());
-    ui->checkbox_desktop_wallpaper->setChecked(!desktop_config.wallpaper());
-    ui->checkbox_lock_at_disconnect->setChecked(desktop_config.lock_at_disconnect());
-    ui->checkbox_block_remote_input->setChecked(desktop_config.block_input());
-    ui->checkbox_send_key_combinations->setChecked(!desktop_config.disable_key_combinations());
-
-    QSize preferred(desktop_config.preferred_resolution().width(),
-                    desktop_config.preferred_resolution().height());
-    int resolution_index = 0;
-    if (!preferred.isEmpty())
-    {
-        resolution_index = ui->combo_resolution->findData(preferred);
-        if (resolution_index < 0)
-        {
-            ui->combo_resolution->addItem(
-                QString("%1x%2").arg(preferred.width()).arg(preferred.height()), preferred);
-            resolution_index = ui->combo_resolution->count() - 1;
-        }
-    }
-    ui->combo_resolution->setCurrentIndex(resolution_index);
-
-    ui->combo_quality->setCurrentIndex(ui->combo_quality->findData(desktop_config.quality()));
-    ui->checkbox_preferred_size->setChecked(!desktop_config.disable_preferred_size());
-
-    ui->checkbox_record_autostart->setChecked(desktop_config.record_sessions());
-    ui->edit_record_dir->setText(recordingPath(desktop_config));
-
-    ui->checkbox_udp_direct->setChecked(udp_methods & UDP_METHOD_DIRECT);
-    ui->checkbox_udp_hole_punching->setChecked(udp_methods & UDP_METHOD_HOLE_PUNCHING);
-    ui->checkbox_udp_pcp->setChecked(udp_methods & UDP_METHOD_PCP);
-    ui->checkbox_udp_natpmp->setChecked(udp_methods & UDP_METHOD_NAT_PMP);
-    ui->checkbox_udp_upnp->setChecked(udp_methods & UDP_METHOD_UPNP);
-}
-
-//--------------------------------------------------------------------------------------------------
-ProfileConfig SettingsTab::profileFromUi() const
-{
-    proto::control::Config desktop_config;
-    desktop_config.set_audio(ui->checkbox_audio->isChecked());
-    desktop_config.set_clipboard(ui->checkbox_clipboard->isChecked());
-    desktop_config.set_cursor_shape(ui->checkbox_cursor_shape->isChecked());
-    desktop_config.set_cursor_position(ui->checkbox_enable_cursor_pos->isChecked());
-    desktop_config.set_effects(!ui->checkbox_desktop_effects->isChecked());
-    desktop_config.set_wallpaper(!ui->checkbox_desktop_wallpaper->isChecked());
-    desktop_config.set_lock_at_disconnect(ui->checkbox_lock_at_disconnect->isChecked());
-    desktop_config.set_block_input(ui->checkbox_block_remote_input->isChecked());
-    desktop_config.set_disable_preferred_size(!ui->checkbox_preferred_size->isChecked());
-    desktop_config.set_quality(ui->combo_quality->currentData().toUInt());
-    desktop_config.set_disable_key_combinations(!ui->checkbox_send_key_combinations->isChecked());
-    desktop_config.set_record_sessions(ui->checkbox_record_autostart->isChecked());
-    desktop_config.set_recording_path(ui->edit_record_dir->text().toStdString());
-
-    QSize preferred = ui->combo_resolution->currentData().toSize();
-    if (preferred.isValid())
-    {
-        proto::control::Size* resolution = desktop_config.mutable_preferred_resolution();
-        resolution->set_width(preferred.width());
-        resolution->set_height(preferred.height());
-    }
-
-    quint32 udp_methods = 0;
-    if (ui->checkbox_udp_direct->isChecked())
-        udp_methods |= UDP_METHOD_DIRECT;
-    if (ui->checkbox_udp_hole_punching->isChecked())
-        udp_methods |= UDP_METHOD_HOLE_PUNCHING;
-    if (ui->checkbox_udp_pcp->isChecked())
-        udp_methods |= UDP_METHOD_PCP;
-    if (ui->checkbox_udp_natpmp->isChecked())
-        udp_methods |= UDP_METHOD_NAT_PMP;
-    if (ui->checkbox_udp_upnp->isChecked())
-        udp_methods |= UDP_METHOD_UPNP;
-
-    ProfileConfig profile;
-    profile.setDesktopConfig(desktop_config);
-    profile.setUdpMethods(udp_methods);
-    return profile;
-}
-
-//--------------------------------------------------------------------------------------------------
-QString SettingsTab::askProfileName(const QString& title, const QString& name, qint64 own_profile_id)
-{
-    AutoQPointer<QInputDialog> dialog(new QInputDialog(this));
-    dialog->setWindowTitle(title);
-    dialog->setLabelText(tr("Name:"));
-    dialog->setTextValue(name);
-
-    for (;;)
-    {
-        if (dialog->exec() != QDialog::Accepted)
-            return QString();
-
-        const QString value = dialog->textValue().trimmed();
-        if (value.isEmpty())
-        {
-            MsgBox::warning(dialog, tr("Name cannot be empty."));
-            continue;
-        }
-
-        if (value.length() > ProfileConfig::kMaxNameLength)
-        {
-            MsgBox::warning(dialog,
-                tr("Too long name. The maximum length of the name is %n characters.",
-                   "", ProfileConfig::kMaxNameLength));
-            continue;
-        }
-
-        bool exists = false;
-        for (int i = 0; i < ui->combo_profile->count(); ++i)
-        {
-            if (ui->combo_profile->itemData(i).toLongLong() != own_profile_id &&
-                ui->combo_profile->itemText(i).compare(value, Qt::CaseInsensitive) == 0)
-            {
-                exists = true;
-                break;
-            }
-        }
-
-        if (exists)
-        {
-            MsgBox::warning(dialog, tr("A profile with this name already exists."));
-            continue;
-        }
-
-        return value;
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::saveProfile()
-{
-    ProfileStore store;
-    const qint64 profile_id = ui->combo_profile->currentData().toLongLong();
-
-    ProfileConfig profile = profileFromUi();
-
-    if (profile_id <= 0)
-    {
-        ProfileConfig default_profile = store.defaultProfile();
-        default_profile.setDesktopConfig(profile.desktopConfig());
-        default_profile.setUdpMethods(profile.udpMethods());
-        profile = default_profile;
-    }
-    else
-    {
-        profile.setId(profile_id);
-        profile.setName(ui->combo_profile->currentText());
-    }
-
-    if (!store.modify(profile))
-    {
-        MsgBox::warning(this, tr("Unable to save profile."));
-        return;
-    }
-
-    profile_modify_time_ = profile.modifyTime();
-
-    RouterController::startSyncRecordExchange();
-    emit sig_desktopConfigChanged();
 }

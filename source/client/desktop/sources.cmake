@@ -37,6 +37,9 @@ collect_sources(SOURCE_CLIENT_CORE_DESKTOP
     main_window.cc
     main_window.h
     main_window.ui
+    profiles_tab.cc
+    profiles_tab.h
+    profiles_tab.ui
     tab.cc
     tab.h
     tab_bar.cc

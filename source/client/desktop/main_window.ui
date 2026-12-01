@@ -69,6 +69,7 @@
     </property>
     <addaction name="action_quick_connect"/>
     <addaction name="action_credentials"/>
+    <addaction name="action_profiles"/>
     <addaction name="action_settings"/>
     <addaction name="separator"/>
     <addaction name="action_mcp_connector"/>
@@ -129,6 +130,7 @@
    </attribute>
    <addaction name="action_quick_connect"/>
    <addaction name="action_credentials"/>
+   <addaction name="action_profiles"/>
    <addaction name="action_settings"/>
    <addaction name="separator"/>
    <addaction name="action_mcp_connector"/>
@@ -168,6 +170,15 @@
    </property>
    <property name="text">
     <string>Credentials...</string>
+   </property>
+  </action>
+  <action name="action_profiles">
+   <property name="icon">
+    <iconset resource="../../common/resources/common.qrc">
+     <normaloff>:/img/dashboard-layout.svg</normaloff>:/img/dashboard-layout.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Profiles...</string>
    </property>
   </action>
   <action name="action_settings">
