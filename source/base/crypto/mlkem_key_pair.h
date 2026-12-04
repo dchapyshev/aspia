@@ -16,8 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#ifndef BASE_CRYPTO_KEY_PAIR_H
-#define BASE_CRYPTO_KEY_PAIR_H
+#ifndef BASE_CRYPTO_MLKEM_KEY_PAIR_H
+#define BASE_CRYPTO_MLKEM_KEY_PAIR_H
 
 #include <QByteArray>
 
@@ -25,30 +25,29 @@
 
 class SecureByteArray;
 
-class KeyPair
+class MlkemKeyPair final
 {
 public:
-    KeyPair();
-    KeyPair(KeyPair&& other) noexcept;
-    KeyPair& operator=(KeyPair&& other) noexcept;
-    ~KeyPair();
+    MlkemKeyPair();
+    MlkemKeyPair(MlkemKeyPair&& other) noexcept;
+    MlkemKeyPair& operator=(MlkemKeyPair&& other) noexcept;
+    ~MlkemKeyPair();
 
-    enum class Type { X25519 };
-
-    static KeyPair create(Type type);
-    static KeyPair fromPrivateKey(const SecureByteArray& private_key);
+    static MlkemKeyPair create();
+    static MlkemKeyPair fromSeed(const SecureByteArray& seed);
+    static SecureByteArray encapsulate(const QByteArray& public_key, QByteArray* ciphertext);
 
     bool isValid() const;
-    SecureByteArray privateKey() const;
+    SecureByteArray seed() const;
     QByteArray publicKey() const;
-    SecureByteArray sessionKey(const QByteArray& peer_public_key) const;
+    SecureByteArray decapsulate(const QByteArray& ciphertext) const;
 
 private:
-    explicit KeyPair(EVP_PKEY_ptr&& pkey) noexcept;
+    explicit MlkemKeyPair(EVP_PKEY_ptr&& pkey) noexcept;
 
     EVP_PKEY_ptr pkey_;
 
-    Q_DISABLE_COPY(KeyPair)
+    Q_DISABLE_COPY(MlkemKeyPair)
 };
 
-#endif // BASE_CRYPTO_KEY_PAIR_H
+#endif // BASE_CRYPTO_MLKEM_KEY_PAIR_H

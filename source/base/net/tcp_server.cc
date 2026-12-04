@@ -41,6 +41,7 @@ const Seconds kHandshakeTimeout{ 10 };
 TcpServer::TcpServer(QObject* parent)
     : QObject(parent),
       acceptor_(AsioEventDispatcher::ioContext()),
+      minimum_handshake_version_(Authenticator::kCurrentHandshakeVersion),
       flood_guard_(std::make_unique<FloodGuard>())
 {
     // FloodGuard defaults (60/min per address, pending cap 32) suit a single-host listener.
@@ -73,11 +74,23 @@ void TcpServer::setPrivateKey(const SecureByteArray& private_key)
 }
 
 //--------------------------------------------------------------------------------------------------
+void TcpServer::setMlkemSeed(const SecureByteArray& seed)
+{
+    mlkem_seed_ = seed;
+}
+
+//--------------------------------------------------------------------------------------------------
 void TcpServer::setAnonymousAccess(
     ServerAuthenticator::AnonymousAccess anonymous_access, quint32 session_types)
 {
     anonymous_access_ = anonymous_access;
     anonymous_session_types_ = session_types;
+}
+
+//--------------------------------------------------------------------------------------------------
+void TcpServer::setMinimumHandshakeVersion(proto::key_exchange::HandshakeVersion version)
+{
+    minimum_handshake_version_ = version;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -283,16 +296,24 @@ void TcpServer::doAccept()
 
             ScopedQPointer<ServerAuthenticator> authenticator(new ServerAuthenticator());
             authenticator->setUserList(user_list_);
+            authenticator->setMinimumHandshakeVersion(minimum_handshake_version_);
 
-            if (!private_key_.isEmpty())
+            if (!private_key_.isEmpty() && !authenticator->setPrivateKey(private_key_))
             {
-                if (!authenticator->setPrivateKey(private_key_))
-                {
-                    LOG(ERROR) << "Failed to set private key for authenticator";
-                    doAccept();
-                    return;
-                }
+                LOG(ERROR) << "Failed to set private key for authenticator";
+                doAccept();
+                return;
+            }
 
+            if (!mlkem_seed_.isEmpty() && !authenticator->setMlkemSeed(mlkem_seed_))
+            {
+                LOG(ERROR) << "Failed to set ML-KEM seed for authenticator";
+                doAccept();
+                return;
+            }
+
+            if (!private_key_.isEmpty() || !mlkem_seed_.isEmpty())
+            {
                 if (!authenticator->setAnonymousAccess(anonymous_access_, anonymous_session_types_))
                 {
                     LOG(ERROR) << "Failed to set anonymous access settings";

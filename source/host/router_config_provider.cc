@@ -97,6 +97,12 @@ QByteArray DatabaseConfigProvider::routerPublicKey() const
 }
 
 //--------------------------------------------------------------------------------------------------
+bool DatabaseConfigProvider::setRouterPublicKey(const QByteArray& key)
+{
+    return database_.setRouterPublicKey(key);
+}
+
+//--------------------------------------------------------------------------------------------------
 ProxySettings DatabaseConfigProvider::proxySettings() const
 {
     return database_.proxySettings();
@@ -183,6 +189,13 @@ Address PortableConfigProvider::routerAddress() const
 QByteArray PortableConfigProvider::routerPublicKey() const
 {
     return settings_.router_public_key;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool PortableConfigProvider::setRouterPublicKey(const QByteArray& key)
+{
+    settings_.router_public_key = key;
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------

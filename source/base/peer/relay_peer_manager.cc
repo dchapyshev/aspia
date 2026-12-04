@@ -106,6 +106,13 @@ void RelayPeerManager::onRelayConnectionReady()
 //--------------------------------------------------------------------------------------------------
 void RelayPeerManager::onRelayConnectionError()
 {
+    RelayPeer* peer = qobject_cast<RelayPeer*>(sender());
+    if (peer && peer->hasChannel())
+    {
+        ScopedQPointer<TcpChannel> channel(peer->takeChannel());
+        emit sig_errorOccurred(QString::fromStdString(channel->peerUserName()));
+    }
+
     cleanup();
 }
 

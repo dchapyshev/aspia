@@ -50,8 +50,12 @@ public:
     void setPrivateKey(const SecureByteArray& private_key);
     const SecureByteArray& privateKey() const { return private_key_; }
 
+    void setMlkemSeed(const SecureByteArray& seed);
+
     void setAnonymousAccess(
         ServerAuthenticator::AnonymousAccess anonymous_access, quint32 session_types);
+
+    void setMinimumHandshakeVersion(proto::key_exchange::HandshakeVersion version);
 
     // Maximum number of handshakes that may be in progress simultaneously. New TCP connections
     // are accepted and immediately closed once the cap is reached. Defaults to 32 - tuned for a
@@ -95,11 +99,13 @@ private:
 
     SharedPointer<UserList> user_list_;
     SecureByteArray private_key_;
+    SecureByteArray mlkem_seed_;
 
     ServerAuthenticator::AnonymousAccess anonymous_access_ =
         ServerAuthenticator::AnonymousAccess::DISABLE;
 
     quint32 anonymous_session_types_ = 0;
+    proto::key_exchange::HandshakeVersion minimum_handshake_version_;
 
     // Empty list means any address is allowed.
     QStringList white_list_;

@@ -26,7 +26,7 @@
 #include "base/build_config.h"
 #include "base/logging.h"
 #include "base/service_controller.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/password_generator.h"
 #include "base/crypto/random.h"
 #include "base/crypto/secure_byte_array.h"
@@ -162,21 +162,21 @@ int removeService(QTextStream& out)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool generateKeys(SecureByteArray* private_key, QByteArray* public_key)
+bool generateMlkemKeys(SecureByteArray* seed, QByteArray* public_key)
 {
-    KeyPair key_pair = KeyPair::create(KeyPair::Type::X25519);
+    MlkemKeyPair key_pair = MlkemKeyPair::create();
     if (!key_pair.isValid())
     {
-        std::cout << "Failed to generate keys" << std::endl;
+        std::cout << "Failed to generate ML-KEM keys" << std::endl;
         return false;
     }
 
-    *private_key = key_pair.privateKey();
+    *seed = key_pair.seed();
     *public_key = key_pair.publicKey();
 
-    if (private_key->isEmpty() || public_key->isEmpty())
+    if (seed->isEmpty() || public_key->isEmpty())
     {
-        std::cout << "Empty keys generated";
+        std::cout << "Empty ML-KEM keys generated";
         return false;
     }
 
@@ -186,21 +186,15 @@ bool generateKeys(SecureByteArray* private_key, QByteArray* public_key)
 //--------------------------------------------------------------------------------------------------
 int generateAndPrintKeys(QTextStream& out)
 {
-    SecureByteArray private_key;
+    SecureByteArray seed;
     QByteArray public_key;
 
-    if (!generateKeys(&private_key, &public_key))
+    if (!generateMlkemKeys(&seed, &public_key))
         return 1;
 
-    out << "Private key: " << private_key.toByteArray().toHex() << Qt::endl;
+    out << "Seed: " << seed.toByteArray().toHex() << Qt::endl;
     out << "Public key: " << public_key.toHex() << Qt::endl;
     return 0;
-}
-
-//--------------------------------------------------------------------------------------------------
-QString publicKeyDirectory()
-{
-    return BasePaths::appConfigDir();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -228,12 +222,7 @@ int createConfig(QTextStream& out)
 
     out << "Settings file does not exist yet." << Qt::endl;
 
-    QString public_key_dir = publicKeyDirectory();
-    if (public_key_dir.isEmpty())
-    {
-        out << "Failed to get the path to the config directory." << Qt::endl;
-        return 1;
-    }
+    QString public_key_dir = QFileInfo(settings_file_path).absolutePath();
 
     out << "Public key directory path: " << public_key_dir << Qt::endl;
 
@@ -256,21 +245,21 @@ int createConfig(QTextStream& out)
         out << "Public key directory already exists." << Qt::endl;
     }
 
-    QString host_public_key_file = public_key_dir + "/host.pub";
-    QString relay_public_key_file = public_key_dir + "/relay.pub";
+    QString host_mlkem_public_key_file = public_key_dir + "/host_mlkem.pub";
+    QString relay_mlkem_public_key_file = public_key_dir + "/relay_mlkem.pub";
 
-    out << "Host public key file: " << host_public_key_file << Qt::endl;
-    out << "Relay public key file: " << relay_public_key_file << Qt::endl;
+    out << "Host ML-KEM public key file: " << host_mlkem_public_key_file << Qt::endl;
+    out << "Relay ML-KEM public key file: " << relay_mlkem_public_key_file << Qt::endl;
 
-    if (QFileInfo::exists(host_public_key_file))
+    if (QFileInfo::exists(host_mlkem_public_key_file))
     {
-        out << "Host public key file already exists. Continuation is impossible." << Qt::endl;
+        out << "Host ML-KEM public key file already exists. Continuation is impossible." << Qt::endl;
         return 1;
     }
 
-    if (QFileInfo::exists(relay_public_key_file))
+    if (QFileInfo::exists(relay_mlkem_public_key_file))
     {
-        out << "Relay public key file already exists. Continuation is impossible." << Qt::endl;
+        out << "Relay ML-KEM public key file already exists. Continuation is impossible." << Qt::endl;
         return 1;
     }
 
@@ -314,28 +303,28 @@ int createConfig(QTextStream& out)
     out << "User was successfully added to the database." << Qt::endl;
     out << "Generating encryption keys..." << Qt::endl;
 
-    SecureByteArray host_private_key;
-    QByteArray host_public_key;
-    if (!generateKeys(&host_private_key, &host_public_key))
+    SecureByteArray host_mlkem_seed;
+    QByteArray host_mlkem_public_key;
+    if (!generateMlkemKeys(&host_mlkem_seed, &host_mlkem_public_key))
         return 1;
 
-    SecureByteArray relay_private_key;
-    QByteArray relay_public_key;
-    if (!generateKeys(&relay_private_key, &relay_public_key))
+    SecureByteArray relay_mlkem_seed;
+    QByteArray relay_mlkem_public_key;
+    if (!generateMlkemKeys(&relay_mlkem_seed, &relay_mlkem_public_key))
         return 1;
 
     out << "Private and public keys have been successfully generated." << Qt::endl;
     out << "Writing public keys to files..." << Qt::endl;
 
-    if (!writeFile(host_public_key_file, host_public_key.toHex()))
+    if (!writeFile(host_mlkem_public_key_file, host_mlkem_public_key.toHex()))
     {
-        out << "Failed to write public key to file: " << host_public_key_file << Qt::endl;
+        out << "Failed to write public key to file: " << host_mlkem_public_key_file << Qt::endl;
         return 1;
     }
 
-    if (!writeFile(relay_public_key_file, relay_public_key.toHex()))
+    if (!writeFile(relay_mlkem_public_key_file, relay_mlkem_public_key.toHex()))
     {
-        out << "Failed to write public key to file: " << relay_public_key_file << Qt::endl;
+        out << "Failed to write public key to file: " << relay_mlkem_public_key_file << Qt::endl;
         return 1;
     }
 
@@ -351,8 +340,8 @@ int createConfig(QTextStream& out)
 
     // Save the configuration file.
     settings.reset();
-    settings.setHostPrivateKey(host_private_key);
-    settings.setRelayPrivateKey(relay_private_key);
+    settings.setHostMlkemSeed(host_mlkem_seed);
+    settings.setRelayMlkemSeed(relay_mlkem_seed);
     settings.setSeedKey(seed_key);
 
     if (!settings.sync())
@@ -363,8 +352,8 @@ int createConfig(QTextStream& out)
     }
 
     out << "Configuration successfully created." << Qt::endl;
-    out << "Host public key file: " << host_public_key_file << Qt::endl;
-    out << "Relay public key file: " << relay_public_key_file << Qt::endl;
+    out << "Host ML-KEM public key file: " << host_mlkem_public_key_file << Qt::endl;
+    out << "Relay ML-KEM public key file: " << relay_mlkem_public_key_file << Qt::endl;
     out << Qt::endl;
     out << "==================== LOGIN CREDENTIALS ====================" << Qt::endl;
     out << "User name: " << kUserName << Qt::endl;
@@ -449,7 +438,7 @@ int main(int argc, char* argv[])
     QCommandLineOption remove_option("remove", "Remove service.");
     QCommandLineOption start_option("start", "Start service.");
     QCommandLineOption stop_option("stop", "Stop service.");
-    QCommandLineOption keygen_option("keygen", "Generating public and private keys.");
+    QCommandLineOption keygen_option("keygen", "Generates an ML-KEM seed and its public key.");
     QCommandLineOption create_config_option("create-config", "Creates a configuration.");
     QCommandLineOption reset_otp_option("reset-otp",
         "Resets two-factor authentication for the specified user.", "user");
@@ -500,8 +489,11 @@ int main(int argc, char* argv[])
 
     // The workers read the configuration and touch the database as soon as they start, so any
     // pending migration must complete before them.
-    if (isMigrationNeeded())
-        doMigration();
+    if (isMigrationNeeded() && !doMigration())
+    {
+        LOG(ERROR) << "Configuration migration failed, the router is not started";
+        return 1;
+    }
 
     Settings::load();
 

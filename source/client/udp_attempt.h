@@ -23,7 +23,7 @@
 #include <QStringList>
 
 #include "base/logging.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/scoped_qpointer.h"
 
 namespace proto::peer {
@@ -84,7 +84,7 @@ protected:
     QByteArray host_public_key_;
     QByteArray host_iv_;
     quint32 encryptions_;
-    KeyPair key_pair_;
+    X25519KeyPair key_pair_;
     QByteArray iv_;
     ScopedQPointer<UdpChannel> channel_;
 

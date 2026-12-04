@@ -21,10 +21,13 @@
 #include <algorithm>
 
 #include "base/logging.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/secure_byte_array.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/net/net_utils.h"
 #include "base/net/tcp_channel.h"
 #include "base/net/tcp_server.h"
+#include "proto/key_exchange.h"
 #include "proto/router.h"
 #include "proto/router_constants.h"
 #include "router/host.h"
@@ -113,10 +116,21 @@ void HostWorker::onPrepare()
 {
     const Settings& settings = Settings::instance();
 
-    SecureByteArray private_key(settings.hostPrivateKey());
-    if (private_key.isEmpty())
+    SecureByteArray mlkem_seed(settings.hostMlkemSeed().value_or(SecureByteArray()));
+    if (!MlkemKeyPair::fromSeed(mlkem_seed).isValid())
     {
-        LOG(ERROR) << "The host private key is not specified in the configuration file";
+        LOG(ERROR) << "The host ML-KEM seed is missing or invalid in the configuration file";
+        return;
+    }
+
+    const std::optional<SecureByteArray> private_key = settings.hostPrivateKey();
+    if (!private_key.has_value())
+    {
+        LOG(INFO) << "No host X25519 key, hosts without the ML-KEM key are not accepted";
+    }
+    else if (!X25519KeyPair::fromPrivateKey(*private_key).isValid())
+    {
+        LOG(ERROR) << "The host X25519 key is invalid in the configuration file";
         return;
     }
 
@@ -148,9 +162,11 @@ void HostWorker::onPrepare()
     server_ = new TcpServer();
     connect(server_, &TcpServer::sig_newConnection, this, &HostWorker::onNewHostConnection);
 
-    server_->setPrivateKey(private_key);
+    server_->setPrivateKey(private_key.value_or(SecureByteArray()));
+    server_->setMlkemSeed(mlkem_seed);
     server_->setAnonymousAccess(
         ServerAuthenticator::AnonymousAccess::ENABLE, proto::router::SESSION_TYPE_HOST);
+    server_->setMinimumHandshakeVersion(proto::key_exchange::HANDSHAKE_VERSION_0);
     server_->setMaxPendingConnections(kMaxPendingConnections);
     server_->setMaxConnectionsPerMinute(kMaxConnectionsPerMinute);
     server_->setWhiteList(host_white_list);

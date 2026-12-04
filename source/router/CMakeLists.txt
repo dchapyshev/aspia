@@ -52,6 +52,7 @@ list(APPEND SOURCE_ROUTER_TESTS
     host_lifecycle_unittest.cc
     host_unittest.cc
     loopback_channel.h
+    migration_utils_unittest.cc
     relay_unittest.cc
     router_test_base.h
     router_test_worker.h

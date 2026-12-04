@@ -31,9 +31,9 @@
 #include "base/logging.h"
 #include "base/shared_pointer.h"
 #include "base/time_types.h"
-#include "base/crypto/key_pair.h"
 #include "base/crypto/secure_byte_array.h"
 #include "base/crypto/secure_string.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/net/tcp_channel_native.h"
 #include "base/net/tcp_server.h"
 #include "base/peer/client_authenticator.h"
@@ -76,11 +76,11 @@ public:
     // A peer that connects anonymously, the way hosts and relays do.
     explicit LoopbackChannel(quint32 session_type)
     {
-        const KeyPair keys = KeyPair::create(KeyPair::Type::X25519);
+        const X25519KeyPair keys = X25519KeyPair::create();
         CHECK(keys.isValid());
 
         ClientAuthenticator* authenticator = new ClientAuthenticator();
-        authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
+        authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS_V0);
         authenticator->setPeerPublicKey(keys.publicKey());
         authenticator->setSessionType(session_type);
 

@@ -55,6 +55,7 @@ public:
 
         virtual Address routerAddress() const = 0;
         virtual QByteArray routerPublicKey() const = 0;
+        virtual bool setRouterPublicKey(const QByteArray& key) = 0;
         virtual ProxySettings proxySettings() const = 0;
 
         virtual bool oneTimePassword() const = 0;
@@ -76,6 +77,8 @@ public:
 
     const Address& routerAddress() const { return router_address_; }
     const QByteArray& routerPublicKey() const { return public_key_; }
+
+    static bool isValidPublicKey(const QByteArray& public_key);
 
     struct ReadyConnection
     {

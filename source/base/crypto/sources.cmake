@@ -29,10 +29,10 @@ collect_sources(SOURCE_BASE_CRYPTO
     datagram_encryptor.h
     generic_hash.cc
     generic_hash.h
-    key_pair.cc
-    key_pair.h
     large_number_increment.cc
     large_number_increment.h
+    mlkem_key_pair.cc
+    mlkem_key_pair.h
     stream_decryptor.cc
     stream_decryptor.h
     stream_encryptor.cc
@@ -57,7 +57,9 @@ collect_sources(SOURCE_BASE_CRYPTO
     srp_math.cc
     srp_math.h
     totp.cc
-    totp.h)
+    totp.h
+    x25519_key_pair.cc
+    x25519_key_pair.h)
 
 if (WIN32)
     collect_sources(SOURCE_BASE_CRYPTO os_crypt_win.cc)
@@ -78,11 +80,12 @@ collect_sources(SOURCE_BASE_CRYPTO_TESTS
     data_cryptor_unittest.cc
     datagram_cryptor_unittest.cc
     generic_hash_unittest.cc
-    key_pair_unittest.cc
     large_number_increment_unittest.cc
+    mlkem_key_pair_unittest.cc
     os_crypt_unittest.cc
     password_generator_unittest.cc
     password_hash_unittest.cc
     signature_unittest.cc
     srp_math_unittest.cc
-    totp_unittest.cc)
+    totp_unittest.cc
+    x25519_key_pair_unittest.cc)

@@ -22,6 +22,7 @@
 #include <QPair>
 
 #include <asio/ip/tcp.hpp>
+#include <asio/read.hpp>
 #include <asio/write.hpp>
 
 #include <condition_variable>
@@ -29,6 +30,7 @@
 #include <memory>
 #include <mutex>
 
+#include "base/serialization.h"
 #include "base/shared_pointer.h"
 #include "base/crypto/secure_string.h"
 #include "base/net/tcp_channel_native.h"
@@ -206,6 +208,7 @@ protected:
         {
             server_ = new TcpServer();
             server_->setUserList(user_list_);
+            server_->setMinimumHandshakeVersion(server_minimum_handshake_version_);
 
             // The rate limiter is not what these tests are about, and every connection here comes
             // from the same address.
@@ -266,6 +269,7 @@ protected:
             authenticator->setUserName(user_name);
             authenticator->setPassword(SecureString(password));
             authenticator->setSessionType(session_type);
+            authenticator->setMinimumHandshakeVersion(client_minimum_handshake_version_);
 
             client_channel_ = new TcpChannelNative(TcpChannel::Type::DIRECT, authenticator);
 
@@ -382,12 +386,151 @@ protected:
         });
     }
 
+    // Listens on a plain socket in the test thread, which plays a server that answers the client
+    // channel with whatever the test sends. Returns the port it listens on, or zero.
+    quint16 startPlainServer()
+    {
+        for (quint16 candidate = kFirstPort; candidate < kFirstPort + kPortCount; ++candidate)
+        {
+            asio::ip::tcp::acceptor acceptor(plain_context_);
+            std::error_code error_code;
+
+            acceptor.open(asio::ip::tcp::v4(), error_code);
+            if (error_code)
+                continue;
+
+            acceptor.bind(asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), candidate), error_code);
+            if (error_code)
+                continue;
+
+            acceptor.listen(asio::socket_base::max_listen_connections, error_code);
+            if (error_code)
+                continue;
+
+            plain_acceptor_ = std::make_unique<asio::ip::tcp::acceptor>(std::move(acceptor));
+            return candidate;
+        }
+
+        return 0;
+    }
+
+    [[nodiscard]] bool acceptPlainPeer()
+    {
+        bool accepted = false;
+
+        plain_acceptor_->async_accept(plain_socket_, [&](const std::error_code& error_code)
+        {
+            accepted = !error_code;
+        });
+
+        runPlainContext();
+        return accepted;
+    }
+
+    [[nodiscard]] bool connectPlainPeer(quint16 port)
+    {
+        std::error_code error_code;
+        plain_socket_.connect(asio::ip::tcp::endpoint(asio::ip::make_address("127.0.0.1"), port), error_code);
+        return !error_code;
+    }
+
+    // Sends |message| as a plaintext handshake frame.
+    void writePlainFrame(const QByteArray& message)
+    {
+        const QByteArray bytes = frame(2, static_cast<quint32>(message.size())) + message;
+
+        std::error_code error_code;
+        asio::write(plain_socket_, asio::buffer(bytes.data(), static_cast<size_t>(bytes.size())), error_code);
+        ASSERT_FALSE(error_code);
+    }
+
+    // Returns the body of the next frame, or an empty array if none arrives.
+    QByteArray readPlainFrame()
+    {
+        QByteArray header(8, '\0');
+        QByteArray body;
+        bool received = false;
+
+        asio::async_read(plain_socket_, asio::buffer(header.data(), static_cast<size_t>(header.size())),
+                         [&](const std::error_code& header_error_code, size_t)
+        {
+            if (header_error_code)
+                return;
+
+            quint32 length = 0;
+            memcpy(&length, header.constData() + 4, sizeof(length));
+            body.resize(static_cast<qsizetype>(length));
+
+            asio::async_read(plain_socket_, asio::buffer(body.data(), static_cast<size_t>(body.size())),
+                             [&](const std::error_code& body_error_code, size_t)
+            {
+                received = !body_error_code;
+            });
+        });
+
+        runPlainContext();
+        return received ? body : QByteArray();
+    }
+
+    // Runs the work queued on |plain_context_|. If the wait runs out, the sockets are closed so that
+    // no handler outlives the locals it refers to.
+    void runPlainContext()
+    {
+        plain_context_.restart();
+        plain_context_.run_for(kWaitTimeout);
+        if (plain_context_.stopped())
+            return;
+
+        std::error_code ignored;
+        plain_socket_.close(ignored);
+        if (plain_acceptor_)
+            plain_acceptor_->close(ignored);
+
+        plain_context_.run();
+    }
+
+    // A ClientHello of the SRP handshake. An empty |mlkem_public_key| leaves the field out.
+    static QByteArray clientHello(proto::key_exchange::HandshakeVersion handshake_version,
+                                  const QByteArray& mlkem_public_key)
+    {
+        X25519KeyPair key_pair = X25519KeyPair::create();
+
+        proto::key_exchange::ClientHello client_hello;
+        client_hello.set_encryption(proto::key_exchange::ENCRYPTION_AES256_GCM);
+        client_hello.set_identify(proto::key_exchange::IDENTIFY_SRP);
+        client_hello.set_x25519_public_key(key_pair.publicKey().toStdString());
+        client_hello.set_iv(std::string(12, '\x01'));
+        client_hello.set_handshake_version(handshake_version);
+        client_hello.set_mlkem_public_key(mlkem_public_key.toStdString());
+
+        return serialize(client_hello);
+    }
+
+    // A ServerHello of the SRP handshake. An empty |mlkem_ciphertext| leaves the field out.
+    static QByteArray serverHello(proto::key_exchange::HandshakeVersion handshake_version,
+                                  const QByteArray& mlkem_ciphertext)
+    {
+        X25519KeyPair key_pair = X25519KeyPair::create();
+
+        proto::key_exchange::ServerHello server_hello;
+        server_hello.set_encryption(proto::key_exchange::ENCRYPTION_AES256_GCM);
+        server_hello.set_iv(std::string(12, '\x02'));
+        server_hello.set_x25519_public_key(key_pair.publicKey().toStdString());
+        server_hello.set_handshake_version(handshake_version);
+        server_hello.set_mlkem_ciphertext(mlkem_ciphertext.toStdString());
+
+        return serialize(server_hello);
+    }
+
     // Declared before |workers_| so the worker threads are stopped before the objects they used.
     SharedPointer<TestUserList> user_list_;
 
     TcpServer* server_ = nullptr;
     TcpChannel* server_channel_ = nullptr;
     TcpChannel* client_channel_ = nullptr;
+
+    proto::key_exchange::HandshakeVersion server_minimum_handshake_version_ = Authenticator::kCurrentHandshakeVersion;
+    proto::key_exchange::HandshakeVersion client_minimum_handshake_version_ = Authenticator::kCurrentHandshakeVersion;
 
     QList<QPair<quint8, QByteArray>> server_messages_;
     QList<QPair<quint8, QByteArray>> client_messages_;
@@ -398,6 +541,10 @@ protected:
     std::unique_ptr<asio::ip::tcp::socket> raw_socket_;
     char raw_buffer_[64] = {};
     SharedPointer<Latch> raw_closed_ { new Latch() };
+
+    asio::io_context plain_context_;
+    std::unique_ptr<asio::ip::tcp::acceptor> plain_acceptor_;
+    asio::ip::tcp::socket plain_socket_ { plain_context_ };
 
     Latch accepted_;
     Latch rejected_;
@@ -751,4 +898,228 @@ TEST_F(TcpChannelTest, PeerDisappearanceIsReported)
 
     ASSERT_TRUE(server_error_.wait(1, kWaitTimeout));
     EXPECT_EQ(server_error_code_, TcpChannel::ErrorCode::REMOTE_HOST_CLOSED);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ClientHello without the ML-KEM key is refused before the server answers it.
+TEST_F(TcpChannelTest, ClientHelloWithoutTheKemKeyIsRefused)
+{
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+    ASSERT_TRUE(connectPlainPeer(port));
+
+    writePlainFrame(clientHello(Authenticator::kCurrentHandshakeVersion, QByteArray()));
+
+    ASSERT_TRUE(rejected_.wait(1, kWaitTimeout));
+    EXPECT_TRUE(readPlainFrame().isEmpty());
+    EXPECT_EQ(accepted_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ClientHello of the legacy handshake is refused unless the server allows it, even when it carries
+// the ML-KEM key.
+TEST_F(TcpChannelTest, LegacyClientHelloIsRefusedByDefault)
+{
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+    ASSERT_TRUE(connectPlainPeer(port));
+
+    MlkemKeyPair kem_key_pair = MlkemKeyPair::create();
+    ASSERT_TRUE(kem_key_pair.isValid());
+
+    writePlainFrame(clientHello(proto::key_exchange::HANDSHAKE_VERSION_0, kem_key_pair.publicKey()));
+
+    ASSERT_TRUE(rejected_.wait(1, kWaitTimeout));
+    EXPECT_TRUE(readPlainFrame().isEmpty());
+    EXPECT_EQ(accepted_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ClientHello of the legacy handshake that asks for SRP is refused even by a server that allows
+// that handshake.
+TEST_F(TcpChannelTest, LegacySrpClientHelloIsRefusedWhenAllowed)
+{
+    server_minimum_handshake_version_ = proto::key_exchange::HANDSHAKE_VERSION_0;
+
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+    ASSERT_TRUE(connectPlainPeer(port));
+
+    writePlainFrame(clientHello(proto::key_exchange::HANDSHAKE_VERSION_0, QByteArray()));
+
+    ASSERT_TRUE(rejected_.wait(1, kWaitTimeout));
+    EXPECT_TRUE(readPlainFrame().isEmpty());
+    EXPECT_EQ(accepted_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ClientHello of a newer handshake version is answered with the version the server supports.
+TEST_F(TcpChannelTest, NewerHandshakeVersionIsAnsweredWithTheCurrentOne)
+{
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+    ASSERT_TRUE(connectPlainPeer(port));
+
+    MlkemKeyPair kem_key_pair = MlkemKeyPair::create();
+    ASSERT_TRUE(kem_key_pair.isValid());
+
+    const proto::key_exchange::HandshakeVersion newer_version =
+        static_cast<proto::key_exchange::HandshakeVersion>(Authenticator::kCurrentHandshakeVersion + 1);
+
+    writePlainFrame(clientHello(newer_version, kem_key_pair.publicKey()));
+
+    const QByteArray reply = readPlainFrame();
+    ASSERT_FALSE(reply.isEmpty());
+
+    proto::key_exchange::ServerHello server_hello;
+    ASSERT_TRUE(parse(reply, &server_hello));
+    EXPECT_EQ(server_hello.handshake_version(), Authenticator::kCurrentHandshakeVersion);
+    EXPECT_EQ(server_hello.mlkem_ciphertext().size(), 1568u);
+    EXPECT_EQ(rejected_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The server answers a ClientHello with the ML-KEM key with an ML-KEM ciphertext.
+TEST_F(TcpChannelTest, ClientHelloWithTheKemKeyIsAnswered)
+{
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+    ASSERT_TRUE(connectPlainPeer(port));
+
+    MlkemKeyPair kem_key_pair = MlkemKeyPair::create();
+    ASSERT_TRUE(kem_key_pair.isValid());
+
+    writePlainFrame(clientHello(Authenticator::kCurrentHandshakeVersion, kem_key_pair.publicKey()));
+
+    const QByteArray reply = readPlainFrame();
+    ASSERT_FALSE(reply.isEmpty());
+
+    proto::key_exchange::ServerHello server_hello;
+    ASSERT_TRUE(parse(reply, &server_hello));
+    EXPECT_EQ(server_hello.handshake_version(), Authenticator::kCurrentHandshakeVersion);
+    EXPECT_FALSE(server_hello.x25519_public_key().empty());
+    EXPECT_EQ(server_hello.mlkem_ciphertext().size(), 1568u);
+    EXPECT_EQ(rejected_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The client sends its ML-KEM key and goes on to SrpIdentify once the ServerHello carries the
+// ciphertext for it.
+TEST_F(TcpChannelTest, ServerHelloWithTheKemCiphertextIsAccepted)
+{
+    const quint16 port = startPlainServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+    ASSERT_TRUE(acceptPlainPeer());
+
+    const QByteArray request = readPlainFrame();
+    ASSERT_FALSE(request.isEmpty());
+
+    proto::key_exchange::ClientHello client_hello;
+    ASSERT_TRUE(parse(request, &client_hello));
+    EXPECT_EQ(client_hello.handshake_version(), Authenticator::kCurrentHandshakeVersion);
+    EXPECT_EQ(client_hello.mlkem_public_key().size(), 1568u);
+
+    QByteArray mlkem_ciphertext;
+    ASSERT_FALSE(MlkemKeyPair::encapsulate(
+        QByteArray::fromStdString(client_hello.mlkem_public_key()), &mlkem_ciphertext).isEmpty());
+
+    writePlainFrame(serverHello(Authenticator::kCurrentHandshakeVersion, mlkem_ciphertext));
+
+    EXPECT_FALSE(readPlainFrame().isEmpty());
+    EXPECT_EQ(client_error_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ServerHello without the ML-KEM ciphertext ends the handshake on the client.
+TEST_F(TcpChannelTest, ServerHelloWithoutTheKemCiphertextIsRefused)
+{
+    const quint16 port = startPlainServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+    ASSERT_TRUE(acceptPlainPeer());
+    ASSERT_FALSE(readPlainFrame().isEmpty());
+
+    writePlainFrame(serverHello(Authenticator::kCurrentHandshakeVersion, QByteArray()));
+
+    ASSERT_TRUE(client_error_.wait(1, kWaitTimeout));
+    EXPECT_EQ(client_error_code_, TcpChannel::ErrorCode::INVALID_PROTOCOL);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ServerHello of the legacy handshake ends the handshake unless the client allows it, even when it
+// carries the ML-KEM ciphertext.
+TEST_F(TcpChannelTest, LegacyServerHelloIsRefusedByDefault)
+{
+    const quint16 port = startPlainServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+    ASSERT_TRUE(acceptPlainPeer());
+
+    const QByteArray request = readPlainFrame();
+    ASSERT_FALSE(request.isEmpty());
+
+    proto::key_exchange::ClientHello client_hello;
+    ASSERT_TRUE(parse(request, &client_hello));
+
+    QByteArray mlkem_ciphertext;
+    ASSERT_FALSE(MlkemKeyPair::encapsulate(
+        QByteArray::fromStdString(client_hello.mlkem_public_key()), &mlkem_ciphertext).isEmpty());
+
+    writePlainFrame(serverHello(proto::key_exchange::HANDSHAKE_VERSION_0, mlkem_ciphertext));
+
+    ASSERT_TRUE(client_error_.wait(1, kWaitTimeout));
+    EXPECT_EQ(client_error_code_, TcpChannel::ErrorCode::INVALID_PROTOCOL);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A client that allows the legacy handshake goes on to SrpIdentify after a ServerHello without the
+// ML-KEM fields.
+TEST_F(TcpChannelTest, LegacyServerHelloIsAcceptedWhenAllowed)
+{
+    client_minimum_handshake_version_ = proto::key_exchange::HANDSHAKE_VERSION_0;
+
+    const quint16 port = startPlainServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+    ASSERT_TRUE(acceptPlainPeer());
+    ASSERT_FALSE(readPlainFrame().isEmpty());
+
+    writePlainFrame(serverHello(proto::key_exchange::HANDSHAKE_VERSION_0, QByteArray()));
+
+    EXPECT_FALSE(readPlainFrame().isEmpty());
+    EXPECT_EQ(client_error_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A ServerHello of a handshake version newer than the client supports ends the handshake.
+TEST_F(TcpChannelTest, NewerServerHelloIsRefused)
+{
+    const quint16 port = startPlainServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+    ASSERT_TRUE(acceptPlainPeer());
+
+    const QByteArray request = readPlainFrame();
+    ASSERT_FALSE(request.isEmpty());
+
+    proto::key_exchange::ClientHello client_hello;
+    ASSERT_TRUE(parse(request, &client_hello));
+
+    QByteArray mlkem_ciphertext;
+    ASSERT_FALSE(MlkemKeyPair::encapsulate(
+        QByteArray::fromStdString(client_hello.mlkem_public_key()), &mlkem_ciphertext).isEmpty());
+
+    const proto::key_exchange::HandshakeVersion newer_version =
+        static_cast<proto::key_exchange::HandshakeVersion>(Authenticator::kCurrentHandshakeVersion + 1);
+
+    writePlainFrame(serverHello(newer_version, mlkem_ciphertext));
+
+    ASSERT_TRUE(client_error_.wait(1, kWaitTimeout));
+    EXPECT_EQ(client_error_code_, TcpChannel::ErrorCode::INVALID_PROTOCOL);
 }

@@ -38,6 +38,7 @@ const QByteArray kSmtpSection = "smtp"_ba;
 const QByteArray kStunSection = "stun"_ba;
 
 const QByteArray kListenInterfaceKey = "listen_interface"_ba;
+const QByteArray kMlkemSeedKey = "mlkem_seed"_ba;
 const QByteArray kWhiteListKey = "white_list"_ba;
 
 // A semicolon starts a comment in an ini file.
@@ -140,7 +141,8 @@ void Settings::reset()
     setRelayListenInterface(QString());
     setStunListenInterface(QString());
     setHostPrivateKey(SecureByteArray());
-    setRelayPrivateKey(SecureByteArray());
+    setHostMlkemSeed(SecureByteArray());
+    setRelayMlkemSeed(SecureByteArray());
     setClientWhiteList(WhiteList());
     setHostWhiteList(WhiteList());
     setRelayWhiteList(WhiteList());
@@ -253,21 +255,42 @@ void Settings::setHostPrivateKey(const SecureByteArray& private_key)
 }
 
 //--------------------------------------------------------------------------------------------------
-SecureByteArray Settings::hostPrivateKey() const
+std::optional<SecureByteArray> Settings::hostPrivateKey() const
 {
+    if (ini_.stringValue(kHostSection, "private_key").isEmpty())
+        return std::nullopt;
+
     return SecureByteArray(ini_.binaryValue(kHostSection, "private_key"));
 }
 
 //--------------------------------------------------------------------------------------------------
-void Settings::setRelayPrivateKey(const SecureByteArray& private_key)
+void Settings::setHostMlkemSeed(const SecureByteArray& seed)
 {
-    ini_.setBinaryValue(kRelaySection, "private_key", private_key.toByteArray());
+    ini_.setBinaryValue(kHostSection, kMlkemSeedKey, seed.toByteArray());
 }
 
 //--------------------------------------------------------------------------------------------------
-SecureByteArray Settings::relayPrivateKey() const
+std::optional<SecureByteArray> Settings::hostMlkemSeed() const
 {
-    return SecureByteArray(ini_.binaryValue(kRelaySection, "private_key"));
+    if (ini_.stringValue(kHostSection, kMlkemSeedKey).isEmpty())
+        return std::nullopt;
+
+    return SecureByteArray(ini_.binaryValue(kHostSection, kMlkemSeedKey));
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setRelayMlkemSeed(const SecureByteArray& seed)
+{
+    ini_.setBinaryValue(kRelaySection, kMlkemSeedKey, seed.toByteArray());
+}
+
+//--------------------------------------------------------------------------------------------------
+std::optional<SecureByteArray> Settings::relayMlkemSeed() const
+{
+    if (ini_.stringValue(kRelaySection, kMlkemSeedKey).isEmpty())
+        return std::nullopt;
+
+    return SecureByteArray(ini_.binaryValue(kRelaySection, kMlkemSeedKey));
 }
 
 //--------------------------------------------------------------------------------------------------

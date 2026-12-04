@@ -25,7 +25,7 @@
 
 #include "base/logging.h"
 #include "base/time_types.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/scoped_qpointer.h"
 #include "proto/key_exchange.h"
 
@@ -96,7 +96,7 @@ protected:
     void startTimeout();
 
     const quint32 request_id_;
-    KeyPair key_pair_;
+    X25519KeyPair key_pair_;
     QByteArray iv_;
     ScopedQPointer<UdpChannel> channel_;
     bool connected_ = false;

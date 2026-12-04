@@ -23,6 +23,8 @@
 
 #include <gtest/gtest.h>
 
+#include "base/crypto/secure_byte_array.h"
+
 class RouterSettingsTest : public testing::Test
 {
 protected:
@@ -235,4 +237,37 @@ TEST_F(RouterSettingsTest, SmtpSecurityReadBack)
         writeConfig(QByteArray("[smtp]\nsecurity=") + test_case.value + "\n");
         EXPECT_EQ(Settings().smtpSecurity(), test_case.security) << test_case.value;
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+// The seeds of hosts and relays are kept apart, in the sections of their own.
+TEST_F(RouterSettingsTest, MlkemSeedsReadBack)
+{
+    const SecureByteArray host_seed(QByteArray(64, '\x01'));
+    const SecureByteArray relay_seed(QByteArray(64, '\x02'));
+
+    {
+        Settings settings;
+        settings.setHostMlkemSeed(host_seed);
+        settings.setRelayMlkemSeed(relay_seed);
+        ASSERT_TRUE(settings.sync());
+    }
+
+    Settings settings;
+    EXPECT_TRUE(settings.hostMlkemSeed() == host_seed);
+    EXPECT_TRUE(settings.relayMlkemSeed() == relay_seed);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host key that does not read is not a missing one.
+TEST_F(RouterSettingsTest, DamagedHostPrivateKeyIsNotMissing)
+{
+    writeConfig(QByteArray("[host]\nprivate_key=\n"));
+    EXPECT_FALSE(Settings().hostPrivateKey().has_value());
+
+    writeConfig(QByteArray("[host]\nprivate_key=0123456789abcdeg\n"));
+
+    const std::optional<SecureByteArray> private_key = Settings().hostPrivateKey();
+    ASSERT_TRUE(private_key.has_value());
+    EXPECT_TRUE(private_key->isEmpty());
 }

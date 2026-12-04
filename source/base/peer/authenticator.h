@@ -31,6 +31,7 @@ class SecureByteArray;
 
 namespace proto::key_exchange {
 enum Encryption : int;
+enum HandshakeVersion : int;
 enum Identify : int;
 } // namespace proto::key_exchange
 
@@ -73,6 +74,9 @@ public:
     };
     Q_ENUM(Direction)
 
+    static const proto::key_exchange::HandshakeVersion kCurrentHandshakeVersion;
+
+    void setMinimumHandshakeVersion(proto::key_exchange::HandshakeVersion version);
     void start();
 
     [[nodiscard]] proto::key_exchange::Identify identify() const { return identify_; }
@@ -82,6 +86,7 @@ public:
     [[nodiscard]] const std::string& peerComputerName() const { return peer_computer_name_; }
     [[nodiscard]] const std::string& peerArch() const { return peer_arch_; }
     [[nodiscard]] const std::string& peerDisplayName() const { return peer_display_name_; }
+    [[nodiscard]] const std::string& peerMlkemPublicKey() const { return peer_mlkem_public_key_; }
     [[nodiscard]] quint32 sessionType() const { return session_type_; }
     [[nodiscard]] const std::string& userName() const { return user_name_; }
     [[nodiscard]] qint64 userId() const { return user_id_; }
@@ -125,6 +130,10 @@ protected:
     // sig_keyChanged signal is emitted so channels can install their encryptor/decryptor.
     void setSessionKeyReady();
 
+    // What the client shows the server to prove that it derived |srp_key|. Both ends compute it
+    // before SrpClientKeyExchange, which carries it, gets into the transcript.
+    [[nodiscard]] QByteArray srpProof(std::string_view A, const SecureByteArray& srp_key) const;
+
     void finish(const Location& location, ErrorCode error_code);
 
     [[nodiscard]] bool setPeerVersion(const proto::peer::Version& version);
@@ -133,10 +142,14 @@ protected:
     [[nodiscard]] bool setPeerArch(std::string_view arch);
     [[nodiscard]] bool setPeerDisplayName(std::string_view display_name);
 
+    proto::key_exchange::HandshakeVersion minimum_handshake_version_;
+
     proto::key_exchange::Encryption encryption_;
     proto::key_exchange::Identify identify_;
+    proto::key_exchange::HandshakeVersion handshake_version_;
     QByteArray encrypt_iv_;
     QByteArray decrypt_iv_;
+    std::string peer_mlkem_public_key_;
 
     quint32 session_type_ = 0; // Selected session type.
     std::string user_name_;

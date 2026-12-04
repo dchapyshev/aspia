@@ -25,7 +25,7 @@
 //--------------------------------------------------------------------------------------------------
 SessionKey::SessionKey() = default;
 
-SessionKey::SessionKey(KeyPair&& key_pair, QByteArray&& iv)
+SessionKey::SessionKey(X25519KeyPair&& key_pair, QByteArray&& iv)
     : key_pair_(std::move(key_pair)),
       iv_(std::move(iv))
 {
@@ -59,7 +59,7 @@ SessionKey::~SessionKey() = default;
 // static
 SessionKey SessionKey::create()
 {
-    KeyPair key_pair = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair key_pair = X25519KeyPair::create();
     if (!key_pair.isValid())
         return SessionKey();
 

@@ -19,7 +19,7 @@
 #ifndef RELAY_SESSION_KEY_H
 #define RELAY_SESSION_KEY_H
 
-#include "base/crypto/key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 
 class SecureByteArray;
 
@@ -44,9 +44,9 @@ public:
     QByteArray iv() const;
 
 private:
-    SessionKey(KeyPair&& key_pair, QByteArray&& iv);
+    SessionKey(X25519KeyPair&& key_pair, QByteArray&& iv);
 
-    KeyPair key_pair_;
+    X25519KeyPair key_pair_;
     QByteArray iv_;
 
     Q_DISABLE_COPY(SessionKey)

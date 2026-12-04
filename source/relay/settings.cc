@@ -18,9 +18,12 @@
 
 #include "relay/settings.h"
 
+#include <QFileInfo>
+
 #include "base/build_config.h"
 #include "base/logging.h"
 #include "base/files/base_paths.h"
+#include "base/files/file_util.h"
 
 namespace {
 
@@ -29,6 +32,9 @@ using namespace Qt::StringLiterals;
 // The literals hold their bytes statically, so naming a section costs no allocation.
 const QByteArray kPeerSection = "peer"_ba;
 const QByteArray kRouterSection = "router"_ba;
+
+const char kRouterPublicKeyFile[] = "relay_mlkem.pub";
+const qint64 kMaxRouterPublicKeyFileSize = 4096;
 
 std::unique_ptr<const Settings> g_instance;
 
@@ -94,7 +100,6 @@ void Settings::reset()
 {
     setRouterAddress("127.0.0.1");
     setRouterPort(kDefaultRouterRelayTcpPort);
-    setRouterPublicKey(QByteArray());
     setListenInterface(QString());
     setPeerAddress(QString());
     setPeerPort(kDefaultRelayPeerTcpPort);
@@ -133,15 +138,24 @@ quint16 Settings::routerPort() const
 }
 
 //--------------------------------------------------------------------------------------------------
-void Settings::setRouterPublicKey(const QByteArray& public_key)
+QString Settings::routerPublicKeyFile() const
 {
-    ini_.setBinaryValue(kRouterSection, "public_key", public_key);
+    return QFileInfo(ini_.filePath()).absolutePath() + "/" + kRouterPublicKeyFile;
 }
 
 //--------------------------------------------------------------------------------------------------
 QByteArray Settings::routerPublicKey() const
 {
-    return ini_.binaryValue(kRouterSection, "public_key");
+    static const QByteArray public_key = [this]()
+    {
+        QByteArray buffer;
+        if (!readFile(routerPublicKeyFile(), &buffer, kMaxRouterPublicKeyFileSize))
+            return QByteArray();
+
+        return QByteArray::fromHex(buffer);
+    }();
+
+    return public_key;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -418,6 +418,7 @@ void NetworkWorker::startConnection()
         auth->setPassword(SecureString(session_state_->hostPassword()));
         auth->setSessionType(static_cast<quint32>(session_state_->sessionType()));
         auth->setDisplayName(session_state_->displayName());
+        auth->setMinimumHandshakeVersion(proto::key_exchange::HANDSHAKE_VERSION_0);
     };
 
     if (session_state_->isConnectionByHostId())

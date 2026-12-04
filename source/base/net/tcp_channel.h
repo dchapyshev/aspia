@@ -156,6 +156,7 @@ public:
     const std::string& peerUserName() const { return user_name_; }
     qint64 peerUserId() const { return user_id_; }
     quint32 peerSessionType() const { return session_type_; }
+    const std::string& peerMlkemPublicKey() const { return mlkem_public_key_; }
 
 signals:
     void sig_connected();
@@ -266,6 +267,7 @@ private:
     std::string display_name_;
     std::string architecture_;
     std::string user_name_;
+    std::string mlkem_public_key_;
     qint64 user_id_ = 0;
     quint32 session_type_ = 0;
 

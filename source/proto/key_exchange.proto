@@ -56,8 +56,15 @@ package proto.key_exchange;
 
 enum Identify
 {
-    IDENTIFY_SRP       = 0;
-    IDENTIFY_ANONYMOUS = 1;
+    IDENTIFY_SRP          = 0;
+    IDENTIFY_ANONYMOUS_V0 = 1;
+    IDENTIFY_ANONYMOUS_V1 = 2;
+}
+
+enum HandshakeVersion
+{
+    HANDSHAKE_VERSION_0 = 0;
+    HANDSHAKE_VERSION_1 = 1;
 }
 
 enum Encryption
@@ -69,18 +76,24 @@ enum Encryption
 // Client to server.
 message ClientHello
 {
-    uint32 encryption = 1;
-    Identify identify = 2;
-    bytes public_key  = 3;
-    bytes iv          = 4;
+    uint32 encryption                  = 1;
+    Identify identify                  = 2;
+    bytes x25519_public_key            = 3;
+    bytes iv                           = 4;
+    reserved 5;
+    HandshakeVersion handshake_version = 6;
+    bytes mlkem_public_key             = 7;
+    bytes mlkem_ciphertext             = 8;
 }
 
 // Server to client.
 message ServerHello
 {
-    Encryption encryption = 1;
-    bytes iv              = 2;
-    bytes public_key      = 3;
+    Encryption encryption              = 1;
+    bytes iv                           = 2;
+    bytes x25519_public_key            = 3;
+    HandshakeVersion handshake_version = 4;
+    bytes mlkem_ciphertext             = 5;
 }
 
 // Client to server.
@@ -102,20 +115,22 @@ message SrpServerKeyExchange
 // Client to server.
 message SrpClientKeyExchange
 {
-    bytes A  = 1;
-    bytes iv = 2;
+    bytes A     = 1;
+    bytes iv    = 2;
+    bytes proof = 3;
 }
 
 // Server to client.
 message SessionChallenge
 {
-    peer.Version version = 1;
-    uint32 session_types = 2;
-    uint32 cpu_cores     = 3;
-    string os_name       = 4;
-    string computer_name = 5;
-    string arch          = 6;
-    string display_name  = 7;
+    peer.Version version   = 1;
+    uint32 session_types   = 2;
+    uint32 cpu_cores       = 3;
+    string os_name         = 4;
+    string computer_name   = 5;
+    string arch            = 6;
+    string display_name    = 7;
+    bytes mlkem_public_key = 8;
 }
 
 // Client to server.

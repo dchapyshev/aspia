@@ -19,6 +19,8 @@
 #include "relay/workers/router_worker.h"
 
 #include "base/logging.h"
+#include "base/crypto/mlkem_key_pair.h"
+#include "base/crypto/secure_byte_array.h"
 #include "base/net/tcp_channel_native.h"
 #include "base/peer/client_authenticator.h"
 #include "proto/key_exchange.h"
@@ -60,11 +62,11 @@ void RouterWorker::onPrepare()
     // Router settings.
     QString router_address = settings.routerAddress();
     quint16 router_port = settings.routerPort();
-    QByteArray router_public_key = settings.routerPublicKey();
+    QString router_public_key_file = settings.routerPublicKeyFile();
 
     LOG(INFO) << "Router address:" << router_address;
     LOG(INFO) << "Router port:" << router_port;
-    LOG(INFO) << "Router public key:" << router_public_key.toHex().toStdString();
+    LOG(INFO) << "Router public key file:" << router_public_key_file;
 
     // Peers settings.
     QString peer_address = settings.peerAddress();
@@ -87,9 +89,11 @@ void RouterWorker::onPrepare()
         return;
     }
 
-    if (router_public_key.isEmpty())
+    QByteArray ciphertext;
+    if (MlkemKeyPair::encapsulate(settings.routerPublicKey(), &ciphertext).isEmpty())
     {
-        LOG(ERROR) << "Empty router public key";
+        LOG(ERROR) << "Missing or invalid router public key file" << router_public_key_file
+                   << "(copy it from the router)";
         return;
     }
 
@@ -275,7 +279,7 @@ void RouterWorker::onConnectToRouter()
     const Settings& settings = Settings::instance();
 
     ClientAuthenticator* authenticator = new ClientAuthenticator();
-    authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
+    authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS_V1);
     authenticator->setPeerPublicKey(settings.routerPublicKey());
     authenticator->setSessionType(proto::router::SESSION_TYPE_RELAY);
 

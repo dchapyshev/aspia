@@ -25,7 +25,9 @@
 
 #include <thread>
 
-#include "base/crypto/key_pair.h"
+#include "base/crypto/mlkem_key_pair.h"
+#include "base/crypto/secure_byte_array.h"
+#include "base/files/file_util.h"
 #include "base/net/tcp_server.h"
 #include "proto/router.h"
 #include "relay/relay_test_worker.h"
@@ -107,6 +109,17 @@ private:
 class RouterWorkerTest : public testing::Test
 {
 protected:
+    static void SetUpTestSuite()
+    {
+        static const SecureByteArray seed = MlkemKeyPair::create().seed();
+        router_keys_ = MlkemKeyPair::fromSeed(seed);
+    }
+
+    static void TearDownTestSuite()
+    {
+        router_keys_ = MlkemKeyPair();
+    }
+
     void SetUp() override
     {
         ASSERT_TRUE(temp_dir_.isValid());
@@ -114,8 +127,8 @@ protected:
 
         SharedKeyPool::instance().clear();
 
-        router_keys_ = KeyPair::create(KeyPair::Type::X25519);
         ASSERT_TRUE(router_keys_.isValid());
+        ASSERT_TRUE(writeFile(temp_dir_.path() + "/relay_mlkem.pub", router_keys_.publicKey().toHex()));
 
         std::unique_ptr<RelayTestWorker> stand_worker = std::make_unique<RelayTestWorker>();
         stand_worker_ = stand_worker.get();
@@ -128,7 +141,6 @@ protected:
         Settings settings;
         settings.setRouterAddress("127.0.0.1");
         settings.setRouterPort(router_port_);
-        settings.setRouterPublicKey(router_keys_.publicKey());
         settings.setListenInterface("127.0.0.1");
         settings.setPeerAddress("127.0.0.1");
         settings.setPeerPort(pickFreePort());
@@ -157,7 +169,7 @@ protected:
         stand_worker_->invoke([this]()
         {
             server_ = new TcpServer();
-            server_->setPrivateKey(router_keys_.privateKey());
+            server_->setMlkemSeed(router_keys_.seed());
             server_->setAnonymousAccess(
                 ServerAuthenticator::AnonymousAccess::ENABLE, proto::router::SESSION_TYPE_RELAY);
             server_->setMaxConnectionsPerMinute(1000);
@@ -259,7 +271,8 @@ protected:
 
     QTemporaryDir temp_dir_;
 
-    KeyPair router_keys_;
+    // The relay reads the router key once per process, so every test uses the same one.
+    static MlkemKeyPair router_keys_;
     quint16 router_port_ = 0;
 
     WorkerManager stand_workers_;
@@ -277,6 +290,8 @@ protected:
     TestLatch key_pool_received_;
     TestLatch statistics_received_;
 };
+
+MlkemKeyPair RouterWorkerTest::router_keys_;
 
 //--------------------------------------------------------------------------------------------------
 // The relay comes up, authenticates anonymously and announces one key per free slot of its

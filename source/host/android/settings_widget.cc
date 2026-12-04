@@ -46,6 +46,7 @@
 #include "common/android/update_widget.h"
 #include "host/database.h"
 #include "host/host_storage.h"
+#include "host/router_manager.h"
 #include "host/settings_util.h"
 #include "host/system_settings.h"
 #include "host/user_settings.h"
@@ -484,7 +485,7 @@ void SettingsWidget::buildRouterSection(QVBoxLayout* layout)
         const QByteArray key = QByteArray::fromHex(public_key->text().trimmed().toUtf8());
 
         QSignalBlocker blocker(public_key);
-        if (key.size() == 32)
+        if (RouterManager::isValidPublicKey(key))
         {
             db.setRouterPublicKey(key);
             public_key->setText(QString::fromUtf8(key.toHex()));

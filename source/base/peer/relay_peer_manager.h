@@ -51,6 +51,7 @@ public:
 
 signals:
     void sig_newPeerConnected();
+    void sig_errorOccurred(const QString& username);
 
 private slots:
     void onRelayConnectionReady();

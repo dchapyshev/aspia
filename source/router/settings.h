@@ -67,10 +67,13 @@ public:
     QString stunListenInterface() const;
 
     void setHostPrivateKey(const SecureByteArray& private_key);
-    SecureByteArray hostPrivateKey() const;
+    std::optional<SecureByteArray> hostPrivateKey() const;
 
-    void setRelayPrivateKey(const SecureByteArray& private_key);
-    SecureByteArray relayPrivateKey() const;
+    void setHostMlkemSeed(const SecureByteArray& seed);
+    std::optional<SecureByteArray> hostMlkemSeed() const;
+
+    void setRelayMlkemSeed(const SecureByteArray& seed);
+    std::optional<SecureByteArray> relayMlkemSeed() const;
 
     using WhiteList = QStringList;
 

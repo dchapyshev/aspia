@@ -100,6 +100,7 @@ void OnlineCheckerDirect::Instance::start()
     authenticator->setPassword(SecureString(host_.password()));
     authenticator->setSessionType(proto::peer::SESSION_TYPE_DESKTOP);
     authenticator->setProbe(true);
+    authenticator->setMinimumHandshakeVersion(proto::key_exchange::HANDSHAKE_VERSION_0);
 
     tcp_channel_ = TcpChannelProxy::create(TcpChannel::Type::DIRECT, proxy_.settings(), authenticator, this);
 

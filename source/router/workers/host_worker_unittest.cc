@@ -23,6 +23,8 @@
 #include <gtest/gtest.h>
 
 #include <asio/ip/tcp.hpp>
+#include <asio/read.hpp>
+#include <asio/write.hpp>
 
 #include <atomic>
 #include <condition_variable>
@@ -31,7 +33,8 @@
 
 #include "base/serialization.h"
 #include "base/crypto/generic_hash.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/mlkem_key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/net/tcp_channel_native.h"
 #include "base/peer/client_authenticator.h"
 #include "base/sql/sql_database.h"
@@ -150,16 +153,33 @@ protected:
 
         SharedHosts::instance().clear();
 
-        router_keys_ = KeyPair::create(KeyPair::Type::X25519);
+        router_keys_ = X25519KeyPair::create();
         ASSERT_TRUE(router_keys_.isValid());
+
+        router_mlkem_keys_ = MlkemKeyPair::create();
+        ASSERT_TRUE(router_mlkem_keys_.isValid());
+
+        host_router_key_ = router_mlkem_keys_.publicKey();
 
         host_port_ = pickFreePort();
 
         Settings settings;
-        settings.setHostPrivateKey(SecureByteArray(router_keys_.privateKey()));
+        if (x25519_key_ == X25519Key::VALID)
+            settings.setHostPrivateKey(SecureByteArray(router_keys_.privateKey()));
+        else if (x25519_key_ == X25519Key::ABSENT)
+            settings.reset();
+        settings.setHostMlkemSeed(router_mlkem_keys_.seed());
         settings.setHostListenInterface("127.0.0.1");
         settings.setHostPort(host_port_);
         settings.sync();
+
+        if (x25519_key_ == X25519Key::DAMAGED)
+        {
+            IniFile ini(temp_dir_.path() + "/router.conf");
+            ini.setStringValue("host", "private_key", "0123456789abcdeg");
+            ASSERT_TRUE(ini.sync());
+        }
+
         Settings::load();
 
         // The host is already approved, so it presents its key and gets its permanent id.
@@ -196,6 +216,9 @@ protected:
         qunsetenv("ASPIA_ROUTER_DB_FILE");
     }
 
+    // What the configuration holds as the X25519 key of the router.
+    enum class X25519Key { VALID, ABSENT, DAMAGED };
+
     // One connected peer of the test and what the router did to it.
     struct Peer
     {
@@ -222,8 +245,8 @@ protected:
         peer_worker_->invoke([this, peer, ask_for_id]()
         {
             ClientAuthenticator* authenticator = new ClientAuthenticator();
-            authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
-            authenticator->setPeerPublicKey(router_keys_.publicKey());
+            authenticator->setIdentify(host_identify_);
+            authenticator->setPeerPublicKey(host_router_key_);
             authenticator->setSessionType(proto::router::SESSION_TYPE_HOST);
 
             peer->channel = new TcpChannelNative(TcpChannel::Type::DIRECT, authenticator, nullptr);
@@ -269,10 +292,10 @@ protected:
         });
 
         const bool ready = ask_for_id
-            ? waitFor([&]() { return peer->assigned_host_id.load() == host_id_; })
-            : waitFor([&]() { return peer->authenticated.load(); });
+            ? waitFor([&]() { return peer->assigned_host_id.load() == host_id_ || peer->disconnected.load(); })
+            : waitFor([&]() { return peer->authenticated.load() || peer->disconnected.load(); });
 
-        return ready ? peer : nullptr;
+        return ready && !peer->disconnected.load() ? peer : nullptr;
     }
 
     // Connects a peer that behaves like a brand new host: anonymous authentication, then a request
@@ -286,8 +309,8 @@ protected:
         peer_worker_->invoke([this, peer, portable]()
         {
             ClientAuthenticator* authenticator = new ClientAuthenticator();
-            authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
-            authenticator->setPeerPublicKey(router_keys_.publicKey());
+            authenticator->setIdentify(host_identify_);
+            authenticator->setPeerPublicKey(host_router_key_);
             authenticator->setSessionType(proto::router::SESSION_TYPE_HOST);
 
             peer->channel = new TcpChannelNative(TcpChannel::Type::DIRECT, authenticator, nullptr);
@@ -459,7 +482,12 @@ protected:
     Database database_;
     SqlDatabase raw_database_;
 
-    KeyPair router_keys_;
+    X25519KeyPair router_keys_;
+    MlkemKeyPair router_mlkem_keys_;
+    X25519Key x25519_key_ = X25519Key::VALID;
+
+    proto::key_exchange::Identify host_identify_ = proto::key_exchange::IDENTIFY_ANONYMOUS_V1;
+    QByteArray host_router_key_;
     quint16 host_port_ = 0;
     HostId host_id_ = kInvalidHostId;
 
@@ -469,12 +497,140 @@ protected:
     std::vector<std::unique_ptr<Peer>> peers_;
 };
 
+// The router of a new installation: --create-config starts from the defaults, which leave the
+// X25519 key empty, and gives it the ML-KEM pair only.
+class HostWorkerWithoutX25519KeyTest : public HostWorkerTest
+{
+protected:
+    HostWorkerWithoutX25519KeyTest()
+    {
+        x25519_key_ = X25519Key::ABSENT;
+    }
+};
+
+// A router whose X25519 key in the configuration does not read.
+class HostWorkerWithDamagedX25519KeyTest : public HostWorkerTest
+{
+protected:
+    HostWorkerWithDamagedX25519KeyTest()
+    {
+        x25519_key_ = X25519Key::DAMAGED;
+    }
+};
+
 //--------------------------------------------------------------------------------------------------
 // A connected host is announced as reachable, which is what makes a connection offer to it possible.
 TEST_F(HostWorkerTest, ConnectedHostIsAnnounced)
 {
     ASSERT_TRUE(connectHost());
     EXPECT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host that has not received the ML-KEM key of the router yet still connects with the X25519 one.
+TEST_F(HostWorkerTest, HostWithTheX25519KeyIsAnnounced)
+{
+    host_identify_ = proto::key_exchange::IDENTIFY_ANONYMOUS_V0;
+    host_router_key_ = router_keys_.publicKey();
+
+    ASSERT_TRUE(connectHost());
+    EXPECT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host that holds an ML-KEM key of another router cannot finish the handshake.
+TEST_F(HostWorkerTest, HostWithAnotherMlkemKeyIsRefused)
+{
+    host_router_key_ = MlkemKeyPair::create().publicKey();
+
+    EXPECT_FALSE(connectHost(false));
+    EXPECT_FALSE(peers_.back()->authenticated.load());
+    EXPECT_TRUE(peers_.back()->disconnected.load());
+
+    // The same listener takes a host that holds the key of this router.
+    host_router_key_ = router_mlkem_keys_.publicKey();
+    EXPECT_TRUE(connectHost());
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host before 3.7.0 offers the handshake without ML-KEM, and the router answers it in kind.
+TEST_F(HostWorkerTest, LegacyClientHelloIsAnswered)
+{
+    X25519KeyPair host_keys = X25519KeyPair::create();
+    ASSERT_TRUE(host_keys.isValid());
+
+    proto::key_exchange::ClientHello client_hello;
+    client_hello.set_encryption(proto::key_exchange::ENCRYPTION_AES256_GCM);
+    client_hello.set_identify(proto::key_exchange::IDENTIFY_ANONYMOUS_V0);
+    client_hello.set_x25519_public_key(host_keys.publicKey().toStdString());
+    client_hello.set_iv(std::string(12, '\x01'));
+
+    const QByteArray message = serialize(client_hello);
+    const quint32 message_size = static_cast<quint32>(message.size());
+
+    // A handshake frame: the type in the first byte of the header, the size in its last four.
+    QByteArray request(8, '\0');
+    request[0] = 2;
+    memcpy(request.data() + 4, &message_size, sizeof(message_size));
+    request += message;
+
+    const asio::ip::tcp::endpoint endpoint(asio::ip::make_address("127.0.0.1"), host_port_);
+
+    asio::io_context io_context;
+    asio::ip::tcp::socket socket(io_context);
+    std::error_code error_code;
+
+    socket.connect(endpoint, error_code);
+    ASSERT_FALSE(error_code);
+
+    asio::write(
+        socket, asio::buffer(request.constData(), static_cast<size_t>(request.size())), error_code);
+    ASSERT_FALSE(error_code);
+
+    QByteArray header(8, '\0');
+    asio::read(socket, asio::buffer(header.data(), static_cast<size_t>(header.size())), error_code);
+    ASSERT_FALSE(error_code);
+
+    quint32 reply_size = 0;
+    memcpy(&reply_size, header.constData() + 4, sizeof(reply_size));
+    ASSERT_LE(reply_size, 16u * 1024u);
+
+    QByteArray reply(static_cast<qsizetype>(reply_size), '\0');
+    asio::read(socket, asio::buffer(reply.data(), static_cast<size_t>(reply.size())), error_code);
+    ASSERT_FALSE(error_code);
+
+    proto::key_exchange::ServerHello server_hello;
+    ASSERT_TRUE(parse(reply, &server_hello));
+    EXPECT_EQ(server_hello.handshake_version(), proto::key_exchange::HANDSHAKE_VERSION_0);
+    EXPECT_TRUE(server_hello.mlkem_ciphertext().empty());
+}
+
+//--------------------------------------------------------------------------------------------------
+// Without the X25519 key the router serves the hosts that hold its ML-KEM key and no others.
+TEST_F(HostWorkerWithoutX25519KeyTest, OnlyHostsWithTheMlkemKeyAreAccepted)
+{
+    ASSERT_TRUE(connectHost());
+    EXPECT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+
+    host_identify_ = proto::key_exchange::IDENTIFY_ANONYMOUS_V0;
+    host_router_key_ = router_keys_.publicKey();
+
+    EXPECT_FALSE(connectHost(false));
+    EXPECT_TRUE(peers_.back()->disconnected.load());
+}
+
+//--------------------------------------------------------------------------------------------------
+// An X25519 key that does not read keeps the router from listening for hosts at all.
+TEST_F(HostWorkerWithDamagedX25519KeyTest, HostsAreNotListenedFor)
+{
+    const asio::ip::tcp::endpoint endpoint(asio::ip::make_address("127.0.0.1"), host_port_);
+
+    asio::io_context io_context;
+    asio::ip::tcp::socket socket(io_context);
+    std::error_code error_code;
+
+    socket.connect(endpoint, error_code);
+    EXPECT_TRUE(error_code);
 }
 
 //--------------------------------------------------------------------------------------------------

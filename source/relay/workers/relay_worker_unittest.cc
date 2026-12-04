@@ -30,8 +30,8 @@
 
 #include "base/serialization.h"
 #include "base/crypto/generic_hash.h"
-#include "base/crypto/key_pair.h"
 #include "base/crypto/stream_encryptor.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "proto/relay_peer.h"
 #include "relay/relay_test_worker.h"
 #include "relay/session_key.h"
@@ -199,7 +199,7 @@ protected:
     void sendHandshake(asio::ip::tcp::socket& socket, const OfferedKey& key,
                        const QByteArray& secret)
     {
-        KeyPair peer_pair = KeyPair::create(KeyPair::Type::X25519);
+        X25519KeyPair peer_pair = X25519KeyPair::create();
         CHECK(peer_pair.isValid());
 
         SecureByteArray shared_secret = peer_pair.sessionKey(key.relay_public_key);

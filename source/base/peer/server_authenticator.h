@@ -21,7 +21,8 @@
 
 #include "base/shared_pointer.h"
 #include "base/crypto/big_num.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/mlkem_key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/peer/authenticator.h"
 #include "base/peer/user_list.h"
 
@@ -39,15 +40,13 @@ public:
         DISABLE // Anonymous access is disabled.
     };
 
-    // Sets the user list.
     void setUserList(SharedPointer<UserList> user_list);
-
-    // Sets the private key.
     [[nodiscard]] bool setPrivateKey(const SecureByteArray& private_key);
+    [[nodiscard]] bool setMlkemSeed(const SecureByteArray& seed);
 
     // Enables or disables anonymous access.
     // |session_types] allowed session types for anonymous access.
-    // The private key must be set up for anonymous access.
+    // The private key or the ML-KEM seed must be set up for anonymous access.
     // By default, anonymous access is disabled.
     [[nodiscard]] bool setAnonymousAccess(AnonymousAccess anonymous_access, quint32 session_types);
 
@@ -81,7 +80,8 @@ private:
     // Bitmask of allowed session types.
     quint32 session_types_ = 0;
 
-    KeyPair key_pair_;
+    X25519KeyPair x25519_key_pair_;
+    MlkemKeyPair mlkem_key_pair_;
 
     BigNum N_;
     BigNum g_;

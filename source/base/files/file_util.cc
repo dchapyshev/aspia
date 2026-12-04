@@ -30,7 +30,7 @@ namespace {
 
 //--------------------------------------------------------------------------------------------------
 template <class Container>
-bool readFileT(const QString& filename, Container* buffer)
+bool readFileT(const QString& filename, Container* buffer, qint64 max_size)
 {
     if (!buffer)
         return false;
@@ -41,6 +41,9 @@ bool readFileT(const QString& filename, Container* buffer)
 
     qint64 size = file.size();
     buffer->clear();
+
+    if (size > max_size)
+        return false;
 
     if (size <= 0)
         return true;
@@ -87,15 +90,15 @@ bool writeFile(const QString& filename, std::string_view buffer)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool readFile(const QString& filename, QByteArray* buffer)
+bool readFile(const QString& filename, QByteArray* buffer, qint64 max_size)
 {
-    return readFileT<QByteArray>(filename, buffer);
+    return readFileT<QByteArray>(filename, buffer, max_size);
 }
 
 //--------------------------------------------------------------------------------------------------
-bool readFile(const QString& filename, std::string* buffer)
+bool readFile(const QString& filename, std::string* buffer, qint64 max_size)
 {
-    return readFileT<std::string>(filename, buffer);
+    return readFileT<std::string>(filename, buffer, max_size);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -22,14 +22,17 @@
 #include <QByteArray>
 #include <QString>
 
+#include <limits>
 #include <string_view>
 
 bool writeFile(const QString& filename, const void* data, size_t size);
 bool writeFile(const QString& filename, const QByteArray& buffer);
 bool writeFile(const QString& filename, std::string_view buffer);
 
-bool readFile(const QString& filename, QByteArray* buffer);
-bool readFile(const QString& filename, std::string* buffer);
+bool readFile(const QString& filename, QByteArray* buffer,
+              qint64 max_size = std::numeric_limits<qint64>::max());
+bool readFile(const QString& filename, std::string* buffer,
+              qint64 max_size = std::numeric_limits<qint64>::max());
 
 // Asks the system to remove |filename| at its next start, for a file that something else is still
 // holding. A directory is removed only when it is empty, so its files are registered first. False

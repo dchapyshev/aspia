@@ -30,4 +30,5 @@ if (APPLE)
 endif()
 
 collect_sources(SOURCE_BASE_FILES_TESTS
-    base_paths_unittest.cc)
+    base_paths_unittest.cc
+    file_util_unittest.cc)

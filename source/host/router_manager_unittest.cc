@@ -42,8 +42,9 @@
 
 #include "base/build_config.h"
 #include "base/serialization.h"
-#include "base/crypto/key_pair.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/random.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/net/tcp_server.h"
 #include "base/peer/client_authenticator.h"
 #include "base/peer/relay_peer.h"
@@ -90,6 +91,7 @@ public:
     bool isPortable() const final { return true; }
     Address routerAddress() const final { return inner_.routerAddress(); }
     QByteArray routerPublicKey() const final { return inner_.routerPublicKey(); }
+    bool setRouterPublicKey(const QByteArray& key) final { return inner_.setRouterPublicKey(key); }
     ProxySettings proxySettings() const final { return inner_.proxySettings(); }
     bool oneTimePassword() const final { return inner_.oneTimePassword(); }
     quint32 oneTimePasswordCharacters() const final { return inner_.oneTimePasswordCharacters(); }
@@ -210,8 +212,11 @@ protected:
         QSettings::setPath(QSettings::IniFormat, QSettings::SystemScope, temp_dir_.path());
         QSettings::setPath(QSettings::IniFormat, QSettings::UserScope, temp_dir_.path());
 
-        router_keys_ = KeyPair::create(KeyPair::Type::X25519);
+        router_keys_ = X25519KeyPair::create();
         ASSERT_TRUE(router_keys_.isValid());
+
+        router_mlkem_keys_ = MlkemKeyPair::create();
+        ASSERT_TRUE(router_mlkem_keys_.isValid());
 
         std::unique_ptr<HostTestWorker> stand_worker = std::make_unique<HostTestWorker>();
         stand_worker_ = stand_worker.get();
@@ -250,7 +255,9 @@ protected:
         stand_worker_->invoke([this]()
         {
             server_ = new TcpServer();
-            server_->setPrivateKey(router_keys_.privateKey());
+            if (stand_has_x25519_key_)
+                server_->setPrivateKey(router_keys_.privateKey());
+            server_->setMlkemSeed(router_mlkem_keys_.seed());
             server_->setAnonymousAccess(
                 ServerAuthenticator::AnonymousAccess::ENABLE, proto::router::SESSION_TYPE_HOST);
             server_->setMaxConnectionsPerMinute(1000);
@@ -332,7 +339,7 @@ protected:
     // authentication frame of the relay protocol, and two ready peers are bridged byte for byte.
     void startFakeRelay()
     {
-        relay_key_pair_ = KeyPair::create(KeyPair::Type::X25519);
+        relay_key_pair_ = X25519KeyPair::create();
         ASSERT_TRUE(relay_key_pair_.isValid());
         relay_iv_ = Random::byteArray(12).toStdString();
         relay_secret_ = Random::byteArray(16).toStdString();
@@ -429,7 +436,12 @@ protected:
             [this, from, to](const std::error_code& error_code, size_t bytes)
         {
             if (error_code)
+            {
+                // A relay ends the whole session once one of its sides is gone.
+                std::error_code ignored_code;
+                to->socket.close(ignored_code);
                 return;
+            }
 
             asio::async_write(to->socket, asio::buffer(from->data.data(), bytes),
                 [this, from, to](const std::error_code& error_code, size_t /* bytes */)
@@ -637,7 +649,9 @@ protected:
 
     QTemporaryDir temp_dir_;
 
-    KeyPair router_keys_;
+    X25519KeyPair router_keys_;
+    MlkemKeyPair router_mlkem_keys_;
+    bool stand_has_x25519_key_ = true;
     quint16 router_port_ = 0;
 
     WorkerManager workers_;
@@ -646,7 +660,7 @@ protected:
 
     std::unique_ptr<asio::ip::tcp::acceptor> relay_acceptor_;
     std::vector<RelayPeerSocketPtr> relay_peers_;
-    KeyPair relay_key_pair_;
+    X25519KeyPair relay_key_pair_;
     std::string relay_iv_;
     std::string relay_secret_;
     quint16 relay_port_ = 0;
@@ -785,6 +799,34 @@ TEST_F(RouterManagerTest, ReconnectsAfterTheRouterIsLost)
 
     // The host knows its key now, so it comes back with it.
     EXPECT_EQ(last_request_.type(), proto::router::HostIdRequest::EXISTING_ID);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The ML-KEM key the router hands over replaces the X25519 one, and the next connection gets by
+// without the X25519 key.
+TEST_F(RouterManagerTest, RouterMlkemKeyReplacesTheX25519Key)
+{
+    startManager();
+
+    ASSERT_TRUE(waitFor([this]() { return requests_received_.load() >= 1; }));
+
+    QByteArray stored_key;
+    host_worker_->invoke([&]() { stored_key = host_worker_->database().routerPublicKey(); });
+    EXPECT_EQ(stored_key, router_mlkem_keys_.publicKey());
+
+    stopRouterStand();
+    stand_has_x25519_key_ = false;
+    startRouterStand();
+    ASSERT_NE(router_port_, 0);
+
+    RouterManagerTestPeer timer(host_worker_, manager_);
+    const TimePoint after_pause = Clock::now() + kReconnectTimeout + Seconds(1);
+
+    ASSERT_TRUE(waitFor([&]()
+    {
+        timer.fireTimer(after_pause);
+        return requests_received_.load() >= 2;
+    }));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1184,6 +1226,104 @@ TEST_F(RouterManagerTest, WrongPasswordFailsTheHandshake)
     EXPECT_FALSE(client.ready.load());
 
     host_worker_->invoke([this]() { EXPECT_FALSE(manager_->hasReadyConnections()); });
+
+    EXPECT_TRUE(waitFor([this]()
+    {
+        int failed_logins = 0;
+        host_worker_->invoke([&]() { failed_logins = HostStorage().failedLoginCount(); });
+        return failed_logins == 1;
+    }));
+
+    closeClientPeer(&client);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A portable host keeps no storage of its own, so a wrong password is not counted there.
+TEST_F(RouterManagerTest, PortableHostCountsNoFailedLogins)
+{
+    startManager(true, /* portable */ true);
+    ASSERT_TRUE(waitFor([this]() { return requests_received_.load() >= 1; }));
+
+    host_worker_->invoke([this]()
+    {
+        manager_->onOneTimeSessionsChanged(proto::peer::SESSION_TYPE_DESKTOP);
+    });
+
+    sendIdResponse(proto::router::kErrorOk, kHostId, std::string_view());
+    ASSERT_TRUE(waitFor([this]() { return credentials_host_id_.load() == kHostId; }));
+
+    sendConnectionOffer();
+
+    ClientPeer stranger;
+    connectClientPeer(&stranger, '#' + hostIdToString(kHostId), SecureString(QString("wrong")),
+                      proto::peer::SESSION_TYPE_DESKTOP);
+
+    ASSERT_TRUE(waitFor([&]() { return stranger.failed.load(); }));
+    closeClientPeer(&stranger);
+
+    // A connection that gets in after the failed one shows that the host is done with the latter.
+    sendConnectionOffer();
+
+    ClientPeer client;
+    connectClientPeer(&client, '#' + hostIdToString(kHostId), lastPassword(),
+                      proto::peer::SESSION_TYPE_DESKTOP);
+    ASSERT_TRUE(waitFor([&]() { return client.ready.load(); }));
+
+    int failed_logins = -1;
+    host_worker_->invoke([&]() { failed_logins = HostStorage().failedLoginCount(); });
+    EXPECT_EQ(failed_logins, 0);
+
+    closeClientPeer(&client);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A peer that leaves before it names a user has not tried any password, so it is not counted.
+TEST_F(RouterManagerTest, PeerGoneBeforeIdentificationIsNotAFailedLogin)
+{
+    startManager(true);
+    ASSERT_TRUE(waitFor([this]() { return requests_received_.load() >= 1; }));
+
+    host_worker_->invoke([this]()
+    {
+        manager_->onOneTimeSessionsChanged(proto::peer::SESSION_TYPE_DESKTOP);
+    });
+
+    sendIdResponse(proto::router::kErrorOk, kHostId, kHostKey);
+    ASSERT_TRUE(waitFor([this]() { return credentials_host_id_.load() == kHostId; }));
+
+    sendConnectionOffer();
+
+    {
+        const asio::ip::tcp::endpoint endpoint(asio::ip::make_address("127.0.0.1"), relay_port_);
+
+        asio::io_context io_context;
+        asio::ip::tcp::socket socket(io_context);
+        std::error_code error_code;
+
+        socket.connect(endpoint, error_code);
+        ASSERT_FALSE(error_code);
+
+        // The frame every peer of the relay opens with, and not a byte of the handshake after it.
+        const quint8 authentication[] = { 0, 0, 0, 1, 0 };
+        asio::write(socket, asio::buffer(authentication), error_code);
+        ASSERT_FALSE(error_code);
+
+        // The host and this peer are both at the relay, which bridges them.
+        ASSERT_TRUE(waitFor([this]() { return relay_accepted_.load() >= 2; }));
+    }
+
+    // A connection that gets in after the lost one shows that the host is done with the latter.
+    sendConnectionOffer();
+
+    ClientPeer client;
+    connectClientPeer(&client, '#' + hostIdToString(kHostId), lastPassword(),
+                      proto::peer::SESSION_TYPE_DESKTOP);
+    ASSERT_TRUE(waitFor([&]() { return client.ready.load(); }));
+
+    int failed_logins = -1;
+    host_worker_->invoke([&]() { failed_logins = HostStorage().failedLoginCount(); });
+    EXPECT_EQ(failed_logins, 0);
+
     closeClientPeer(&client);
 }
 

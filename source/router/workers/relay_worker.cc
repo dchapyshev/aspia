@@ -21,6 +21,7 @@
 #include "base/logging.h"
 #include "base/scoped_qpointer.h"
 #include "base/serialization.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/secure_byte_array.h"
 #include "base/net/net_utils.h"
 #include "base/net/tcp_channel.h"
@@ -108,10 +109,10 @@ void RelayWorker::onPrepare()
 {
     const Settings& settings = Settings::instance();
 
-    SecureByteArray private_key(settings.relayPrivateKey());
-    if (private_key.isEmpty())
+    SecureByteArray mlkem_seed(settings.relayMlkemSeed().value_or(SecureByteArray()));
+    if (!MlkemKeyPair::fromSeed(mlkem_seed).isValid())
     {
-        LOG(ERROR) << "The relay private key is not specified in the configuration file";
+        LOG(ERROR) << "The relay ML-KEM seed is missing or invalid in the configuration file";
         return;
     }
 
@@ -144,7 +145,7 @@ void RelayWorker::onPrepare()
     server_ = new TcpServer();
     connect(server_, &TcpServer::sig_newConnection, this, &RelayWorker::onNewRelayConnection);
 
-    server_->setPrivateKey(private_key);
+    server_->setMlkemSeed(mlkem_seed);
     server_->setAnonymousAccess(
         ServerAuthenticator::AnonymousAccess::ENABLE, proto::router::SESSION_TYPE_RELAY);
     server_->setMaxPendingConnections(kMaxPendingConnections);

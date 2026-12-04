@@ -20,6 +20,8 @@
 
 #include <QSysInfo>
 
+#include <openssl/crypto.h>
+
 #include "base/bitset.h"
 #include "base/location.h"
 #include "base/logging.h"
@@ -27,6 +29,7 @@
 #include "base/sys_info.h"
 #include "base/version_constants.h"
 #include "base/crypto/generic_hash.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/random.h"
 #include "base/crypto/secure_byte_array.h"
 #include "base/crypto/srp_math.h"
@@ -74,10 +77,36 @@ bool ServerAuthenticator::setPrivateKey(const SecureByteArray& private_key)
         return false;
     }
 
-    key_pair_ = KeyPair::fromPrivateKey(private_key);
-    if (!key_pair_.isValid())
+    x25519_key_pair_ = X25519KeyPair::fromPrivateKey(private_key);
+    if (!x25519_key_pair_.isValid())
     {
         CLOG(ERROR) << "Failed to load private key. Perhaps the key is incorrect";
+        return false;
+    }
+
+    encrypt_iv_ = Random::byteArray(kIvSize);
+    if (encrypt_iv_.isEmpty())
+    {
+        CLOG(ERROR) << "An empty IV is not valid";
+        return false;
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool ServerAuthenticator::setMlkemSeed(const SecureByteArray& seed)
+{
+    if (state() != State::STOPPED)
+    {
+        CLOG(ERROR) << "Authenticator not in stopped state";
+        return false;
+    }
+
+    mlkem_key_pair_ = MlkemKeyPair::fromSeed(seed);
+    if (!mlkem_key_pair_.isValid())
+    {
+        CLOG(ERROR) << "Failed to load ML-KEM seed. Perhaps the seed is incorrect";
         return false;
     }
 
@@ -103,7 +132,7 @@ bool ServerAuthenticator::setAnonymousAccess(AnonymousAccess anonymous_access, q
 
     if (anonymous_access == AnonymousAccess::ENABLE)
     {
-        if (!key_pair_.isValid())
+        if (!x25519_key_pair_.isValid() && !mlkem_key_pair_.isValid())
         {
             CLOG(ERROR) << "When anonymous access is enabled, a private key must be installed";
             return false;
@@ -135,7 +164,7 @@ bool ServerAuthenticator::onStarted()
     if (anonymous_access_ == AnonymousAccess::ENABLE)
     {
         // When anonymous access is enabled, a private key must be installed.
-        if (!key_pair_.isValid())
+        if (!x25519_key_pair_.isValid() && !mlkem_key_pair_.isValid())
         {
             finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
             return false;
@@ -234,7 +263,8 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
         case proto::key_exchange::IDENTIFY_SRP:
             break;
 
-        case proto::key_exchange::IDENTIFY_ANONYMOUS:
+        case proto::key_exchange::IDENTIFY_ANONYMOUS_V0:
+        case proto::key_exchange::IDENTIFY_ANONYMOUS_V1:
             // If anonymous method is not allowed.
             if (anonymous_access_ != AnonymousAccess::ENABLE)
             {
@@ -249,7 +279,29 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
             return;
     }
 
-    QByteArray client_public_key = QByteArray::fromStdString(client_hello.public_key());
+    const proto::key_exchange::HandshakeVersion offered_version = client_hello.handshake_version();
+    CLOG(TRACE) << "Handshake version:" << offered_version;
+
+    if (offered_version < minimum_handshake_version_)
+    {
+        CLOG(ERROR) << "Handshake version" << offered_version << "is below the minimum"
+                    << minimum_handshake_version_;
+        finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+        return;
+    }
+
+    handshake_version_ = std::min(offered_version, kCurrentHandshakeVersion);
+
+    if (identify_ != proto::key_exchange::IDENTIFY_ANONYMOUS_V0 &&
+        handshake_version_ < proto::key_exchange::HANDSHAKE_VERSION_1)
+    {
+        CLOG(ERROR) << "Handshake version" << handshake_version_
+                    << "is accepted for ANONYMOUS_V0 only";
+        finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+        return;
+    }
+
+    QByteArray client_public_key = QByteArray::fromStdString(client_hello.x25519_public_key());
     if (client_public_key.isEmpty())
     {
         finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
@@ -263,13 +315,20 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
         return;
     }
 
+    QByteArray mlkem_public_key = QByteArray::fromStdString(client_hello.mlkem_public_key());
+    if (handshake_version_ == proto::key_exchange::HANDSHAKE_VERSION_1 && mlkem_public_key.isEmpty())
+    {
+        finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+        return;
+    }
+
     proto::key_exchange::ServerHello server_hello;
 
-    if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS)
+    if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V0)
     {
-        // ANONYMOUS: long-term server keypair derives shared with client's ephemeral pubkey.
-        // Order: x25519_secret || ClientHello || ServerHello.
-        if (!key_pair_.isValid())
+        // ANONYMOUS_V0: long-term server keypair derives shared with client's ephemeral pubkey.
+        // Order: x25519_secret || ClientHello || mlkem_secret || ServerHello.
+        if (!x25519_key_pair_.isValid())
         {
             finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
             return;
@@ -281,7 +340,7 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
             return;
         }
 
-        SecureByteArray x25519_secret(key_pair_.sessionKey(client_public_key));
+        SecureByteArray x25519_secret(x25519_key_pair_.sessionKey(client_public_key));
         if (x25519_secret.isEmpty())
         {
             finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
@@ -293,30 +352,44 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
         server_hello.set_iv(encrypt_iv_.toStdString());
         appendTranscript(buffer);
     }
+    else if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V1)
+    {
+        // ANONYMOUS_V1: long-term server ML-KEM keypair decapsulates the secret the client
+        // encapsulated to it.
+        // Order: mlkem_static_secret || ClientHello || x25519_secret || mlkem_secret ||
+        // ServerHello.
+        if (!mlkem_key_pair_.isValid())
+        {
+            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
+            return;
+        }
+
+        if (encrypt_iv_.isEmpty())
+        {
+            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
+            return;
+        }
+
+        SecureByteArray mlkem_static_secret(
+            mlkem_key_pair_.decapsulate(QByteArray::fromStdString(client_hello.mlkem_ciphertext())));
+        if (mlkem_static_secret.isEmpty())
+        {
+            finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+            return;
+        }
+
+        appendTranscript(mlkem_static_secret.toByteArray());
+
+        server_hello.set_iv(encrypt_iv_.toStdString());
+        appendTranscript(buffer);
+    }
     else
     {
         // SRP: server generates an ephemeral X25519 keypair, derives shared with the client's
         // ephemeral pubkey from ClientHello.
-        // Order: ClientHello || x25519_secret || ServerHello (mirrors what the client builds, since
-        // the client cannot derive the secret until it sees this ServerHello).
+        // Order: ClientHello || x25519_secret || mlkem_secret || ServerHello (mirrors what the client
+        // builds, since the client cannot derive the secret until it sees this ServerHello).
         appendTranscript(buffer);
-
-        // Ephemeral X25519 keypair used for the SRP handshake.
-        KeyPair key_pair = KeyPair::create(KeyPair::Type::X25519);
-        if (!key_pair.isValid())
-        {
-            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
-            return;
-        }
-
-        SecureByteArray x25519_secret(key_pair.sessionKey(client_public_key));
-        if (x25519_secret.isEmpty())
-        {
-            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
-            return;
-        }
-
-        appendTranscript(x25519_secret.toByteArray());
 
         // Ephemeral server IV for the upcoming SrpIdentify / SrpServerKeyExchange /
         // SrpClientKeyExchange phase. This is overwritten with a fresh final IV in onIdentify.
@@ -327,15 +400,52 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
             return;
         }
 
-        QByteArray server_public_key = key_pair.publicKey();
+        server_hello.set_iv(encrypt_iv_.toStdString());
+    }
+
+    if (identify_ != proto::key_exchange::IDENTIFY_ANONYMOUS_V0)
+    {
+        // Ephemeral X25519 keypair used for the SRP and ANONYMOUS_V1 handshakes.
+        X25519KeyPair x25519_key_pair = X25519KeyPair::create();
+        if (!x25519_key_pair.isValid())
+        {
+            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
+            return;
+        }
+
+        SecureByteArray x25519_secret(x25519_key_pair.sessionKey(client_public_key));
+        if (x25519_secret.isEmpty())
+        {
+            finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
+            return;
+        }
+
+        appendTranscript(x25519_secret.toByteArray());
+
+        QByteArray server_public_key = x25519_key_pair.publicKey();
         if (server_public_key.isEmpty())
         {
             finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
             return;
         }
 
-        server_hello.set_public_key(server_public_key.toStdString());
-        server_hello.set_iv(encrypt_iv_.toStdString());
+        server_hello.set_x25519_public_key(server_public_key.toStdString());
+    }
+
+    server_hello.set_handshake_version(handshake_version_);
+
+    if (handshake_version_ == proto::key_exchange::HANDSHAKE_VERSION_1)
+    {
+        QByteArray mlkem_ciphertext;
+        SecureByteArray mlkem_secret(MlkemKeyPair::encapsulate(mlkem_public_key, &mlkem_ciphertext));
+        if (mlkem_secret.isEmpty())
+        {
+            finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+            return;
+        }
+
+        appendTranscript(mlkem_secret.toByteArray());
+        server_hello.set_mlkem_ciphertext(mlkem_ciphertext.toStdString());
     }
 
     if (encryption & proto::key_exchange::ENCRYPTION_AES256_GCM)
@@ -374,7 +484,8 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
             internal_state_ = InternalState::READ_IDENTIFY;
             break;
 
-        case proto::key_exchange::IDENTIFY_ANONYMOUS:
+        case proto::key_exchange::IDENTIFY_ANONYMOUS_V0:
+        case proto::key_exchange::IDENTIFY_ANONYMOUS_V1:
             doSessionChallenge();
             break;
 
@@ -538,8 +649,6 @@ void ServerAuthenticator::onClientKeyExchange(const QByteArray& buffer)
         return;
     }
 
-    appendTranscript(buffer);
-
     proto::key_exchange::SrpClientKeyExchange client_key_exchange;
     if (!parse(buffer, &client_key_exchange))
     {
@@ -562,6 +671,28 @@ void ServerAuthenticator::onClientKeyExchange(const QByteArray& buffer)
         finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
         return;
     }
+
+    if (handshake_version_ >= proto::key_exchange::HANDSHAKE_VERSION_1)
+    {
+        const QByteArray expected_proof = srpProof(client_key_exchange.a(), srp_key);
+        const std::string& proof = client_key_exchange.proof();
+
+        if (proof.size() != static_cast<size_t>(expected_proof.size()) ||
+            CRYPTO_memcmp(proof.data(), expected_proof.constData(), proof.size()) != 0)
+        {
+            // The client has not shown that it knows the password, so nothing it receives may
+            // depend on the SRP key. It gets SessionChallenge under a key it cannot derive.
+            CLOG(ERROR) << "Invalid SRP proof of user" << user_name_;
+            srp_key = SecureByteArray(Random::byteArray(64));
+            if (srp_key.isEmpty())
+            {
+                finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
+                return;
+            }
+        }
+    }
+
+    appendTranscript(buffer);
 
     switch (encryption_)
     {
@@ -598,6 +729,9 @@ void ServerAuthenticator::doSessionChallenge()
     session_challenge.set_computer_name(SysInfo::computerName().toStdString());
     session_challenge.set_cpu_cores(static_cast<quint32>(SysInfo::processorThreads()));
     session_challenge.set_arch(QSysInfo::buildCpuArchitecture().toStdString());
+
+    if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V0 && mlkem_key_pair_.isValid())
+        session_challenge.set_mlkem_public_key(mlkem_key_pair_.publicKey().toStdString());
 
     QByteArray message = serialize(session_challenge);
     if (message.isEmpty())
@@ -650,6 +784,13 @@ void ServerAuthenticator::onSessionResponse(const QByteArray& buffer)
     if (peerVersion() < kMinimumSupportedVersion)
     {
         finish(FROM_HERE, ErrorCode::VERSION_ERROR);
+        return;
+    }
+
+    if (handshake_version_ == proto::key_exchange::HANDSHAKE_VERSION_0 && peerVersion() >= kVersion_3_7_0)
+    {
+        CLOG(ERROR) << "Legacy handshake from peer version" << peerVersion();
+        finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
         return;
     }
 

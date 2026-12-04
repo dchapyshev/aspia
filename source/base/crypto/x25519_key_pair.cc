@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/crypto/key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 
 #include "base/logging.h"
 #include "base/crypto/secure_byte_array.h"
@@ -25,24 +25,24 @@
 #include <openssl/evp.h>
 
 //--------------------------------------------------------------------------------------------------
-KeyPair::KeyPair() = default;
+X25519KeyPair::X25519KeyPair() = default;
 
 //--------------------------------------------------------------------------------------------------
-KeyPair::KeyPair(EVP_PKEY_ptr&& pkey) noexcept
+X25519KeyPair::X25519KeyPair(EVP_PKEY_ptr&& pkey) noexcept
     : pkey_(std::move(pkey))
 {
     // Nothing
 }
 
 //--------------------------------------------------------------------------------------------------
-KeyPair::KeyPair(KeyPair&& other) noexcept
+X25519KeyPair::X25519KeyPair(X25519KeyPair&& other) noexcept
     : pkey_(std::move(other.pkey_))
 {
     // Nothing
 }
 
 //--------------------------------------------------------------------------------------------------
-KeyPair& KeyPair::operator=(KeyPair&& other) noexcept
+X25519KeyPair& X25519KeyPair::operator=(X25519KeyPair&& other) noexcept
 {
     if (&other != this)
         pkey_ = std::move(other.pkey_);
@@ -51,59 +51,57 @@ KeyPair& KeyPair::operator=(KeyPair&& other) noexcept
 }
 
 //--------------------------------------------------------------------------------------------------
-KeyPair::~KeyPair() = default;
+X25519KeyPair::~X25519KeyPair() = default;
 
 //--------------------------------------------------------------------------------------------------
 // static
-KeyPair KeyPair::create(Type type)
+X25519KeyPair X25519KeyPair::create()
 {
-    DCHECK_EQ(type, Type::X25519);
-
     EVP_PKEY_CTX_ptr ctx(EVP_PKEY_CTX_new_id(EVP_PKEY_X25519, nullptr));
     if (!ctx)
     {
         LOG(ERROR) << "EVP_PKEY_CTX_new_id failed";
-        return KeyPair();
+        return X25519KeyPair();
     }
 
     if (EVP_PKEY_keygen_init(ctx.get()) != 1)
     {
         LOG(ERROR) << "EVP_PKEY_keygen_init failed";
-        return KeyPair();
+        return X25519KeyPair();
     }
 
     EVP_PKEY* private_key = nullptr;
     if (EVP_PKEY_keygen(ctx.get(), &private_key) != 1)
     {
         LOG(ERROR) << "EVP_PKEY_keygen failed";
-        return KeyPair();
+        return X25519KeyPair();
     }
 
-    return KeyPair(EVP_PKEY_ptr(private_key));
+    return X25519KeyPair(EVP_PKEY_ptr(private_key));
 }
 
 //--------------------------------------------------------------------------------------------------
 // static
-KeyPair KeyPair::fromPrivateKey(const SecureByteArray& private_key)
+X25519KeyPair X25519KeyPair::fromPrivateKey(const SecureByteArray& private_key)
 {
     if (private_key.isEmpty())
     {
         LOG(ERROR) << "Empty private key";
-        return KeyPair();
+        return X25519KeyPair();
     }
 
-    return KeyPair(EVP_PKEY_ptr(EVP_PKEY_new_raw_private_key(EVP_PKEY_X25519, nullptr,
+    return X25519KeyPair(EVP_PKEY_ptr(EVP_PKEY_new_raw_private_key(EVP_PKEY_X25519, nullptr,
         reinterpret_cast<const quint8*>(private_key.constData()), private_key.size())));
 }
 
 //--------------------------------------------------------------------------------------------------
-bool KeyPair::isValid() const
+bool X25519KeyPair::isValid() const
 {
     return pkey_ != nullptr;
 }
 
 //--------------------------------------------------------------------------------------------------
-SecureByteArray KeyPair::privateKey() const
+SecureByteArray X25519KeyPair::privateKey() const
 {
     size_t private_key_length = 0;
 
@@ -139,7 +137,7 @@ SecureByteArray KeyPair::privateKey() const
 }
 
 //--------------------------------------------------------------------------------------------------
-QByteArray KeyPair::publicKey() const
+QByteArray X25519KeyPair::publicKey() const
 {
     size_t public_key_length = 0;
 
@@ -175,7 +173,7 @@ QByteArray KeyPair::publicKey() const
 }
 
 //--------------------------------------------------------------------------------------------------
-SecureByteArray KeyPair::sessionKey(const QByteArray& peer_public_key) const
+SecureByteArray X25519KeyPair::sessionKey(const QByteArray& peer_public_key) const
 {
     if (peer_public_key.isEmpty())
     {

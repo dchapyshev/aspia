@@ -22,8 +22,8 @@
 
 #include "base/serialization.h"
 #include "base/crypto/generic_hash.h"
-#include "base/crypto/key_pair.h"
 #include "base/crypto/stream_encryptor.h"
+#include "base/crypto/x25519_key_pair.h"
 #include "base/net/net_utils.h"
 #include "base/net/tcp_channel_proxy.h"
 #include "base/peer/authenticator.h"
@@ -176,10 +176,10 @@ QByteArray RelayPeer::authenticationMessage(const proto::router::RelayKey& key, 
         return QByteArray();
     }
 
-    KeyPair key_pair = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair key_pair = X25519KeyPair::create();
     if (!key_pair.isValid())
     {
-        CLOG(ERROR) << "KeyPair::create failed";
+        CLOG(ERROR) << "X25519KeyPair::create failed";
         return QByteArray();
     }
 

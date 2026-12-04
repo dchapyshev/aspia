@@ -24,7 +24,9 @@
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/sys_info.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/password_generator.h"
+#include "base/crypto/secure_byte_array.h"
 #include "base/net/tcp_channel_proxy.h"
 #include "base/peer/client_authenticator.h"
 #include "base/peer/relay_peer_manager.h"
@@ -43,6 +45,8 @@ const Seconds kReconnectTimeout{ 10 };
 const Minutes kTelemetryInterval{ 1 };
 const Minutes kCountCheckInterval{ 30 };
 
+const qsizetype kX25519PublicKeySize = 32;
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -56,6 +60,15 @@ RouterManager::RouterManager(std::unique_ptr<ConfigProvider> config, QObject* pa
 
     connect(peer_manager_, &RelayPeerManager::sig_newPeerConnected,
             this, &RouterManager::onNewPeerConnected);
+    connect(peer_manager_, &RelayPeerManager::sig_errorOccurred,
+            this, [this](const QString& username)
+    {
+        if (username.isEmpty() || config_->isPortable())
+            return;
+
+        HostStorage().registerFailedLogin();
+        onTelemetryChanged();
+    });
     connect(Worker::current(), &Worker::sig_tick, this, &RouterManager::onTimer);
 }
 
@@ -63,6 +76,17 @@ RouterManager::RouterManager(std::unique_ptr<ConfigProvider> config, QObject* pa
 RouterManager::~RouterManager()
 {
     LOG(INFO) << "Dtor";
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+bool RouterManager::isValidPublicKey(const QByteArray& public_key)
+{
+    if (public_key.size() == kX25519PublicKeySize)
+        return true;
+
+    QByteArray ciphertext;
+    return !MlkemKeyPair::encapsulate(public_key, &ciphertext).isEmpty();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -180,6 +204,20 @@ void RouterManager::onTcpReady()
         storage.registerRouterConnect();
         storage.setRouterVersion(tcp_channel_->peerVersion());
         onTelemetryChanged();
+    }
+
+    const QByteArray mlkem_public_key = QByteArray::fromStdString(tcp_channel_->peerMlkemPublicKey());
+    if (!mlkem_public_key.isEmpty())
+    {
+        if (config_->setRouterPublicKey(mlkem_public_key))
+        {
+            LOG(INFO) << "Router ML-KEM key received";
+            public_key_ = mlkem_public_key;
+        }
+        else
+        {
+            LOG(ERROR) << "Unable to save router ML-KEM key";
+        }
     }
 
     // Now the session will receive incoming messages.
@@ -403,7 +441,8 @@ void RouterManager::connectToRouter()
 
     ClientAuthenticator* authenticator = new ClientAuthenticator();
 
-    authenticator->setIdentify(proto::key_exchange::IDENTIFY_ANONYMOUS);
+    authenticator->setIdentify(public_key_.size() == kX25519PublicKeySize ?
+        proto::key_exchange::IDENTIFY_ANONYMOUS_V0 : proto::key_exchange::IDENTIFY_ANONYMOUS_V1);
     authenticator->setPeerPublicKey(public_key_);
     authenticator->setSessionType(proto::router::SESSION_TYPE_HOST);
 
@@ -578,13 +617,10 @@ void RouterManager::readConnectionOffer(const proto::router::ConnectionOffer& of
         connect(authenticator.get(), &Authenticator::sig_finished,
                 this, [this](Authenticator::ErrorCode error_code)
         {
-            if (error_code == Authenticator::ErrorCode::SUCCESS)
-                HostStorage().registerSuccessfulLogin();
-            else if (error_code == Authenticator::ErrorCode::ACCESS_DENIED)
-                HostStorage().registerFailedLogin();
-            else
+            if (error_code != Authenticator::ErrorCode::SUCCESS)
                 return;
 
+            HostStorage().registerSuccessfulLogin();
             onTelemetryChanged();
         });
     }

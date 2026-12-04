@@ -64,7 +64,7 @@ UdpAttempt::UdpAttempt(quint32 request_id, const QByteArray& host_public_key,
       host_public_key_(host_public_key),
       host_iv_(host_iv),
       encryptions_(encryptions),
-      key_pair_(KeyPair::create(KeyPair::Type::X25519)),
+      key_pair_(X25519KeyPair::create()),
       iv_(Random::byteArray(12))
 {
     // Nothing

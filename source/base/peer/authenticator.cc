@@ -107,10 +107,17 @@ bool isValidText(std::string_view text, bool (*is_valid_char)(char32_t))
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
+// static
+const proto::key_exchange::HandshakeVersion Authenticator::kCurrentHandshakeVersion =
+    proto::key_exchange::HANDSHAKE_VERSION_1;
+
+//--------------------------------------------------------------------------------------------------
 Authenticator::Authenticator(QObject* parent)
     : QObject(parent),
+      minimum_handshake_version_(kCurrentHandshakeVersion),
       encryption_(proto::key_exchange::ENCRYPTION_UNKNOWN),
       identify_(proto::key_exchange::IDENTIFY_SRP),
+      handshake_version_(proto::key_exchange::HANDSHAKE_VERSION_0),
       transcript_hash_(GenericHash::SHA256),
       timer_(new QTimer(this))
 {
@@ -127,6 +134,13 @@ Authenticator::Authenticator(QObject* parent)
 Authenticator::~Authenticator()
 {
     CLOG(TRACE) << "Dtor";
+}
+
+//--------------------------------------------------------------------------------------------------
+void Authenticator::setMinimumHandshakeVersion(proto::key_exchange::HandshakeVersion version)
+{
+    CLOG(TRACE) << "Minimum handshake version:" << version;
+    minimum_handshake_version_ = version;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -188,6 +202,18 @@ void Authenticator::setSessionKeyReady()
 {
     key_ready_ = true;
     emit sig_keyChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+QByteArray Authenticator::srpProof(std::string_view A, const SecureByteArray& srp_key) const
+{
+    GenericHash hash(transcript_hash_.type());
+    hash.addData(transcript_hash_.result());
+    hash.addData(A);
+    hash.addData(srp_key);
+    hash.addData(QByteArrayLiteral("aspia/v1/srp-proof"));
+
+    return hash.result();
 }
 
 //--------------------------------------------------------------------------------------------------

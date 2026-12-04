@@ -20,6 +20,6 @@
 #define ROUTER_MIGRATION_UTILS_H
 
 bool isMigrationNeeded();
-void doMigration();
+bool doMigration();
 
 #endif // ROUTER_MIGRATION_UTILS_H

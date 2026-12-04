@@ -514,14 +514,15 @@ void TcpChannel::init()
                 return;
         }
 
-        version_       = authenticator_->peerVersion();
-        os_name_       = authenticator_->peerOsName();
-        computer_name_ = authenticator_->peerComputerName();
-        display_name_  = authenticator_->peerDisplayName();
-        architecture_  = authenticator_->peerArch();
-        user_name_     = authenticator_->userName();
-        user_id_       = authenticator_->userId();
-        session_type_  = authenticator_->sessionType();
+        version_          = authenticator_->peerVersion();
+        os_name_          = authenticator_->peerOsName();
+        computer_name_    = authenticator_->peerComputerName();
+        display_name_     = authenticator_->peerDisplayName();
+        architecture_     = authenticator_->peerArch();
+        user_name_        = authenticator_->userName();
+        user_id_          = authenticator_->userId();
+        session_type_     = authenticator_->sessionType();
+        mlkem_public_key_ = authenticator_->peerMlkemPublicKey();
 
         authenticator_->disconnect();
         authenticated_ = true;

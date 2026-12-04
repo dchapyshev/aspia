@@ -38,6 +38,7 @@ collect_sources(SOURCE_BASE_PEER
     user_list.h)
 
 collect_sources(SOURCE_BASE_PEER_TESTS
+    authenticator_unittest.cc
     host_id_unittest.cc
     router_user_unittest.cc
     user_unittest.cc)

@@ -57,7 +57,7 @@ QByteArray makeBandwidthProbeData()
 UdpAttempt::UdpAttempt(quint32 request_id, QObject* parent)
     : QObject(parent),
       request_id_(request_id),
-      key_pair_(KeyPair::create(KeyPair::Type::X25519)),
+      key_pair_(X25519KeyPair::create()),
       iv_(Random::byteArray(12))
 {
     // Nothing

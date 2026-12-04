@@ -16,19 +16,19 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/crypto/key_pair.h"
+#include "base/crypto/x25519_key_pair.h"
 
 #include "base/crypto/secure_byte_array.h"
 
 #include <gtest/gtest.h>
 
-TEST(KeyPair, SessionKey)
+TEST(X25519KeyPair, SessionKey)
 {
-    KeyPair side1 = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair side1 = X25519KeyPair::create();
     EXPECT_TRUE(side1.isValid());
     EXPECT_TRUE(side1.privateKey().toByteArray() != side1.publicKey());
 
-    KeyPair side2 = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair side2 = X25519KeyPair::create();
     EXPECT_TRUE(side2.isValid());
     EXPECT_TRUE(side2.privateKey().toByteArray() != side2.publicKey());
 
@@ -44,9 +44,9 @@ TEST(KeyPair, SessionKey)
     EXPECT_TRUE(session_key1 == session_key2);
 }
 
-TEST(KeyPair, Convert)
+TEST(X25519KeyPair, Convert)
 {
-    KeyPair pair1 = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair pair1 = X25519KeyPair::create();
     EXPECT_TRUE(pair1.isValid());
     EXPECT_TRUE(pair1.privateKey().toByteArray() != pair1.publicKey());
 
@@ -56,7 +56,7 @@ TEST(KeyPair, Convert)
     QByteArray public_key1 = pair1.publicKey();
     EXPECT_FALSE(public_key1.isEmpty());
 
-    KeyPair pair2 = KeyPair::fromPrivateKey(private_key1);
+    X25519KeyPair pair2 = X25519KeyPair::fromPrivateKey(private_key1);
     EXPECT_TRUE(pair2.isValid());
     EXPECT_TRUE(pair2.privateKey().toByteArray() != pair2.publicKey());
 
@@ -70,9 +70,9 @@ TEST(KeyPair, Convert)
     EXPECT_TRUE(public_key1 == public_key2);
 }
 
-TEST(KeyPair, Multiple)
+TEST(X25519KeyPair, Multiple)
 {
-    KeyPair pair = KeyPair::create(KeyPair::Type::X25519);
+    X25519KeyPair pair = X25519KeyPair::create();
     EXPECT_TRUE(pair.isValid());
 
     SecureByteArray private_key = pair.privateKey();

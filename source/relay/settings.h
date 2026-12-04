@@ -49,7 +49,7 @@ public:
     void setRouterPort(quint16 port);
     quint16 routerPort() const;
 
-    void setRouterPublicKey(const QByteArray& public_key);
+    QString routerPublicKeyFile() const;
     QByteArray routerPublicKey() const;
 
     void setListenInterface(const QString& iface);

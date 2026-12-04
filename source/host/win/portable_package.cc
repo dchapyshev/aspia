@@ -26,6 +26,7 @@
 
 #include "base/logging.h"
 #include "host/database.h"
+#include "host/router_manager.h"
 
 namespace {
 
@@ -36,8 +37,6 @@ const char kQuickSupportIcon[] = ":/img/aspia-qs.ico";
 
 const char kRouterAddress[] = "router_address";
 const char kRouterPublicKey[] = "router_public_key";
-
-const qsizetype kRouterPublicKeySize = 32;
 
 #pragma pack(push, 2)
 
@@ -77,8 +76,7 @@ struct GroupIconDirEntry
 //--------------------------------------------------------------------------------------------------
 bool isValidSettings(const PortablePackage::Settings& settings)
 {
-    return settings.router_address.isValid() &&
-           settings.router_public_key.size() == kRouterPublicKeySize;
+    return settings.router_address.isValid() && RouterManager::isValidPublicKey(settings.router_public_key);
 }
 
 //--------------------------------------------------------------------------------------------------
