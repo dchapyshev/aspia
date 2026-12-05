@@ -180,6 +180,7 @@ void ServiceWorker::onPrepare()
     tcp_server_->setMaxPendingConnections(kHostMaxPendingConnections);
     tcp_server_->setMaxConnectionsPerMinute(kHostMaxConnectionsPerMinute);
     tcp_server_->setUserList(SharedPointer<UserList>(new HostUserList(db)));
+    tcp_server_->setMlkemSeed(db.mlkemSeed());
 }
 
 //--------------------------------------------------------------------------------------------------

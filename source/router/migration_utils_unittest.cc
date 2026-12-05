@@ -57,6 +57,7 @@ protected:
         IniFile ini(filePath("router.conf"));
         ini.removeValue("host", "mlkem_seed");
         ini.removeValue("relay", "mlkem_seed");
+        ini.removeValue("client", "mlkem_seed");
         ini.setBinaryValue(
             "relay", "private_key", X25519KeyPair::create().privateKey().toByteArray());
         ASSERT_TRUE(ini.sync());
@@ -109,10 +110,14 @@ TEST_F(RouterMigrationTest, LegacyConfigurationGetsMlkemKeys)
 
     const SecureByteArray host_seed = settings.hostMlkemSeed().value_or(SecureByteArray());
     const SecureByteArray relay_seed = settings.relayMlkemSeed().value_or(SecureByteArray());
+    const SecureByteArray client_seed = settings.clientMlkemSeed().value_or(SecureByteArray());
 
     EXPECT_EQ(host_seed.size(), 64);
     EXPECT_EQ(relay_seed.size(), 64);
+    EXPECT_EQ(client_seed.size(), 64);
     EXPECT_FALSE(host_seed == relay_seed);
+    EXPECT_FALSE(client_seed == host_seed);
+    EXPECT_FALSE(client_seed == relay_seed);
 
     EXPECT_TRUE(settings.hostPrivateKey() == host_private_key);
     EXPECT_EQ(
@@ -148,6 +153,38 @@ TEST_F(RouterMigrationTest, ExistingMlkemKeyIsKept)
 
     EXPECT_FALSE(QFileInfo::exists(filePath("host_mlkem.pub")));
     expectPublicKeyFile("relay_mlkem.pub", relay_seed);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A router that already has the keys of hosts and relays gets the one of clients alone, and no file.
+TEST_F(RouterMigrationTest, ClientMlkemKeyIsAdded)
+{
+    writeLegacyConfig();
+
+    const SecureByteArray host_seed = MlkemKeyPair::create().seed();
+    const SecureByteArray relay_seed = MlkemKeyPair::create().seed();
+    ASSERT_FALSE(host_seed.isEmpty());
+    ASSERT_FALSE(relay_seed.isEmpty());
+
+    {
+        Settings settings;
+        settings.setHostMlkemSeed(host_seed);
+        settings.setRelayMlkemSeed(relay_seed);
+        ASSERT_TRUE(settings.sync());
+    }
+
+    ASSERT_TRUE(isMigrationNeeded());
+    ASSERT_TRUE(doMigration());
+    EXPECT_FALSE(isMigrationNeeded());
+
+    Settings settings;
+    EXPECT_TRUE(settings.hostMlkemSeed() == host_seed);
+    EXPECT_TRUE(settings.relayMlkemSeed() == relay_seed);
+
+    const SecureByteArray client_seed = settings.clientMlkemSeed().value_or(SecureByteArray());
+    EXPECT_TRUE(MlkemKeyPair::fromSeed(client_seed).isValid());
+
+    EXPECT_EQ(QDir(temp_dir_.path()).entryList(QDir::Files), QStringList({ "router.conf" }));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -196,6 +233,7 @@ TEST_F(RouterMigrationTest, UnwritablePublicKeyKeepsTheConfiguration)
     Settings settings;
     EXPECT_FALSE(settings.hostMlkemSeed().has_value());
     EXPECT_FALSE(settings.relayMlkemSeed().has_value());
+    EXPECT_FALSE(settings.clientMlkemSeed().has_value());
 }
 
 //--------------------------------------------------------------------------------------------------

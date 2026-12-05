@@ -23,6 +23,7 @@
 
 #include "base/build_config.h"
 #include "base/logging.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/password_generator.h"
 #include "base/crypto/password_hash.h"
 #include "base/crypto/random.h"
@@ -52,6 +53,7 @@ const char kSettingOneTimePasswordExpire[] = "one_time_password_expire";
 const char kSettingOneTimePasswordLength[] = "one_time_password_length";
 const char kSettingOneTimePasswordCharacters[] = "one_time_password_characters";
 const char kSettingHostKey[] = "host_key";
+const char kSettingMlkemSeed[] = "mlkem_seed";
 const char kSettingPasswordHash[] = "password_hash";
 const char kSettingPasswordHashSalt[] = "password_hash_salt";
 
@@ -678,6 +680,33 @@ QByteArray Database::hostKey() const
 bool Database::setHostKey(const QByteArray& key)
 {
     return writeSetting(kSettingHostKey, QString::fromLatin1(key.toHex()));
+}
+
+//--------------------------------------------------------------------------------------------------
+SecureByteArray Database::mlkemSeed()
+{
+    SecureByteArray seed(QByteArray::fromHex(readSetting(kSettingMlkemSeed).toLatin1()));
+    if (MlkemKeyPair::fromSeed(seed).isValid())
+        return seed;
+
+    if (!seed.isEmpty())
+        LOG(ERROR) << "Invalid ML-KEM seed, a new one is created";
+
+    seed = MlkemKeyPair::create().seed();
+    if (seed.isEmpty())
+    {
+        LOG(ERROR) << "Unable to create ML-KEM key pair";
+        return SecureByteArray();
+    }
+
+    if (!writeSetting(kSettingMlkemSeed, QString::fromLatin1(seed.toByteArray().toHex())))
+    {
+        LOG(ERROR) << "Unable to write the ML-KEM seed";
+        return SecureByteArray();
+    }
+
+    LOG(INFO) << "ML-KEM key pair is created";
+    return seed;
 }
 
 //--------------------------------------------------------------------------------------------------

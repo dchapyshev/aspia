@@ -41,7 +41,7 @@ public slots:
     void onSendMessage(quint8 channel_id, const QByteArray& buffer);
 
 signals:
-    void sig_authenticated(const QVersionNumber& peer_version);
+    void sig_authenticated(const QVersionNumber& peer_version, const QByteArray& mlkem_public_key);
     void sig_errorOccurred(TcpChannel::ErrorCode error_code);
     void sig_sessionMessageReceived(quint8 channel_id, const QByteArray& buffer);
     void sig_syncMessageReceived(const QByteArray& buffer);

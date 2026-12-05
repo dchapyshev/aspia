@@ -63,7 +63,8 @@ public:
         PROTOCOL_ERROR,
         VERSION_ERROR,
         ACCESS_DENIED,
-        SESSION_DENIED
+        SESSION_DENIED,
+        KEY_CHANGED
     };
     Q_ENUM(ErrorCode)
 
@@ -133,6 +134,9 @@ protected:
     // What the client shows the server to prove that it derived |srp_key|. Both ends compute it
     // before SrpClientKeyExchange, which carries it, gets into the transcript.
     [[nodiscard]] QByteArray srpProof(std::string_view A, const SecureByteArray& srp_key) const;
+
+    [[nodiscard]] static QByteArray mlkemPublicKeyHash(
+        const QByteArray& public_key, const QByteArray& client_hello_iv);
 
     void finish(const Location& location, ErrorCode error_code);
 

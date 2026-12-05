@@ -976,34 +976,167 @@ TEST_F(AuthenticatorTest, AnonymousV1DoesNotGetTheMlkemKeyAgain)
 }
 
 //--------------------------------------------------------------------------------------------------
-// An ML-KEM key that turns up in SessionChallenge is taken by a client of ANONYMOUS_V0 only. Here
-// it is put in on the way to a client of SRP.
-TEST_F(AuthenticatorTest, SrpClientTakesNoMlkemKey)
+TEST_F(AuthenticatorTest, SrpClientGetsTheMlkemKey)
 {
-    const QByteArray mlkem_public_key = MlkemKeyPair::create().publicKey();
-    ASSERT_FALSE(mlkem_public_key.isEmpty());
+    MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    ASSERT_TRUE(server_.setMlkemSeed(server_keys.seed()));
 
-    bool key_added = false;
-    from_server_ = [&](int index, QByteArray* message)
+    std::string client_hello_iv;
+    from_client_ = [&client_hello_iv](int index, QByteArray* message)
     {
-        if (index != kSessionChallenge)
+        if (index != kClientHello)
             return;
 
-        proto::key_exchange::SessionChallenge challenge;
-        ASSERT_TRUE(parse(*message, &challenge));
-        challenge.set_mlkem_public_key(mlkem_public_key.toStdString());
-        *message = serialize(challenge);
-        key_added = true;
+        proto::key_exchange::ClientHello client_hello;
+        ASSERT_TRUE(parse(*message, &client_hello));
+        client_hello_iv = client_hello.iv();
+    };
+
+    std::string public_key_hash;
+    from_server_ = [&public_key_hash](int index, QByteArray* message)
+    {
+        if (index != kServerHello)
+            return;
+
+        proto::key_exchange::ServerHello server_hello;
+        ASSERT_TRUE(parse(*message, &server_hello));
+        public_key_hash = server_hello.mlkem_public_key_hash();
     };
 
     ASSERT_TRUE(run([this]() { return client_result_ && server_result_; }));
     EXPECT_EQ(*client_result_, Authenticator::ErrorCode::SUCCESS);
-    EXPECT_TRUE(key_added);
-    EXPECT_TRUE(client_.peerMlkemPublicKey().empty());
+    EXPECT_EQ(*server_result_, Authenticator::ErrorCode::SUCCESS);
+    expectSameSessionKeys();
+
+    EXPECT_EQ(client_.peerMlkemPublicKey(), server_keys.publicKey().toStdString());
+    GenericHash expected_hash(GenericHash::SHA256);
+    expected_hash.addData(server_keys.publicKey());
+    expected_hash.addData(QByteArray::fromStdString(client_hello_iv));
+    EXPECT_EQ(public_key_hash, expected_hash.result().toStdString());
 }
 
 //--------------------------------------------------------------------------------------------------
-// The same for a client of ANONYMOUS_V1, which already holds the ML-KEM key of the server.
+TEST_F(AuthenticatorTest, SrpWithTheKeptMlkemKeySucceeds)
+{
+    MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    ASSERT_TRUE(server_.setMlkemSeed(server_keys.seed()));
+
+    client_.setPeerPublicKey(server_keys.publicKey());
+
+    from_client_ = [](int index, QByteArray* message)
+    {
+        if (index != kClientHello)
+            return;
+
+        proto::key_exchange::ClientHello client_hello;
+        ASSERT_TRUE(parse(*message, &client_hello));
+        EXPECT_EQ(client_hello.mlkem_ciphertext().size(), 1568u);
+    };
+
+    ASSERT_TRUE(run([this]() { return client_result_ && server_result_; }));
+    EXPECT_EQ(*client_result_, Authenticator::ErrorCode::SUCCESS);
+    EXPECT_EQ(*server_result_, Authenticator::ErrorCode::SUCCESS);
+    expectSameSessionKeys();
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(AuthenticatorTest, ChangedMlkemKeyIsReported)
+{
+    MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    ASSERT_TRUE(server_.setMlkemSeed(server_keys.seed()));
+
+    client_.setPeerPublicKey(MlkemKeyPair::create().publicKey());
+
+    ASSERT_TRUE(run([this]() { return client_result_.has_value(); }));
+    EXPECT_EQ(*client_result_, Authenticator::ErrorCode::KEY_CHANGED);
+    EXPECT_EQ(client_messages_, 1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(AuthenticatorTest, ServerWithoutTheKeptMlkemKeyIsReported)
+{
+    client_.setPeerPublicKey(MlkemKeyPair::create().publicKey());
+
+    ASSERT_TRUE(run([this]() { return client_result_.has_value(); }));
+    EXPECT_EQ(*client_result_, Authenticator::ErrorCode::KEY_CHANGED);
+    EXPECT_EQ(client_messages_, 1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(AuthenticatorTest, SrpKeysCoverTheKeptMlkemKey)
+{
+    MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    ASSERT_TRUE(server_.setMlkemSeed(server_keys.seed()));
+
+    X25519KeyPair x25519_keys = X25519KeyPair::create();
+    ASSERT_TRUE(x25519_keys.isValid());
+
+    MlkemKeyPair mlkem_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(mlkem_keys.isValid());
+
+    QByteArray static_ciphertext;
+    const SecureByteArray static_secret =
+        MlkemKeyPair::encapsulate(server_keys.publicKey(), &static_ciphertext);
+    ASSERT_FALSE(static_secret.isEmpty());
+
+    proto::key_exchange::ClientHello client_hello;
+    client_hello.set_encryption(proto::key_exchange::ENCRYPTION_AES256_GCM);
+    client_hello.set_identify(proto::key_exchange::IDENTIFY_SRP);
+    client_hello.set_x25519_public_key(x25519_keys.publicKey().toStdString());
+    client_hello.set_iv(QByteArray(12, 'c').toStdString());
+    client_hello.set_handshake_version(proto::key_exchange::HANDSHAKE_VERSION_1);
+    client_hello.set_mlkem_public_key(mlkem_keys.publicKey().toStdString());
+    client_hello.set_mlkem_ciphertext(static_ciphertext.toStdString());
+    const QByteArray client_hello_message = serialize(client_hello);
+
+    QByteArray server_hello_message;
+    from_server_ = [&server_hello_message](int index, QByteArray* message)
+    {
+        if (index == kServerHello)
+            server_hello_message = *message;
+    };
+
+    server_.start();
+    server_.onIncomingMessage(client_hello_message);
+    ASSERT_TRUE(wait([this]() { return server_messages_ >= 1; }));
+
+    proto::key_exchange::ServerHello server_hello;
+    ASSERT_TRUE(parse(server_hello_message, &server_hello));
+
+    const SecureByteArray x25519_secret =
+        x25519_keys.sessionKey(QByteArray::fromStdString(server_hello.x25519_public_key()));
+    ASSERT_FALSE(x25519_secret.isEmpty());
+
+    const SecureByteArray mlkem_secret =
+        mlkem_keys.decapsulate(QByteArray::fromStdString(server_hello.mlkem_ciphertext()));
+    ASSERT_FALSE(mlkem_secret.isEmpty());
+
+    GenericHash transcript(GenericHash::SHA256);
+    transcript.addData(static_secret);
+    transcript.addData(client_hello_message);
+    transcript.addData(x25519_secret);
+    transcript.addData(mlkem_secret);
+    transcript.addData(server_hello_message);
+
+    GenericHash client_to_server(GenericHash::SHA256);
+    client_to_server.addData(transcript.result());
+    client_to_server.addData(QByteArrayLiteral("aspia/v1/c2s"));
+
+    GenericHash server_to_client(GenericHash::SHA256);
+    server_to_client.addData(transcript.result());
+    server_to_client.addData(QByteArrayLiteral("aspia/v1/s2c"));
+
+    EXPECT_TRUE(SecureByteArray(client_to_server.result()) ==
+                server_.sessionKey(Authenticator::Direction::DECRYPT));
+    EXPECT_TRUE(SecureByteArray(server_to_client.result()) ==
+                server_.sessionKey(Authenticator::Direction::ENCRYPT));
+}
+
+//--------------------------------------------------------------------------------------------------
 TEST_F(AuthenticatorTest, AnonymousV1ClientTakesNoMlkemKey)
 {
     MlkemKeyPair server_keys = MlkemKeyPair::create();

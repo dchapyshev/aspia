@@ -66,6 +66,8 @@ public:
         virtual QByteArray hostKey() const = 0;
         virtual bool setHostKey(const QByteArray& key) = 0;
 
+        virtual SecureByteArray mlkemSeed() = 0;
+
         virtual QVector<User> userList() const = 0;
         virtual Database::PasswordProtection passwordProtectionState() const = 0;
 
@@ -137,6 +139,7 @@ private:
     quint32 one_time_sessions_ = 0;
 
     SharedPointer<UserList> user_list_;
+    SecureByteArray mlkem_seed_;
 
     HostId host_id_ = kInvalidHostId;
     proto::user::RouterState router_state_;

@@ -23,6 +23,7 @@
 #include <gtest/gtest.h>
 
 #include "base/build_config.h"
+#include "base/crypto/mlkem_key_pair.h"
 #include "base/crypto/password_generator.h"
 #include "base/crypto/secure_string.h"
 
@@ -372,4 +373,42 @@ TEST_F(HostDatabaseTest, ContentsSurviveReopening)
     EXPECT_TRUE(reopened->findUser(QString("john")).isValid());
     EXPECT_EQ(reopened->tcpPort(), 9999);
     EXPECT_TRUE(reopened->verifyPassword(kPassword));
+}
+
+//--------------------------------------------------------------------------------------------------
+// Clients keep the key of the host, so the seed made by the first call stays for good.
+TEST_F(HostDatabaseTest, MlkemSeedIsCreatedOnce)
+{
+    const SecureByteArray seed = db_->mlkemSeed();
+    EXPECT_TRUE(MlkemKeyPair::fromSeed(seed).isValid());
+    EXPECT_TRUE(db_->mlkemSeed() == seed);
+
+    db_.reset();
+
+    std::unique_ptr<Database> reopened = Database::openForTesting(temp_dir_.path() + "/host.db3");
+    ASSERT_TRUE(reopened);
+    EXPECT_TRUE(reopened->mlkemSeed() == seed);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostDatabaseTest, DamagedMlkemSeedIsReplaced)
+{
+    const SecureByteArray seed = db_->mlkemSeed();
+    ASSERT_FALSE(seed.isEmpty());
+
+    db_.reset();
+
+    {
+        SqlDatabase raw;
+        ASSERT_TRUE(raw.open(temp_dir_.path() + "/host.db3"));
+        ASSERT_TRUE(raw.exec("UPDATE settings SET value='0102' WHERE name='mlkem_seed'"));
+    }
+
+    std::unique_ptr<Database> reopened = Database::openForTesting(temp_dir_.path() + "/host.db3");
+    ASSERT_TRUE(reopened);
+
+    const SecureByteArray replaced = reopened->mlkemSeed();
+    EXPECT_TRUE(MlkemKeyPair::fromSeed(replaced).isValid());
+    EXPECT_FALSE(replaced == seed);
+    EXPECT_TRUE(reopened->mlkemSeed() == replaced);
 }

@@ -313,6 +313,11 @@ int createConfig(QTextStream& out)
     if (!generateMlkemKeys(&relay_mlkem_seed, &relay_mlkem_public_key))
         return 1;
 
+    SecureByteArray client_mlkem_seed;
+    QByteArray client_mlkem_public_key;
+    if (!generateMlkemKeys(&client_mlkem_seed, &client_mlkem_public_key))
+        return 1;
+
     out << "Private and public keys have been successfully generated." << Qt::endl;
     out << "Writing public keys to files..." << Qt::endl;
 
@@ -342,6 +347,7 @@ int createConfig(QTextStream& out)
     settings.reset();
     settings.setHostMlkemSeed(host_mlkem_seed);
     settings.setRelayMlkemSeed(relay_mlkem_seed);
+    settings.setClientMlkemSeed(client_mlkem_seed);
     settings.setSeedKey(seed_key);
 
     if (!settings.sync())

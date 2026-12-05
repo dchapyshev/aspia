@@ -217,6 +217,16 @@ QByteArray Authenticator::srpProof(std::string_view A, const SecureByteArray& sr
 }
 
 //--------------------------------------------------------------------------------------------------
+// static
+QByteArray Authenticator::mlkemPublicKeyHash(const QByteArray& public_key, const QByteArray& client_hello_iv)
+{
+    GenericHash hash(GenericHash::SHA256);
+    hash.addData(public_key);
+    hash.addData(client_hello_iv);
+    return hash.result();
+}
+
+//--------------------------------------------------------------------------------------------------
 void Authenticator::finish(const Location& location, ErrorCode error_code)
 {
     timer_->stop();

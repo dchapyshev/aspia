@@ -83,6 +83,23 @@ TEST(RouterConfigTest, SameAccountFollowsTheAddressAndTheUserName)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The key of the router stays with the router whatever account the device logs in with.
+TEST(RouterConfigTest, SameAddressIgnoresTheAccount)
+{
+    const RouterConfig base = makeConfig();
+
+    RouterConfig other = makeConfig();
+    other.setUsername("somebody");
+    EXPECT_TRUE(base.hasSameAddress(other));
+
+    other.setAddress(QString("Router.Example.com:%1").arg(kDefaultRouterClientTcpPort));
+    EXPECT_TRUE(base.hasSameAddress(other));
+
+    other.setAddress("moved.example.com");
+    EXPECT_FALSE(base.hasSameAddress(other));
+}
+
+//--------------------------------------------------------------------------------------------------
 // Turning the synchronization on asks the user, unless it goes on with the same account or a known user.
 TEST(RouterConfigTest, SyncConfirmationIsNeededUnlessTheAccountOrTheUserIsKnown)
 {

@@ -71,7 +71,8 @@ bool isMigrationNeeded()
     if (settings.isEmpty() || settings.hasError())
         return false;
 
-    return !settings.hostMlkemSeed().has_value() || !settings.relayMlkemSeed().has_value();
+    return !settings.hostMlkemSeed().has_value() || !settings.relayMlkemSeed().has_value() ||
+           !settings.clientMlkemSeed().has_value();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -110,6 +111,16 @@ bool doMigration()
             settings.setRelayMlkemSeed(seed);
             written_files.append(file_path);
         }
+    }
+
+    if (ok && !settings.clientMlkemSeed().has_value())
+    {
+        SecureByteArray seed = MlkemKeyPair::create().seed();
+        ok = !seed.isEmpty();
+        if (ok)
+            settings.setClientMlkemSeed(seed);
+        else
+            LOG(ERROR) << "Unable to create ML-KEM key pair for clients";
     }
 
     if (ok && !settings.sync())

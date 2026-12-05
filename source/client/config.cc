@@ -109,11 +109,8 @@ bool RouterConfig::isValid() const
 }
 
 //--------------------------------------------------------------------------------------------------
-bool RouterConfig::hasSameAccount(const RouterConfig& other) const
+bool RouterConfig::hasSameAddress(const RouterConfig& other) const
 {
-    if (username_.compare(other.username_, Qt::CaseInsensitive) != 0)
-        return false;
-
     const Address address = Address::fromString(address_, kDefaultRouterClientTcpPort);
     const Address other_address = Address::fromString(other.address_, kDefaultRouterClientTcpPort);
 
@@ -122,6 +119,12 @@ bool RouterConfig::hasSameAccount(const RouterConfig& other) const
 
     return address.port() == other_address.port() &&
            address.host().compare(other_address.host(), Qt::CaseInsensitive) == 0;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool RouterConfig::hasSameAccount(const RouterConfig& other) const
+{
+    return username_.compare(other.username_, Qt::CaseInsensitive) == 0 && hasSameAddress(other);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -137,6 +140,7 @@ std::optional<QByteArray> RouterConfig::encryptedData() const
     data.set_address(address_.toStdString());
     data.set_username(username_.toStdString());
     data.set_device_token(device_token_.toStdString());
+    data.set_mlkem_public_key(mlkem_public_key_.toStdString());
     data.set_user_guid(user_guid_.toStdString());
     data.set_session_type(static_cast<quint32>(session_type_));
     data.set_enabled(enabled_);
@@ -167,6 +171,7 @@ bool RouterConfig::setEncryptedData(const QByteArray& blob)
     username_.clear();
     password_.clear();
     device_token_.clear();
+    mlkem_public_key_.clear();
     user_guid_.clear();
     sync_storage_id_.clear();
     sync_storage_key_.clear();
@@ -186,6 +191,7 @@ bool RouterConfig::setEncryptedData(const QByteArray& blob)
     username_ = QString::fromStdString(data.username());
     password_ = toSecureString(data.password());
     device_token_ = QByteArray::fromStdString(data.device_token());
+    mlkem_public_key_ = QByteArray::fromStdString(data.mlkem_public_key());
     user_guid_ = QString::fromStdString(data.user_guid());
     session_type_ = static_cast<proto::router::SessionType>(data.session_type());
     enabled_ = data.enabled();

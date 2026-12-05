@@ -161,6 +161,10 @@ QString TcpChannel::errorToString(ErrorCode error_code)
             message = QT_TR_NOOP("Proxy server could not connect to the destination host.");
             break;
 
+        case ErrorCode::KEY_CHANGED:
+            message = QT_TR_NOOP("The key of the server has changed.");
+            break;
+
         default:
         {
             if (error_code != ErrorCode::UNKNOWN)
@@ -508,6 +512,9 @@ void TcpChannel::init()
                 return;
             case Authenticator::ErrorCode::ACCESS_DENIED:
                 onErrorOccurred(FROM_HERE, ErrorCode::ACCESS_DENIED);
+                return;
+            case Authenticator::ErrorCode::KEY_CHANGED:
+                onErrorOccurred(FROM_HERE, ErrorCode::KEY_CHANGED);
                 return;
             default:
                 onErrorOccurred(FROM_HERE, ErrorCode::UNKNOWN);

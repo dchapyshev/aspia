@@ -40,6 +40,8 @@ public:
 
     bool isValid() const;
 
+    bool hasSameAddress(const RouterConfig& other) const;
+
     // The same router entered with the same account: address and user name.
     bool hasSameAccount(const RouterConfig& other) const;
 
@@ -67,6 +69,9 @@ public:
     void setDeviceToken(const QByteArray& value) { device_token_ = value; }
 
     void clearDeviceToken() { device_token_.clear(); }
+
+    const QByteArray& mlkemPublicKey() const { return mlkem_public_key_; }
+    void setMlkemPublicKey(const QByteArray& value) { mlkem_public_key_ = value; }
 
     const QString& userGuid() const { return user_guid_; }
     void setUserGuid(const QString& value) { user_guid_ = value; }
@@ -97,6 +102,7 @@ private:
     QString username_;
     SecureString password_;
     QByteArray device_token_;
+    QByteArray mlkem_public_key_;
     QString user_guid_;
     QByteArray sync_storage_id_;
     SecureByteArray sync_storage_key_;

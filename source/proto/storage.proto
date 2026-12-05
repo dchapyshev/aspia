@@ -49,14 +49,15 @@ message RouterBlob
         bool storage_reset_pending = 4;
     }
 
-    string address      = 1;
-    string username     = 2;
-    string password     = 3;
-    bytes device_token  = 4;
-    uint32 session_type = 5;
-    bool enabled        = 6;
-    string user_guid    = 7;
-    Sync sync           = 8;
+    string address         = 1;
+    string username        = 2;
+    string password        = 3;
+    bytes device_token     = 4;
+    uint32 session_type    = 5;
+    bool enabled           = 6;
+    string user_guid       = 7;
+    Sync sync              = 8;
+    bytes mlkem_public_key = 9;
 }
 
 message ProxyBlob

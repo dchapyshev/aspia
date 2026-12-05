@@ -387,8 +387,30 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
     {
         // SRP: server generates an ephemeral X25519 keypair, derives shared with the client's
         // ephemeral pubkey from ClientHello.
-        // Order: ClientHello || x25519_secret || mlkem_secret || ServerHello (mirrors what the client
-        // builds, since the client cannot derive the secret until it sees this ServerHello).
+        // Order: [mlkem_static_secret ||] ClientHello || x25519_secret || mlkem_secret || ServerHello
+        // (mirrors what the client builds, since the client cannot derive the secret until it sees
+        // this ServerHello).
+        const QByteArray static_ciphertext = QByteArray::fromStdString(client_hello.mlkem_ciphertext());
+        if (!static_ciphertext.isEmpty())
+        {
+            if (!mlkem_key_pair_.isValid())
+            {
+                CLOG(ERROR) << "Client keeps a long-term ML-KEM key, but the server has none";
+            }
+            else
+            {
+                SecureByteArray mlkem_static_secret(mlkem_key_pair_.decapsulate(static_ciphertext));
+                if (mlkem_static_secret.isEmpty())
+                {
+                    CLOG(ERROR) << "Unable to decapsulate the long-term ML-KEM secret";
+                    finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+                    return;
+                }
+
+                appendTranscript(mlkem_static_secret.toByteArray());
+            }
+        }
+
         appendTranscript(buffer);
 
         // Ephemeral server IV for the upcoming SrpIdentify / SrpServerKeyExchange /
@@ -401,6 +423,12 @@ void ServerAuthenticator::onClientHello(const QByteArray& buffer)
         }
 
         server_hello.set_iv(encrypt_iv_.toStdString());
+
+        if (mlkem_key_pair_.isValid())
+        {
+            server_hello.set_mlkem_public_key_hash(
+                mlkemPublicKeyHash(mlkem_key_pair_.publicKey(), decrypt_iv_).toStdString());
+        }
     }
 
     if (identify_ != proto::key_exchange::IDENTIFY_ANONYMOUS_V0)
@@ -730,7 +758,7 @@ void ServerAuthenticator::doSessionChallenge()
     session_challenge.set_cpu_cores(static_cast<quint32>(SysInfo::processorThreads()));
     session_challenge.set_arch(QSysInfo::buildCpuArchitecture().toStdString());
 
-    if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V0 && mlkem_key_pair_.isValid())
+    if (identify_ != proto::key_exchange::IDENTIFY_ANONYMOUS_V1 && mlkem_key_pair_.isValid())
         session_challenge.set_mlkem_public_key(mlkem_key_pair_.publicKey().toStdString());
 
     QByteArray message = serialize(session_challenge);

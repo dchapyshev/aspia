@@ -208,6 +208,9 @@ void RouterEditor::onSaveClicked()
             data.setDeviceToken(stored.deviceToken());
     }
 
+    if (stored_found == Database::FindResult::FOUND && stored.hasSameAddress(data))
+        data.setMlkemPublicKey(stored.mlkemPublicKey());
+
     if (stored.isSyncConfirmationNeeded(data))
     {
         const QString text =

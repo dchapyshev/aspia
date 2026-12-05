@@ -26,6 +26,7 @@
 #include "base/peer/client_authenticator.h"
 #include "base/peer/relay_peer.h"
 #include "client/udp_attempt.h"
+#include "client/storage/host_key_store.h"
 #include "client/storage/settings_store.h"
 #include "proto/key_exchange.h"
 #include "proto/peer.h"
@@ -419,6 +420,7 @@ void NetworkWorker::startConnection()
         auth->setSessionType(static_cast<quint32>(session_state_->sessionType()));
         auth->setDisplayName(session_state_->displayName());
         auth->setMinimumHandshakeVersion(proto::key_exchange::HANDSHAKE_VERSION_0);
+        auth->setPeerPublicKey(HostKeyStore().find(session_state_->host()));
     };
 
     if (session_state_->isConnectionByHostId())
@@ -518,6 +520,17 @@ void NetworkWorker::tcpChannelReady()
 {
     session_state_->setReconnecting(false);
 
+    const QByteArray mlkem_public_key = QByteArray::fromStdString(tcp_channel_->peerMlkemPublicKey());
+    if (!mlkem_public_key.isEmpty())
+    {
+        HostKeyStore host_keys;
+        if (host_keys.find(session_state_->host()) != mlkem_public_key &&
+            !host_keys.save(session_state_->host(), mlkem_public_key))
+        {
+            LOG(ERROR) << "Unable to save the key of the host";
+        }
+    }
+
     const QVersionNumber& host_version = tcp_channel_->peerVersion();
     session_state_->setHostVersion(host_version);
 
@@ -561,8 +574,11 @@ void NetworkWorker::connectionLost(TcpChannel::ErrorCode error_code)
         tcp_channel_.reset();
     }
 
-    if (!session_state_->isAutoReconnect() || error_code == TcpChannel::ErrorCode::ACCESS_DENIED)
+    if (!session_state_->isAutoReconnect() || error_code == TcpChannel::ErrorCode::ACCESS_DENIED ||
+        error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+    {
         return;
+    }
 
     LOG(INFO) << "Reconnect to host is enabled";
     session_state_->setReconnecting(true);

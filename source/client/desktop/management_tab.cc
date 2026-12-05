@@ -178,6 +178,8 @@ ManagementTab::ManagementTab(QWidget* parent)
             router_status_widget_, &RouterStatusWidget::onStatusChanged);
     connect(&controller, &RouterController::sig_twoFactorRequired,
             this, &ManagementTab::onTwoFactorRequired);
+    connect(&controller, &RouterController::sig_keyChanged,
+            this, &ManagementTab::onRouterKeyChanged);
     connect(&controller, &RouterController::sig_statusChanged,
             this, &ManagementTab::updateActionsState);
 
@@ -1837,6 +1839,27 @@ void ManagementTab::onOnlineCheckToggled(bool checked)
 {
     UserSettings().setOnlineCheckEnabled(checked);
     local_group_widget_->setOnlineCheckEnabled(checked);
+}
+
+//--------------------------------------------------------------------------------------------------
+void ManagementTab::onRouterKeyChanged(const QString& address)
+{
+    const QString text =
+        tr("The key of router %1 does not match the key saved at the first connection.\n\n"
+           "This happens when the router is reinstalled or its keys are recreated. Otherwise someone "
+           "may be impersonating the router to intercept the connection and your password.\n\n"
+           "Replace the saved key and connect?").arg(address);
+
+    if (MsgBox::question(this, text) != MsgBox::Yes)
+    {
+        LOG(INFO) << "[ACTION] Replacing the router key rejected";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Replacing the router key";
+
+    if (!RouterController::instance().replaceKey())
+        MsgBox::warning(this, tr("Failed to save the router."));
 }
 
 //--------------------------------------------------------------------------------------------------

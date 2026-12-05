@@ -45,6 +45,7 @@ public:
     MilliSeconds oneTimePasswordExpire() const final;
     QByteArray hostKey() const final;
     bool setHostKey(const QByteArray& key) final;
+    SecureByteArray mlkemSeed() final;
     QVector<User> userList() const final;
     Database::PasswordProtection passwordProtectionState() const final;
     SharedPointer<UserList> createUserList() const final;
@@ -74,6 +75,7 @@ public:
     MilliSeconds oneTimePasswordExpire() const final;
     QByteArray hostKey() const final;
     bool setHostKey(const QByteArray& key) final;
+    SecureByteArray mlkemSeed() final;
     QVector<User> userList() const final;
     Database::PasswordProtection passwordProtectionState() const final;
     SharedPointer<UserList> createUserList() const final;

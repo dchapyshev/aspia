@@ -105,7 +105,10 @@ public:
         PROXY_ERROR,
 
         // The proxy server could not connect to the destination host.
-        PROXY_DESTINATION_UNREACHABLE
+        PROXY_DESTINATION_UNREACHABLE,
+
+        // The server does not have the long-term key it handed over before.
+        KEY_CHANGED
     };
     Q_ENUM(ErrorCode)
 

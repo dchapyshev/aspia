@@ -51,6 +51,8 @@ public:
     static void startSyncRecordExchange();
     static bool resetSyncStorage();
 
+    bool replaceKey();
+
     // Syncs the login and the session with the stored router. A new router with usable
     // credentials starts logging in, a router that stays receives its fresh config, and
     // everything a router that is gone was running is destroyed.
@@ -66,6 +68,7 @@ signals:
     void sig_statusChanged(RouterStatus status);
     void sig_event(const RouterEvent& event);
     void sig_twoFactorRequired();
+    void sig_keyChanged(const QString& address);
     void sig_tempHostsChanged();
     void sig_hostsChanged();
     void sig_relaysChanged();
@@ -81,7 +84,7 @@ signals:
 private slots:
     void onTwoFactorRequired();
     void onTwoFactorFinished(qint64 user_id, const QVersionNumber& peer_version);
-    void onRouterAuthenticated(const QVersionNumber& peer_version);
+    void onRouterAuthenticated(const QVersionNumber& peer_version, const QByteArray& mlkem_public_key);
     void onRouterReconnecting();
     void onRouterError(TcpChannel::ErrorCode error_code);
     void onRouterMessage(quint8 channel_id, const QByteArray& buffer);

@@ -116,6 +116,8 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
     RouterController* router_controller = new RouterController(this);
     connect(router_controller, &RouterController::sig_twoFactorRequired,
             this, &AndroidMainWindow::onTwoFactorRequired);
+    connect(router_controller, &RouterController::sig_keyChanged,
+            this, &AndroidMainWindow::onRouterKeyChanged);
 
     LocalWidget* local = new LocalWidget(this);
     RouterWidget* router_widget = new RouterWidget(this);
@@ -714,6 +716,14 @@ void AndroidMainWindow::onUnlocked()
         unlocked_ = true;
     }
 
+    if (!pending_router_key_address_.isEmpty())
+    {
+        const QString address = pending_router_key_address_;
+        pending_router_key_address_.clear();
+
+        showRouterKeyPrompt(address);
+    }
+
     if (pending_update_.isValid())
     {
         UpdateInfo update_info = pending_update_;
@@ -721,6 +731,36 @@ void AndroidMainWindow::onUnlocked()
 
         showUpdatePrompt(update_info);
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void AndroidMainWindow::onRouterKeyChanged(const QString& address)
+{
+    if (!unlock_widget_->isHidden())
+    {
+        pending_router_key_address_ = address;
+        return;
+    }
+
+    showRouterKeyPrompt(address);
+}
+
+//--------------------------------------------------------------------------------------------------
+void AndroidMainWindow::showRouterKeyPrompt(const QString& address)
+{
+    const QString text = tr("Router %1 presented a different key. If it was not reinstalled, someone "
+                            "may be intercepting the connection.").arg(address);
+
+    if (!MessageDialog::confirm(this, tr("Router key changed"), text, tr("Replace")))
+    {
+        LOG(INFO) << "[ACTION] Replacing the router key rejected";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Replacing the router key";
+
+    if (!RouterController::instance().replaceKey())
+        MessageDialog::info(this, tr("Error"), tr("Failed to save the router."));
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -157,6 +157,7 @@ void ServerWorker::onPrepare()
     tcp_server_->setMaxPendingConnections(kMaxPendingConnections);
     tcp_server_->setMaxConnectionsPerMinute(kMaxConnectionsPerMinute);
     tcp_server_->setUserList(SharedPointer<UserList>(new HostUserList(db)));
+    tcp_server_->setMlkemSeed(db.mlkemSeed());
 
     // Shared engine for all desktop clients; it owns them and captures only while at least one is
     // connected.

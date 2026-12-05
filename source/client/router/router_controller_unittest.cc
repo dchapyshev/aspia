@@ -22,6 +22,7 @@
 
 #include <gtest/gtest.h>
 
+#include "base/version_constants.h"
 #include "base/crypto/data_cryptor.h"
 #include "base/crypto/secure_byte_array.h"
 #include "base/crypto/secure_string.h"
@@ -161,4 +162,62 @@ TEST_F(RouterControllerTest, RouterTurnedOffIsNotStarted)
     controller.reload();
 
     EXPECT_EQ(RouterController::status(), RouterStatus::OFFLINE);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The key the router hands over at the login is kept in its record for the next connections.
+TEST_F(RouterControllerTest, RouterKeyIsSavedAtTheLogin)
+{
+    addRouter();
+
+    RouterController controller;
+    controller.reload();
+
+    ASSERT_EQ(RouterController::status(), RouterStatus::CONNECTING);
+
+    const QByteArray key(1568, 'k');
+    ASSERT_TRUE(QMetaObject::invokeMethod(&controller, "onRouterAuthenticated", Qt::DirectConnection,
+                                          Q_ARG(QVersionNumber, kCurrentVersion), Q_ARG(QByteArray, key)));
+
+    RouterConfig stored;
+    ASSERT_EQ(RouterStore().find(&stored), Database::FindResult::FOUND);
+    EXPECT_EQ(stored.mlkemPublicKey(), key);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A router that presents another key stops logging in until the user agrees to replace the kept
+// one. The replacement forgets the key and logs in anew.
+TEST_F(RouterControllerTest, ChangedRouterKeyWaitsForTheUser)
+{
+    RouterConfig router;
+    router.setAddress("router.example.com");
+    router.setUsername("router-user");
+    router.setPassword(SecureString("router-secret"));
+    router.setMlkemPublicKey(QByteArray(1568, 'k'));
+    ASSERT_TRUE(RouterStore().save(router));
+
+    RouterController controller;
+    controller.reload();
+
+    ASSERT_EQ(RouterController::status(), RouterStatus::CONNECTING);
+
+    // A login under way has no key to replace.
+    EXPECT_FALSE(controller.replaceKey());
+
+    QString changed_address;
+    QObject::connect(&controller, &RouterController::sig_keyChanged,
+                     [&changed_address](const QString& address) { changed_address = address; });
+
+    ASSERT_TRUE(QMetaObject::invokeMethod(&controller, "onRouterError", Qt::DirectConnection,
+                                          Q_ARG(TcpChannel::ErrorCode, TcpChannel::ErrorCode::KEY_CHANGED)));
+
+    EXPECT_EQ(changed_address, QString("router.example.com"));
+    EXPECT_EQ(RouterController::status(), RouterStatus::OFFLINE);
+
+    ASSERT_TRUE(controller.replaceKey());
+    EXPECT_EQ(RouterController::status(), RouterStatus::CONNECTING);
+
+    RouterConfig stored;
+    ASSERT_EQ(RouterStore().find(&stored), Database::FindResult::FOUND);
+    EXPECT_TRUE(stored.mlkemPublicKey().isEmpty());
 }

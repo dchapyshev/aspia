@@ -54,7 +54,8 @@ RouterManager::RouterManager(std::unique_ptr<ConfigProvider> config, QObject* pa
     : QObject(parent),
       config_(std::move(config)),
       peer_manager_(new RelayPeerManager(this)),
-      user_list_(config_->createUserList())
+      user_list_(config_->createUserList()),
+      mlkem_seed_(config_->mlkemSeed())
 {
     LOG(INFO) << "Ctor";
 
@@ -611,6 +612,9 @@ void RouterManager::readConnectionOffer(const proto::router::ConnectionOffer& of
     // itself by name and password over SRP.
     ScopedQPointer<ServerAuthenticator> authenticator(new ServerAuthenticator());
     authenticator->setUserList(user_list_);
+
+    if (!mlkem_seed_.isEmpty() && !authenticator->setMlkemSeed(mlkem_seed_))
+        LOG(ERROR) << "Unable to set the ML-KEM seed, the connection goes without it";
 
     if (!config_->isPortable())
     {

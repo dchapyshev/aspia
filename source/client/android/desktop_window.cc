@@ -31,6 +31,7 @@
 #include "client/session_keeper.h"
 #include "client/session_state.h"
 #include "client/android/desktop_view.h"
+#include "client/android/host_key_dialog.h"
 #include "client/android/key_bar.h"
 #include "client/android/statistics_dialog.h"
 #include "client/router/router_controller.h"
@@ -808,6 +809,16 @@ void DesktopWindow::onStatusChanged(NetworkWorker::Status status, const QVariant
             {
                 forgetHostCredentials();
                 setStatusText(TcpChannel::errorToString(error_code));
+            }
+            else if (error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+            {
+                setStatusText(TcpChannel::errorToString(error_code));
+
+                if (HostKeyDialog::replace(this, host_))
+                {
+                    worker_manager_.reset();
+                    start();
+                }
             }
             else
             {

@@ -74,6 +74,7 @@ private slots:
     void onAuthorizationAccepted();
     void onAuthorizationClosed();
     void onTwoFactorRequired();
+    void onRouterKeyChanged(const QString& address);
 
     // Tracks foreground/background transitions to re-lock the app after it has been in the background
     // longer than the timeout.
@@ -91,6 +92,7 @@ private:
     // Asks whether to install |update_info| and opens the update page on agreement. A check that ends
     // while the lock screen is up leaves the question until the unlock.
     void showUpdatePrompt(const UpdateInfo& update_info);
+    void showRouterKeyPrompt(const QString& address);
 
     void lock(UnlockWidget::BiometricPrompt biometric_prompt);
 
@@ -134,6 +136,7 @@ private:
     // An offered update that arrived while the lock screen was up, and whether the first unlock has
     // happened already.
     UpdateInfo pending_update_;
+    QString pending_router_key_address_;
     bool unlocked_ = false;
 
     // The last press of the system Back that came to this window, see eventFilter().

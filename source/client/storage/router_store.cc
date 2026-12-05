@@ -21,6 +21,7 @@
 #include "base/logging.h"
 #include "base/sql/sql_query.h"
 #include "base/sql/sql_transaction.h"
+#include "client/storage/host_key_store.h"
 #include "client/storage/sync_store.h"
 #include "proto/router.h"
 
@@ -100,10 +101,19 @@ bool RouterStore::save(const RouterConfig& router)
     }
 
     RouterConfig stored;
-    if (find(&stored) == Database::FindResult::FAILED)
+    const Database::FindResult stored_found = find(&stored);
+    if (stored_found == Database::FindResult::FAILED)
         return false;
 
     RouterConfig config = router;
+
+    // A record that does not open hides its key, so the key may change here as well.
+    if (stored_found == Database::FindResult::UNREADABLE ||
+        (!stored.mlkemPublicKey().isEmpty() && stored.mlkemPublicKey() != config.mlkemPublicKey()))
+    {
+        if (!HostKeyStore(database_).removeRouterHostKeys())
+            return false;
+    }
 
     if (config.userGuid().isEmpty() && (!stored.isSyncConfirmationNeeded(config) || stored.hasSameAccount(config)))
         config.setUserGuid(stored.userGuid());
@@ -293,5 +303,5 @@ bool RouterStore::clearConfig()
         return false;
     }
 
-    return true;
+    return HostKeyStore(database_).removeRouterHostKeys();
 }

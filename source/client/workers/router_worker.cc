@@ -139,7 +139,8 @@ void RouterWorker::onChannelAuthenticated()
         return;
 
     connection_->channel->setPaused(false);
-    emit sig_authenticated(connection_->channel->peerVersion());
+    emit sig_authenticated(connection_->channel->peerVersion(),
+                           QByteArray::fromStdString(connection_->channel->peerMlkemPublicKey()));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -202,6 +203,7 @@ void RouterWorker::startConnection()
     authenticator->setSessionType(static_cast<quint32>(config.sessionType()));
     authenticator->setUserName(config.username());
     authenticator->setPassword(config.password());
+    authenticator->setPeerPublicKey(config.mlkemPublicKey());
 
     // The channel takes ownership of the authenticator and lives on this worker thread.
     TcpChannel* channel = TcpChannelProxy::create(

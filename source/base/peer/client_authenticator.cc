@@ -217,14 +217,6 @@ void ClientAuthenticator::sendClientHello()
         return;
     }
 
-    // SRP uses ephemeral X25519 derived during the handshake itself - there is no out-of-band
-    // peer public key.
-    if (identify_ == proto::key_exchange::IDENTIFY_SRP && !peer_public_key_.isEmpty())
-    {
-        finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
-        return;
-    }
-
     proto::key_exchange::ClientHello client_hello;
     client_hello.set_encryption(proto::key_exchange::ENCRYPTION_AES256_GCM);
     client_hello.set_identify(identify_);
@@ -290,18 +282,19 @@ void ClientAuthenticator::sendClientHello()
         // No further use of the keypair.
         x25519_key_pair_ = X25519KeyPair();
     }
-    else if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V1)
+    else if (!peer_public_key_.isEmpty())
     {
         QByteArray mlkem_ciphertext;
         SecureByteArray mlkem_static_secret(
             MlkemKeyPair::encapsulate(peer_public_key_, &mlkem_ciphertext));
         if (mlkem_static_secret.isEmpty())
         {
+            CLOG(ERROR) << "Unable to encapsulate to the long-term ML-KEM key of the server";
             finish(FROM_HERE, ErrorCode::UNKNOWN_ERROR);
             return;
         }
 
-        // ANONYMOUS_V1 order: secret before ClientHello bytes, the same way as ANONYMOUS_V0.
+        // Order: secret before ClientHello bytes, the same way as ANONYMOUS_V0.
         appendTranscript(mlkem_static_secret.toByteArray());
 
         client_hello.set_mlkem_ciphertext(mlkem_ciphertext.toStdString());
@@ -366,6 +359,14 @@ bool ClientAuthenticator::readServerHello(const QByteArray& buffer)
     {
         CLOG(ERROR) << "Handshake version" << handshake_version_ << "does not support ANONYMOUS_V1";
         finish(FROM_HERE, ErrorCode::PROTOCOL_ERROR);
+        return false;
+    }
+
+    if (identify_ == proto::key_exchange::IDENTIFY_SRP && !peer_public_key_.isEmpty() &&
+        server_hello.mlkem_public_key_hash() != mlkemPublicKeyHash(peer_public_key_, encrypt_iv_).toStdString())
+    {
+        CLOG(ERROR) << "The long-term ML-KEM key of the server has changed";
+        finish(FROM_HERE, ErrorCode::KEY_CHANGED);
         return false;
     }
 
@@ -437,7 +438,7 @@ bool ClientAuthenticator::readServerHello(const QByteArray& buffer)
     // ANONYMOUS_V0: hash covers x25519_secret || ClientHello || mlkem_secret || ServerHello.
     // ANONYMOUS_V1: mlkem_static_secret || ClientHello || x25519_secret || mlkem_secret ||
     // ServerHello.
-    // SRP: ClientHello || x25519_secret || mlkem_secret || ServerHello.
+    // SRP: [mlkem_static_secret ||] ClientHello || x25519_secret || mlkem_secret || ServerHello.
     // The session_key derived from it protects all subsequent handshake messages (SrpIdentify,
     // SrpServerKeyExchange, SrpClientKeyExchange for SRP;
     // SessionChallenge / SessionResponse for all modes).
@@ -694,7 +695,7 @@ bool ClientAuthenticator::readSessionChallenge(const QByteArray& buffer)
         return false;
     }
 
-    if (identify_ == proto::key_exchange::IDENTIFY_ANONYMOUS_V0 && !challenge.mlkem_public_key().empty())
+    if (identify_ != proto::key_exchange::IDENTIFY_ANONYMOUS_V1 && !challenge.mlkem_public_key().empty())
     {
         QByteArray ciphertext;
 

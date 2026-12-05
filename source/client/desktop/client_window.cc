@@ -34,9 +34,11 @@
 #include "client/desktop/authorization_dialog.h"
 #include "client/desktop/status_overlay.h"
 #include "client/router/router_controller.h"
+#include "client/storage/host_key_store.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/router_host_store.h"
 #include "client/workers/network_worker.h"
+#include "common/desktop/msg_box.h"
 #include "common/desktop/router_error.h"
 #include "common/desktop/session_type.h"
 #include "proto/peer.h"
@@ -319,6 +321,11 @@ void ClientWindow::onStatusChanged(NetworkWorker::Status status, const QVariant&
                     reconnect_timeout_timer_->stop();
                     askCredentialsAgain();
                 }
+                else if (error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+                {
+                    reconnect_timeout_timer_->stop();
+                    askHostKeyReplacement();
+                }
             }
             else
             {
@@ -571,6 +578,35 @@ void ClientWindow::askCredentialsAgain()
 
     if (!askCredentials(&host))
         return;
+
+    startConnection(host, session_state_->profile(), session_state_->displayName());
+}
+
+//--------------------------------------------------------------------------------------------------
+void ClientWindow::askHostKeyReplacement()
+{
+    const HostConfig host = session_state_->host();
+    const QString name = host.name().isEmpty() ? host.address() : host.name();
+
+    const QString text =
+        tr("The key of host %1 does not match the key saved at the first connection.\n\n"
+           "This happens when the host is reinstalled or its keys are recreated. Otherwise someone "
+           "may be impersonating the host to intercept the connection and your password.\n\n"
+           "Replace the saved key and connect?").arg(name);
+
+    if (MsgBox::question(this, text) != MsgBox::Yes)
+    {
+        LOG(INFO) << "[ACTION] Replacing the host key rejected";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Replacing the host key";
+
+    if (!HostKeyStore().remove(host))
+    {
+        MsgBox::warning(this, tr("Failed to replace the key of the host."));
+        return;
+    }
 
     startConnection(host, session_state_->profile(), session_state_->displayName());
 }

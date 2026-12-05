@@ -30,6 +30,7 @@
 #include "client/session_state.h"
 #include "client/android/file_panel_widget.h"
 #include "client/android/file_progress_sheet.h"
+#include "client/android/host_key_dialog.h"
 #include "client/router/router_controller.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/profile_store.h"
@@ -155,6 +156,16 @@ void FileTransferWindow::onStatusChanged(NetworkWorker::Status status, const QVa
             {
                 forgetHostCredentials();
                 setStatusText(TcpChannel::errorToString(error_code));
+            }
+            else if (error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+            {
+                setStatusText(TcpChannel::errorToString(error_code));
+
+                if (HostKeyDialog::replace(this, host_))
+                {
+                    worker_manager_.reset();
+                    start();
+                }
             }
             else
             {

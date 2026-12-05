@@ -94,6 +94,7 @@ message ServerHello
     bytes x25519_public_key            = 3;
     HandshakeVersion handshake_version = 4;
     bytes mlkem_ciphertext             = 5;
+    bytes mlkem_public_key_hash        = 6;
 }
 
 // Client to server.

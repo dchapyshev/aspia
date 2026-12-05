@@ -45,6 +45,7 @@
 #include "client/session_keeper.h"
 #include "client/session_state.h"
 #include "client/android/chat_view.h"
+#include "client/android/host_key_dialog.h"
 #include "client/router/router_controller.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/profile_store.h"
@@ -200,6 +201,9 @@ ChatWindow::ChatWindow(const HostConfig& host, bool credentials_saved, QWidget* 
             this, &ChatWindow::updateKeyboardInset);
 
     start();
+
+    history_id_ = chatHistoryId(*session_state_);
+    loadHistory();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -269,6 +273,16 @@ void ChatWindow::onStatusChanged(NetworkWorker::Status status, const QVariant& d
             {
                 forgetHostCredentials();
                 setStatusText(TcpChannel::errorToString(error_code));
+            }
+            else if (error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+            {
+                setStatusText(TcpChannel::errorToString(error_code));
+
+                if (HostKeyDialog::replace(this, host_))
+                {
+                    worker_manager_.reset();
+                    start();
+                }
             }
             else
             {
@@ -474,9 +488,6 @@ void ChatWindow::start()
 
     session_state_ = std::make_shared<SessionState>(
         host_, ProfileStore().hostProfile(host_), proto::peer::SESSION_TYPE_CHAT, SettingsStore().displayName());
-
-    history_id_ = chatHistoryId(*session_state_);
-    loadHistory();
 
     setStatusText(tr("Connecting..."));
 

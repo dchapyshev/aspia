@@ -31,6 +31,8 @@ collect_sources(SOURCE_CLIENT_STORAGE
     database_migration.h
     database_store.cc
     database_store.h
+    host_key_store.cc
+    host_key_store.h
     instance_settings.cc
     instance_settings.h
     local_group_store.cc

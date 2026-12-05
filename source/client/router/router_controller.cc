@@ -182,6 +182,39 @@ bool RouterController::resetSyncStorage()
 }
 
 //--------------------------------------------------------------------------------------------------
+bool RouterController::replaceKey()
+{
+    if (!context_ || context_->two_factor || context_->session)
+    {
+        LOG(ERROR) << "No stopped router to replace the key of";
+        return false;
+    }
+
+    RouterContext& context = *context_;
+    context.config->setMlkemPublicKey(QByteArray());
+
+    if (!RouterStore().save(*context.config))
+    {
+        LOG(ERROR) << "Unable to remove the key of router" << context.config->address();
+        return false;
+    }
+
+    LOG(INFO) << "Key of router" << context.config->address() << "is removed";
+
+    startTwoFactor();
+
+    if (router_worker_)
+    {
+        addEvent(RouterEvent::Severity::INFO,
+                 tr("Connecting to router %1...").arg(context.config->address()));
+        QMetaObject::invokeMethod(router_worker_, &RouterWorker::onConnect, Qt::QueuedConnection);
+    }
+
+    updateStatus();
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterController::reload()
 {
     RouterConfig config;
@@ -389,7 +422,8 @@ void RouterController::onTwoFactorFinished(qint64 user_id, const QVersionNumber&
 }
 
 //--------------------------------------------------------------------------------------------------
-void RouterController::onRouterAuthenticated(const QVersionNumber& peer_version)
+void RouterController::onRouterAuthenticated(const QVersionNumber& peer_version,
+                                             const QByteArray& mlkem_public_key)
 {
     if (!context_ || !context_->two_factor)
         return;
@@ -408,6 +442,17 @@ void RouterController::onRouterAuthenticated(const QVersionNumber& peer_version)
                      .arg(context_->config->address(), peer_version.toString(), kCurrentVersion.toString()));
         updateStatus();
         return;
+    }
+
+    RouterConfig& config = *context_->config;
+    if (!mlkem_public_key.isEmpty() && config.mlkemPublicKey() != mlkem_public_key)
+    {
+        config.setMlkemPublicKey(mlkem_public_key);
+
+        if (RouterStore().save(config))
+            LOG(INFO) << "Key of router" << config.address() << "is saved";
+        else
+            LOG(ERROR) << "Unable to save the key of router" << config.address();
     }
 
     context_->two_factor->onStart(peer_version);
@@ -433,12 +478,28 @@ void RouterController::onRouterError(TcpChannel::ErrorCode error_code)
 
     RouterEvent::Severity severity = RouterEvent::Severity::WARNING;
     if (error_code == TcpChannel::ErrorCode::CRYPTO_ERROR ||
-        error_code == TcpChannel::ErrorCode::ACCESS_DENIED)
+        error_code == TcpChannel::ErrorCode::ACCESS_DENIED ||
+        error_code == TcpChannel::ErrorCode::KEY_CHANGED)
     {
         severity = RouterEvent::Severity::CRITICAL;
     }
 
     addEvent(severity, tr("Network error: %1").arg(TcpChannel::errorToString(error_code)));
+
+    if (error_code == TcpChannel::ErrorCode::KEY_CHANGED)
+    {
+        LOG(ERROR) << "Key of router" << context.config->address() << "has changed";
+
+        finishSession();
+        context.two_factor.reset();
+
+        if (router_worker_)
+            QMetaObject::invokeMethod(router_worker_, &RouterWorker::onDisconnect, Qt::QueuedConnection);
+
+        updateStatus();
+        emit sig_keyChanged(context.config->address());
+        return;
+    }
 
     // The question of a logging-in router survives the connection, so nothing else changes for
     // it. The worker keeps the reconnect cycle running by itself.

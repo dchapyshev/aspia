@@ -99,6 +99,7 @@ public:
     MilliSeconds oneTimePasswordExpire() const final { return inner_.oneTimePasswordExpire(); }
     QByteArray hostKey() const final { return inner_.hostKey(); }
     bool setHostKey(const QByteArray& key) final { return inner_.setHostKey(key); }
+    SecureByteArray mlkemSeed() final { return inner_.mlkemSeed(); }
     QVector<User> userList() const final { return inner_.userList(); }
     Database::PasswordProtection passwordProtectionState() const final
         { return inner_.passwordProtectionState(); }
@@ -1356,5 +1357,43 @@ TEST_F(RouterManagerTest, PasswordOpensTheAllowedSessionTypesOnly)
     EXPECT_FALSE(client.ready.load());
 
     host_worker_->invoke([this]() { EXPECT_FALSE(manager_->hasReadyConnections()); });
+    closeClientPeer(&client);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A client that comes through the relay gets the same ML-KEM key of the host as a direct one.
+TEST_F(RouterManagerTest, ClientGetsTheKeyOfTheHost)
+{
+    startManager(true);
+    ASSERT_TRUE(waitFor([this]() { return requests_received_.load() >= 1; }));
+
+    host_worker_->invoke([this]()
+    {
+        manager_->onOneTimeSessionsChanged(proto::peer::SESSION_TYPE_DESKTOP);
+    });
+
+    sendIdResponse(proto::router::kErrorOk, kHostId, kHostKey);
+    ASSERT_TRUE(waitFor([this]() { return credentials_host_id_.load() == kHostId; }));
+
+    const SecureString password = lastPassword();
+    ASSERT_FALSE(password.isEmpty());
+
+    sendConnectionOffer();
+
+    ClientPeer client;
+    connectClientPeer(&client, '#' + hostIdToString(kHostId), password,
+                      proto::peer::SESSION_TYPE_DESKTOP);
+    ASSERT_TRUE(waitFor([&]() { return client.ready.load(); }));
+
+    SecureByteArray seed;
+    host_worker_->invoke([&]() { seed = host_worker_->database().mlkemSeed(); });
+
+    const MlkemKeyPair host_keys = MlkemKeyPair::fromSeed(seed);
+    ASSERT_TRUE(host_keys.isValid());
+
+    std::string public_key;
+    stand_worker_->invoke([&]() { public_key = client.channel->peerMlkemPublicKey(); });
+    EXPECT_EQ(public_key, host_keys.publicKey().toStdString());
+
     closeClientPeer(&client);
 }

@@ -908,6 +908,26 @@ TEST_F(DatabaseTest, DeviceTokenRidesTheRecordAsOpaqueBytes)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, RouterKeyRidesTheRecord)
+{
+    RouterConfig router;
+    router.setAddress("router.example.com");
+    router.setUsername("router-user");
+    router.setPassword(SecureString("router-secret"));
+    router.setMlkemPublicKey(QByteArray(1568, 'k'));
+
+    const std::optional<QByteArray> blob = router.encryptedData();
+    ASSERT_TRUE(blob.has_value());
+
+    RouterConfig reopened;
+    ASSERT_TRUE(reopened.setEncryptedData(*blob));
+    EXPECT_EQ(reopened.mlkemPublicKey(), router.mlkemPublicKey());
+
+    ASSERT_TRUE(reopened.setEncryptedData(QByteArray()));
+    EXPECT_TRUE(reopened.mlkemPublicKey().isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
 // The bounds of a record are the bounds of what is stored. A name past them would come back cut,
 // and half a name is not what the user typed.
 TEST_F(DatabaseTest, RecordsPastTheirBoundsAreNotStored)

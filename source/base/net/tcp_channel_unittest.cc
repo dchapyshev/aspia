@@ -209,6 +209,7 @@ protected:
             server_ = new TcpServer();
             server_->setUserList(user_list_);
             server_->setMinimumHandshakeVersion(server_minimum_handshake_version_);
+            server_->setMlkemSeed(server_mlkem_seed_);
 
             // The rate limiter is not what these tests are about, and every connection here comes
             // from the same address.
@@ -270,6 +271,7 @@ protected:
             authenticator->setPassword(SecureString(password));
             authenticator->setSessionType(session_type);
             authenticator->setMinimumHandshakeVersion(client_minimum_handshake_version_);
+            authenticator->setPeerPublicKey(client_peer_public_key_);
 
             client_channel_ = new TcpChannelNative(TcpChannel::Type::DIRECT, authenticator);
 
@@ -532,6 +534,9 @@ protected:
     proto::key_exchange::HandshakeVersion server_minimum_handshake_version_ = Authenticator::kCurrentHandshakeVersion;
     proto::key_exchange::HandshakeVersion client_minimum_handshake_version_ = Authenticator::kCurrentHandshakeVersion;
 
+    SecureByteArray server_mlkem_seed_;
+    QByteArray client_peer_public_key_;
+
     QList<QPair<quint8, QByteArray>> server_messages_;
     QList<QPair<quint8, QByteArray>> client_messages_;
 
@@ -786,6 +791,50 @@ TEST_F(TcpChannelTest, DisallowedSessionTypeIsRefused)
 
     ASSERT_TRUE(client_error_.wait(1, kWaitTimeout));
     EXPECT_EQ(client_error_code_, TcpChannel::ErrorCode::SESSION_DENIED);
+    EXPECT_EQ(accepted_.count(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The key of the server reaches the owner of the channel, which keeps it for the next connections.
+TEST_F(TcpChannelTest, ServerKeyIsHandedOver)
+{
+    const MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    server_mlkem_seed_ = server_keys.seed();
+
+    ASSERT_NE(connectAuthenticatedPair(), 0);
+
+    std::string public_key;
+    worker_->invoke([&]() { public_key = client_channel_->peerMlkemPublicKey(); });
+    EXPECT_EQ(public_key, server_keys.publicKey().toStdString());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(TcpChannelTest, KeptServerKeyIsAccepted)
+{
+    const MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    server_mlkem_seed_ = server_keys.seed();
+    client_peer_public_key_ = server_keys.publicKey();
+
+    EXPECT_NE(connectAuthenticatedPair(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(TcpChannelTest, ChangedServerKeyIsReported)
+{
+    const MlkemKeyPair server_keys = MlkemKeyPair::create();
+    ASSERT_TRUE(server_keys.isValid());
+    server_mlkem_seed_ = server_keys.seed();
+    client_peer_public_key_ = MlkemKeyPair::create().publicKey();
+
+    const quint16 port = startServer();
+    ASSERT_NE(port, 0);
+
+    connectClient(port, QLatin1String(kUserName), QLatin1String(kPassword), kAllowedSessionType);
+
+    ASSERT_TRUE(client_error_.wait(1, kWaitTimeout));
+    EXPECT_EQ(client_error_code_, TcpChannel::ErrorCode::KEY_CHANGED);
     EXPECT_EQ(accepted_.count(), 0);
 }
 

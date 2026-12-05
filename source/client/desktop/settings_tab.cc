@@ -994,6 +994,9 @@ bool SettingsTab::saveRouter(RouterConfig router)
             router.setDeviceToken(stored.deviceToken());
     }
 
+    if (stored_found == Database::FindResult::FOUND && stored.hasSameAddress(router))
+        router.setMlkemPublicKey(stored.mlkemPublicKey());
+
     if (stored.isSyncConfirmationNeeded(router))
     {
         if (MsgBox::question(this,

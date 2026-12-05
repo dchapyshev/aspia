@@ -32,6 +32,7 @@
 #include "base/peer/user.h"
 #include "base/sql/sql_database.h"
 
+class SecureByteArray;
 class SecureString;
 
 // Host secure storage. Readable and writable only by SYSTEM and elevated administrators
@@ -122,6 +123,9 @@ public:
     // Host key.
     QByteArray hostKey() const;
     bool setHostKey(const QByteArray& key);
+
+    // Created on the first call.
+    SecureByteArray mlkemSeed();
 
     // Password protection.
     PasswordProtection passwordProtectionState() const;

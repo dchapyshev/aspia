@@ -699,6 +699,22 @@ bool Database::createTables(SqlDatabase& db)
         return false;
     }
 
+    if (!db.exec("CREATE TABLE IF NOT EXISTS \"local_host_keys\" ("
+                 "\"local_host_id\" INTEGER PRIMARY KEY REFERENCES \"local_hosts\"(\"id\") ON DELETE CASCADE,"
+                 "\"mlkem_public_key\" BLOB NOT NULL)"))
+    {
+        LOG(ERROR) << "Unable to create local_host_keys table:" << db.lastError();
+        return false;
+    }
+
+    if (!db.exec("CREATE TABLE IF NOT EXISTS \"router_host_keys\" ("
+                 "\"host_id\" INTEGER PRIMARY KEY,"
+                 "\"mlkem_public_key\" BLOB NOT NULL)"))
+    {
+        LOG(ERROR) << "Unable to create router_host_keys table:" << db.lastError();
+        return false;
+    }
+
     if (!db.exec("CREATE TABLE IF NOT EXISTS \"sync_sent_records\" ("
                  "\"type\" INTEGER NOT NULL,"
                  "\"id\" TEXT NOT NULL,"

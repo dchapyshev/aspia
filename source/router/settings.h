@@ -69,6 +69,9 @@ public:
     void setHostPrivateKey(const SecureByteArray& private_key);
     std::optional<SecureByteArray> hostPrivateKey() const;
 
+    void setClientMlkemSeed(const SecureByteArray& seed);
+    std::optional<SecureByteArray> clientMlkemSeed() const;
+
     void setHostMlkemSeed(const SecureByteArray& seed);
     std::optional<SecureByteArray> hostMlkemSeed() const;
 
