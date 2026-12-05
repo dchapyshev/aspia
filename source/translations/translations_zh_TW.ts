@@ -419,30 +419,30 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="147"/>
-        <location filename="../client/android/main_window.cc" line="338"/>
-        <location filename="../client/android/main_window.cc" line="386"/>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="340"/>
+        <location filename="../client/android/main_window.cc" line="388"/>
         <source>Local</source>
         <translation>本機</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="148"/>
-        <location filename="../client/android/main_window.cc" line="342"/>
-        <location filename="../client/android/main_window.cc" line="406"/>
+        <location filename="../client/android/main_window.cc" line="150"/>
+        <location filename="../client/android/main_window.cc" line="344"/>
+        <location filename="../client/android/main_window.cc" line="408"/>
         <source>Remote</source>
         <translation>遠端</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="149"/>
-        <location filename="../client/android/main_window.cc" line="346"/>
-        <location filename="../client/android/main_window.cc" line="396"/>
+        <location filename="../client/android/main_window.cc" line="151"/>
+        <location filename="../client/android/main_window.cc" line="348"/>
+        <location filename="../client/android/main_window.cc" line="398"/>
         <source>Router</source>
         <translation>路由器</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="150"/>
-        <location filename="../client/android/main_window.cc" line="350"/>
-        <location filename="../client/android/main_window.cc" line="416"/>
+        <location filename="../client/android/main_window.cc" line="152"/>
+        <location filename="../client/android/main_window.cc" line="352"/>
+        <location filename="../client/android/main_window.cc" line="418"/>
         <location filename="../host/android/main_window.cc" line="84"/>
         <location filename="../host/android/main_window.cc" line="100"/>
         <location filename="../host/android/main_window.cc" line="390"/>
@@ -450,50 +450,75 @@
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="513"/>
+        <location filename="../client/android/main_window.cc" line="515"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>無法從本機資料庫取得主機資訊。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="729"/>
+        <location filename="../client/android/main_window.cc" line="751"/>
+        <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
+        <translation>路由器 %1 提供了不同的金鑰。如果它未被重新安裝，可能有人正在攔截連線。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="754"/>
+        <source>Router key changed</source>
+        <translation>路由器金鑰已變更</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="754"/>
+        <source>Replace</source>
+        <translation>取代</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="763"/>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="763"/>
+        <source>Failed to save the router.</source>
+        <translation>無法儲存路由器。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="769"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="730"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Version %1 is available.</source>
         <translation>版本 %1 已可使用。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="788"/>
+        <location filename="../client/android/main_window.cc" line="828"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>連線到主機需透過路由器，但尚未設定路由器。請新增路由器，或輸入主機的位址而非其 ID。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="791"/>
+        <location filename="../client/android/main_window.cc" line="831"/>
         <source>Failed to read the router.</source>
         <translation>無法讀取路由器。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="800"/>
+        <location filename="../client/android/main_window.cc" line="840"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>路由器已停用。請在路由器設定中啟用路由器，以連線到此主機。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="508"/>
+        <location filename="../client/android/main_window.cc" line="510"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>主機的資料已損壞。請編輯主機並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="786"/>
+        <location filename="../client/android/main_window.cc" line="826"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="507"/>
-        <location filename="../client/android/main_window.cc" line="512"/>
-        <location filename="../client/android/main_window.cc" line="793"/>
-        <location filename="../client/android/main_window.cc" line="799"/>
+        <location filename="../client/android/main_window.cc" line="509"/>
+        <location filename="../client/android/main_window.cc" line="514"/>
+        <location filename="../client/android/main_window.cc" line="833"/>
+        <location filename="../client/android/main_window.cc" line="839"/>
         <location filename="../host/android/main_window.cc" line="83"/>
         <location filename="../host/android/main_window.cc" line="99"/>
         <location filename="../host/android/main_window.cc" line="388"/>
@@ -506,7 +531,7 @@
         <translation>權限</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="730"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Open</source>
         <translation>開啟</translation>
     </message>
@@ -862,113 +887,113 @@
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="140"/>
+        <location filename="../client/android/chat_window.cc" line="141"/>
         <source>User %1 has joined the chat</source>
         <translation>使用者 %1 已加入聊天</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="143"/>
+        <location filename="../client/android/chat_window.cc" line="144"/>
         <source>User %1 has left the chat</source>
         <translation>使用者 %1 已離開聊天</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="146"/>
+        <location filename="../client/android/chat_window.cc" line="147"/>
         <source>User %1 is logged in</source>
         <translation>使用者 %1 已登入</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="149"/>
+        <location filename="../client/android/chat_window.cc" line="150"/>
         <source>User %1 is not logged in</source>
         <translation>使用者 %1 未登入</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="152"/>
+        <location filename="../client/android/chat_window.cc" line="153"/>
         <source>There are no connected users</source>
         <translation>沒有已連線的使用者</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="180"/>
-        <location filename="../client/android/chat_window.cc" line="364"/>
+        <location filename="../client/android/chat_window.cc" line="181"/>
+        <location filename="../client/android/chat_window.cc" line="378"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="257"/>
+        <location filename="../client/android/chat_window.cc" line="261"/>
         <source>Connecting to host %1...</source>
         <translation>正在連線到主機 %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="275"/>
+        <location filename="../client/android/chat_window.cc" line="289"/>
         <source>The connection to the host has been lost.</source>
         <translation>與主機的連線已中斷。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="505"/>
+        <location filename="../client/android/chat_window.cc" line="516"/>
         <source>The specified router is unavailable.</source>
         <translation>指定的路由器無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="544"/>
+        <location filename="../client/android/chat_window.cc" line="555"/>
         <source>Error requesting connection via router.</source>
         <translation>透過路由器要求連線時發生錯誤。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="287"/>
+        <location filename="../client/android/chat_window.cc" line="301"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>主機版本比用戶端新。請更新應用程式。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="315"/>
+        <location filename="../client/android/chat_window.cc" line="329"/>
         <source>%1 is typing...</source>
         <translation>%1 正在輸入...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="481"/>
+        <location filename="../client/android/chat_window.cc" line="492"/>
         <source>Connecting...</source>
         <translation>正在連線...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="504"/>
+        <location filename="../client/android/chat_window.cc" line="515"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="511"/>
+        <location filename="../client/android/chat_window.cc" line="522"/>
         <source>Connecting to router...</source>
         <translation>正在連線到路由器...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="532"/>
+        <location filename="../client/android/chat_window.cc" line="543"/>
         <source>Requesting connection to the host...</source>
         <translation>正在要求連線到主機...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="357"/>
+        <location filename="../client/android/chat_window.cc" line="371"/>
         <source>Save Chat</source>
         <translation>儲存聊天</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="357"/>
+        <location filename="../client/android/chat_window.cc" line="371"/>
         <source>Text files (*.txt)</source>
         <translation>文字檔案 (*.txt)</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="364"/>
+        <location filename="../client/android/chat_window.cc" line="378"/>
         <source>Could not open the file for writing.</source>
         <translation>無法開啟檔案進行寫入。</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear Chat</source>
         <translation>清除聊天</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear the chat history?</source>
         <translation>要清除聊天記錄嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -1095,62 +1120,80 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="279"/>
+        <location filename="../client/desktop/client_window.cc" line="281"/>
         <source>Session started.</source>
         <translation>工作階段已開始。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="611"/>
+        <location filename="../client/desktop/client_window.cc" line="647"/>
         <source>The specified router is unavailable.</source>
         <translation>指定的路由器無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="613"/>
+        <location filename="../client/desktop/client_window.cc" line="649"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="615"/>
+        <location filename="../client/desktop/client_window.cc" line="651"/>
         <source>The specified router is offline.</source>
         <translation>指定的路由器不在線上。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="291"/>
+        <location filename="../client/desktop/client_window.cc" line="293"/>
         <source>Connecting to host %1...</source>
         <translation>正在連線到主機 %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="295"/>
+        <location filename="../client/desktop/client_window.cc" line="297"/>
         <source>Connecting to host %1:%2...</source>
         <translation>正在連線到主機 %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="331"/>
+        <location filename="../client/desktop/client_window.cc" line="338"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>主機目前無法使用。正在等待重新連線...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="105"/>
+        <location filename="../client/desktop/client_window.cc" line="107"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>等待重新連線到主機逾時。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="351"/>
+        <location filename="../client/desktop/client_window.cc" line="358"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>主機版本比用戶端版本新（%1 &gt; %2）。請更新應用程式。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="622"/>
+        <location filename="../client/desktop/client_window.cc" line="592"/>
+        <source>The key of host %1 does not match the key saved at the first connection.
+
+This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>主機 %1 的金鑰與首次連線時儲存的金鑰不符。
+
+當主機重新安裝或其金鑰重新建立時，就會發生這種情況。否則，可能有人正在冒充該主機，以攔截連線和您的密碼。
+
+要取代已儲存的金鑰並連線嗎？</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/client_window.cc" line="607"/>
+        <source>Failed to replace the key of the host.</source>
+        <translation>無法取代主機的金鑰。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/client_window.cc" line="658"/>
         <source>Requesting connection to the host...</source>
         <translation>正在要求連線到主機...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="630"/>
+        <location filename="../client/desktop/client_window.cc" line="666"/>
         <source>Connection offer received.</source>
         <translation>已收到連線請求。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="644"/>
+        <location filename="../client/desktop/client_window.cc" line="680"/>
         <source>Error requesting connection via router.</source>
         <translation>透過路由器要求連線時發生錯誤。</translation>
     </message>
@@ -1159,8 +1202,8 @@
     <name>ConfigDialog</name>
     <message>
         <location filename="../host/ui/config_dialog.ui" line="14"/>
-        <location filename="../host/ui/config_dialog.ui" line="185"/>
-        <location filename="../host/ui/config_dialog.cc" line="138"/>
+        <location filename="../host/ui/config_dialog.ui" line="178"/>
+        <location filename="../host/ui/config_dialog.cc" line="139"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
@@ -1171,22 +1214,22 @@
     </message>
     <message>
         <location filename="../host/ui/config_dialog.ui" line="30"/>
-        <location filename="../host/ui/config_dialog.ui" line="241"/>
+        <location filename="../host/ui/config_dialog.ui" line="234"/>
         <source>Common</source>
         <translation>通用</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="247"/>
+        <location filename="../host/ui/config_dialog.ui" line="240"/>
         <source>Incoming port:</source>
         <translation>連入通訊埠：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="173"/>
+        <location filename="../host/ui/config_dialog.ui" line="166"/>
         <source>Check for updates</source>
         <translation>檢查更新</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="525"/>
+        <location filename="../host/ui/config_dialog.ui" line="518"/>
         <source>Other</source>
         <translation>其他</translation>
     </message>
@@ -1211,169 +1254,169 @@
         <translation>更新伺服器：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="129"/>
+        <location filename="../host/ui/config_dialog.ui" line="127"/>
         <source>Public key:</source>
         <translation>公開金鑰：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="148"/>
+        <location filename="../host/ui/config_dialog.ui" line="141"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>如果未指定更新伺服器，則使用預設伺服器。如果未指定公開金鑰，則使用內建公開金鑰。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="235"/>
+        <location filename="../host/ui/config_dialog.ui" line="228"/>
         <source>Network</source>
         <translation>網路</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="283"/>
+        <location filename="../host/ui/config_dialog.ui" line="276"/>
         <source>Proxy</source>
         <translation>Proxy 伺服器</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="289"/>
+        <location filename="../host/ui/config_dialog.ui" line="282"/>
         <source>Type:</source>
         <translation>類型：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="313"/>
+        <location filename="../host/ui/config_dialog.ui" line="306"/>
         <source>Port:</source>
         <translation>連接埠：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="333"/>
+        <location filename="../host/ui/config_dialog.ui" line="326"/>
         <source>User Name:</source>
         <translation>使用者名稱：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="343"/>
+        <location filename="../host/ui/config_dialog.ui" line="336"/>
         <source>Password:</source>
         <translation>密碼：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="370"/>
+        <location filename="../host/ui/config_dialog.ui" line="363"/>
         <source>Security</source>
         <translation>安全性</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="376"/>
+        <location filename="../host/ui/config_dialog.ui" line="369"/>
         <source>Password Protection of Settings</source>
         <translation>以密碼保護設定</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="395"/>
+        <location filename="../host/ui/config_dialog.ui" line="388"/>
         <source>Change password</source>
         <translation>變更密碼</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="412"/>
+        <location filename="../host/ui/config_dialog.ui" line="405"/>
         <source>One-time Password</source>
         <translation>一次性密碼</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="418"/>
+        <location filename="../host/ui/config_dialog.ui" line="411"/>
         <source>Enable one-time password</source>
         <translation>啟用一次性密碼</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="427"/>
+        <location filename="../host/ui/config_dialog.ui" line="420"/>
         <source>Change password:</source>
         <translation>變更密碼：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="441"/>
+        <location filename="../host/ui/config_dialog.ui" line="434"/>
         <source>Characters:</source>
         <translation>字元：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="455"/>
+        <location filename="../host/ui/config_dialog.ui" line="448"/>
         <source>Characters count:</source>
         <translation>字元長度：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="477"/>
+        <location filename="../host/ui/config_dialog.ui" line="470"/>
         <source>Connection Confirmation</source>
         <translation>連線確認</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="483"/>
+        <location filename="../host/ui/config_dialog.ui" line="476"/>
         <source>Require confirmation when connected to a computer</source>
         <translation>連線到電腦時要求確認</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="492"/>
+        <location filename="../host/ui/config_dialog.ui" line="485"/>
         <source>Automatic confirmation of connection via:</source>
         <translation>在超過此時間後自動接受連線：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="506"/>
+        <location filename="../host/ui/config_dialog.ui" line="499"/>
         <source>If there is no active user:</source>
         <translation>若無正在活動的使用者：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="531"/>
+        <location filename="../host/ui/config_dialog.ui" line="524"/>
         <source>Disable Aspia shutdown</source>
         <translation>停用 Aspia 關閉</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="555"/>
+        <location filename="../host/ui/config_dialog.ui" line="548"/>
         <source>Router</source>
         <translation>路由器</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="561"/>
+        <location filename="../host/ui/config_dialog.ui" line="554"/>
         <source>Enable the use of a router</source>
         <translation>啟用路由器的使用</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="303"/>
-        <location filename="../host/ui/config_dialog.ui" line="573"/>
+        <location filename="../host/ui/config_dialog.ui" line="296"/>
+        <location filename="../host/ui/config_dialog.ui" line="566"/>
         <source>Address:</source>
         <translation>位址：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="592"/>
+        <location filename="../host/ui/config_dialog.ui" line="585"/>
         <source>Public Key:</source>
         <translation>公開金鑰：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="606"/>
+        <location filename="../host/ui/config_dialog.ui" line="599"/>
         <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
-        <translation>當無法直接連線（繞過 NAT）到電腦時，就需要透過路由器進行連接。Aspia 不提供公共路由，但您可以自行搭建。您可從&lt;a href=&quot;https://aspia.org&quot;&gt;官網&lt;/a&gt;下載路由器。</translation>
+        <translation>當無法直接連線（繞過 NAT）到電腦時，就需要透過路由器進行連接。Aspia 不提供公共路由器，但您可以自行搭建。您可從&lt;a href=&quot;https://aspia.org&quot;&gt;官方網站&lt;/a&gt;下載路由器。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="623"/>
-        <location filename="../host/ui/config_dialog.ui" line="734"/>
+        <location filename="../host/ui/config_dialog.ui" line="616"/>
+        <location filename="../host/ui/config_dialog.ui" line="727"/>
         <source>Users</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="637"/>
+        <location filename="../host/ui/config_dialog.ui" line="630"/>
         <source>Add new user</source>
         <translation>新增使用者</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="663"/>
+        <location filename="../host/ui/config_dialog.ui" line="656"/>
         <source>Edit user</source>
         <translation>編輯使用者</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="689"/>
+        <location filename="../host/ui/config_dialog.ui" line="682"/>
         <source>Delete user</source>
         <translation>刪除使用者</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="757"/>
+        <location filename="../host/ui/config_dialog.ui" line="750"/>
         <source>Add</source>
         <translation>新增</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="766"/>
+        <location filename="../host/ui/config_dialog.ui" line="759"/>
         <source>Modify</source>
         <translation>修改</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="775"/>
+        <location filename="../host/ui/config_dialog.ui" line="768"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
@@ -1388,42 +1431,42 @@
         <translation>檢查更新頻率：</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="140"/>
+        <location filename="../host/ui/config_dialog.cc" line="141"/>
         <source>Installer</source>
         <translation>安裝程式</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="142"/>
+        <location filename="../host/ui/config_dialog.cc" line="143"/>
         <source>Quick Support</source>
         <translation>Quick Support</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="149"/>
+        <location filename="../host/ui/config_dialog.cc" line="150"/>
         <source>Once a day</source>
         <translation>每天一次</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="150"/>
+        <location filename="../host/ui/config_dialog.cc" line="151"/>
         <source>Once a week</source>
         <translation>每週一次</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="151"/>
+        <location filename="../host/ui/config_dialog.cc" line="152"/>
         <source>Once a month</source>
         <translation>每月一次</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="153"/>
+        <location filename="../host/ui/config_dialog.cc" line="154"/>
         <source>Stable</source>
         <translation>穩定版</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="154"/>
+        <location filename="../host/ui/config_dialog.cc" line="155"/>
         <source>Beta</source>
         <translation>測試版</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="155"/>
+        <location filename="../host/ui/config_dialog.cc" line="156"/>
         <source>Alpha</source>
         <translation>早期測試版</translation>
     </message>
@@ -1534,7 +1577,7 @@
         <translation>設定儲存空間無法使用。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="204"/>
+        <location filename="../host/ui/config_dialog.ui" line="197"/>
         <location filename="../host/ui/config_dialog.cc" line="594"/>
         <source>Import</source>
         <translation>匯入</translation>
@@ -1546,7 +1589,7 @@
         <translation>JSON 檔案 (*.json)</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="211"/>
+        <location filename="../host/ui/config_dialog.ui" line="204"/>
         <location filename="../host/ui/config_dialog.cc" line="611"/>
         <location filename="../host/ui/config_dialog.cc" line="636"/>
         <location filename="../host/ui/config_dialog.cc" line="671"/>
@@ -1614,32 +1657,32 @@
         <translation>輸入更新伺服器位址。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="744"/>
+        <location filename="../host/ui/config_dialog.cc" line="746"/>
         <source>An invalid public key was entered.</source>
         <translation>輸入的公開金鑰無效。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="763"/>
+        <location filename="../host/ui/config_dialog.cc" line="765"/>
         <source>Incorrect proxy address entered.</source>
         <translation>輸入的 Proxy 伺服器位址不正確。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="775"/>
+        <location filename="../host/ui/config_dialog.cc" line="777"/>
         <source>Incorrect router address entered.</source>
         <translation>輸入的路由器位址不正確。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="785"/>
+        <location filename="../host/ui/config_dialog.cc" line="787"/>
         <source>Incorrect router public key entered.</source>
         <translation>輸入的路由器公開金鑰不正確。</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="957"/>
+        <location filename="../host/ui/config_dialog.cc" line="960"/>
         <source>Install</source>
         <translation>安裝</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="962"/>
+        <location filename="../host/ui/config_dialog.cc" line="965"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
@@ -2862,153 +2905,153 @@ Credentials replaced: %2</source>
         <translation>指令碼</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="535"/>
+        <location filename="../client/android/desktop_window.cc" line="536"/>
         <source>Connecting...</source>
         <translation>正在連線...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="559"/>
+        <location filename="../client/android/desktop_window.cc" line="560"/>
         <source>The specified router is unavailable.</source>
         <translation>指定的路由器無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="586"/>
+        <location filename="../client/android/desktop_window.cc" line="587"/>
         <source>Requesting connection to the host...</source>
         <translation>正在要求連線到主機...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="83"/>
+        <location filename="../client/android/desktop_window.cc" line="84"/>
         <source>Session %1</source>
         <translation>工作階段 %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="84"/>
+        <location filename="../client/android/desktop_window.cc" line="85"/>
         <source>Session %1 (%2)</source>
         <translation>工作階段 %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="558"/>
+        <location filename="../client/android/desktop_window.cc" line="559"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="565"/>
+        <location filename="../client/android/desktop_window.cc" line="566"/>
         <source>Connecting to router...</source>
         <translation>正在連線到路由器...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="795"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Connecting to host %1...</source>
         <translation>正在連線到主機 %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="801"/>
+        <location filename="../client/android/desktop_window.cc" line="802"/>
         <source>Connection established.</source>
         <translation>連線已建立。</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="814"/>
+        <location filename="../client/android/desktop_window.cc" line="825"/>
         <source>The connection to the host has been lost.</source>
         <translation>與主機的連線已中斷。</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="827"/>
+        <location filename="../client/android/desktop_window.cc" line="838"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>主機版本比用戶端新。請更新應用程式。</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="167"/>
+        <location filename="../client/android/desktop_window.cc" line="168"/>
         <source>Monitor %1</source>
         <translation>螢幕 %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="175"/>
+        <location filename="../client/android/desktop_window.cc" line="176"/>
         <source>Power</source>
         <translation>電源</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="179"/>
+        <location filename="../client/android/desktop_window.cc" line="180"/>
         <source>Keyboard</source>
         <translation>鍵盤</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="185"/>
+        <location filename="../client/android/desktop_window.cc" line="186"/>
         <source>Ctrl+Alt+Del</source>
         <translation>Ctrl+Alt+Del</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="192"/>
+        <location filename="../client/android/desktop_window.cc" line="193"/>
         <source>Users</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="197"/>
+        <location filename="../client/android/desktop_window.cc" line="198"/>
         <source>Disconnect</source>
         <translation>中斷連線</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="682"/>
-        <location filename="../client/android/desktop_window.cc" line="739"/>
+        <location filename="../client/android/desktop_window.cc" line="683"/>
+        <location filename="../client/android/desktop_window.cc" line="740"/>
         <source>Back</source>
         <translation>返回</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="683"/>
+        <location filename="../client/android/desktop_window.cc" line="684"/>
         <source>Shutdown</source>
         <translation>關機</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="684"/>
+        <location filename="../client/android/desktop_window.cc" line="685"/>
         <source>Reboot</source>
         <translation>重新啟動</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="689"/>
+        <location filename="../client/android/desktop_window.cc" line="690"/>
         <source>Safe Mode</source>
         <translation>安全模式</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="690"/>
+        <location filename="../client/android/desktop_window.cc" line="691"/>
         <source>Logoff</source>
         <translation>登出</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="691"/>
+        <location filename="../client/android/desktop_window.cc" line="692"/>
         <source>Lock</source>
         <translation>鎖定</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="707"/>
+        <location filename="../client/android/desktop_window.cc" line="708"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>確定要關閉遠端電腦嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="711"/>
+        <location filename="../client/android/desktop_window.cc" line="712"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>確定要重新啟動遠端電腦嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="715"/>
+        <location filename="../client/android/desktop_window.cc" line="716"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>確定要以安全模式重新啟動遠端電腦嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="719"/>
+        <location filename="../client/android/desktop_window.cc" line="720"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>確定要結束遠端電腦上的使用者工作階段嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="723"/>
+        <location filename="../client/android/desktop_window.cc" line="724"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>確定要鎖定遠端電腦上的使用者工作階段嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="778"/>
+        <location filename="../client/android/desktop_window.cc" line="779"/>
         <source>Confirmation</source>
         <translation>確認</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="778"/>
+        <location filename="../client/android/desktop_window.cc" line="779"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
@@ -3678,76 +3721,76 @@ Credentials replaced: %2</source>
         <translation>工作階段錯誤：%1</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="60"/>
-        <location filename="../client/android/file_transfer_window.cc" line="182"/>
-        <location filename="../client/android/file_transfer_window.cc" line="435"/>
+        <location filename="../client/android/file_transfer_window.cc" line="61"/>
+        <location filename="../client/android/file_transfer_window.cc" line="193"/>
         <location filename="../client/android/file_transfer_window.cc" line="446"/>
+        <location filename="../client/android/file_transfer_window.cc" line="457"/>
         <source>File Transfer</source>
         <translation>檔案傳輸</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="65"/>
-        <location filename="../client/android/file_transfer_window.cc" line="78"/>
+        <location filename="../client/android/file_transfer_window.cc" line="66"/>
+        <location filename="../client/android/file_transfer_window.cc" line="79"/>
         <source>This Device</source>
         <translation>此裝置</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="141"/>
+        <location filename="../client/android/file_transfer_window.cc" line="142"/>
         <source>Connecting to host %1...</source>
         <translation>正在連線到主機 %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="161"/>
+        <location filename="../client/android/file_transfer_window.cc" line="172"/>
         <source>The connection to the host has been lost.</source>
         <translation>與主機的連線已中斷。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="302"/>
+        <location filename="../client/android/file_transfer_window.cc" line="313"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="303"/>
+        <location filename="../client/android/file_transfer_window.cc" line="314"/>
         <source>The specified router is unavailable.</source>
         <translation>指定的路由器無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="342"/>
+        <location filename="../client/android/file_transfer_window.cc" line="353"/>
         <source>Error requesting connection via router.</source>
         <translation>透過路由器要求連線時發生錯誤。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="171"/>
+        <location filename="../client/android/file_transfer_window.cc" line="182"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>主機版本比用戶端新。請更新應用程式。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="183"/>
+        <location filename="../client/android/file_transfer_window.cc" line="194"/>
         <source>There is no logged in user on the host. The session is unavailable.</source>
         <translation>主機上沒有已登入的使用者。工作階段無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="279"/>
+        <location filename="../client/android/file_transfer_window.cc" line="290"/>
         <source>Connecting...</source>
         <translation>正在連線...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="309"/>
+        <location filename="../client/android/file_transfer_window.cc" line="320"/>
         <source>Connecting to router...</source>
         <translation>正在連線到路由器...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="330"/>
+        <location filename="../client/android/file_transfer_window.cc" line="341"/>
         <source>Requesting connection to the host...</source>
         <translation>正在要求連線到主機...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="436"/>
+        <location filename="../client/android/file_transfer_window.cc" line="447"/>
         <source>Open a destination folder on the other side first.</source>
         <translation>請先在另一側開啟目的地資料夾。</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="489"/>
+        <location filename="../client/android/file_transfer_window.cc" line="500"/>
         <source>Deleting</source>
         <translation>正在刪除</translation>
     </message>
@@ -3878,6 +3921,34 @@ Credentials replaced: %2</source>
         <location filename="../host/main.cc" line="591"/>
         <source>Settings storage is unavailable.</source>
         <translation>設定儲存空間無法使用。</translation>
+    </message>
+</context>
+<context>
+    <name>HostKeyDialog</name>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="31"/>
+        <source>Host %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
+        <translation>主機 %1 提供了不同的金鑰。如果它未被重新安裝，可能有人正在攔截連線。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="34"/>
+        <source>Host key changed</source>
+        <translation>主機金鑰已變更</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="34"/>
+        <source>Replace</source>
+        <translation>取代</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="44"/>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="44"/>
+        <source>Failed to replace the key of the host.</source>
+        <translation>無法取代主機的金鑰。</translation>
     </message>
 </context>
 <context>
@@ -4321,52 +4392,52 @@ Credentials replaced: %2</source>
         <translation>註解</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="60"/>
+        <location filename="../client/android/local_group_editor.cc" line="59"/>
         <source>Save</source>
         <translation>儲存</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="63"/>
-        <location filename="../client/android/local_group_editor.cc" line="182"/>
+        <location filename="../client/android/local_group_editor.cc" line="62"/>
+        <location filename="../client/android/local_group_editor.cc" line="181"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="138"/>
+        <location filename="../client/android/local_group_editor.cc" line="137"/>
         <source>Name cannot be empty.</source>
         <translation>名稱不能為空。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_group_editor.cc" line="145"/>
+        <location filename="../client/android/local_group_editor.cc" line="144"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>名稱太長。名稱長度上限為 %n 個字元。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_group_editor.cc" line="154"/>
+        <location filename="../client/android/local_group_editor.cc" line="153"/>
         <source>Too long comment. The maximum length of the comment is %n characters.</source>
         <translation>
             <numerusform>註解太長。註解長度上限為 %n 個字元。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="170"/>
+        <location filename="../client/android/local_group_editor.cc" line="169"/>
         <source>Failed to save the group.</source>
         <translation>無法儲存群組。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="181"/>
+        <location filename="../client/android/local_group_editor.cc" line="180"/>
         <source>Delete Group</source>
         <translation>刪除群組</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="182"/>
+        <location filename="../client/android/local_group_editor.cc" line="181"/>
         <source>Delete the group &quot;%1&quot;?</source>
         <translation>要刪除群組「%1」嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="189"/>
+        <location filename="../client/android/local_group_editor.cc" line="188"/>
         <source>Failed to delete the group.</source>
         <translation>無法刪除群組。</translation>
     </message>
@@ -4574,25 +4645,25 @@ Credentials replaced: %2</source>
         <translation>註解</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="81"/>
+        <location filename="../client/android/local_host_editor.cc" line="80"/>
         <source>Save</source>
         <translation>儲存</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="84"/>
-        <location filename="../client/android/local_host_editor.cc" line="283"/>
+        <location filename="../client/android/local_host_editor.cc" line="83"/>
+        <location filename="../client/android/local_host_editor.cc" line="282"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="329"/>
+        <location filename="../client/android/local_host_editor.cc" line="328"/>
         <source>The data of the host is damaged. Enter it again.</source>
         <translation>主機的資料已損壞。請重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="199"/>
-        <location filename="../client/android/local_host_editor.cc" line="340"/>
-        <location filename="../client/android/local_host_editor.cc" line="362"/>
+        <location filename="../client/android/local_host_editor.cc" line="198"/>
+        <location filename="../client/android/local_host_editor.cc" line="339"/>
+        <location filename="../client/android/local_host_editor.cc" line="361"/>
         <source>Failed to read data from the local database.</source>
         <translation>無法從本機資料庫讀取資料。</translation>
     </message>
@@ -4602,56 +4673,56 @@ Credentials replaced: %2</source>
         <translation>設定檔</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="206"/>
+        <location filename="../client/android/local_host_editor.cc" line="205"/>
         <source>Name cannot be empty.</source>
         <translation>名稱不能為空。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_host_editor.cc" line="213"/>
+        <location filename="../client/android/local_host_editor.cc" line="212"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>名稱太長。名稱長度上限為 %n 個字元。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_host_editor.cc" line="222"/>
+        <location filename="../client/android/local_host_editor.cc" line="221"/>
         <source>Too long comment. The maximum length of the comment is %n characters.</source>
         <translation>
             <numerusform>註解太長。註解長度上限為 %n 個字元。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="232"/>
+        <location filename="../client/android/local_host_editor.cc" line="231"/>
         <source>An invalid host address was entered.</source>
         <translation>輸入的主機位址無效。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="243"/>
+        <location filename="../client/android/local_host_editor.cc" line="242"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and &quot;_&quot;, &quot;-&quot;, &quot;.&quot; characters.</source>
         <translation>使用者名稱不能為空，且只能包含字母、數字和「_」、「-」、「.」字元。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="252"/>
+        <location filename="../client/android/local_host_editor.cc" line="251"/>
         <source>Enter both the user name and the password, or leave both empty.</source>
         <translation>請同時輸入使用者名稱和密碼，或兩者都留空。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="271"/>
+        <location filename="../client/android/local_host_editor.cc" line="270"/>
         <source>Failed to save the host.</source>
         <translation>無法儲存主機。</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="282"/>
+        <location filename="../client/android/local_host_editor.cc" line="281"/>
         <source>Delete Host</source>
         <translation>刪除主機</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="283"/>
+        <location filename="../client/android/local_host_editor.cc" line="282"/>
         <source>Delete the host &quot;%1&quot;?</source>
         <translation>要刪除主機「%1」嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="290"/>
+        <location filename="../client/android/local_host_editor.cc" line="289"/>
         <source>Failed to delete the host.</source>
         <translation>無法刪除主機。</translation>
     </message>
@@ -5086,7 +5157,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="1945"/>
+        <location filename="../client/desktop/management_tab.cc" line="1968"/>
         <source>Delete Host</source>
         <translation>刪除主機</translation>
     </message>
@@ -5223,277 +5294,295 @@ Credentials replaced: %2</source>
         <translation>自動重新整理狀態</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1041"/>
+        <location filename="../client/desktop/management_tab.cc" line="1043"/>
         <source>(copy)</source>
         <translation>（複製）</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1011"/>
-        <location filename="../client/desktop/management_tab.cc" line="1090"/>
-        <location filename="../client/desktop/management_tab.cc" line="2161"/>
+        <location filename="../client/desktop/management_tab.cc" line="1013"/>
+        <location filename="../client/desktop/management_tab.cc" line="1092"/>
+        <location filename="../client/desktop/management_tab.cc" line="2184"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>無法從本機資料庫取得主機資訊。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="843"/>
+        <location filename="../client/desktop/management_tab.cc" line="845"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>工作階段類型「%1」無法用於 Quick Support。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1046"/>
+        <location filename="../client/desktop/management_tab.cc" line="1048"/>
         <source>Failed to add the host to the local database.</source>
         <translation>無法將主機加入本機資料庫。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1108"/>
+        <location filename="../client/desktop/management_tab.cc" line="1110"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>確定要刪除主機「%1」嗎？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1110"/>
+        <location filename="../client/desktop/management_tab.cc" line="1112"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>確定要刪除 %n 個主機嗎？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1139"/>
+        <location filename="../client/desktop/management_tab.cc" line="1141"/>
         <source>Unable to remove host</source>
         <translation>無法移除主機</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1141"/>
+        <location filename="../client/desktop/management_tab.cc" line="1143"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>無法刪除所選主機中的 %n 個。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1207"/>
-        <location filename="../client/desktop/management_tab.cc" line="1284"/>
-        <location filename="../client/desktop/management_tab.cc" line="1317"/>
-        <location filename="../client/desktop/management_tab.cc" line="1340"/>
+        <location filename="../client/desktop/management_tab.cc" line="1209"/>
+        <location filename="../client/desktop/management_tab.cc" line="1286"/>
+        <location filename="../client/desktop/management_tab.cc" line="1319"/>
+        <location filename="../client/desktop/management_tab.cc" line="1342"/>
         <source>Copy Row</source>
         <translation>複製列</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1208"/>
-        <location filename="../client/desktop/management_tab.cc" line="1285"/>
-        <location filename="../client/desktop/management_tab.cc" line="1318"/>
-        <location filename="../client/desktop/management_tab.cc" line="1341"/>
+        <location filename="../client/desktop/management_tab.cc" line="1210"/>
+        <location filename="../client/desktop/management_tab.cc" line="1287"/>
+        <location filename="../client/desktop/management_tab.cc" line="1320"/>
+        <location filename="../client/desktop/management_tab.cc" line="1343"/>
         <source>Copy Value</source>
         <translation>複製值</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1575"/>
+        <location filename="../client/desktop/management_tab.cc" line="1577"/>
         <source>Failed to delete the group.</source>
         <translation>無法刪除群組。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1613"/>
-        <location filename="../client/desktop/management_tab.cc" line="1669"/>
+        <location filename="../client/desktop/management_tab.cc" line="1615"/>
+        <location filename="../client/desktop/management_tab.cc" line="1671"/>
         <source>The database is not available.</source>
         <translation>資料庫無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1619"/>
+        <location filename="../client/desktop/management_tab.cc" line="1621"/>
         <source>Create Backup</source>
         <translation>建立備份</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1651"/>
+        <location filename="../client/desktop/management_tab.cc" line="1653"/>
         <source>Router exported</source>
         <translation>已匯出路由器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1689"/>
+        <location filename="../client/desktop/management_tab.cc" line="1691"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>目前儲存的所有內容都將被刪除，並以備份中的內容取代。路由器上以及備份中所儲存帳號的其他裝置上的同步資料也將被取代。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1756"/>
+        <location filename="../client/desktop/management_tab.cc" line="1758"/>
         <source>Router imported</source>
         <translation>已匯入路由器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2004"/>
+        <location filename="../client/desktop/management_tab.cc" line="1848"/>
+        <source>The key of router %1 does not match the key saved at the first connection.
+
+This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>路由器 %1 的金鑰與首次連線時儲存的金鑰不符。
+
+當路由器重新安裝或其金鑰重新建立時，就會發生這種情況。否則，可能有人正在冒充該路由器，以攔截連線和您的密碼。
+
+要取代已儲存的金鑰並連線嗎？</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1862"/>
+        <source>Failed to save the router.</source>
+        <translation>無法儲存路由器。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="2027"/>
         <source>Delete Hosts</source>
         <translation>刪除主機</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2156"/>
+        <location filename="../client/desktop/management_tab.cc" line="2179"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>主機的資料已損壞。請編輯主機並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2176"/>
+        <location filename="../client/desktop/management_tab.cc" line="2199"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2182"/>
+        <location filename="../client/desktop/management_tab.cc" line="2205"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>連線到主機需透過路由器，但尚未設定路由器。請新增路由器，或輸入主機的位址而非其 ID。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2189"/>
+        <location filename="../client/desktop/management_tab.cc" line="2212"/>
         <source>Failed to read the router.</source>
         <translation>無法讀取路由器。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2195"/>
+        <location filename="../client/desktop/management_tab.cc" line="2218"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>路由器已停用。請在路由器設定中啟用路由器，以連線到此主機。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1644"/>
+        <location filename="../client/desktop/management_tab.cc" line="1646"/>
         <source>Failed to create the backup.</source>
         <translation>無法建立備份。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1648"/>
+        <location filename="../client/desktop/management_tab.cc" line="1650"/>
         <source>Export completed successfully.</source>
         <translation>匯出成功完成。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1653"/>
+        <location filename="../client/desktop/management_tab.cc" line="1655"/>
         <source>Router hosts exported: %1</source>
         <translation>已匯出路由器主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1654"/>
+        <location filename="../client/desktop/management_tab.cc" line="1656"/>
         <source>Local groups exported: %1</source>
         <translation>已匯出本機群組：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1655"/>
+        <location filename="../client/desktop/management_tab.cc" line="1657"/>
         <source>Local hosts exported: %1</source>
         <translation>已匯出本機主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1656"/>
+        <location filename="../client/desktop/management_tab.cc" line="1658"/>
         <source>Credentials exported: %1</source>
         <translation>已匯出認證：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1657"/>
+        <location filename="../client/desktop/management_tab.cc" line="1659"/>
         <source>Profiles exported: %1</source>
         <translation>已匯出設定檔：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1675"/>
-        <location filename="../client/desktop/management_tab.cc" line="1710"/>
+        <location filename="../client/desktop/management_tab.cc" line="1677"/>
+        <location filename="../client/desktop/management_tab.cc" line="1712"/>
         <source>Restore from Backup</source>
         <translation>從備份還原</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1692"/>
+        <location filename="../client/desktop/management_tab.cc" line="1694"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>目前儲存的所有內容都將被刪除，並以備份中的內容取代。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1712"/>
+        <location filename="../client/desktop/management_tab.cc" line="1714"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>此備份是在另一個安裝上建立的。請輸入該處使用的主密碼。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1737"/>
+        <location filename="../client/desktop/management_tab.cc" line="1739"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>備份中沒有資料，因此未做任何變更。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1745"/>
+        <location filename="../client/desktop/management_tab.cc" line="1747"/>
         <source>The file is not a valid backup.</source>
         <translation>此檔案不是有效的備份。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1749"/>
+        <location filename="../client/desktop/management_tab.cc" line="1751"/>
         <source>Failed to restore from the backup.</source>
         <translation>無法從備份還原。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1753"/>
+        <location filename="../client/desktop/management_tab.cc" line="1755"/>
         <source>Import completed successfully.</source>
         <translation>匯入成功完成。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1758"/>
+        <location filename="../client/desktop/management_tab.cc" line="1760"/>
         <source>Router hosts imported: %1</source>
         <translation>已匯入路由器主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1759"/>
+        <location filename="../client/desktop/management_tab.cc" line="1761"/>
         <source>Local groups imported: %1</source>
         <translation>已匯入本機群組：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1760"/>
+        <location filename="../client/desktop/management_tab.cc" line="1762"/>
         <source>Local hosts imported: %1</source>
         <translation>已匯入本機主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1761"/>
+        <location filename="../client/desktop/management_tab.cc" line="1763"/>
         <source>Credentials imported: %1</source>
         <translation>已匯入認證：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1762"/>
+        <location filename="../client/desktop/management_tab.cc" line="1764"/>
         <source>Profiles imported: %1</source>
         <translation>已匯入設定檔：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1620"/>
-        <location filename="../client/desktop/management_tab.cc" line="1676"/>
+        <location filename="../client/desktop/management_tab.cc" line="1622"/>
+        <location filename="../client/desktop/management_tab.cc" line="1678"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Aspia 備份 (*.aspia-backup);;所有檔案 (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1636"/>
+        <location filename="../client/desktop/management_tab.cc" line="1638"/>
         <source>Unable to write the file.</source>
         <translation>無法寫入檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1741"/>
+        <location filename="../client/desktop/management_tab.cc" line="1743"/>
         <source>Unable to read the file.</source>
         <translation>無法讀取檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1440"/>
+        <location filename="../client/desktop/management_tab.cc" line="1442"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>確定要刪除空間「%1」嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1460"/>
+        <location filename="../client/desktop/management_tab.cc" line="1462"/>
         <source>Failed to delete the space.</source>
         <translation>無法刪除空間。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1557"/>
+        <location filename="../client/desktop/management_tab.cc" line="1559"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>確定要刪除群組「%1」嗎？指派給此群組或其子群組的主機將被移至空間根目錄。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1640"/>
+        <location filename="../client/desktop/management_tab.cc" line="1642"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>資料庫中有部分記錄已損壞。請修復或刪除這些記錄後再試一次。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <location filename="../client/desktop/management_tab.cc" line="1731"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>無法使用指定的密碼解密檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1733"/>
+        <location filename="../client/desktop/management_tab.cc" line="1735"/>
         <source>Unsupported file format version.</source>
         <translation>不支援的檔案格式版本。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2202"/>
+        <location filename="../client/desktop/management_tab.cc" line="2225"/>
         <source>The host has an invalid host ID.</source>
         <translation>主機的 ID 無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2211"/>
+        <location filename="../client/desktop/management_tab.cc" line="2234"/>
         <source>The host has an incorrect address.</source>
         <translation>主機的位址不正確。</translation>
     </message>
@@ -5703,7 +5792,7 @@ Credentials replaced: %2</source>
 <context>
     <name>NetworkWorker</name>
     <message>
-        <location filename="../client/workers/network_worker.cc" line="384"/>
+        <location filename="../client/workers/network_worker.cc" line="385"/>
         <source>Failed to connect to the relay server</source>
         <translation>無法連線到中繼伺服器</translation>
     </message>
@@ -6911,79 +7000,80 @@ Credentials replaced: %2</source>
         <translation>連線到路由器 %1 後將重設資料同步。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="257"/>
-        <location filename="../client/router/router_controller.cc" line="282"/>
-        <location filename="../client/router/router_controller.cc" line="481"/>
+        <location filename="../client/router/router_controller.cc" line="209"/>
+        <location filename="../client/router/router_controller.cc" line="290"/>
+        <location filename="../client/router/router_controller.cc" line="315"/>
+        <location filename="../client/router/router_controller.cc" line="542"/>
         <source>Connecting to router %1...</source>
         <translation>正在連線到路由器 %1...</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="301"/>
+        <location filename="../client/router/router_controller.cc" line="334"/>
         <source>Event history cleared.</source>
         <translation>事件記錄已清除。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="344"/>
+        <location filename="../client/router/router_controller.cc" line="377"/>
         <source>Too many failed attempts. Router %1 accepts codes again in about %2 min.</source>
         <translation>失敗次數過多。路由器 %1 將在約 %2 分鐘後再次接受代碼。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="350"/>
+        <location filename="../client/router/router_controller.cc" line="383"/>
         <source>The code was not accepted by router %1.</source>
         <translation>路由器 %1 未接受該代碼。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="352"/>
+        <location filename="../client/router/router_controller.cc" line="385"/>
         <source>Router %1 is waiting for a two-factor code.</source>
         <translation>路由器 %1 正在等待雙重驗證代碼。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="382"/>
+        <location filename="../client/router/router_controller.cc" line="415"/>
         <source>Connection to router %1 established.</source>
         <translation>已建立與路由器 %1 的連線。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="407"/>
+        <location filename="../client/router/router_controller.cc" line="441"/>
         <source>The version of router %1 is newer than the client version (%2 &gt; %3). Update the client.</source>
         <translation>路由器 %1 的版本比用戶端版本新（%2 &gt; %3）。請更新用戶端。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="441"/>
+        <location filename="../client/router/router_controller.cc" line="487"/>
         <source>Network error: %1</source>
         <translation>網路錯誤：%1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="455"/>
+        <location filename="../client/router/router_controller.cc" line="516"/>
         <source>Disconnected from router %1.</source>
         <translation>已與路由器 %1 中斷連線。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="569"/>
+        <location filename="../client/router/router_controller.cc" line="630"/>
         <source>Data synchronization is on.</source>
         <translation>資料同步已啟用。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="574"/>
+        <location filename="../client/router/router_controller.cc" line="635"/>
         <source>The synchronization key cannot be opened with the password of the account. Sign in with the current password on a device that is already synchronized.</source>
         <translation>無法使用帳號密碼開啟同步金鑰。請在已同步的裝置上使用目前的密碼登入。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="580"/>
+        <location filename="../client/router/router_controller.cc" line="641"/>
         <source>Synchronization error: %1</source>
         <translation>同步錯誤：%1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="585"/>
+        <location filename="../client/router/router_controller.cc" line="646"/>
         <source>The router returned an invalid answer to the synchronization.</source>
         <translation>路由器對同步傳回了無效的回應。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="590"/>
+        <location filename="../client/router/router_controller.cc" line="651"/>
         <source>Synchronization stopped because of an error on this device.</source>
         <translation>由於此裝置發生錯誤，同步已停止。</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="650"/>
+        <location filename="../client/router/router_controller.cc" line="711"/>
         <source>Unable to save the user of router %1. Data synchronization does not work in this connection.</source>
         <translation>無法儲存路由器 %1 的使用者。資料同步在此連線中無法運作。</translation>
     </message>
@@ -7002,7 +7092,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="56"/>
-        <location filename="../client/android/router_editor.cc" line="236"/>
+        <location filename="../client/android/router_editor.cc" line="239"/>
         <source>Reset Synchronization</source>
         <translation>重設同步</translation>
     </message>
@@ -7048,37 +7138,37 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="201"/>
-        <location filename="../client/android/router_editor.cc" line="223"/>
+        <location filename="../client/android/router_editor.cc" line="226"/>
         <source>Failed to save the router.</source>
         <translation>無法儲存路由器。</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="214"/>
+        <location filename="../client/android/router_editor.cc" line="217"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>此裝置的同步資料將傳送到帳號「%1」的儲存空間。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="217"/>
+        <location filename="../client/android/router_editor.cc" line="220"/>
         <source>Confirmation</source>
         <translation>確認</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="217"/>
+        <location filename="../client/android/router_editor.cc" line="220"/>
         <source>Continue</source>
         <translation>繼續</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="234"/>
+        <location filename="../client/android/router_editor.cc" line="237"/>
         <source>The data on the router and on the other devices will be replaced with the data of this device.</source>
         <translation>路由器上和其他裝置上的資料將以此裝置的資料取代。</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="236"/>
+        <location filename="../client/android/router_editor.cc" line="239"/>
         <source>Reset</source>
         <translation>重設</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="240"/>
+        <location filename="../client/android/router_editor.cc" line="243"/>
         <source>Failed to reset the synchronization.</source>
         <translation>無法重設同步。</translation>
     </message>
@@ -7623,6 +7713,45 @@ Credentials replaced: %2</source>
         <location filename="../client/router/router_session.cc" line="153"/>
         <source>The router accepted the new password, but the record was not updated.</source>
         <translation>路由器已接受新密碼，但記錄未更新。</translation>
+    </message>
+</context>
+<context>
+    <name>RouterSettingsWidget</name>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="42"/>
+        <source>Enable the use of a router</source>
+        <translation>啟用路由器的使用</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="52"/>
+        <source>Address</source>
+        <translation>位址</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="54"/>
+        <source>Public Key</source>
+        <translation>公開金鑰</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="57"/>
+        <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
+        <translation>當無法直接連線（繞過 NAT）到電腦時，就需要透過路由器進行連接。Aspia 不提供公共路由器，但您可以自行搭建。您可從&lt;a href=&quot;https://aspia.org&quot;&gt;官方網站&lt;/a&gt;下載路由器。</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="113"/>
+        <location filename="../host/android/router_settings_widget.cc" line="121"/>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="113"/>
+        <source>Incorrect router address entered.</source>
+        <translation>輸入的路由器位址不正確。</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="121"/>
+        <source>Incorrect router public key entered.</source>
+        <translation>輸入的路由器公開金鑰不正確。</translation>
     </message>
 </context>
 <context>
@@ -8590,17 +8719,12 @@ Credentials replaced: %2</source>
         <translation>更新伺服器：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="793"/>
-        <source>Public key:</source>
-        <translation>公開金鑰：</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="811"/>
+        <location filename="../client/desktop/settings_tab.ui" line="797"/>
         <source>Change Update Server...</source>
         <translation>變更更新伺服器...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="831"/>
+        <location filename="../client/desktop/settings_tab.ui" line="817"/>
         <source>Check for updates</source>
         <translation>檢查更新</translation>
     </message>
@@ -8775,64 +8899,64 @@ Credentials replaced: %2</source>
         <translation>無法讀取 Proxy 伺服器設定。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="836"/>
+        <location filename="../client/desktop/settings_tab.cc" line="832"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>資料庫的金鑰將儲存在此電腦上。在您的帳戶下執行的任何程式都能讀取它，即使應用程式未在執行中也一樣。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="839"/>
+        <location filename="../client/desktop/settings_tab.cc" line="835"/>
         <source>Do you want to continue?</source>
         <translation>要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="850"/>
+        <location filename="../client/desktop/settings_tab.cc" line="846"/>
         <source>Unlock Automatically</source>
         <translation>自動解除鎖定</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="852"/>
+        <location filename="../client/desktop/settings_tab.cc" line="848"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>輸入主密碼以在啟動時自動解除鎖定應用程式。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="862"/>
+        <location filename="../client/desktop/settings_tab.cc" line="858"/>
         <source>Invalid master password.</source>
         <translation>主密碼無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="866"/>
+        <location filename="../client/desktop/settings_tab.cc" line="862"/>
         <source>Unable to unlock the database.</source>
         <translation>無法解除鎖定資料庫。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="880"/>
+        <location filename="../client/desktop/settings_tab.cc" line="876"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>無法啟用自動解除鎖定。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="896"/>
-        <location filename="../client/desktop/settings_tab.cc" line="939"/>
+        <location filename="../client/desktop/settings_tab.cc" line="892"/>
+        <location filename="../client/desktop/settings_tab.cc" line="935"/>
         <source>Failed to read the router.</source>
         <translation>無法讀取路由器。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="948"/>
+        <location filename="../client/desktop/settings_tab.cc" line="944"/>
         <source>An invalid router address was entered.</source>
         <translation>輸入的路由器位址無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="956"/>
+        <location filename="../client/desktop/settings_tab.cc" line="952"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>使用者名稱不能為空，且只能包含字母、數字和 _、-、. 字元。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="964"/>
+        <location filename="../client/desktop/settings_tab.cc" line="960"/>
         <source>Password cannot be empty.</source>
         <translation>密碼不能為空。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="991"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1015"/>
+        <location filename="../client/desktop/settings_tab.cc" line="987"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1014"/>
         <source>Failed to save the router.</source>
         <translation>無法儲存路由器。</translation>
     </message>
@@ -8852,7 +8976,7 @@ Credentials replaced: %2</source>
         <translation>操作員</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1004"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1003"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>此裝置的同步資料將傳送到帳號「%1」的儲存空間。要繼續嗎？</translation>
     </message>
@@ -8860,73 +8984,78 @@ Credentials replaced: %2</source>
 <context>
     <name>SettingsUtil</name>
     <message>
-        <location filename="../host/settings_util.cc" line="371"/>
+        <location filename="../host/settings_util.cc" line="386"/>
         <source>The configuration was successfully imported.</source>
         <translation>配置已成功匯入。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="420"/>
+        <location filename="../host/settings_util.cc" line="435"/>
         <source>The configuration was successfully exported.</source>
         <translation>配置已成功匯出。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="430"/>
+        <location filename="../host/settings_util.cc" line="445"/>
         <source>Warning</source>
         <translation>警告</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="328"/>
+        <location filename="../host/settings_util.cc" line="331"/>
         <source>Source settings file does not exist.</source>
         <translation>原始設定檔案不存在。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="337"/>
+        <location filename="../host/settings_util.cc" line="340"/>
         <source>Unable to open the source file.</source>
         <translation>無法開啟原始檔案。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="349"/>
+        <location filename="../host/settings_util.cc" line="352"/>
         <source>Unable to read the source file: the file is damaged or has an unknown format.</source>
         <translation>無法讀取原始檔：檔案已損壞或使用未知格式。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="431"/>
-        <location filename="../host/settings_util.cc" line="433"/>
+        <location filename="../host/settings_util.cc" line="364"/>
+        <source>The source file contains an invalid update server address or public key. Public keys of versions earlier than 3.7.0 are no longer supported.</source>
+        <translation>原始檔案包含無效的更新伺服器位址或公開金鑰。不再支援 3.7.0 之前版本的公開金鑰。</translation>
+    </message>
+    <message>
+        <location filename="../host/settings_util.cc" line="446"/>
+        <location filename="../host/settings_util.cc" line="448"/>
         <source>The existing settings will be overwritten. Continue?</source>
         <translation>目前的設定將被覆蓋，是否繼續？</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="431"/>
+        <location filename="../host/settings_util.cc" line="446"/>
         <source>Continue</source>
         <translation>繼續</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="443"/>
+        <location filename="../host/settings_util.cc" line="458"/>
         <source>Error</source>
         <translation>錯誤</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="454"/>
+        <location filename="../host/settings_util.cc" line="469"/>
         <source>Aspia</source>
         <translation>Aspia</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="366"/>
+        <location filename="../host/settings_util.cc" line="381"/>
         <source>Unable to write the secure database.</source>
         <translation>無法寫入安全資料庫。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="386"/>
+        <location filename="../host/settings_util.cc" line="401"/>
         <source>Unable to read the secure database.</source>
         <translation>無法讀取安全資料庫。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="407"/>
+        <location filename="../host/settings_util.cc" line="422"/>
         <source>Unable to open the target file.</source>
         <translation>無法開啟目標檔案。</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="415"/>
+        <location filename="../host/settings_util.cc" line="430"/>
         <source>Unable to write the target file.</source>
         <translation>無法寫入到目標檔案。</translation>
     </message>
@@ -8934,267 +9063,195 @@ Credentials replaced: %2</source>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="210"/>
-        <location filename="../host/android/settings_widget.cc" line="216"/>
+        <location filename="../client/android/settings_widget.cc" line="205"/>
+        <location filename="../host/android/settings_widget.cc" line="217"/>
         <source>Update</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="253"/>
+        <location filename="../client/android/settings_widget.cc" line="248"/>
         <source>Credentials</source>
         <translation>認證</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="262"/>
+        <location filename="../client/android/settings_widget.cc" line="257"/>
         <source>Profiles</source>
         <translation>設定檔</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="270"/>
-        <location filename="../client/android/settings_widget.cc" line="280"/>
-        <location filename="../host/android/settings_widget.cc" line="174"/>
+        <location filename="../client/android/settings_widget.cc" line="265"/>
+        <location filename="../client/android/settings_widget.cc" line="284"/>
+        <location filename="../host/android/settings_widget.cc" line="179"/>
+        <location filename="../host/android/settings_widget.cc" line="245"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="395"/>
-        <location filename="../host/android/settings_widget.cc" line="360"/>
+        <location filename="../client/android/settings_widget.cc" line="406"/>
+        <location filename="../host/android/settings_widget.cc" line="419"/>
         <source>Interface</source>
         <translation>介面</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="398"/>
-        <location filename="../host/android/settings_widget.cc" line="365"/>
+        <location filename="../client/android/settings_widget.cc" line="409"/>
+        <location filename="../host/android/settings_widget.cc" line="424"/>
         <source>Theme</source>
         <translation>佈景主題</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="411"/>
+        <location filename="../client/android/settings_widget.cc" line="422"/>
         <source>Display name when connected</source>
         <translation>連線時的顯示名稱</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
-        <location filename="../host/android/settings_widget.cc" line="381"/>
+        <location filename="../client/android/settings_widget.cc" line="435"/>
+        <location filename="../host/android/settings_widget.cc" line="446"/>
         <source>Security</source>
         <translation>安全性</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="318"/>
-        <location filename="../client/android/settings_widget.cc" line="426"/>
+        <location filename="../client/android/settings_widget.cc" line="326"/>
+        <location filename="../client/android/settings_widget.cc" line="437"/>
         <source>Change Master Password</source>
         <translation>變更主密碼</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="281"/>
+        <location filename="../client/android/settings_widget.cc" line="285"/>
         <source>Change Database</source>
         <translation>切換資料庫</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="299"/>
-        <location filename="../client/android/settings_widget.cc" line="492"/>
-        <location filename="../host/android/settings_widget.cc" line="288"/>
-        <location filename="../host/android/settings_widget.cc" line="523"/>
+        <location filename="../client/android/settings_widget.cc" line="307"/>
+        <location filename="../client/android/settings_widget.cc" line="503"/>
+        <location filename="../host/android/settings_widget.cc" line="339"/>
+        <location filename="../host/android/settings_widget.cc" line="499"/>
         <source>Add folder</source>
         <translation>新增資料夾</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="305"/>
-        <location filename="../client/android/settings_widget.cc" line="472"/>
-        <location filename="../client/android/settings_widget.cc" line="630"/>
-        <location filename="../host/android/settings_widget.cc" line="294"/>
-        <location filename="../host/android/settings_widget.cc" line="503"/>
-        <location filename="../host/android/settings_widget.cc" line="629"/>
+        <location filename="../client/android/settings_widget.cc" line="313"/>
+        <location filename="../client/android/settings_widget.cc" line="483"/>
+        <location filename="../client/android/settings_widget.cc" line="545"/>
+        <location filename="../host/android/settings_widget.cc" line="345"/>
+        <location filename="../host/android/settings_widget.cc" line="479"/>
+        <location filename="../host/android/settings_widget.cc" line="512"/>
         <source>File Transfer</source>
         <translation>檔案傳輸</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="306"/>
-        <location filename="../host/android/settings_widget.cc" line="295"/>
+        <location filename="../client/android/settings_widget.cc" line="314"/>
+        <location filename="../host/android/settings_widget.cc" line="346"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>無法新增此資料夾。請選擇內部儲存空間或 SD 卡中的資料夾。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="434"/>
+        <location filename="../client/android/settings_widget.cc" line="445"/>
         <source>Unlock with biometrics</source>
         <translation>使用生物辨識解除鎖定</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="459"/>
+        <location filename="../client/android/settings_widget.cc" line="470"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>請在系統設定中設定指紋，才能使用此功能。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="461"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
         <source>Biometrics are not available on this device.</source>
         <translation>此裝置不支援生物辨識。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="496"/>
-        <location filename="../host/android/settings_widget.cc" line="527"/>
+        <location filename="../client/android/settings_widget.cc" line="507"/>
+        <location filename="../host/android/settings_widget.cc" line="503"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>只能在此處新增的資料夾中傳輸檔案。</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="505"/>
-        <location filename="../host/android/settings_widget.cc" line="536"/>
+        <location filename="../client/android/settings_widget.cc" line="274"/>
+        <location filename="../client/android/settings_widget.cc" line="287"/>
+        <location filename="../host/android/settings_widget.cc" line="226"/>
+        <location filename="../host/android/settings_widget.cc" line="255"/>
         <source>Updates</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="507"/>
-        <source>Check for updates on startup</source>
-        <translation>啟動時檢查更新</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="514"/>
-        <location filename="../host/android/settings_widget.cc" line="539"/>
-        <source>Update channel</source>
-        <translation>更新頻道</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="515"/>
-        <location filename="../host/android/settings_widget.cc" line="540"/>
-        <source>Stable</source>
-        <translation>穩定版</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="516"/>
-        <location filename="../host/android/settings_widget.cc" line="541"/>
-        <source>Beta</source>
-        <translation>測試版</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="517"/>
-        <location filename="../host/android/settings_widget.cc" line="542"/>
-        <source>Alpha</source>
-        <translation>早期測試版</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="528"/>
-        <location filename="../host/android/settings_widget.cc" line="556"/>
-        <source>Update server</source>
-        <translation>更新伺服器</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="533"/>
-        <location filename="../host/android/settings_widget.cc" line="561"/>
-        <source>Public key</source>
-        <translation>公開金鑰</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="539"/>
-        <location filename="../host/android/settings_widget.cc" line="567"/>
-        <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
-        <translation>如果未指定更新伺服器，則使用預設伺服器。如果未指定公開金鑰，則使用內建公開金鑰。</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="593"/>
-        <location filename="../host/android/settings_widget.cc" line="621"/>
-        <source>Check for updates</source>
-        <translation>檢查更新</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="616"/>
+        <location filename="../client/android/settings_widget.cc" line="531"/>
         <source>Enable biometric unlock</source>
         <translation>啟用生物辨識解鎖</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="617"/>
+        <location filename="../client/android/settings_widget.cc" line="532"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="631"/>
-        <location filename="../host/android/settings_widget.cc" line="630"/>
+        <location filename="../client/android/settings_widget.cc" line="546"/>
+        <location filename="../host/android/settings_widget.cc" line="513"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>要從檔案傳輸中移除資料夾 %1 嗎？</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="631"/>
-        <location filename="../host/android/settings_widget.cc" line="630"/>
+        <location filename="../client/android/settings_widget.cc" line="546"/>
+        <location filename="../host/android/settings_widget.cc" line="513"/>
         <source>Remove</source>
         <translation>移除</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="183"/>
+        <location filename="../host/android/settings_widget.cc" line="188"/>
+        <location filename="../host/android/settings_widget.cc" line="251"/>
         <source>Users</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="192"/>
+        <location filename="../host/android/settings_widget.cc" line="197"/>
         <source>Edit User</source>
         <translation>編輯使用者</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="192"/>
+        <location filename="../host/android/settings_widget.cc" line="197"/>
         <source>Add User</source>
         <translation>新增使用者</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="383"/>
-        <source>Manage users</source>
-        <translation>管理使用者</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="391"/>
+        <location filename="../host/android/settings_widget.cc" line="452"/>
         <source>Change password</source>
         <translation>變更密碼</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="395"/>
+        <location filename="../host/android/settings_widget.cc" line="456"/>
         <source>Disable password protection</source>
         <translation>停用密碼保護</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="404"/>
+        <location filename="../host/android/settings_widget.cc" line="465"/>
         <source>Enable password protection</source>
         <translation>啟用密碼保護</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="419"/>
+        <location filename="../host/android/settings_widget.cc" line="235"/>
+        <location filename="../host/android/settings_widget.cc" line="248"/>
         <source>Router</source>
         <translation>路由器</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="424"/>
-        <source>Enable the use of a router</source>
-        <translation>啟用路由器的使用</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="429"/>
-        <source>Address</source>
-        <translation>位址</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="435"/>
-        <source>Public Key</source>
-        <translation>公開金鑰</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="440"/>
-        <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
-        <translation>當無法直接連線（繞過 NAT）到電腦時，就需要透過路由器進行連接。Aspia 不提供公共路由，但您可以自行搭建。您可從&lt;a href=&quot;https://aspia.org&quot;&gt;官網&lt;/a&gt;下載路由器。</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="229"/>
-        <location filename="../host/android/settings_widget.cc" line="250"/>
+        <location filename="../host/android/settings_widget.cc" line="280"/>
+        <location filename="../host/android/settings_widget.cc" line="301"/>
         <source>Error</source>
         <translation>錯誤</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="229"/>
-        <location filename="../host/android/settings_widget.cc" line="250"/>
+        <location filename="../host/android/settings_widget.cc" line="280"/>
+        <location filename="../host/android/settings_widget.cc" line="301"/>
         <source>An error occurred while processing the password.</source>
         <translation>處理密碼時發生錯誤。</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="272"/>
+        <location filename="../host/android/settings_widget.cc" line="259"/>
+        <location filename="../host/android/settings_widget.cc" line="323"/>
         <source>Import</source>
         <translation>匯入</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="272"/>
+        <location filename="../host/android/settings_widget.cc" line="323"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 檔案 (*.json)</translation>
     </message>
@@ -13338,7 +13395,12 @@ Credentials replaced: %2</source>
         <translation>Proxy 伺服器無法連線到目的地主機。</translation>
     </message>
     <message>
-        <location filename="../base/net/tcp_channel.cc" line="171"/>
+        <location filename="../base/net/tcp_channel.cc" line="165"/>
+        <source>The key of the server has changed.</source>
+        <translation>伺服器的金鑰已變更。</translation>
+    </message>
+    <message>
+        <location filename="../base/net/tcp_channel.cc" line="175"/>
         <source>An unknown error occurred.</source>
         <translation>發生未知的錯誤。</translation>
     </message>
@@ -14241,27 +14303,109 @@ Delete the database?</source>
         <translation>公開金鑰：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.ui" line="47"/>
+        <location filename="../client/desktop/update_server_dialog.ui" line="51"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>如果未指定更新伺服器，則使用預設伺服器。如果未指定公開金鑰，則使用內建公開金鑰。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="82"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="76"/>
         <source>An invalid update server address was entered.</source>
         <translation>輸入的更新伺服器位址無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="90"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="84"/>
         <source>Enter the update server address.</source>
         <translation>輸入更新伺服器位址。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="99"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="94"/>
         <source>An invalid public key was entered.</source>
         <translation>輸入的公開金鑰無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="113"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="108"/>
+        <source>Failed to save the update server.</source>
+        <translation>無法儲存更新伺服器。</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateSettingsWidget</name>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="65"/>
+        <source>Check for updates on startup</source>
+        <translation>啟動時檢查更新</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="76"/>
+        <location filename="../host/android/update_settings_widget.cc" line="73"/>
+        <source>Update channel</source>
+        <translation>更新頻道</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="77"/>
+        <location filename="../host/android/update_settings_widget.cc" line="74"/>
+        <source>Stable</source>
+        <translation>穩定版</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="78"/>
+        <location filename="../host/android/update_settings_widget.cc" line="75"/>
+        <source>Beta</source>
+        <translation>測試版</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="79"/>
+        <location filename="../host/android/update_settings_widget.cc" line="76"/>
+        <source>Alpha</source>
+        <translation>早期測試版</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="81"/>
+        <location filename="../host/android/update_settings_widget.cc" line="78"/>
+        <source>Update server</source>
+        <translation>更新伺服器</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="83"/>
+        <location filename="../host/android/update_settings_widget.cc" line="80"/>
+        <source>Public key</source>
+        <translation>公開金鑰</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="86"/>
+        <location filename="../host/android/update_settings_widget.cc" line="83"/>
+        <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
+        <translation>如果未指定更新伺服器，則使用預設伺服器。如果未指定公開金鑰，則使用內建公開金鑰。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="91"/>
+        <location filename="../host/android/update_settings_widget.cc" line="88"/>
+        <source>Check for updates</source>
+        <translation>檢查更新</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="146"/>
+        <location filename="../client/android/update_settings_widget.cc" line="155"/>
+        <location filename="../client/android/update_settings_widget.cc" line="166"/>
+        <location filename="../host/android/update_settings_widget.cc" line="138"/>
+        <location filename="../host/android/update_settings_widget.cc" line="147"/>
+        <source>Error</source>
+        <translation>錯誤</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="146"/>
+        <location filename="../host/android/update_settings_widget.cc" line="138"/>
+        <source>An invalid update server address was entered.</source>
+        <translation>輸入的更新伺服器位址無效。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="155"/>
+        <location filename="../host/android/update_settings_widget.cc" line="147"/>
+        <source>An invalid public key was entered.</source>
+        <translation>輸入的公開金鑰無效。</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="166"/>
         <source>Failed to save the update server.</source>
         <translation>無法儲存更新伺服器。</translation>
     </message>

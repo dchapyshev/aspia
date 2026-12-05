@@ -419,30 +419,30 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="147"/>
-        <location filename="../client/android/main_window.cc" line="338"/>
-        <location filename="../client/android/main_window.cc" line="386"/>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="340"/>
+        <location filename="../client/android/main_window.cc" line="388"/>
         <source>Local</source>
         <translation>Lokal</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="148"/>
-        <location filename="../client/android/main_window.cc" line="342"/>
-        <location filename="../client/android/main_window.cc" line="406"/>
+        <location filename="../client/android/main_window.cc" line="150"/>
+        <location filename="../client/android/main_window.cc" line="344"/>
+        <location filename="../client/android/main_window.cc" line="408"/>
         <source>Remote</source>
         <translation>Ekstern</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="149"/>
-        <location filename="../client/android/main_window.cc" line="346"/>
-        <location filename="../client/android/main_window.cc" line="396"/>
+        <location filename="../client/android/main_window.cc" line="151"/>
+        <location filename="../client/android/main_window.cc" line="348"/>
+        <location filename="../client/android/main_window.cc" line="398"/>
         <source>Router</source>
         <translation>Ruter</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="150"/>
-        <location filename="../client/android/main_window.cc" line="350"/>
-        <location filename="../client/android/main_window.cc" line="416"/>
+        <location filename="../client/android/main_window.cc" line="152"/>
+        <location filename="../client/android/main_window.cc" line="352"/>
+        <location filename="../client/android/main_window.cc" line="418"/>
         <location filename="../host/android/main_window.cc" line="84"/>
         <location filename="../host/android/main_window.cc" line="100"/>
         <location filename="../host/android/main_window.cc" line="390"/>
@@ -450,50 +450,75 @@
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="513"/>
+        <location filename="../client/android/main_window.cc" line="515"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>Kunne ikke hente vertsinformasjon fra den lokale databasen.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="729"/>
+        <location filename="../client/android/main_window.cc" line="751"/>
+        <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
+        <translation>Ruteren %1 viste en annen nøkkel. Hvis den ikke ble reinstallert, kan noen avskjære tilkoblingen.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="754"/>
+        <source>Router key changed</source>
+        <translation>Ruternøkkel endret</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="754"/>
+        <source>Replace</source>
+        <translation>Erstatt</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="763"/>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="763"/>
+        <source>Failed to save the router.</source>
+        <translation>Kunne ikke lagre ruteren.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="769"/>
         <source>Update</source>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="730"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Version %1 is available.</source>
         <translation>Versjon %1 er tilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="788"/>
+        <location filename="../client/android/main_window.cc" line="828"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>Tilkoblingen til verten går via en ruter, men ingen ruter er angitt. Legg til en ruter eller skriv inn adressen til verten i stedet for ID-en.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="791"/>
+        <location filename="../client/android/main_window.cc" line="831"/>
         <source>Failed to read the router.</source>
         <translation>Kunne ikke lese ruteren.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="800"/>
+        <location filename="../client/android/main_window.cc" line="840"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>Ruteren er slått av. Slå den på i ruterinnstillingene for å koble til denne verten.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="508"/>
+        <location filename="../client/android/main_window.cc" line="510"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Dataene til verten er skadet. Rediger verten og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="786"/>
+        <location filename="../client/android/main_window.cc" line="826"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="507"/>
-        <location filename="../client/android/main_window.cc" line="512"/>
-        <location filename="../client/android/main_window.cc" line="793"/>
-        <location filename="../client/android/main_window.cc" line="799"/>
+        <location filename="../client/android/main_window.cc" line="509"/>
+        <location filename="../client/android/main_window.cc" line="514"/>
+        <location filename="../client/android/main_window.cc" line="833"/>
+        <location filename="../client/android/main_window.cc" line="839"/>
         <location filename="../host/android/main_window.cc" line="83"/>
         <location filename="../host/android/main_window.cc" line="99"/>
         <location filename="../host/android/main_window.cc" line="388"/>
@@ -506,7 +531,7 @@
         <translation>Tillatelser</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="730"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Open</source>
         <translation>Åpne</translation>
     </message>
@@ -863,113 +888,113 @@
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="140"/>
+        <location filename="../client/android/chat_window.cc" line="141"/>
         <source>User %1 has joined the chat</source>
         <translation>Brukeren %1 har blitt med i chatten</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="143"/>
+        <location filename="../client/android/chat_window.cc" line="144"/>
         <source>User %1 has left the chat</source>
         <translation>Brukeren %1 har forlatt chatten</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="146"/>
+        <location filename="../client/android/chat_window.cc" line="147"/>
         <source>User %1 is logged in</source>
         <translation>Brukeren %1 er pålogget</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="149"/>
+        <location filename="../client/android/chat_window.cc" line="150"/>
         <source>User %1 is not logged in</source>
         <translation>Brukeren %1 er ikke pålogget</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="152"/>
+        <location filename="../client/android/chat_window.cc" line="153"/>
         <source>There are no connected users</source>
         <translation>Ingen tilkoblede brukere</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="180"/>
-        <location filename="../client/android/chat_window.cc" line="364"/>
+        <location filename="../client/android/chat_window.cc" line="181"/>
+        <location filename="../client/android/chat_window.cc" line="378"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="257"/>
+        <location filename="../client/android/chat_window.cc" line="261"/>
         <source>Connecting to host %1...</source>
         <translation>Kobler til verten %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="275"/>
+        <location filename="../client/android/chat_window.cc" line="289"/>
         <source>The connection to the host has been lost.</source>
         <translation>Tilkoblingen til verten er brutt.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="505"/>
+        <location filename="../client/android/chat_window.cc" line="516"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angitte ruteren er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="544"/>
+        <location filename="../client/android/chat_window.cc" line="555"/>
         <source>Error requesting connection via router.</source>
         <translation>Feil ved forespørsel om tilkobling via ruter.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="287"/>
+        <location filename="../client/android/chat_window.cc" line="301"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>Vertsversjonen er nyere enn klienten. Oppdater programmet.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="315"/>
+        <location filename="../client/android/chat_window.cc" line="329"/>
         <source>%1 is typing...</source>
         <translation>%1 skriver...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="481"/>
+        <location filename="../client/android/chat_window.cc" line="492"/>
         <source>Connecting...</source>
         <translation>Kobler til...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="504"/>
+        <location filename="../client/android/chat_window.cc" line="515"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="511"/>
+        <location filename="../client/android/chat_window.cc" line="522"/>
         <source>Connecting to router...</source>
         <translation>Kobler til ruter...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="532"/>
+        <location filename="../client/android/chat_window.cc" line="543"/>
         <source>Requesting connection to the host...</source>
         <translation>Ber om tilkobling til verten...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="357"/>
+        <location filename="../client/android/chat_window.cc" line="371"/>
         <source>Save Chat</source>
         <translation>Lagre chat</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="357"/>
+        <location filename="../client/android/chat_window.cc" line="371"/>
         <source>Text files (*.txt)</source>
         <translation>Tekstfiler (*.txt)</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="364"/>
+        <location filename="../client/android/chat_window.cc" line="378"/>
         <source>Could not open the file for writing.</source>
         <translation>Kunne ikke åpne filen for skriving.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear Chat</source>
         <translation>Tøm chat</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear the chat history?</source>
         <translation>Vil du tømme chathistorikken?</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="387"/>
+        <location filename="../client/android/chat_window.cc" line="401"/>
         <source>Clear</source>
         <translation>Tøm</translation>
     </message>
@@ -1098,62 +1123,80 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="279"/>
+        <location filename="../client/desktop/client_window.cc" line="281"/>
         <source>Session started.</source>
         <translation>Økten er startet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="611"/>
+        <location filename="../client/desktop/client_window.cc" line="647"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angitte ruteren er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="613"/>
+        <location filename="../client/desktop/client_window.cc" line="649"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="615"/>
+        <location filename="../client/desktop/client_window.cc" line="651"/>
         <source>The specified router is offline.</source>
         <translation>Den angitte ruteren er ikke tilkoblet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="291"/>
+        <location filename="../client/desktop/client_window.cc" line="293"/>
         <source>Connecting to host %1...</source>
         <translation>Kobler til verten %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="295"/>
+        <location filename="../client/desktop/client_window.cc" line="297"/>
         <source>Connecting to host %1:%2...</source>
         <translation>Kobler til verten %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="331"/>
+        <location filename="../client/desktop/client_window.cc" line="338"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>Verten er ikke tilgjengelig ennå. Venter på ny tilkobling...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="105"/>
+        <location filename="../client/desktop/client_window.cc" line="107"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>Tidsavbrudd under venting på ny tilkobling til verten.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="351"/>
+        <location filename="../client/desktop/client_window.cc" line="358"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>Vertsversjonen er nyere enn klientversjonen (%1 &gt; %2). Oppdater programmet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="622"/>
+        <location filename="../client/desktop/client_window.cc" line="592"/>
+        <source>The key of host %1 does not match the key saved at the first connection.
+
+This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>Nøkkelen til verten %1 samsvarer ikke med nøkkelen som ble lagret ved første tilkobling.
+
+Dette skjer når verten reinstalleres eller nøklene dens opprettes på nytt. Ellers kan noen utgi seg for å være verten for å avskjære tilkoblingen og passordet ditt.
+
+Vil du erstatte den lagrede nøkkelen og koble til?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/client_window.cc" line="607"/>
+        <source>Failed to replace the key of the host.</source>
+        <translation>Kunne ikke erstatte nøkkelen til verten.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/client_window.cc" line="658"/>
         <source>Requesting connection to the host...</source>
         <translation>Ber om tilkobling til verten...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="630"/>
+        <location filename="../client/desktop/client_window.cc" line="666"/>
         <source>Connection offer received.</source>
         <translation>Tilkoblingstilbud mottatt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="644"/>
+        <location filename="../client/desktop/client_window.cc" line="680"/>
         <source>Error requesting connection via router.</source>
         <translation>Feil ved forespørsel om tilkobling via ruter.</translation>
     </message>
@@ -1162,8 +1205,8 @@
     <name>ConfigDialog</name>
     <message>
         <location filename="../host/ui/config_dialog.ui" line="14"/>
-        <location filename="../host/ui/config_dialog.ui" line="185"/>
-        <location filename="../host/ui/config_dialog.cc" line="138"/>
+        <location filename="../host/ui/config_dialog.ui" line="178"/>
+        <location filename="../host/ui/config_dialog.cc" line="139"/>
         <source>Settings</source>
         <translation>Innstillinger</translation>
     </message>
@@ -1193,190 +1236,190 @@
         <translation>Oppdateringsserver:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="129"/>
+        <location filename="../host/ui/config_dialog.ui" line="127"/>
         <source>Public key:</source>
         <translation>Offentlig nøkkel:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="148"/>
+        <location filename="../host/ui/config_dialog.ui" line="141"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>Hvis oppdateringsserveren ikke er angitt, brukes standardserveren. Hvis den offentlige nøkkelen ikke er angitt, brukes den innebygde nøkkelen.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="235"/>
+        <location filename="../host/ui/config_dialog.ui" line="228"/>
         <source>Network</source>
         <translation>Nettverk</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="283"/>
+        <location filename="../host/ui/config_dialog.ui" line="276"/>
         <source>Proxy</source>
         <translation>Proxyserver</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="289"/>
+        <location filename="../host/ui/config_dialog.ui" line="282"/>
         <source>Type:</source>
         <translation>Type:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="313"/>
+        <location filename="../host/ui/config_dialog.ui" line="306"/>
         <source>Port:</source>
         <translation>Port:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="333"/>
+        <location filename="../host/ui/config_dialog.ui" line="326"/>
         <source>User Name:</source>
         <translation>Brukernavn:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="343"/>
+        <location filename="../host/ui/config_dialog.ui" line="336"/>
         <source>Password:</source>
         <translation>Passord:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="623"/>
-        <location filename="../host/ui/config_dialog.ui" line="734"/>
+        <location filename="../host/ui/config_dialog.ui" line="616"/>
+        <location filename="../host/ui/config_dialog.ui" line="727"/>
         <source>Users</source>
         <translation>Brukere</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="637"/>
+        <location filename="../host/ui/config_dialog.ui" line="630"/>
         <source>Add new user</source>
         <translation>Legg til ny bruker</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="663"/>
+        <location filename="../host/ui/config_dialog.ui" line="656"/>
         <source>Edit user</source>
         <translation>Rediger bruker</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="689"/>
+        <location filename="../host/ui/config_dialog.ui" line="682"/>
         <source>Delete user</source>
         <translation>Slett bruker</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="173"/>
+        <location filename="../host/ui/config_dialog.ui" line="166"/>
         <source>Check for updates</source>
         <translation>Se etter oppdateringer</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="757"/>
+        <location filename="../host/ui/config_dialog.ui" line="750"/>
         <source>Add</source>
         <translation>Legg til</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="766"/>
+        <location filename="../host/ui/config_dialog.ui" line="759"/>
         <source>Modify</source>
         <translation>Endre</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="775"/>
+        <location filename="../host/ui/config_dialog.ui" line="768"/>
         <source>Delete</source>
         <translation>Slett</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="555"/>
+        <location filename="../host/ui/config_dialog.ui" line="548"/>
         <source>Router</source>
         <translation>Ruter</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="561"/>
+        <location filename="../host/ui/config_dialog.ui" line="554"/>
         <source>Enable the use of a router</source>
         <translation>Aktiver bruk av ruter</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="303"/>
-        <location filename="../host/ui/config_dialog.ui" line="573"/>
+        <location filename="../host/ui/config_dialog.ui" line="296"/>
+        <location filename="../host/ui/config_dialog.ui" line="566"/>
         <source>Address:</source>
         <translation>Adresse:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="592"/>
+        <location filename="../host/ui/config_dialog.ui" line="585"/>
         <source>Public Key:</source>
         <translation>Offentlig nøkkel:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="395"/>
+        <location filename="../host/ui/config_dialog.ui" line="388"/>
         <source>Change password</source>
         <translation>Endre passord</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="370"/>
+        <location filename="../host/ui/config_dialog.ui" line="363"/>
         <source>Security</source>
         <translation>Sikkerhet</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="376"/>
+        <location filename="../host/ui/config_dialog.ui" line="369"/>
         <source>Password Protection of Settings</source>
         <translation>Passordbeskyttelse av innstillinger</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="412"/>
+        <location filename="../host/ui/config_dialog.ui" line="405"/>
         <source>One-time Password</source>
         <translation>Engangspassord</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="418"/>
+        <location filename="../host/ui/config_dialog.ui" line="411"/>
         <source>Enable one-time password</source>
         <translation>Aktiver engangspassord</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="455"/>
+        <location filename="../host/ui/config_dialog.ui" line="448"/>
         <source>Characters count:</source>
         <translation>Antall tegn:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="441"/>
+        <location filename="../host/ui/config_dialog.ui" line="434"/>
         <source>Characters:</source>
         <translation>Tegn:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="477"/>
+        <location filename="../host/ui/config_dialog.ui" line="470"/>
         <source>Connection Confirmation</source>
         <translation>Tilkoblingsbekreftelse</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="483"/>
+        <location filename="../host/ui/config_dialog.ui" line="476"/>
         <source>Require confirmation when connected to a computer</source>
         <translation>Krev bekreftelse ved tilkobling til en datamaskin</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="492"/>
+        <location filename="../host/ui/config_dialog.ui" line="485"/>
         <source>Automatic confirmation of connection via:</source>
         <translation>Automatisk bekreftelse av tilkobling via:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="427"/>
+        <location filename="../host/ui/config_dialog.ui" line="420"/>
         <source>Change password:</source>
         <translation>Bytt passord:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="506"/>
+        <location filename="../host/ui/config_dialog.ui" line="499"/>
         <source>If there is no active user:</source>
         <translation>Hvis ingen bruker er aktiv:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="606"/>
+        <location filename="../host/ui/config_dialog.ui" line="599"/>
         <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
         <translation>En ruter kreves for å koble til en datamaskin når det ikke finnes en direkte tilkobling (forbi NAT). Aspia tilbyr ingen offentlig ruter, men du kan installere din egen. Du kan laste ned ruteren på &lt;a href=&quot;https://aspia.org&quot;&gt;det offisielle nettstedet&lt;/a&gt;.</translation>
     </message>
     <message>
         <location filename="../host/ui/config_dialog.ui" line="30"/>
-        <location filename="../host/ui/config_dialog.ui" line="241"/>
+        <location filename="../host/ui/config_dialog.ui" line="234"/>
         <source>Common</source>
         <translation>Generelt</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="247"/>
+        <location filename="../host/ui/config_dialog.ui" line="240"/>
         <source>Incoming port:</source>
         <translation>Innkommende port:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="531"/>
+        <location filename="../host/ui/config_dialog.ui" line="524"/>
         <source>Disable Aspia shutdown</source>
         <translation>Deaktiver avslutning av Aspia</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="525"/>
+        <location filename="../host/ui/config_dialog.ui" line="518"/>
         <source>Other</source>
         <translation>Annet</translation>
     </message>
@@ -1391,42 +1434,42 @@
         <translation>Se etter oppdateringer:</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="140"/>
+        <location filename="../host/ui/config_dialog.cc" line="141"/>
         <source>Installer</source>
         <translation>Installasjonspakke</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="142"/>
+        <location filename="../host/ui/config_dialog.cc" line="143"/>
         <source>Quick Support</source>
         <translation>Quick Support</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="149"/>
+        <location filename="../host/ui/config_dialog.cc" line="150"/>
         <source>Once a day</source>
         <translation>En gang om dagen</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="150"/>
+        <location filename="../host/ui/config_dialog.cc" line="151"/>
         <source>Once a week</source>
         <translation>En gang i uken</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="151"/>
+        <location filename="../host/ui/config_dialog.cc" line="152"/>
         <source>Once a month</source>
         <translation>En gang i måneden</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="153"/>
+        <location filename="../host/ui/config_dialog.cc" line="154"/>
         <source>Stable</source>
         <translation>Stabil</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="154"/>
+        <location filename="../host/ui/config_dialog.cc" line="155"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="155"/>
+        <location filename="../host/ui/config_dialog.cc" line="156"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
@@ -1537,7 +1580,7 @@
         <translation>Innstillingslagringen er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="204"/>
+        <location filename="../host/ui/config_dialog.ui" line="197"/>
         <location filename="../host/ui/config_dialog.cc" line="594"/>
         <source>Import</source>
         <translation>Importer</translation>
@@ -1549,7 +1592,7 @@
         <translation>JSON-filer (*.json)</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.ui" line="211"/>
+        <location filename="../host/ui/config_dialog.ui" line="204"/>
         <location filename="../host/ui/config_dialog.cc" line="611"/>
         <location filename="../host/ui/config_dialog.cc" line="636"/>
         <location filename="../host/ui/config_dialog.cc" line="671"/>
@@ -1617,32 +1660,32 @@
         <translation>Skriv inn adressen til oppdateringsserveren.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="744"/>
+        <location filename="../host/ui/config_dialog.cc" line="746"/>
         <source>An invalid public key was entered.</source>
         <translation>Det ble angitt en ugyldig offentlig nøkkel.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="763"/>
+        <location filename="../host/ui/config_dialog.cc" line="765"/>
         <source>Incorrect proxy address entered.</source>
         <translation>Ugyldig proxyserveradresse angitt.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="775"/>
+        <location filename="../host/ui/config_dialog.cc" line="777"/>
         <source>Incorrect router address entered.</source>
         <translation>Ugyldig ruteradresse angitt.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="785"/>
+        <location filename="../host/ui/config_dialog.cc" line="787"/>
         <source>Incorrect router public key entered.</source>
         <translation>Ugyldig offentlig nøkkel for ruteren angitt.</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="957"/>
+        <location filename="../host/ui/config_dialog.cc" line="960"/>
         <source>Install</source>
         <translation>Installer</translation>
     </message>
     <message>
-        <location filename="../host/ui/config_dialog.cc" line="962"/>
+        <location filename="../host/ui/config_dialog.cc" line="965"/>
         <source>Remove</source>
         <translation>Fjern</translation>
     </message>
@@ -2873,153 +2916,153 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Skript</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="535"/>
+        <location filename="../client/android/desktop_window.cc" line="536"/>
         <source>Connecting...</source>
         <translation>Kobler til...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="559"/>
+        <location filename="../client/android/desktop_window.cc" line="560"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angitte ruteren er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="586"/>
+        <location filename="../client/android/desktop_window.cc" line="587"/>
         <source>Requesting connection to the host...</source>
         <translation>Ber om tilkobling til verten...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="83"/>
+        <location filename="../client/android/desktop_window.cc" line="84"/>
         <source>Session %1</source>
         <translation>Økt %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="84"/>
+        <location filename="../client/android/desktop_window.cc" line="85"/>
         <source>Session %1 (%2)</source>
         <translation>Økt %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="558"/>
+        <location filename="../client/android/desktop_window.cc" line="559"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="565"/>
+        <location filename="../client/android/desktop_window.cc" line="566"/>
         <source>Connecting to router...</source>
         <translation>Kobler til ruter...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="795"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Connecting to host %1...</source>
         <translation>Kobler til verten %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="801"/>
+        <location filename="../client/android/desktop_window.cc" line="802"/>
         <source>Connection established.</source>
         <translation>Tilkobling opprettet.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="814"/>
+        <location filename="../client/android/desktop_window.cc" line="825"/>
         <source>The connection to the host has been lost.</source>
         <translation>Tilkoblingen til verten er brutt.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="827"/>
+        <location filename="../client/android/desktop_window.cc" line="838"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>Vertsversjonen er nyere enn klienten. Oppdater programmet.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="167"/>
+        <location filename="../client/android/desktop_window.cc" line="168"/>
         <source>Monitor %1</source>
         <translation>Skjerm %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="175"/>
+        <location filename="../client/android/desktop_window.cc" line="176"/>
         <source>Power</source>
         <translation>Strøm</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="179"/>
+        <location filename="../client/android/desktop_window.cc" line="180"/>
         <source>Keyboard</source>
         <translation>Tastatur</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="185"/>
+        <location filename="../client/android/desktop_window.cc" line="186"/>
         <source>Ctrl+Alt+Del</source>
         <translation>Ctrl+Alt+Del</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="192"/>
+        <location filename="../client/android/desktop_window.cc" line="193"/>
         <source>Users</source>
         <translation>Brukere</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="197"/>
+        <location filename="../client/android/desktop_window.cc" line="198"/>
         <source>Disconnect</source>
         <translation>Koble fra</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="682"/>
-        <location filename="../client/android/desktop_window.cc" line="739"/>
+        <location filename="../client/android/desktop_window.cc" line="683"/>
+        <location filename="../client/android/desktop_window.cc" line="740"/>
         <source>Back</source>
         <translation>Tilbake</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="683"/>
+        <location filename="../client/android/desktop_window.cc" line="684"/>
         <source>Shutdown</source>
         <translation>Slå av</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="684"/>
+        <location filename="../client/android/desktop_window.cc" line="685"/>
         <source>Reboot</source>
         <translation>Start på nytt</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="689"/>
+        <location filename="../client/android/desktop_window.cc" line="690"/>
         <source>Safe Mode</source>
         <translation>Sikkermodus</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="690"/>
+        <location filename="../client/android/desktop_window.cc" line="691"/>
         <source>Logoff</source>
         <translation>Logg av</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="691"/>
+        <location filename="../client/android/desktop_window.cc" line="692"/>
         <source>Lock</source>
         <translation>Lås</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="707"/>
+        <location filename="../client/android/desktop_window.cc" line="708"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Er du sikker på at du vil slå av den eksterne datamaskinen?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="711"/>
+        <location filename="../client/android/desktop_window.cc" line="712"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Er du sikker på at du vil starte den eksterne datamaskinen på nytt?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="715"/>
+        <location filename="../client/android/desktop_window.cc" line="716"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Er du sikker på at du vil starte den eksterne datamaskinen på nytt i sikkermodus?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="719"/>
+        <location filename="../client/android/desktop_window.cc" line="720"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Er du sikker på at du vil avslutte brukerøkten på den eksterne datamaskinen?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="723"/>
+        <location filename="../client/android/desktop_window.cc" line="724"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Er du sikker på at du vil låse brukerøkten på den eksterne datamaskinen?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="778"/>
+        <location filename="../client/android/desktop_window.cc" line="779"/>
         <source>Confirmation</source>
         <translation>Bekreftelse</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="778"/>
+        <location filename="../client/android/desktop_window.cc" line="779"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
@@ -3689,76 +3732,76 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Øktfeil: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="60"/>
-        <location filename="../client/android/file_transfer_window.cc" line="182"/>
-        <location filename="../client/android/file_transfer_window.cc" line="435"/>
+        <location filename="../client/android/file_transfer_window.cc" line="61"/>
+        <location filename="../client/android/file_transfer_window.cc" line="193"/>
         <location filename="../client/android/file_transfer_window.cc" line="446"/>
+        <location filename="../client/android/file_transfer_window.cc" line="457"/>
         <source>File Transfer</source>
         <translation>Filoverføring</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="65"/>
-        <location filename="../client/android/file_transfer_window.cc" line="78"/>
+        <location filename="../client/android/file_transfer_window.cc" line="66"/>
+        <location filename="../client/android/file_transfer_window.cc" line="79"/>
         <source>This Device</source>
         <translation>Denne enheten</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="141"/>
+        <location filename="../client/android/file_transfer_window.cc" line="142"/>
         <source>Connecting to host %1...</source>
         <translation>Kobler til verten %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="161"/>
+        <location filename="../client/android/file_transfer_window.cc" line="172"/>
         <source>The connection to the host has been lost.</source>
         <translation>Tilkoblingen til verten er brutt.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="302"/>
+        <location filename="../client/android/file_transfer_window.cc" line="313"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="303"/>
+        <location filename="../client/android/file_transfer_window.cc" line="314"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angitte ruteren er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="342"/>
+        <location filename="../client/android/file_transfer_window.cc" line="353"/>
         <source>Error requesting connection via router.</source>
         <translation>Feil ved forespørsel om tilkobling via ruter.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="171"/>
+        <location filename="../client/android/file_transfer_window.cc" line="182"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>Vertsversjonen er nyere enn klienten. Oppdater programmet.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="183"/>
+        <location filename="../client/android/file_transfer_window.cc" line="194"/>
         <source>There is no logged in user on the host. The session is unavailable.</source>
         <translation>Ingen bruker er pålogget på verten. Økten er utilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="279"/>
+        <location filename="../client/android/file_transfer_window.cc" line="290"/>
         <source>Connecting...</source>
         <translation>Kobler til...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="309"/>
+        <location filename="../client/android/file_transfer_window.cc" line="320"/>
         <source>Connecting to router...</source>
         <translation>Kobler til ruter...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="330"/>
+        <location filename="../client/android/file_transfer_window.cc" line="341"/>
         <source>Requesting connection to the host...</source>
         <translation>Ber om tilkobling til verten...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="436"/>
+        <location filename="../client/android/file_transfer_window.cc" line="447"/>
         <source>Open a destination folder on the other side first.</source>
         <translation>Åpne først en målmappe på den andre siden.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="489"/>
+        <location filename="../client/android/file_transfer_window.cc" line="500"/>
         <source>Deleting</source>
         <translation>Sletter</translation>
     </message>
@@ -3893,6 +3936,34 @@ Påloggingsinformasjon erstattet: %2</translation>
         <location filename="../host/main.cc" line="591"/>
         <source>Settings storage is unavailable.</source>
         <translation>Innstillingslagringen er utilgjengelig.</translation>
+    </message>
+</context>
+<context>
+    <name>HostKeyDialog</name>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="31"/>
+        <source>Host %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
+        <translation>Verten %1 viste en annen nøkkel. Hvis den ikke ble reinstallert, kan noen avskjære tilkoblingen.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="34"/>
+        <source>Host key changed</source>
+        <translation>Vertsnøkkel endret</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="34"/>
+        <source>Replace</source>
+        <translation>Erstatt</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="44"/>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <location filename="../client/android/host_key_dialog.cc" line="44"/>
+        <source>Failed to replace the key of the host.</source>
+        <translation>Kunne ikke erstatte nøkkelen til verten.</translation>
     </message>
 </context>
 <context>
@@ -4338,23 +4409,23 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Kommentar</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="60"/>
+        <location filename="../client/android/local_group_editor.cc" line="59"/>
         <source>Save</source>
         <translation>Lagre</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="63"/>
-        <location filename="../client/android/local_group_editor.cc" line="182"/>
+        <location filename="../client/android/local_group_editor.cc" line="62"/>
+        <location filename="../client/android/local_group_editor.cc" line="181"/>
         <source>Delete</source>
         <translation>Slett</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="138"/>
+        <location filename="../client/android/local_group_editor.cc" line="137"/>
         <source>Name cannot be empty.</source>
         <translation>Navnet kan ikke være tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_group_editor.cc" line="145"/>
+        <location filename="../client/android/local_group_editor.cc" line="144"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Navnet er for langt. Maksimal lengde på navnet er %n tegn.</numerusform>
@@ -4362,7 +4433,7 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_group_editor.cc" line="154"/>
+        <location filename="../client/android/local_group_editor.cc" line="153"/>
         <source>Too long comment. The maximum length of the comment is %n characters.</source>
         <translation>
             <numerusform>Kommentaren er for lang. Maksimal lengde på kommentaren er %n tegn.</numerusform>
@@ -4370,22 +4441,22 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="170"/>
+        <location filename="../client/android/local_group_editor.cc" line="169"/>
         <source>Failed to save the group.</source>
         <translation>Kunne ikke lagre gruppen.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="181"/>
+        <location filename="../client/android/local_group_editor.cc" line="180"/>
         <source>Delete Group</source>
         <translation>Slett gruppe</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="182"/>
+        <location filename="../client/android/local_group_editor.cc" line="181"/>
         <source>Delete the group &quot;%1&quot;?</source>
         <translation>Vil du slette gruppen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/android/local_group_editor.cc" line="189"/>
+        <location filename="../client/android/local_group_editor.cc" line="188"/>
         <source>Failed to delete the group.</source>
         <translation>Kunne ikke slette gruppen.</translation>
     </message>
@@ -4595,25 +4666,25 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Kommentar</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="81"/>
+        <location filename="../client/android/local_host_editor.cc" line="80"/>
         <source>Save</source>
         <translation>Lagre</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="84"/>
-        <location filename="../client/android/local_host_editor.cc" line="283"/>
+        <location filename="../client/android/local_host_editor.cc" line="83"/>
+        <location filename="../client/android/local_host_editor.cc" line="282"/>
         <source>Delete</source>
         <translation>Slett</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="329"/>
+        <location filename="../client/android/local_host_editor.cc" line="328"/>
         <source>The data of the host is damaged. Enter it again.</source>
         <translation>Dataene til verten er skadet. Skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="199"/>
-        <location filename="../client/android/local_host_editor.cc" line="340"/>
-        <location filename="../client/android/local_host_editor.cc" line="362"/>
+        <location filename="../client/android/local_host_editor.cc" line="198"/>
+        <location filename="../client/android/local_host_editor.cc" line="339"/>
+        <location filename="../client/android/local_host_editor.cc" line="361"/>
         <source>Failed to read data from the local database.</source>
         <translation>Kunne ikke lese data fra den lokale databasen.</translation>
     </message>
@@ -4623,12 +4694,12 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Profil</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="206"/>
+        <location filename="../client/android/local_host_editor.cc" line="205"/>
         <source>Name cannot be empty.</source>
         <translation>Navnet kan ikke være tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_host_editor.cc" line="213"/>
+        <location filename="../client/android/local_host_editor.cc" line="212"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Navnet er for langt. Maksimal lengde på navnet er %n tegn.</numerusform>
@@ -4636,7 +4707,7 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/local_host_editor.cc" line="222"/>
+        <location filename="../client/android/local_host_editor.cc" line="221"/>
         <source>Too long comment. The maximum length of the comment is %n characters.</source>
         <translation>
             <numerusform>Kommentaren er for lang. Maksimal lengde på kommentaren er %n tegn.</numerusform>
@@ -4644,37 +4715,37 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="232"/>
+        <location filename="../client/android/local_host_editor.cc" line="231"/>
         <source>An invalid host address was entered.</source>
         <translation>Det ble angitt en ugyldig vertsadresse.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="243"/>
+        <location filename="../client/android/local_host_editor.cc" line="242"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and &quot;_&quot;, &quot;-&quot;, &quot;.&quot; characters.</source>
         <translation>Brukernavnet kan ikke være tomt og kan bare inneholde bokstaver, tall og tegnene &quot;_&quot;, &quot;-&quot;, &quot;.&quot;.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="252"/>
+        <location filename="../client/android/local_host_editor.cc" line="251"/>
         <source>Enter both the user name and the password, or leave both empty.</source>
         <translation>Skriv inn både brukernavn og passord, eller la begge stå tomme.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="271"/>
+        <location filename="../client/android/local_host_editor.cc" line="270"/>
         <source>Failed to save the host.</source>
         <translation>Kunne ikke lagre verten.</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="282"/>
+        <location filename="../client/android/local_host_editor.cc" line="281"/>
         <source>Delete Host</source>
         <translation>Slett vert</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="283"/>
+        <location filename="../client/android/local_host_editor.cc" line="282"/>
         <source>Delete the host &quot;%1&quot;?</source>
         <translation>Vil du slette verten &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/android/local_host_editor.cc" line="290"/>
+        <location filename="../client/android/local_host_editor.cc" line="289"/>
         <source>Failed to delete the host.</source>
         <translation>Kunne ikke slette verten.</translation>
     </message>
@@ -5109,7 +5180,7 @@ Påloggingsinformasjon erstattet: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="1945"/>
+        <location filename="../client/desktop/management_tab.cc" line="1968"/>
         <source>Delete Host</source>
         <translation>Slett vert</translation>
     </message>
@@ -5246,34 +5317,34 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Oppdater status automatisk</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1041"/>
+        <location filename="../client/desktop/management_tab.cc" line="1043"/>
         <source>(copy)</source>
         <translation>(kopi)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1011"/>
-        <location filename="../client/desktop/management_tab.cc" line="1090"/>
-        <location filename="../client/desktop/management_tab.cc" line="2161"/>
+        <location filename="../client/desktop/management_tab.cc" line="1013"/>
+        <location filename="../client/desktop/management_tab.cc" line="1092"/>
+        <location filename="../client/desktop/management_tab.cc" line="2184"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>Kunne ikke hente vertsinformasjon fra den lokale databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="843"/>
+        <location filename="../client/desktop/management_tab.cc" line="845"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>Økttypen &quot;%1&quot; er ikke tilgjengelig for Quick Support.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1046"/>
+        <location filename="../client/desktop/management_tab.cc" line="1048"/>
         <source>Failed to add the host to the local database.</source>
         <translation>Kunne ikke legge til verten i den lokale databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1108"/>
+        <location filename="../client/desktop/management_tab.cc" line="1110"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>Er du sikker på at du vil slette verten &quot;%1&quot;?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1110"/>
+        <location filename="../client/desktop/management_tab.cc" line="1112"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>Er du sikker på at du vil slette %n vert?</numerusform>
@@ -5281,12 +5352,12 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1139"/>
+        <location filename="../client/desktop/management_tab.cc" line="1141"/>
         <source>Unable to remove host</source>
         <translation>Kan ikke fjerne vert</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1141"/>
+        <location filename="../client/desktop/management_tab.cc" line="1143"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>Kunne ikke slette %n av de valgte vertene.</numerusform>
@@ -5294,231 +5365,249 @@ Påloggingsinformasjon erstattet: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1207"/>
-        <location filename="../client/desktop/management_tab.cc" line="1284"/>
-        <location filename="../client/desktop/management_tab.cc" line="1317"/>
-        <location filename="../client/desktop/management_tab.cc" line="1340"/>
+        <location filename="../client/desktop/management_tab.cc" line="1209"/>
+        <location filename="../client/desktop/management_tab.cc" line="1286"/>
+        <location filename="../client/desktop/management_tab.cc" line="1319"/>
+        <location filename="../client/desktop/management_tab.cc" line="1342"/>
         <source>Copy Row</source>
         <translation>Kopier rad</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1208"/>
-        <location filename="../client/desktop/management_tab.cc" line="1285"/>
-        <location filename="../client/desktop/management_tab.cc" line="1318"/>
-        <location filename="../client/desktop/management_tab.cc" line="1341"/>
+        <location filename="../client/desktop/management_tab.cc" line="1210"/>
+        <location filename="../client/desktop/management_tab.cc" line="1287"/>
+        <location filename="../client/desktop/management_tab.cc" line="1320"/>
+        <location filename="../client/desktop/management_tab.cc" line="1343"/>
         <source>Copy Value</source>
         <translation>Kopier verdi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1575"/>
+        <location filename="../client/desktop/management_tab.cc" line="1577"/>
         <source>Failed to delete the group.</source>
         <translation>Kunne ikke slette gruppen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1613"/>
-        <location filename="../client/desktop/management_tab.cc" line="1669"/>
+        <location filename="../client/desktop/management_tab.cc" line="1615"/>
+        <location filename="../client/desktop/management_tab.cc" line="1671"/>
         <source>The database is not available.</source>
         <translation>Databasen er ikke tilgjengelig.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1619"/>
+        <location filename="../client/desktop/management_tab.cc" line="1621"/>
         <source>Create Backup</source>
         <translation>Opprett sikkerhetskopi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1651"/>
+        <location filename="../client/desktop/management_tab.cc" line="1653"/>
         <source>Router exported</source>
         <translation>Ruter eksportert</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1689"/>
+        <location filename="../client/desktop/management_tab.cc" line="1691"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>Alt som er lagret nå, blir slettet og erstattet med innholdet i sikkerhetskopien. De synkroniserte dataene på ruteren og på de andre enhetene til kontoen som er lagret i sikkerhetskopien, blir også erstattet. Fortsette?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1756"/>
+        <location filename="../client/desktop/management_tab.cc" line="1758"/>
         <source>Router imported</source>
         <translation>Ruter importert</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2004"/>
+        <location filename="../client/desktop/management_tab.cc" line="1848"/>
+        <source>The key of router %1 does not match the key saved at the first connection.
+
+This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>Nøkkelen til ruteren %1 samsvarer ikke med nøkkelen som ble lagret ved første tilkobling.
+
+Dette skjer når ruteren reinstalleres eller nøklene dens opprettes på nytt. Ellers kan noen utgi seg for å være ruteren for å avskjære tilkoblingen og passordet ditt.
+
+Vil du erstatte den lagrede nøkkelen og koble til?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1862"/>
+        <source>Failed to save the router.</source>
+        <translation>Kunne ikke lagre ruteren.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="2027"/>
         <source>Delete Hosts</source>
         <translation>Slett verter</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2156"/>
+        <location filename="../client/desktop/management_tab.cc" line="2179"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Dataene til verten er skadet. Rediger verten og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2176"/>
+        <location filename="../client/desktop/management_tab.cc" line="2199"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Dataene til ruteren er skadet. Rediger ruteren og skriv dem inn på nytt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2182"/>
+        <location filename="../client/desktop/management_tab.cc" line="2205"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>Tilkoblingen til verten går via en ruter, men ingen ruter er angitt. Legg til en ruter eller skriv inn adressen til verten i stedet for ID-en.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2189"/>
+        <location filename="../client/desktop/management_tab.cc" line="2212"/>
         <source>Failed to read the router.</source>
         <translation>Kunne ikke lese ruteren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2195"/>
+        <location filename="../client/desktop/management_tab.cc" line="2218"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>Ruteren er slått av. Slå den på i ruterinnstillingene for å koble til denne verten.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1644"/>
+        <location filename="../client/desktop/management_tab.cc" line="1646"/>
         <source>Failed to create the backup.</source>
         <translation>Kunne ikke opprette sikkerhetskopien.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1648"/>
+        <location filename="../client/desktop/management_tab.cc" line="1650"/>
         <source>Export completed successfully.</source>
         <translation>Eksporten er fullført.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1653"/>
+        <location filename="../client/desktop/management_tab.cc" line="1655"/>
         <source>Router hosts exported: %1</source>
         <translation>Ruterverter eksportert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1654"/>
+        <location filename="../client/desktop/management_tab.cc" line="1656"/>
         <source>Local groups exported: %1</source>
         <translation>Lokale grupper eksportert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1655"/>
+        <location filename="../client/desktop/management_tab.cc" line="1657"/>
         <source>Local hosts exported: %1</source>
         <translation>Lokale verter eksportert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1656"/>
+        <location filename="../client/desktop/management_tab.cc" line="1658"/>
         <source>Credentials exported: %1</source>
         <translation>Påloggingsinformasjon eksportert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1657"/>
+        <location filename="../client/desktop/management_tab.cc" line="1659"/>
         <source>Profiles exported: %1</source>
         <translation>Profiler eksportert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1675"/>
-        <location filename="../client/desktop/management_tab.cc" line="1710"/>
+        <location filename="../client/desktop/management_tab.cc" line="1677"/>
+        <location filename="../client/desktop/management_tab.cc" line="1712"/>
         <source>Restore from Backup</source>
         <translation>Gjenopprett fra sikkerhetskopi</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1692"/>
+        <location filename="../client/desktop/management_tab.cc" line="1694"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>Alt som er lagret nå, blir slettet og erstattet med innholdet i sikkerhetskopien. Fortsette?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1712"/>
+        <location filename="../client/desktop/management_tab.cc" line="1714"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>Sikkerhetskopien ble laget på en annen installasjon. Skriv inn hovedpassordet som ble brukt der.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1737"/>
+        <location filename="../client/desktop/management_tab.cc" line="1739"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>Sikkerhetskopien inneholder ingen data, så ingenting ble endret.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1745"/>
+        <location filename="../client/desktop/management_tab.cc" line="1747"/>
         <source>The file is not a valid backup.</source>
         <translation>Filen er ikke en gyldig sikkerhetskopi.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1749"/>
+        <location filename="../client/desktop/management_tab.cc" line="1751"/>
         <source>Failed to restore from the backup.</source>
         <translation>Kunne ikke gjenopprette fra sikkerhetskopien.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1753"/>
+        <location filename="../client/desktop/management_tab.cc" line="1755"/>
         <source>Import completed successfully.</source>
         <translation>Importen er fullført.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1758"/>
+        <location filename="../client/desktop/management_tab.cc" line="1760"/>
         <source>Router hosts imported: %1</source>
         <translation>Ruterverter importert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1759"/>
+        <location filename="../client/desktop/management_tab.cc" line="1761"/>
         <source>Local groups imported: %1</source>
         <translation>Lokale grupper importert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1760"/>
+        <location filename="../client/desktop/management_tab.cc" line="1762"/>
         <source>Local hosts imported: %1</source>
         <translation>Lokale verter importert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1761"/>
+        <location filename="../client/desktop/management_tab.cc" line="1763"/>
         <source>Credentials imported: %1</source>
         <translation>Påloggingsinformasjon importert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1762"/>
+        <location filename="../client/desktop/management_tab.cc" line="1764"/>
         <source>Profiles imported: %1</source>
         <translation>Profiler importert: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1620"/>
-        <location filename="../client/desktop/management_tab.cc" line="1676"/>
+        <location filename="../client/desktop/management_tab.cc" line="1622"/>
+        <location filename="../client/desktop/management_tab.cc" line="1678"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Aspia-sikkerhetskopi (*.aspia-backup);;Alle filer (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1636"/>
+        <location filename="../client/desktop/management_tab.cc" line="1638"/>
         <source>Unable to write the file.</source>
         <translation>Kan ikke skrive filen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1741"/>
+        <location filename="../client/desktop/management_tab.cc" line="1743"/>
         <source>Unable to read the file.</source>
         <translation>Kan ikke lese filen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1440"/>
+        <location filename="../client/desktop/management_tab.cc" line="1442"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>Er du sikker på at du vil slette rommet &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1460"/>
+        <location filename="../client/desktop/management_tab.cc" line="1462"/>
         <source>Failed to delete the space.</source>
         <translation>Kunne ikke slette rommet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1557"/>
+        <location filename="../client/desktop/management_tab.cc" line="1559"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>Er du sikker på at du vil slette gruppen &quot;%1&quot;? Verter som er tilordnet denne gruppen eller undergruppene dens, blir flyttet til roten av rommet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1640"/>
+        <location filename="../client/desktop/management_tab.cc" line="1642"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Enkelte oppføringer i databasen er skadet. Reparer eller slett dem og prøv igjen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <location filename="../client/desktop/management_tab.cc" line="1731"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>Kan ikke dekryptere filen med det angitte passordet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1733"/>
+        <location filename="../client/desktop/management_tab.cc" line="1735"/>
         <source>Unsupported file format version.</source>
         <translation>Filformatversjonen støttes ikke.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2202"/>
+        <location filename="../client/desktop/management_tab.cc" line="2225"/>
         <source>The host has an invalid host ID.</source>
         <translation>Verten har en ugyldig verts-ID.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2211"/>
+        <location filename="../client/desktop/management_tab.cc" line="2234"/>
         <source>The host has an incorrect address.</source>
         <translation>Verten har en ugyldig adresse.</translation>
     </message>
@@ -5729,7 +5818,7 @@ Påloggingsinformasjon erstattet: %2</translation>
 <context>
     <name>NetworkWorker</name>
     <message>
-        <location filename="../client/workers/network_worker.cc" line="384"/>
+        <location filename="../client/workers/network_worker.cc" line="385"/>
         <source>Failed to connect to the relay server</source>
         <translation>Kunne ikke koble til reléserveren</translation>
     </message>
@@ -6943,79 +7032,80 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Datasynkronisering blir tilbakestilt etter tilkobling til ruteren %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="257"/>
-        <location filename="../client/router/router_controller.cc" line="282"/>
-        <location filename="../client/router/router_controller.cc" line="481"/>
+        <location filename="../client/router/router_controller.cc" line="209"/>
+        <location filename="../client/router/router_controller.cc" line="290"/>
+        <location filename="../client/router/router_controller.cc" line="315"/>
+        <location filename="../client/router/router_controller.cc" line="542"/>
         <source>Connecting to router %1...</source>
         <translation>Kobler til ruteren %1...</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="301"/>
+        <location filename="../client/router/router_controller.cc" line="334"/>
         <source>Event history cleared.</source>
         <translation>Hendelseshistorikken er tømt.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="344"/>
+        <location filename="../client/router/router_controller.cc" line="377"/>
         <source>Too many failed attempts. Router %1 accepts codes again in about %2 min.</source>
         <translation>For mange mislykkede forsøk. Ruteren %1 godtar koder igjen om ca. %2 min.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="350"/>
+        <location filename="../client/router/router_controller.cc" line="383"/>
         <source>The code was not accepted by router %1.</source>
         <translation>Koden ble ikke godtatt av ruteren %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="352"/>
+        <location filename="../client/router/router_controller.cc" line="385"/>
         <source>Router %1 is waiting for a two-factor code.</source>
         <translation>Ruteren %1 venter på en tofaktorkode.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="382"/>
+        <location filename="../client/router/router_controller.cc" line="415"/>
         <source>Connection to router %1 established.</source>
         <translation>Tilkobling til ruteren %1 opprettet.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="407"/>
+        <location filename="../client/router/router_controller.cc" line="441"/>
         <source>The version of router %1 is newer than the client version (%2 &gt; %3). Update the client.</source>
         <translation>Versjonen av ruteren %1 er nyere enn klientversjonen (%2 &gt; %3). Oppdater klienten.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="441"/>
+        <location filename="../client/router/router_controller.cc" line="487"/>
         <source>Network error: %1</source>
         <translation>Nettverksfeil: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="455"/>
+        <location filename="../client/router/router_controller.cc" line="516"/>
         <source>Disconnected from router %1.</source>
         <translation>Koblet fra ruteren %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="569"/>
+        <location filename="../client/router/router_controller.cc" line="630"/>
         <source>Data synchronization is on.</source>
         <translation>Datasynkronisering er slått på.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="574"/>
+        <location filename="../client/router/router_controller.cc" line="635"/>
         <source>The synchronization key cannot be opened with the password of the account. Sign in with the current password on a device that is already synchronized.</source>
         <translation>Synkroniseringsnøkkelen kan ikke åpnes med passordet til kontoen. Logg på med det gjeldende passordet på en enhet som allerede er synkronisert.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="580"/>
+        <location filename="../client/router/router_controller.cc" line="641"/>
         <source>Synchronization error: %1</source>
         <translation>Synkroniseringsfeil: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="585"/>
+        <location filename="../client/router/router_controller.cc" line="646"/>
         <source>The router returned an invalid answer to the synchronization.</source>
         <translation>Ruteren returnerte et ugyldig svar på synkroniseringen.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="590"/>
+        <location filename="../client/router/router_controller.cc" line="651"/>
         <source>Synchronization stopped because of an error on this device.</source>
         <translation>Synkroniseringen stoppet på grunn av en feil på denne enheten.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="650"/>
+        <location filename="../client/router/router_controller.cc" line="711"/>
         <source>Unable to save the user of router %1. Data synchronization does not work in this connection.</source>
         <translation>Kan ikke lagre brukeren til ruteren %1. Datasynkronisering fungerer ikke i denne tilkoblingen.</translation>
     </message>
@@ -7034,7 +7124,7 @@ Påloggingsinformasjon erstattet: %2</translation>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="56"/>
-        <location filename="../client/android/router_editor.cc" line="236"/>
+        <location filename="../client/android/router_editor.cc" line="239"/>
         <source>Reset Synchronization</source>
         <translation>Tilbakestill synkronisering</translation>
     </message>
@@ -7080,37 +7170,37 @@ Påloggingsinformasjon erstattet: %2</translation>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="201"/>
-        <location filename="../client/android/router_editor.cc" line="223"/>
+        <location filename="../client/android/router_editor.cc" line="226"/>
         <source>Failed to save the router.</source>
         <translation>Kunne ikke lagre ruteren.</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="214"/>
+        <location filename="../client/android/router_editor.cc" line="217"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>De synkroniserte dataene på denne enheten blir sendt til lagringsområdet til kontoen &quot;%1&quot;. Fortsette?</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="217"/>
+        <location filename="../client/android/router_editor.cc" line="220"/>
         <source>Confirmation</source>
         <translation>Bekreftelse</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="217"/>
+        <location filename="../client/android/router_editor.cc" line="220"/>
         <source>Continue</source>
         <translation>Fortsett</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="234"/>
+        <location filename="../client/android/router_editor.cc" line="237"/>
         <source>The data on the router and on the other devices will be replaced with the data of this device.</source>
         <translation>Dataene på ruteren og på de andre enhetene blir erstattet med dataene fra denne enheten.</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="236"/>
+        <location filename="../client/android/router_editor.cc" line="239"/>
         <source>Reset</source>
         <translation>Tilbakestill</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="240"/>
+        <location filename="../client/android/router_editor.cc" line="243"/>
         <source>Failed to reset the synchronization.</source>
         <translation>Kunne ikke tilbakestille synkroniseringen.</translation>
     </message>
@@ -7664,6 +7754,45 @@ Påloggingsinformasjon erstattet: %2</translation>
         <location filename="../client/router/router_session.cc" line="153"/>
         <source>The router accepted the new password, but the record was not updated.</source>
         <translation>Ruteren godtok det nye passordet, men oppføringen ble ikke oppdatert.</translation>
+    </message>
+</context>
+<context>
+    <name>RouterSettingsWidget</name>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="42"/>
+        <source>Enable the use of a router</source>
+        <translation>Aktiver bruk av ruter</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="52"/>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="54"/>
+        <source>Public Key</source>
+        <translation>Offentlig nøkkel</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="57"/>
+        <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
+        <translation>En ruter kreves for å koble til en datamaskin når det ikke finnes en direkte tilkobling (forbi NAT). Aspia tilbyr ingen offentlig ruter, men du kan installere din egen. Du kan laste ned ruteren på &lt;a href=&quot;https://aspia.org&quot;&gt;det offisielle nettstedet&lt;/a&gt;.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="113"/>
+        <location filename="../host/android/router_settings_widget.cc" line="121"/>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="113"/>
+        <source>Incorrect router address entered.</source>
+        <translation>Ugyldig ruteradresse angitt.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/router_settings_widget.cc" line="121"/>
+        <source>Incorrect router public key entered.</source>
+        <translation>Ugyldig offentlig nøkkel for ruteren angitt.</translation>
     </message>
 </context>
 <context>
@@ -8638,17 +8767,12 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Oppdateringsserver:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="793"/>
-        <source>Public key:</source>
-        <translation>Offentlig nøkkel:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="811"/>
+        <location filename="../client/desktop/settings_tab.ui" line="797"/>
         <source>Change Update Server...</source>
         <translation>Endre oppdateringsserver...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="831"/>
+        <location filename="../client/desktop/settings_tab.ui" line="817"/>
         <source>Check for updates</source>
         <translation>Se etter oppdateringer</translation>
     </message>
@@ -8825,64 +8949,64 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Kan ikke lese proxyserverinnstillingene.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="836"/>
+        <location filename="../client/desktop/settings_tab.cc" line="832"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>Nøkkelen til databasen blir lagret på denne datamaskinen. Alle programmer som kjører under kontoen din, vil kunne lese den, selv når programmet ikke kjører.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="839"/>
+        <location filename="../client/desktop/settings_tab.cc" line="835"/>
         <source>Do you want to continue?</source>
         <translation>Vil du fortsette?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="850"/>
+        <location filename="../client/desktop/settings_tab.cc" line="846"/>
         <source>Unlock Automatically</source>
         <translation>Lås opp automatisk</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="852"/>
+        <location filename="../client/desktop/settings_tab.cc" line="848"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>Skriv inn hovedpassordet for å låse opp programmet automatisk ved oppstart.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="862"/>
+        <location filename="../client/desktop/settings_tab.cc" line="858"/>
         <source>Invalid master password.</source>
         <translation>Ugyldig hovedpassord.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="866"/>
+        <location filename="../client/desktop/settings_tab.cc" line="862"/>
         <source>Unable to unlock the database.</source>
         <translation>Kan ikke låse opp databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="880"/>
+        <location filename="../client/desktop/settings_tab.cc" line="876"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>Kan ikke slå på automatisk opplåsing.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="896"/>
-        <location filename="../client/desktop/settings_tab.cc" line="939"/>
+        <location filename="../client/desktop/settings_tab.cc" line="892"/>
+        <location filename="../client/desktop/settings_tab.cc" line="935"/>
         <source>Failed to read the router.</source>
         <translation>Kunne ikke lese ruteren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="948"/>
+        <location filename="../client/desktop/settings_tab.cc" line="944"/>
         <source>An invalid router address was entered.</source>
         <translation>Det ble angitt en ugyldig ruteradresse.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="956"/>
+        <location filename="../client/desktop/settings_tab.cc" line="952"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>Brukernavnet kan ikke være tomt og kan bare inneholde bokstaver, tall og tegnene _, -, .</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="964"/>
+        <location filename="../client/desktop/settings_tab.cc" line="960"/>
         <source>Password cannot be empty.</source>
         <translation>Passordet kan ikke være tomt.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="991"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1015"/>
+        <location filename="../client/desktop/settings_tab.cc" line="987"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1014"/>
         <source>Failed to save the router.</source>
         <translation>Kunne ikke lagre ruteren.</translation>
     </message>
@@ -8902,7 +9026,7 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Operatør</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1004"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1003"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>De synkroniserte dataene på denne enheten blir sendt til lagringsområdet til kontoen &quot;%1&quot;. Fortsette?</translation>
     </message>
@@ -8910,73 +9034,78 @@ Påloggingsinformasjon erstattet: %2</translation>
 <context>
     <name>SettingsUtil</name>
     <message>
-        <location filename="../host/settings_util.cc" line="371"/>
+        <location filename="../host/settings_util.cc" line="386"/>
         <source>The configuration was successfully imported.</source>
         <translation>Konfigurasjonen ble importert.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="420"/>
+        <location filename="../host/settings_util.cc" line="435"/>
         <source>The configuration was successfully exported.</source>
         <translation>Konfigurasjonen ble eksportert.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="430"/>
+        <location filename="../host/settings_util.cc" line="445"/>
         <source>Warning</source>
         <translation>Advarsel</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="337"/>
+        <location filename="../host/settings_util.cc" line="340"/>
         <source>Unable to open the source file.</source>
         <translation>Kan ikke åpne kildefilen.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="349"/>
+        <location filename="../host/settings_util.cc" line="352"/>
         <source>Unable to read the source file: the file is damaged or has an unknown format.</source>
         <translation>Kan ikke lese kildefilen: filen er skadet eller har et ukjent format.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="366"/>
+        <location filename="../host/settings_util.cc" line="364"/>
+        <source>The source file contains an invalid update server address or public key. Public keys of versions earlier than 3.7.0 are no longer supported.</source>
+        <translation>Kildefilen inneholder en ugyldig adresse for oppdateringsserveren eller en ugyldig offentlig nøkkel. Offentlige nøkler fra versjoner eldre enn 3.7.0 støttes ikke lenger.</translation>
+    </message>
+    <message>
+        <location filename="../host/settings_util.cc" line="381"/>
         <source>Unable to write the secure database.</source>
         <translation>Kan ikke skrive den sikre databasen.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="386"/>
+        <location filename="../host/settings_util.cc" line="401"/>
         <source>Unable to read the secure database.</source>
         <translation>Kan ikke lese den sikre databasen.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="407"/>
+        <location filename="../host/settings_util.cc" line="422"/>
         <source>Unable to open the target file.</source>
         <translation>Kan ikke åpne målfilen.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="415"/>
+        <location filename="../host/settings_util.cc" line="430"/>
         <source>Unable to write the target file.</source>
         <translation>Kan ikke skrive målfilen.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="431"/>
+        <location filename="../host/settings_util.cc" line="446"/>
         <source>Continue</source>
         <translation>Fortsett</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="443"/>
+        <location filename="../host/settings_util.cc" line="458"/>
         <source>Error</source>
         <translation>Feil</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="454"/>
+        <location filename="../host/settings_util.cc" line="469"/>
         <source>Aspia</source>
         <translation>Aspia</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="328"/>
+        <location filename="../host/settings_util.cc" line="331"/>
         <source>Source settings file does not exist.</source>
         <translation>Kildeinnstillingsfilen finnes ikke.</translation>
     </message>
     <message>
-        <location filename="../host/settings_util.cc" line="431"/>
-        <location filename="../host/settings_util.cc" line="433"/>
+        <location filename="../host/settings_util.cc" line="446"/>
+        <location filename="../host/settings_util.cc" line="448"/>
         <source>The existing settings will be overwritten. Continue?</source>
         <translation>De eksisterende innstillingene blir overskrevet. Fortsette?</translation>
     </message>
@@ -8984,267 +9113,195 @@ Påloggingsinformasjon erstattet: %2</translation>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="210"/>
-        <location filename="../host/android/settings_widget.cc" line="216"/>
+        <location filename="../client/android/settings_widget.cc" line="205"/>
+        <location filename="../host/android/settings_widget.cc" line="217"/>
         <source>Update</source>
         <translation>Oppdater</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="253"/>
+        <location filename="../client/android/settings_widget.cc" line="248"/>
         <source>Credentials</source>
         <translation>Påloggingsinformasjon</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="262"/>
+        <location filename="../client/android/settings_widget.cc" line="257"/>
         <source>Profiles</source>
         <translation>Profiler</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="270"/>
-        <location filename="../client/android/settings_widget.cc" line="280"/>
-        <location filename="../host/android/settings_widget.cc" line="174"/>
+        <location filename="../client/android/settings_widget.cc" line="265"/>
+        <location filename="../client/android/settings_widget.cc" line="284"/>
+        <location filename="../host/android/settings_widget.cc" line="179"/>
+        <location filename="../host/android/settings_widget.cc" line="245"/>
         <source>About</source>
         <translation>Om</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="395"/>
-        <location filename="../host/android/settings_widget.cc" line="360"/>
+        <location filename="../client/android/settings_widget.cc" line="406"/>
+        <location filename="../host/android/settings_widget.cc" line="419"/>
         <source>Interface</source>
         <translation>Grensesnitt</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="398"/>
-        <location filename="../host/android/settings_widget.cc" line="365"/>
+        <location filename="../client/android/settings_widget.cc" line="409"/>
+        <location filename="../host/android/settings_widget.cc" line="424"/>
         <source>Theme</source>
         <translation>Tema</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="411"/>
+        <location filename="../client/android/settings_widget.cc" line="422"/>
         <source>Display name when connected</source>
         <translation>Visningsnavn ved tilkobling</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="424"/>
-        <location filename="../host/android/settings_widget.cc" line="381"/>
+        <location filename="../client/android/settings_widget.cc" line="435"/>
+        <location filename="../host/android/settings_widget.cc" line="446"/>
         <source>Security</source>
         <translation>Sikkerhet</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="318"/>
-        <location filename="../client/android/settings_widget.cc" line="426"/>
+        <location filename="../client/android/settings_widget.cc" line="326"/>
+        <location filename="../client/android/settings_widget.cc" line="437"/>
         <source>Change Master Password</source>
         <translation>Endre hovedpassord</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="281"/>
+        <location filename="../client/android/settings_widget.cc" line="285"/>
         <source>Change Database</source>
         <translation>Bytt database</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="299"/>
-        <location filename="../client/android/settings_widget.cc" line="492"/>
-        <location filename="../host/android/settings_widget.cc" line="288"/>
-        <location filename="../host/android/settings_widget.cc" line="523"/>
+        <location filename="../client/android/settings_widget.cc" line="307"/>
+        <location filename="../client/android/settings_widget.cc" line="503"/>
+        <location filename="../host/android/settings_widget.cc" line="339"/>
+        <location filename="../host/android/settings_widget.cc" line="499"/>
         <source>Add folder</source>
         <translation>Legg til mappe</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="305"/>
-        <location filename="../client/android/settings_widget.cc" line="472"/>
-        <location filename="../client/android/settings_widget.cc" line="630"/>
-        <location filename="../host/android/settings_widget.cc" line="294"/>
-        <location filename="../host/android/settings_widget.cc" line="503"/>
-        <location filename="../host/android/settings_widget.cc" line="629"/>
+        <location filename="../client/android/settings_widget.cc" line="313"/>
+        <location filename="../client/android/settings_widget.cc" line="483"/>
+        <location filename="../client/android/settings_widget.cc" line="545"/>
+        <location filename="../host/android/settings_widget.cc" line="345"/>
+        <location filename="../host/android/settings_widget.cc" line="479"/>
+        <location filename="../host/android/settings_widget.cc" line="512"/>
         <source>File Transfer</source>
         <translation>Filoverføring</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="306"/>
-        <location filename="../host/android/settings_widget.cc" line="295"/>
+        <location filename="../client/android/settings_widget.cc" line="314"/>
+        <location filename="../host/android/settings_widget.cc" line="346"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>Denne mappen kan ikke legges til. Velg en mappe i den interne lagringen eller på SD-kortet.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="434"/>
+        <location filename="../client/android/settings_widget.cc" line="445"/>
         <source>Unlock with biometrics</source>
         <translation>Lås opp med biometri</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="459"/>
+        <location filename="../client/android/settings_widget.cc" line="470"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>Konfigurer et fingeravtrykk i systeminnstillingene for å bruke dette.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="461"/>
+        <location filename="../client/android/settings_widget.cc" line="472"/>
         <source>Biometrics are not available on this device.</source>
         <translation>Biometri er ikke tilgjengelig på denne enheten.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="496"/>
-        <location filename="../host/android/settings_widget.cc" line="527"/>
+        <location filename="../client/android/settings_widget.cc" line="507"/>
+        <location filename="../host/android/settings_widget.cc" line="503"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>Filer kan bare overføres i mappene som er lagt til her.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="505"/>
-        <location filename="../host/android/settings_widget.cc" line="536"/>
+        <location filename="../client/android/settings_widget.cc" line="274"/>
+        <location filename="../client/android/settings_widget.cc" line="287"/>
+        <location filename="../host/android/settings_widget.cc" line="226"/>
+        <location filename="../host/android/settings_widget.cc" line="255"/>
         <source>Updates</source>
         <translation>Oppdateringer</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="507"/>
-        <source>Check for updates on startup</source>
-        <translation>Se etter oppdateringer ved oppstart</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="514"/>
-        <location filename="../host/android/settings_widget.cc" line="539"/>
-        <source>Update channel</source>
-        <translation>Oppdateringskanal</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="515"/>
-        <location filename="../host/android/settings_widget.cc" line="540"/>
-        <source>Stable</source>
-        <translation>Stabil</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="516"/>
-        <location filename="../host/android/settings_widget.cc" line="541"/>
-        <source>Beta</source>
-        <translation>Beta</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="517"/>
-        <location filename="../host/android/settings_widget.cc" line="542"/>
-        <source>Alpha</source>
-        <translation>Alfa</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="528"/>
-        <location filename="../host/android/settings_widget.cc" line="556"/>
-        <source>Update server</source>
-        <translation>Oppdateringsserver</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="533"/>
-        <location filename="../host/android/settings_widget.cc" line="561"/>
-        <source>Public key</source>
-        <translation>Offentlig nøkkel</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="539"/>
-        <location filename="../host/android/settings_widget.cc" line="567"/>
-        <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
-        <translation>Hvis oppdateringsserveren ikke er angitt, brukes standardserveren. Hvis den offentlige nøkkelen ikke er angitt, brukes den innebygde nøkkelen.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="593"/>
-        <location filename="../host/android/settings_widget.cc" line="621"/>
-        <source>Check for updates</source>
-        <translation>Se etter oppdateringer</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="616"/>
+        <location filename="../client/android/settings_widget.cc" line="531"/>
         <source>Enable biometric unlock</source>
         <translation>Aktiver biometrisk opplåsing</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="617"/>
+        <location filename="../client/android/settings_widget.cc" line="532"/>
         <source>Cancel</source>
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="631"/>
-        <location filename="../host/android/settings_widget.cc" line="630"/>
+        <location filename="../client/android/settings_widget.cc" line="546"/>
+        <location filename="../host/android/settings_widget.cc" line="513"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>Vil du fjerne mappen %1 fra filoverføring?</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="631"/>
-        <location filename="../host/android/settings_widget.cc" line="630"/>
+        <location filename="../client/android/settings_widget.cc" line="546"/>
+        <location filename="../host/android/settings_widget.cc" line="513"/>
         <source>Remove</source>
         <translation>Fjern</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="183"/>
+        <location filename="../host/android/settings_widget.cc" line="188"/>
+        <location filename="../host/android/settings_widget.cc" line="251"/>
         <source>Users</source>
         <translation>Brukere</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="192"/>
+        <location filename="../host/android/settings_widget.cc" line="197"/>
         <source>Edit User</source>
         <translation>Rediger bruker</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="192"/>
+        <location filename="../host/android/settings_widget.cc" line="197"/>
         <source>Add User</source>
         <translation>Legg til bruker</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="383"/>
-        <source>Manage users</source>
-        <translation>Administrer brukere</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="391"/>
+        <location filename="../host/android/settings_widget.cc" line="452"/>
         <source>Change password</source>
         <translation>Endre passord</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="395"/>
+        <location filename="../host/android/settings_widget.cc" line="456"/>
         <source>Disable password protection</source>
         <translation>Deaktiver passordbeskyttelse</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="404"/>
+        <location filename="../host/android/settings_widget.cc" line="465"/>
         <source>Enable password protection</source>
         <translation>Aktiver passordbeskyttelse</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="419"/>
+        <location filename="../host/android/settings_widget.cc" line="235"/>
+        <location filename="../host/android/settings_widget.cc" line="248"/>
         <source>Router</source>
         <translation>Ruter</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="424"/>
-        <source>Enable the use of a router</source>
-        <translation>Aktiver bruk av ruter</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="429"/>
-        <source>Address</source>
-        <translation>Adresse</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="435"/>
-        <source>Public Key</source>
-        <translation>Offentlig nøkkel</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="440"/>
-        <source>A router is required to connect to a computer if there is no direct connection (bypass NAT). Aspia does not provide a public router, but you can install your own. You can download the router on the &lt;a href=&quot;https://aspia.org&quot;&gt;official website&lt;/a&gt;.</source>
-        <translation>En ruter kreves for å koble til en datamaskin når det ikke finnes en direkte tilkobling (forbi NAT). Aspia tilbyr ingen offentlig ruter, men du kan installere din egen. Du kan laste ned ruteren på &lt;a href=&quot;https://aspia.org&quot;&gt;det offisielle nettstedet&lt;/a&gt;.</translation>
-    </message>
-    <message>
-        <location filename="../host/android/settings_widget.cc" line="229"/>
-        <location filename="../host/android/settings_widget.cc" line="250"/>
+        <location filename="../host/android/settings_widget.cc" line="280"/>
+        <location filename="../host/android/settings_widget.cc" line="301"/>
         <source>Error</source>
         <translation>Feil</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="229"/>
-        <location filename="../host/android/settings_widget.cc" line="250"/>
+        <location filename="../host/android/settings_widget.cc" line="280"/>
+        <location filename="../host/android/settings_widget.cc" line="301"/>
         <source>An error occurred while processing the password.</source>
         <translation>Det oppstod en feil under behandling av passordet.</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="272"/>
+        <location filename="../host/android/settings_widget.cc" line="259"/>
+        <location filename="../host/android/settings_widget.cc" line="323"/>
         <source>Import</source>
         <translation>Importer</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="272"/>
+        <location filename="../host/android/settings_widget.cc" line="323"/>
         <source>JSON files (*.json)</source>
         <translation>JSON-filer (*.json)</translation>
     </message>
@@ -13393,7 +13450,12 @@ Påloggingsinformasjon erstattet: %2</translation>
         <translation>Proxyserveren kunne ikke koble til målverten.</translation>
     </message>
     <message>
-        <location filename="../base/net/tcp_channel.cc" line="171"/>
+        <location filename="../base/net/tcp_channel.cc" line="165"/>
+        <source>The key of the server has changed.</source>
+        <translation>Serverens nøkkel er endret.</translation>
+    </message>
+    <message>
+        <location filename="../base/net/tcp_channel.cc" line="175"/>
         <source>An unknown error occurred.</source>
         <translation>Det oppstod en ukjent feil.</translation>
     </message>
@@ -14300,27 +14362,109 @@ Vil du slette databasen?</translation>
         <translation>Offentlig nøkkel:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.ui" line="47"/>
+        <location filename="../client/desktop/update_server_dialog.ui" line="51"/>
         <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
         <translation>Hvis oppdateringsserveren ikke er angitt, brukes standardserveren. Hvis den offentlige nøkkelen ikke er angitt, brukes den innebygde nøkkelen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="82"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="76"/>
         <source>An invalid update server address was entered.</source>
         <translation>Det ble angitt en ugyldig adresse for oppdateringsserveren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="90"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="84"/>
         <source>Enter the update server address.</source>
         <translation>Skriv inn adressen til oppdateringsserveren.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="99"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="94"/>
         <source>An invalid public key was entered.</source>
         <translation>Det ble angitt en ugyldig offentlig nøkkel.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="113"/>
+        <location filename="../client/desktop/update_server_dialog.cc" line="108"/>
+        <source>Failed to save the update server.</source>
+        <translation>Kunne ikke lagre oppdateringsserveren.</translation>
+    </message>
+</context>
+<context>
+    <name>UpdateSettingsWidget</name>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="65"/>
+        <source>Check for updates on startup</source>
+        <translation>Se etter oppdateringer ved oppstart</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="76"/>
+        <location filename="../host/android/update_settings_widget.cc" line="73"/>
+        <source>Update channel</source>
+        <translation>Oppdateringskanal</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="77"/>
+        <location filename="../host/android/update_settings_widget.cc" line="74"/>
+        <source>Stable</source>
+        <translation>Stabil</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="78"/>
+        <location filename="../host/android/update_settings_widget.cc" line="75"/>
+        <source>Beta</source>
+        <translation>Beta</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="79"/>
+        <location filename="../host/android/update_settings_widget.cc" line="76"/>
+        <source>Alpha</source>
+        <translation>Alfa</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="81"/>
+        <location filename="../host/android/update_settings_widget.cc" line="78"/>
+        <source>Update server</source>
+        <translation>Oppdateringsserver</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="83"/>
+        <location filename="../host/android/update_settings_widget.cc" line="80"/>
+        <source>Public key</source>
+        <translation>Offentlig nøkkel</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="86"/>
+        <location filename="../host/android/update_settings_widget.cc" line="83"/>
+        <source>If the update server is not specified, the default one is used. If the public key is not specified, the built-in one is used.</source>
+        <translation>Hvis oppdateringsserveren ikke er angitt, brukes standardserveren. Hvis den offentlige nøkkelen ikke er angitt, brukes den innebygde nøkkelen.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="91"/>
+        <location filename="../host/android/update_settings_widget.cc" line="88"/>
+        <source>Check for updates</source>
+        <translation>Se etter oppdateringer</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="146"/>
+        <location filename="../client/android/update_settings_widget.cc" line="155"/>
+        <location filename="../client/android/update_settings_widget.cc" line="166"/>
+        <location filename="../host/android/update_settings_widget.cc" line="138"/>
+        <location filename="../host/android/update_settings_widget.cc" line="147"/>
+        <source>Error</source>
+        <translation>Feil</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="146"/>
+        <location filename="../host/android/update_settings_widget.cc" line="138"/>
+        <source>An invalid update server address was entered.</source>
+        <translation>Det ble angitt en ugyldig adresse for oppdateringsserveren.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="155"/>
+        <location filename="../host/android/update_settings_widget.cc" line="147"/>
+        <source>An invalid public key was entered.</source>
+        <translation>Det ble angitt en ugyldig offentlig nøkkel.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/update_settings_widget.cc" line="166"/>
         <source>Failed to save the update server.</source>
         <translation>Kunne ikke lagre oppdateringsserveren.</translation>
     </message>
