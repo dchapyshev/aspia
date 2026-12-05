@@ -36,6 +36,7 @@
 #include "base/net/address.h"
 #include "base/net/curl_util.h"
 #include "base/peer/user.h"
+#include "base/update/update_signatures.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/update_dialog.h"
 #include "host/database.h"
@@ -65,7 +66,6 @@
 
 namespace {
 
-const int kUpdatePublicKeyLength = 64;
 const int kNoProxy = -1;
 
 //--------------------------------------------------------------------------------------------------
@@ -173,10 +173,9 @@ ConfigDialog::ConfigDialog(QWidget* parent)
             this, &ConfigDialog::onConfigChanged);
 
     ui->edit_update_server->setPlaceholderText(kUpdateServer);
-    ui->edit_update_public_key->setMaxLength(kUpdatePublicKeyLength);
 
     connect(ui->edit_update_server, &QLineEdit::textChanged, this, &ConfigDialog::onConfigChanged);
-    connect(ui->edit_update_public_key, &QLineEdit::textChanged, this, &ConfigDialog::onConfigChanged);
+    connect(ui->edit_update_public_key, &QPlainTextEdit::textChanged, this, &ConfigDialog::onConfigChanged);
 
     connect(ui->button_check_updates, &QPushButton::clicked, this, [this]()
     {
@@ -716,7 +715,7 @@ void ConfigDialog::onButtonBoxClicked(QAbstractButton* button)
         }
 
         const QString update_server = ui->edit_update_server->text().trimmed();
-        const QString update_public_key = ui->edit_update_public_key->text().trimmed();
+        const QString update_public_key = ui->edit_update_public_key->toPlainText().simplified().remove(' ');
 
         if (!update_server.isEmpty())
         {
@@ -738,9 +737,11 @@ void ConfigDialog::onButtonBoxClicked(QAbstractButton* button)
         }
 
         const QByteArray update_public_key_hex = update_public_key.toLower().toLatin1();
-        if (!update_public_key.isEmpty() &&
-            (update_public_key.size() != kUpdatePublicKeyLength ||
-             QByteArray::fromHex(update_public_key_hex).toHex() != update_public_key_hex))
+        const QByteArray update_public_key_bytes = QByteArray::fromHex(update_public_key_hex);
+
+        if (!update_public_key.isEmpty() && update_public_key_hex != settings.updatePublicKey().toHex() &&
+            (update_public_key_bytes.toHex() != update_public_key_hex ||
+             !UpdateSignatures::isValidPublicKey(update_public_key_bytes)))
         {
             MsgBox::warning(this, tr("An invalid public key was entered."));
             ui->edit_update_public_key->setFocus();
@@ -806,7 +807,7 @@ void ConfigDialog::onButtonBoxClicked(QAbstractButton* button)
         settings.setUpdateCheckFrequency(ui->combobox_update_check_freq->currentData().toInt());
         settings.setUpdateChannel(ui->combobox_update_channel->currentData().toString());
         settings.setUpdateServer(update_server);
-        settings.setUpdatePublicKey(QByteArray::fromHex(update_public_key_hex));
+        settings.setUpdatePublicKey(update_public_key_bytes);
         settings.setPreferredVideoCapturer(ui->combo_video_capturer->currentData().toUInt());
 
         db.setOneTimePassword(ui->checkbox_onetime_password->isChecked());
@@ -950,7 +951,8 @@ void ConfigDialog::reloadAll()
     ui->combobox_update_channel->setCurrentIndex(channel_index >= 0 ? channel_index : 0);
 
     ui->edit_update_server->setText(settings.updateServer());
-    ui->edit_update_public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
+    ui->edit_update_public_key->setPlainText(
+        QString::fromLatin1(settings.updatePublicKey().toHex()));
 
     switch (db.passwordProtectionState())
     {

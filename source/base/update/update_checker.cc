@@ -22,13 +22,12 @@
 #include <QVersionNumber>
 
 #include <optional>
-#include <utility>
 
 #include "base/build_config.h"
 #include "base/logging.h"
 #include "base/version_constants.h"
-#include "base/crypto/signature.h"
 #include "base/net/curl_util.h"
+#include "base/update/update_signatures.h"
 
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
 #include "base/linux/linux_util.h"
@@ -266,18 +265,21 @@ QByteArray UpdateChecker::downloadSigned(const QString& url)
     if (data.isEmpty())
         return QByteArray();
 
-    QByteArray signature = Signature::untagged(download(url + ".sig"));
-    if (signature.isEmpty())
-        return QByteArray();
-
-    for (const QByteArray& public_key : std::as_const(public_keys_))
+    std::optional<UpdateSignatures> signatures =
+        UpdateSignatures::fromJson(download(url + ".signatures"));
+    if (!signatures)
     {
-        if (Signature::verify(public_key, data, signature))
-            return data;
+        LOG(ERROR) << "Unable to read signatures of file:" << url;
+        return QByteArray();
     }
 
-    LOG(ERROR) << "File is not signed with a key we know:" << url;
-    return QByteArray();
+    if (!signatures->verify(public_keys_, data))
+    {
+        LOG(ERROR) << "File is not signed with a key we know:" << url;
+        return QByteArray();
+    }
+
+    return data;
 }
 
 //--------------------------------------------------------------------------------------------------

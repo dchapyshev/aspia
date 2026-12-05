@@ -40,12 +40,16 @@ collect_sources(SOURCE_HOST_ANDROID
     password_dialog.h
     permissions_widget.cc
     permissions_widget.h
+    router_settings_widget.cc
+    router_settings_widget.h
     screen_capturer_android.cc
     screen_capturer_android.h
     server_worker.cc
     server_worker.h
     settings_widget.cc
     settings_widget.h
+    update_settings_widget.cc
+    update_settings_widget.h
     user_editor_widget.cc
     user_editor_widget.h
     users_widget.cc

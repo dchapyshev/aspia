@@ -24,8 +24,11 @@ collect_sources(SOURCE_BASE_UPDATE
     update_info.cc
     update_info.h
     update_installer.cc
-    update_installer.h)
+    update_installer.h
+    update_signatures.cc
+    update_signatures.h)
 
 collect_sources(SOURCE_BASE_UPDATE_TESTS
     update_checker_unittest.cc
-    update_info_unittest.cc)
+    update_info_unittest.cc
+    update_signatures_unittest.cc)

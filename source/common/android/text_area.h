@@ -23,7 +23,7 @@
 #include <QWidget>
 
 class Animation;
-class PlainTextEdit;
+class QTextEdit;
 
 // Multi-line text input.
 class TextArea final : public QWidget
@@ -42,7 +42,6 @@ public:
     void setText(const QString& text);
     void clear();
     void setPlaceholderText(const QString& text);
-    void setMaxLength(int length);
 
     // QWidget implementation.
     QSize sizeHint() const final;
@@ -55,13 +54,14 @@ protected:
 
 private slots:
     void onTextChanged();
+    void onScrolled();
 
 private:
     int labelOverflow() const;
     void updateFloatState();
     void animateFocus(bool focused);
 
-    PlainTextEdit* edit_ = nullptr;
+    QTextEdit* edit_ = nullptr;
     Animation* float_animation_ = nullptr;
     Animation* focus_animation_ = nullptr;
     double float_progress_ = 0.0;

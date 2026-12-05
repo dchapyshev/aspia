@@ -35,6 +35,7 @@ class ProfilesWidget;
 class MasterPasswordWidget;
 class IconButton;
 class ScrollArea;
+class UpdateSettingsWidget;
 
 class SettingsWidget final : public QWidget
 {
@@ -77,6 +78,7 @@ private slots:
     void onShowCredentials();
     void onShowProfiles();
     void onShowAbout();
+    void onShowUpdateSettings();
     void onShowMenu();
     void onAddFolder();
 
@@ -86,6 +88,7 @@ private:
     bool isProfilesPage() const;
     bool isAboutPage() const;
     bool isUpdatePage() const;
+    bool isUpdateSettingsPage() const;
     bool isMasterPasswordPage() const;
 
     void buildSettings();
@@ -95,7 +98,6 @@ private:
     void buildInterfaceSection(QVBoxLayout* layout);
     void buildSecuritySection(QVBoxLayout* layout);
     void buildFileTransferSection(QVBoxLayout* layout);
-    void buildUpdateSection(QVBoxLayout* layout);
 
     // Enables or disables biometric unlock, returning whether the requested state was reached so the
     // caller can revert the switch on cancellation or failure.
@@ -109,10 +111,12 @@ private:
     ProfilesWidget* profiles_page_ = nullptr;
     AboutWidget* about_page_ = nullptr;
     UpdateWidget* update_page_ = nullptr;
+    UpdateSettingsWidget* update_settings_page_ = nullptr;
     MasterPasswordWidget* master_password_page_ = nullptr;
     IconButton* button_credentials_ = nullptr;
     IconButton* button_profiles_ = nullptr;
     IconButton* button_overflow_ = nullptr;
+    IconButton* button_save_ = nullptr;
 
     UserSettings settings_;
 

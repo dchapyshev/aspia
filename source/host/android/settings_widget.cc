@@ -18,7 +18,6 @@
 
 #include "host/android/settings_widget.h"
 
-#include <QByteArray>
 #include <QFileDialog>
 #include <QHBoxLayout>
 #include <QStackedWidget>
@@ -31,7 +30,6 @@
 #include "base/crypto/secure_string.h"
 #include "base/gui_application.h"
 #include "base/version_constants.h"
-#include "base/net/address.h"
 #include "common/android/about_widget.h"
 #include "common/android/button.h"
 #include "common/android/combo_box.h"
@@ -39,18 +37,18 @@
 #include "common/android/granted_folders.h"
 #include "common/android/icon_button.h"
 #include "common/android/label.h"
-#include "common/android/line_edit.h"
+#include "common/android/menu.h"
 #include "common/android/message_dialog.h"
 #include "common/android/scroll_area.h"
-#include "common/android/switch.h"
 #include "common/android/update_widget.h"
 #include "host/database.h"
 #include "host/host_storage.h"
-#include "host/router_manager.h"
 #include "host/settings_util.h"
 #include "host/system_settings.h"
 #include "host/user_settings.h"
 #include "host/android/password_dialog.h"
+#include "host/android/router_settings_widget.h"
+#include "host/android/update_settings_widget.h"
 #include "host/android/user_editor_widget.h"
 #include "host/android/users_widget.h"
 
@@ -59,24 +57,6 @@ namespace {
 constexpr int kContentMargin = 16;
 constexpr int kRowSpacing = 8;
 constexpr int kSectionSpacing = 24;
-constexpr int kUpdatePublicKeyLength = 64;
-
-//--------------------------------------------------------------------------------------------------
-bool isValidUpdateServer(const QString& server)
-{
-    if (server.isEmpty())
-        return true;
-
-    QUrl url(server, QUrl::StrictMode);
-    return url.isValid() && !url.host().isEmpty() &&
-           (url.scheme() == "https" || url.scheme() == "http");
-}
-
-//--------------------------------------------------------------------------------------------------
-bool isValidUpdatePublicKey(const QByteArray& hex)
-{
-    return hex.size() == kUpdatePublicKeyLength && QByteArray::fromHex(hex).toHex() == hex;
-}
 
 } // namespace
 
@@ -87,32 +67,48 @@ SettingsWidget::SettingsWidget(QWidget* parent)
       settings_page_(new ScrollArea()),
       about_page_(new AboutWidget()),
       update_page_(new UpdateWidget(kHostUpdatePackage)),
+      update_settings_page_(new UpdateSettingsWidget()),
+      router_settings_page_(new RouterSettingsWidget()),
       users_page_(new UsersWidget()),
       editor_page_(new UserEditorWidget()),
-      about_button_(new IconButton(":/img/material/info.svg", this)),
-      import_button_(new IconButton(":/img/material/download.svg", this)),
+      menu_button_(new IconButton(":/img/material/more_vert.svg", this)),
       add_user_button_(new IconButton(":/img/material/add_2.svg", this)),
       save_button_(new IconButton(":/img/done.svg", this))
 {
     // The sub-page actions live in the app bar; AppBar::setActions() reparents and shows them. Hidden
     // by default so they do not linger in this widget.
-    about_button_->hide();
-    connect(about_button_, &IconButton::clicked, this, &SettingsWidget::onShowAbout);
-
-    import_button_->hide();
-    connect(import_button_, &IconButton::clicked, this, &SettingsWidget::onImport);
+    menu_button_->hide();
+    connect(menu_button_, &IconButton::clicked, this, &SettingsWidget::onShowMenu);
 
     add_user_button_->hide();
     connect(add_user_button_, &IconButton::clicked, this, [this]() { onShowUserEditor(0); });
 
     save_button_->hide();
-    connect(save_button_, &IconButton::clicked, this, [this]() { editor_page_->save(); });
+    connect(save_button_, &IconButton::clicked, this, [this]()
+    {
+        if (isEditorPage())
+            editor_page_->save();
+        else if (isRouterSettingsPage())
+            router_settings_page_->save();
+        else
+            update_settings_page_->save();
+    });
 
     connect(users_page_, &UsersWidget::sig_editUser, this, &SettingsWidget::onShowUserEditor);
 
     // A saved user returns to the (reloaded) list.
     connect(editor_page_, &UserEditorWidget::sig_saved, this, &SettingsWidget::onShowUsers);
     connect(editor_page_, &UserEditorWidget::sig_saved, this, &SettingsWidget::sig_usersChanged);
+
+    connect(router_settings_page_, &RouterSettingsWidget::sig_saved,
+            this, &SettingsWidget::sig_routerSettingsChanged);
+    connect(router_settings_page_, &RouterSettingsWidget::sig_saved, this, &SettingsWidget::goBack);
+
+    connect(update_settings_page_, &UpdateSettingsWidget::sig_saved, this, &SettingsWidget::goBack);
+    connect(update_settings_page_, &UpdateSettingsWidget::sig_channelChanged,
+            this, &SettingsWidget::sig_updateSettingsChanged);
+    connect(update_settings_page_, &UpdateSettingsWidget::sig_checkRequested,
+            this, &SettingsWidget::onShowUpdate);
 
     buildSettings();
 
@@ -121,6 +117,8 @@ SettingsWidget::SettingsWidget(QWidget* parent)
     stack_->addWidget(users_page_);
     stack_->addWidget(editor_page_);
     stack_->addWidget(update_page_);
+    stack_->addWidget(update_settings_page_);
+    stack_->addWidget(router_settings_page_);
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
@@ -133,7 +131,7 @@ SettingsWidget::~SettingsWidget() = default;
 //--------------------------------------------------------------------------------------------------
 QList<QWidget*> SettingsWidget::appBarActions() const
 {
-    if (isEditorPage())
+    if (isEditorPage() || isUpdateSettingsPage() || isRouterSettingsPage())
         return { save_button_ };
     if (isUsersPage())
         return { add_user_button_ };
@@ -141,7 +139,7 @@ QList<QWidget*> SettingsWidget::appBarActions() const
         return about_page_->appBarActions();
     if (isUpdatePage())
         return {};
-    return { import_button_, about_button_ };
+    return { menu_button_ };
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -154,7 +152,13 @@ void SettingsWidget::goBack()
         return;
     }
 
-    if (!isAboutPage() && !isUsersPage() && !isUpdatePage())
+    if (isUpdatePage())
+    {
+        onShowUpdateSettings();
+        return;
+    }
+
+    if (!isAboutPage() && !isUsersPage() && !isUpdateSettingsPage() && !isRouterSettingsPage())
         return;
 
     stack_->setCurrentWidget(settings_page_);
@@ -197,10 +201,6 @@ void SettingsWidget::onShowUserEditor(qint64 entry_id)
 //--------------------------------------------------------------------------------------------------
 void SettingsWidget::onShowUpdate()
 {
-    // The button does not take the focus, so a field still being edited is saved here first.
-    if (QWidget* widget = focusWidget())
-        widget->clearFocus();
-
     QVersionNumber maximum_version;
     if (Database::instance().isRouterEnabled())
     {
@@ -216,6 +216,56 @@ void SettingsWidget::onShowUpdate()
     stack_->setCurrentWidget(update_page_);
     emit sig_titleChanged(tr("Update"), true);
     emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void SettingsWidget::onShowUpdateSettings()
+{
+    update_settings_page_->load();
+    stack_->setCurrentWidget(update_settings_page_);
+    emit sig_titleChanged(tr("Updates"), true);
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void SettingsWidget::onShowRouterSettings()
+{
+    router_settings_page_->load();
+    stack_->setCurrentWidget(router_settings_page_);
+    emit sig_titleChanged(tr("Router"), true);
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void SettingsWidget::onShowMenu()
+{
+    QList<std::function<void()>> actions;
+    Menu* menu = new Menu(this);
+
+    menu->addItem(tr("About"), ":/img/material/info.svg");
+    actions.append([this]() { onShowAbout(); });
+
+    menu->addItem(tr("Router"), ":/img/material/storage.svg");
+    actions.append([this]() { onShowRouterSettings(); });
+
+    menu->addItem(tr("Users"), ":/img/material/group.svg");
+    actions.append([this]() { onShowUsers(); });
+
+#if !defined(ASPIA_GOOGLE_PLAY)
+    menu->addItem(tr("Updates"), ":/img/material/refresh.svg");
+    actions.append([this]() { onShowUpdateSettings(); });
+#endif // !defined(ASPIA_GOOGLE_PLAY)
+
+    menu->addItem(tr("Import"), ":/img/material/download.svg");
+    actions.append([this]() { onImport(); });
+
+    connect(menu, &Menu::sig_triggered, this, [actions](int index)
+    {
+        if (index >= 0 && index < actions.size())
+            actions[index]();
+    });
+
+    menu->popup(QRect(menu_button_->mapToGlobal(QPoint(0, 0)), menu_button_->size()));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -325,6 +375,18 @@ bool SettingsWidget::isUpdatePage() const
 }
 
 //--------------------------------------------------------------------------------------------------
+bool SettingsWidget::isUpdateSettingsPage() const
+{
+    return stack_->currentWidget() == update_settings_page_;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool SettingsWidget::isRouterSettingsPage() const
+{
+    return stack_->currentWidget() == router_settings_page_;
+}
+
+//--------------------------------------------------------------------------------------------------
 void SettingsWidget::buildSettings()
 {
     QWidget* content = new QWidget(settings_page_);
@@ -335,11 +397,7 @@ void SettingsWidget::buildSettings()
 
     buildInterfaceSection(layout);
     buildSecuritySection(layout);
-    buildRouterSection(layout);
     buildFileTransferSection(layout);
-#if !defined(ASPIA_GOOGLE_PLAY)
-    buildUpdateSection(layout);
-#endif // !defined(ASPIA_GOOGLE_PLAY)
     layout->addStretch();
 
     // setWidget() deletes the previously set content widget.
@@ -379,13 +437,15 @@ void SettingsWidget::buildInterfaceSection(QVBoxLayout* layout)
 //--------------------------------------------------------------------------------------------------
 void SettingsWidget::buildSecuritySection(QVBoxLayout* layout)
 {
+    const Database::PasswordProtection state = Database::instance().passwordProtectionState();
+
+    // The settings storage is not readable; the password controls are omitted.
+    if (state == Database::PasswordProtection::UNAVAILABLE)
+        return;
+
     addSectionHeader(layout, tr("Security"));
 
-    Button* manage = new Button(tr("Manage users"), Button::Role::FILLED);
-    connect(manage, &Button::clicked, this, &SettingsWidget::onShowUsers);
-    layout->addWidget(manage);
-
-    switch (Database::instance().passwordProtectionState())
+    switch (state)
     {
         case Database::PasswordProtection::ENABLED:
         {
@@ -409,93 +469,8 @@ void SettingsWidget::buildSecuritySection(QVBoxLayout* layout)
         break;
 
         case Database::PasswordProtection::UNAVAILABLE:
-            // The settings storage is not readable; the password controls are omitted.
             break;
     }
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsWidget::buildRouterSection(QVBoxLayout* layout)
-{
-    addSectionHeader(layout, tr("Router"));
-
-    Database& db = Database::instance();
-    const bool enabled = db.isRouterEnabled();
-
-    Switch* enable = new Switch(tr("Enable the use of a router"));
-    enable->setChecked(enabled);
-    layout->addWidget(enable);
-
-    LineEdit* address = new LineEdit();
-    address->setLabel(tr("Address"));
-    address->setText(db.routerAddress().toString());
-    address->setEnabled(enabled);
-    layout->addWidget(address);
-
-    LineEdit* public_key = new LineEdit();
-    public_key->setLabel(tr("Public Key"));
-    public_key->setText(QString::fromUtf8(db.routerPublicKey().toHex()));
-    public_key->setEnabled(enabled);
-    layout->addWidget(public_key);
-
-    Label* hint = new Label(tr("A router is required to connect to a computer if there is no direct "
-                               "connection (bypass NAT). Aspia does not provide a public router, but "
-                               "you can install your own. You can download the router on the "
-                               "<a href=\"https://aspia.org\">official website</a>."),
-                            Label::Role::CAPTION);
-    hint->setWordWrap(true);
-    hint->setTextFormat(Qt::RichText);
-    hint->setOpenExternalLinks(true);
-    layout->addWidget(hint);
-
-    connect(enable, &QCheckBox::toggled, this, [this, address, public_key](bool checked)
-    {
-        Database::instance().setRouterEnabled(checked);
-        address->setEnabled(checked);
-        public_key->setEnabled(checked);
-        emit sig_routerSettingsChanged();
-    });
-
-    // Values are validated and stored on commit. Invalid input is reverted to the stored value: a
-    // modal dialog cannot be shown here because the on-screen keyboard is still up, and a translucent
-    // top-level surface aborts the process (QOpenGLContext::makeCurrent) while the surface is invalid.
-    connect(address, &QLineEdit::editingFinished, this, [this, address]()
-    {
-        Database& db = Database::instance();
-
-        const Address parsed = Address::fromString(address->text().trimmed(), kDefaultRouterHostTcpPort);
-
-        QSignalBlocker blocker(address);
-        if (parsed.isValid())
-        {
-            db.setRouterAddress(parsed);
-            address->setText(parsed.toString());
-            emit sig_routerSettingsChanged();
-        }
-        else
-        {
-            address->setText(db.routerAddress().toString());
-        }
-    });
-
-    connect(public_key, &QLineEdit::editingFinished, this, [this, public_key]()
-    {
-        Database& db = Database::instance();
-
-        const QByteArray key = QByteArray::fromHex(public_key->text().trimmed().toUtf8());
-
-        QSignalBlocker blocker(public_key);
-        if (RouterManager::isValidPublicKey(key))
-        {
-            db.setRouterPublicKey(key);
-            public_key->setText(QString::fromUtf8(key.toHex()));
-            emit sig_routerSettingsChanged();
-        }
-        else
-        {
-            public_key->setText(QString::fromUtf8(db.routerPublicKey().toHex()));
-        }
-    });
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -529,99 +504,6 @@ void SettingsWidget::buildFileTransferSection(QVBoxLayout* layout)
                             Label::Role::CAPTION);
     hint->setWordWrap(true);
     layout->addWidget(hint);
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsWidget::buildUpdateSection(QVBoxLayout* layout)
-{
-    addSectionHeader(layout, tr("Updates"));
-
-    ComboBox* channel = new ComboBox();
-    channel->setLabel(tr("Update channel"));
-    channel->addItem(tr("Stable"), kStableUpdateChannel);
-    channel->addItem(tr("Beta"), kBetaUpdateChannel);
-    channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
-    channel->setCurrentIndex(qMax(0, channel->findData(SystemSettings().updateChannel())));
-    connect(channel, &QComboBox::currentIndexChanged, this, [this, channel](int /* index */)
-    {
-        SystemSettings settings;
-        settings.setUpdateChannel(channel->currentData().toString());
-        settings.sync();
-        emit sig_updateSettingsChanged();
-    });
-    layout->addWidget(channel);
-
-    SystemSettings settings;
-
-    LineEdit* server = new LineEdit();
-    server->setLabel(tr("Update server"));
-    server->setText(settings.updateServer());
-    layout->addWidget(server);
-
-    LineEdit* public_key = new LineEdit();
-    public_key->setLabel(tr("Public key"));
-    public_key->setMaxLength(kUpdatePublicKeyLength);
-    public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
-    public_key->setEnabled(!settings.updateServer().isEmpty());
-    layout->addWidget(public_key);
-
-    Label* hint = new Label(tr("If the update server is not specified, the default one is used. "
-                               "If the public key is not specified, the built-in one is used."),
-                            Label::Role::CAPTION);
-    hint->setWordWrap(true);
-    layout->addWidget(hint);
-
-    connect(server, &QLineEdit::textChanged, public_key, [server, public_key]()
-    {
-        public_key->setEnabled(!server->text().trimmed().isEmpty());
-    });
-
-    connect(server, &QLineEdit::editingFinished, this, [server, public_key]()
-    {
-        SystemSettings settings;
-        const QString value = server->text().trimmed();
-
-        QSignalBlocker blocker(server);
-        if (!isValidUpdateServer(value))
-        {
-            server->setText(settings.updateServer());
-            public_key->setEnabled(!settings.updateServer().isEmpty());
-            return;
-        }
-
-        settings.setUpdateServer(value);
-        server->setText(value);
-
-        if (value.isEmpty())
-        {
-            settings.setUpdatePublicKey(QByteArray());
-            public_key->clear();
-        }
-
-        settings.sync();
-    });
-
-    connect(public_key, &QLineEdit::editingFinished, this, [public_key]()
-    {
-        SystemSettings settings;
-        const QByteArray value = public_key->text().trimmed().toLower().toLatin1();
-
-        QSignalBlocker blocker(public_key);
-        if (value.isEmpty() || isValidUpdatePublicKey(value))
-        {
-            settings.setUpdatePublicKey(QByteArray::fromHex(value));
-            settings.sync();
-            public_key->setText(QString::fromLatin1(value));
-        }
-        else
-        {
-            public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
-        }
-    });
-
-    Button* check = new Button(tr("Check for updates"), Button::Role::FILLED);
-    connect(check, &Button::clicked, this, &SettingsWidget::onShowUpdate);
-    layout->addWidget(check);
 }
 
 //--------------------------------------------------------------------------------------------------

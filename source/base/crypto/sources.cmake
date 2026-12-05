@@ -27,10 +27,14 @@ collect_sources(SOURCE_BASE_CRYPTO
     datagram_decryptor.h
     datagram_encryptor.cc
     datagram_encryptor.h
+    ed25519_signature.cc
+    ed25519_signature.h
     generic_hash.cc
     generic_hash.h
     large_number_increment.cc
     large_number_increment.h
+    mldsa_signature.cc
+    mldsa_signature.h
     mlkem_key_pair.cc
     mlkem_key_pair.h
     stream_decryptor.cc
@@ -52,8 +56,6 @@ collect_sources(SOURCE_BASE_CRYPTO
     secure_memory.h
     secure_string.cc
     secure_string.h
-    signature.cc
-    signature.h
     srp_math.cc
     srp_math.h
     totp.cc
@@ -79,13 +81,14 @@ collect_sources(SOURCE_BASE_CRYPTO_TESTS
     stream_cryptor_unittest.cc
     data_cryptor_unittest.cc
     datagram_cryptor_unittest.cc
+    ed25519_signature_unittest.cc
     generic_hash_unittest.cc
     large_number_increment_unittest.cc
+    mldsa_signature_unittest.cc
     mlkem_key_pair_unittest.cc
     os_crypt_unittest.cc
     password_generator_unittest.cc
     password_hash_unittest.cc
-    signature_unittest.cc
     srp_math_unittest.cc
     totp_unittest.cc
     x25519_key_pair_unittest.cc)

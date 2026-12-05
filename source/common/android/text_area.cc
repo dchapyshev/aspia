@@ -22,16 +22,20 @@
 #include <QGuiApplication>
 #include <QInputMethod>
 #include <QPainter>
+#include <QScrollBar>
+#include <QTextEdit>
 #include <QVBoxLayout>
 
 #include "common/android/animation.h"
 #include "common/android/controls.h"
-#include "common/desktop/plain_text_edit.h"
+#include "common/android/scroll_indicator.h"
+#include "common/android/touch_scroller.h"
 
 namespace {
 
 constexpr int kCornerRadius = 6;
 constexpr int kHorizontalPadding = 13;
+constexpr int kIndicatorPadding = 4;
 constexpr int kLabelPadding = 4;
 constexpr int kInnerVPadding = 8;
 constexpr int kContentHeight = 92; // The text area portion, about three lines tall.
@@ -44,7 +48,7 @@ constexpr double kMutedLabelOpacity = 0.55;
 //--------------------------------------------------------------------------------------------------
 TextArea::TextArea(QWidget* parent)
     : QWidget(parent),
-      edit_(new PlainTextEdit(this)),
+      edit_(new QTextEdit(this)),
       float_animation_(Controls::createAnimation(this)),
       focus_animation_(Controls::createAnimation(this))
 {
@@ -53,15 +57,20 @@ TextArea::TextArea(QWidget* parent)
 
     edit_->setFont(font());
     edit_->setFrameShape(QFrame::NoFrame);
-    edit_->setStyleSheet("QPlainTextEdit { background: transparent; }");
-    edit_->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    edit_->setAcceptRichText(false);
+    edit_->setStyleSheet(QString("QTextEdit { background: transparent; padding-right: %1px; }")
+                             .arg(kHorizontalPadding));
+    edit_->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     edit_->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
     edit_->installEventFilter(this);
     setFocusProxy(edit_);
 
+    new TouchScroller(edit_);
+    new ScrollIndicator(edit_);
+
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setContentsMargins(kHorizontalPadding, labelOverflow() + kInnerVPadding,
-                               kHorizontalPadding, kInnerVPadding);
+                               kIndicatorPadding, kInnerVPadding);
     layout->addWidget(edit_);
 
     connect(float_animation_, &Animation::sig_valueChanged, this, [this](double value)
@@ -74,7 +83,8 @@ TextArea::TextArea(QWidget* parent)
         focus_progress_ = value;
         update();
     });
-    connect(edit_, &QPlainTextEdit::textChanged, this, &TextArea::onTextChanged);
+    connect(edit_, &QTextEdit::textChanged, this, &TextArea::onTextChanged);
+    connect(edit_->verticalScrollBar(), &QScrollBar::valueChanged, this, &TextArea::onScrolled);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -115,22 +125,16 @@ void TextArea::setPlaceholderText(const QString& text)
 }
 
 //--------------------------------------------------------------------------------------------------
-void TextArea::setMaxLength(int length)
-{
-    edit_->setMaxLength(length);
-}
-
-//--------------------------------------------------------------------------------------------------
 QSize TextArea::sizeHint() const
 {
-    return QSize(edit_->sizeHint().width() + 2 * kHorizontalPadding,
+    return QSize(edit_->sizeHint().width() + kHorizontalPadding + kIndicatorPadding,
                  labelOverflow() + kContentHeight);
 }
 
 //--------------------------------------------------------------------------------------------------
 QSize TextArea::minimumSizeHint() const
 {
-    return QSize(edit_->minimumSizeHint().width() + 2 * kHorizontalPadding,
+    return QSize(edit_->minimumSizeHint().width() + kHorizontalPadding + kIndicatorPadding,
                  labelOverflow() + kContentHeight);
 }
 
@@ -234,6 +238,19 @@ bool TextArea::eventFilter(QObject* watched, QEvent* event)
 void TextArea::onTextChanged()
 {
     updateFloatState();
+}
+
+//--------------------------------------------------------------------------------------------------
+void TextArea::onScrolled()
+{
+    const bool cursor_visible = edit_->viewport()->rect().contains(edit_->cursorRect().center());
+
+    Qt::InputMethodHints hints = edit_->inputMethodHints();
+    hints.setFlag(Qt::ImhNoTextHandles, !cursor_visible);
+    edit_->setInputMethodHints(hints);
+
+    if (edit_->hasFocus())
+        QGuiApplication::inputMethod()->update(Qt::ImCursorRectangle | Qt::ImAnchorRectangle);
 }
 
 //--------------------------------------------------------------------------------------------------

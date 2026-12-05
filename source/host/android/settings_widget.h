@@ -25,7 +25,9 @@
 class AboutWidget;
 class UpdateWidget;
 class IconButton;
+class RouterSettingsWidget;
 class ScrollArea;
+class UpdateSettingsWidget;
 class UserEditorWidget;
 class UsersWidget;
 class QStackedWidget;
@@ -42,7 +44,6 @@ public:
     explicit SettingsWidget(QWidget* parent = nullptr);
     ~SettingsWidget() final;
 
-    // The app bar action (opens the about screen). Empty while the about screen is shown.
     QList<QWidget*> appBarActions() const;
 
     // Returns to the settings page from the about screen. Driven by the app bar back button.
@@ -75,6 +76,9 @@ private slots:
     void onShowUsers();
     void onShowUserEditor(qint64 entry_id);
     void onShowUpdate();
+    void onShowUpdateSettings();
+    void onShowRouterSettings();
+    void onShowMenu();
     void onEnableProtection();
     void onChangePassword();
     void onDisableProtection();
@@ -86,15 +90,15 @@ private:
     bool isUsersPage() const;
     bool isEditorPage() const;
     bool isUpdatePage() const;
+    bool isUpdateSettingsPage() const;
+    bool isRouterSettingsPage() const;
 
     void buildSettings();
     void addSectionHeader(QVBoxLayout* layout, const QString& text);
 
     void buildInterfaceSection(QVBoxLayout* layout);
     void buildSecuritySection(QVBoxLayout* layout);
-    void buildRouterSection(QVBoxLayout* layout);
     void buildFileTransferSection(QVBoxLayout* layout);
-    void buildUpdateSection(QVBoxLayout* layout);
 
     void removeFolder(const QString& path, const QString& uri);
 
@@ -102,10 +106,11 @@ private:
     ScrollArea* settings_page_ = nullptr;
     AboutWidget* about_page_ = nullptr;
     UpdateWidget* update_page_ = nullptr;
+    UpdateSettingsWidget* update_settings_page_ = nullptr;
+    RouterSettingsWidget* router_settings_page_ = nullptr;
     UsersWidget* users_page_ = nullptr;
     UserEditorWidget* editor_page_ = nullptr;
-    IconButton* about_button_ = nullptr;
-    IconButton* import_button_ = nullptr;
+    IconButton* menu_button_ = nullptr;
     IconButton* add_user_button_ = nullptr;
     IconButton* save_button_ = nullptr;
 

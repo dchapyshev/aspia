@@ -16,18 +16,21 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#ifndef BASE_CRYPTO_SIGNATURE_H
-#define BASE_CRYPTO_SIGNATURE_H
+#ifndef BASE_CRYPTO_MLDSA_SIGNATURE_H
+#define BASE_CRYPTO_MLDSA_SIGNATURE_H
 
 #include <QByteArray>
-#include <QByteArrayView>
 
 class SecureByteArray;
 
-// Ed25519 signatures. A key is 32 bytes and a signature is 64.
-class Signature
+// ML-DSA-87 signatures. A private key is the seed the key pair is made from.
+class MldsaSignature
 {
 public:
+    static constexpr qsizetype kPrivateKeySize = 32;
+    static constexpr qsizetype kPublicKeySize = 2592;
+    static constexpr qsizetype kSignatureSize = 4627;
+
     // The public key that matches |private_key|. An empty array is returned when it could not be
     // derived.
     static QByteArray publicKey(const SecureByteArray& private_key);
@@ -37,13 +40,6 @@ public:
 
     // True when |signature| is the one |public_key| makes for |data|.
     static bool verify(QByteArrayView public_key, QByteArrayView data, QByteArrayView signature);
-
-    // The form a signature is stored in next to the file it signs. It begins with the version of
-    // the scheme, so a signature made by a release that signs otherwise is not read as a broken one.
-    static QByteArray tagged(QByteArrayView signature);
-
-    // The signature taken out of that form. Empty for a version we cannot check.
-    static QByteArray untagged(QByteArrayView tagged_signature);
 };
 
-#endif // BASE_CRYPTO_SIGNATURE_H
+#endif // BASE_CRYPTO_MLDSA_SIGNATURE_H

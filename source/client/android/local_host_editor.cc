@@ -70,7 +70,6 @@ LocalHostEditor::LocalHostEditor(QWidget* parent)
     combo_credential_->setLabel(tr("Credentials"));
     combo_profile_->setLabel(tr("Profile"));
     edit_comment_->setLabel(tr("Comment"));
-    edit_comment_->setMaxLength(LocalHostConfig::kMaxCommentLength);
 
     // A fixed hex keeps the error color readable on both light and dark surfaces and survives the
     // palette reset that the caption role applies on theme changes.

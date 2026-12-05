@@ -35,6 +35,7 @@
 #include "client/android/master_password_dialog.h"
 #include "client/android/master_password_widget.h"
 #include "client/android/profiles_widget.h"
+#include "client/android/update_settings_widget.h"
 #include "client/storage/master_password.h"
 #include "client/storage/settings_store.h"
 #include "client/storage/system_settings.h"
@@ -58,24 +59,6 @@ namespace {
 constexpr int kContentMargin = 16;
 constexpr int kRowSpacing = 8;
 constexpr int kSectionSpacing = 24;
-constexpr int kUpdatePublicKeyLength = 64;
-
-//--------------------------------------------------------------------------------------------------
-bool isValidUpdateServer(const QString& server)
-{
-    if (server.isEmpty())
-        return true;
-
-    QUrl url(server, QUrl::StrictMode);
-    return url.isValid() && !url.host().isEmpty() &&
-           (url.scheme() == "https" || url.scheme() == "http");
-}
-
-//--------------------------------------------------------------------------------------------------
-bool isValidUpdatePublicKey(const QByteArray& hex)
-{
-    return hex.size() == kUpdatePublicKeyLength && QByteArray::fromHex(hex).toHex() == hex;
-}
 
 } // namespace
 
@@ -88,19 +71,23 @@ SettingsWidget::SettingsWidget(QWidget* parent)
       profiles_page_(new ProfilesWidget()),
       about_page_(new AboutWidget()),
       update_page_(new UpdateWidget(kClientUpdatePackage)),
+      update_settings_page_(new UpdateSettingsWidget()),
       master_password_page_(new MasterPasswordWidget()),
       button_credentials_(new IconButton(":/img/material/key.svg", this)),
       button_profiles_(new IconButton(":/img/material/dashboard.svg", this)),
-      button_overflow_(new IconButton(":/img/material/more_vert.svg", this))
+      button_overflow_(new IconButton(":/img/material/more_vert.svg", this)),
+      button_save_(new IconButton(":/img/done.svg", this))
 {
     // The actions live in the app bar; AppBar::setActions() reparents and shows them. Hidden by
     // default so they do not linger in this widget.
     button_credentials_->hide();
     button_profiles_->hide();
     button_overflow_->hide();
+    button_save_->hide();
     connect(button_credentials_, &IconButton::clicked, this, &SettingsWidget::onShowCredentials);
     connect(button_profiles_, &IconButton::clicked, this, &SettingsWidget::onShowProfiles);
     connect(button_overflow_, &IconButton::clicked, this, &SettingsWidget::onShowMenu);
+    connect(button_save_, &IconButton::clicked, update_settings_page_, &UpdateSettingsWidget::save);
 
     connect(credentials_page_, &CredentialsWidget::sig_titleChanged,
             this, &SettingsWidget::onCredentialsTitleChanged);
@@ -111,6 +98,9 @@ SettingsWidget::SettingsWidget(QWidget* parent)
             this, &SettingsWidget::onProfilesActionsChanged);
     connect(master_password_page_, &MasterPasswordWidget::sig_finished,
             this, &SettingsWidget::onMasterPasswordChanged);
+    connect(update_settings_page_, &UpdateSettingsWidget::sig_saved, this, &SettingsWidget::goBack);
+    connect(update_settings_page_, &UpdateSettingsWidget::sig_checkRequested,
+            this, &SettingsWidget::onShowUpdate);
 
     buildSettings();
 
@@ -119,6 +109,7 @@ SettingsWidget::SettingsWidget(QWidget* parent)
     stack_->addWidget(profiles_page_);
     stack_->addWidget(about_page_);
     stack_->addWidget(update_page_);
+    stack_->addWidget(update_settings_page_);
     stack_->addWidget(master_password_page_);
 
     QVBoxLayout* layout = new QVBoxLayout(this);
@@ -138,6 +129,8 @@ QList<QWidget*> SettingsWidget::appBarActions() const
         return profiles_page_->appBarActions();
     if (isAboutPage())
         return about_page_->appBarActions();
+    if (isUpdateSettingsPage())
+        return { button_save_ };
     if (isUpdatePage() || isMasterPasswordPage())
         return {};
     return { button_credentials_, button_profiles_, button_overflow_ };
@@ -160,7 +153,13 @@ void SettingsWidget::goBack()
         return;
     }
 
-    if (!isCredentialsPage() && !isProfilesPage() && !isAboutPage() && !isUpdatePage() &&
+    if (isUpdatePage())
+    {
+        onShowUpdateSettings();
+        return;
+    }
+
+    if (!isCredentialsPage() && !isProfilesPage() && !isAboutPage() && !isUpdateSettingsPage() &&
         !isMasterPasswordPage())
     {
         return;
@@ -199,10 +198,6 @@ bool SettingsWidget::isEditorPage() const
 //--------------------------------------------------------------------------------------------------
 void SettingsWidget::onShowUpdate()
 {
-    // The button does not take the focus, so a field still being edited is saved here first.
-    if (QWidget* widget = focusWidget())
-        widget->clearFocus();
-
     SystemSettings settings;
     update_page_->check(settings.updateServer(), settings.updatePublicKey(), UserSettings().updateChannel());
 
@@ -272,13 +267,25 @@ void SettingsWidget::onShowAbout()
 }
 
 //--------------------------------------------------------------------------------------------------
+void SettingsWidget::onShowUpdateSettings()
+{
+    update_settings_page_->load();
+    stack_->setCurrentWidget(update_settings_page_);
+    emit sig_titleChanged(tr("Updates"), true);
+    emit sig_appBarActionsChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
 void SettingsWidget::onShowMenu()
 {
-    enum { kAbout, kChangeDatabase };
+    enum { kAbout, kChangeDatabase, kUpdates };
 
     Menu* menu = new Menu(this);
     menu->addItem(tr("About"), ":/img/material/info.svg");
     menu->addItem(tr("Change Database"), ":/img/material/lock.svg");
+#if !defined(ASPIA_GOOGLE_PLAY)
+    menu->addItem(tr("Updates"), ":/img/material/refresh.svg");
+#endif // !defined(ASPIA_GOOGLE_PLAY)
 
     connect(menu, &Menu::sig_triggered, this, [this](int index)
     {
@@ -286,6 +293,7 @@ void SettingsWidget::onShowMenu()
         {
             case kAbout: onShowAbout(); break;
             case kChangeDatabase: emit sig_changeDatabaseRequested(); break;
+            case kUpdates: onShowUpdateSettings(); break;
             default: break;
         }
     });
@@ -344,6 +352,12 @@ bool SettingsWidget::isUpdatePage() const
 }
 
 //--------------------------------------------------------------------------------------------------
+bool SettingsWidget::isUpdateSettingsPage() const
+{
+    return stack_->currentWidget() == update_settings_page_;
+}
+
+//--------------------------------------------------------------------------------------------------
 bool SettingsWidget::isMasterPasswordPage() const
 {
     return stack_->currentWidget() == master_password_page_;
@@ -361,9 +375,6 @@ void SettingsWidget::buildSettings()
     buildInterfaceSection(layout);
     buildSecuritySection(layout);
     buildFileTransferSection(layout);
-#if !defined(ASPIA_GOOGLE_PLAY)
-    buildUpdateSection(layout);
-#endif // !defined(ASPIA_GOOGLE_PLAY)
     layout->addStretch();
 
     // setWidget() deletes the previously set content widget.
@@ -497,102 +508,6 @@ void SettingsWidget::buildFileTransferSection(QVBoxLayout* layout)
                             Label::Role::CAPTION);
     hint->setWordWrap(true);
     layout->addWidget(hint);
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsWidget::buildUpdateSection(QVBoxLayout* layout)
-{
-    addSectionHeader(layout, tr("Updates"));
-
-    addBoolSetting(layout, tr("Check for updates on startup"), UserSettings().isCheckUpdatesEnabled(),
-                   [](bool checked)
-    {
-        UserSettings().setCheckUpdatesEnabled(checked);
-    });
-
-    ComboBox* channel = new ComboBox();
-    channel->setLabel(tr("Update channel"));
-    channel->addItem(tr("Stable"), kStableUpdateChannel);
-    channel->addItem(tr("Beta"), kBetaUpdateChannel);
-    channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
-    channel->setCurrentIndex(qMax(0, channel->findData(UserSettings().updateChannel())));
-    connect(channel, &QComboBox::currentIndexChanged, this, [channel](int /* index */)
-    {
-        UserSettings().setUpdateChannel(channel->currentData().toString());
-    });
-    layout->addWidget(channel);
-
-    SystemSettings settings;
-
-    LineEdit* server = new LineEdit();
-    server->setLabel(tr("Update server"));
-    server->setText(settings.updateServer());
-    layout->addWidget(server);
-
-    LineEdit* public_key = new LineEdit();
-    public_key->setLabel(tr("Public key"));
-    public_key->setMaxLength(kUpdatePublicKeyLength);
-    public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
-    public_key->setEnabled(!settings.updateServer().isEmpty());
-    layout->addWidget(public_key);
-
-    Label* hint = new Label(tr("If the update server is not specified, the default one is used. "
-                               "If the public key is not specified, the built-in one is used."),
-                            Label::Role::CAPTION);
-    hint->setWordWrap(true);
-    layout->addWidget(hint);
-
-    connect(server, &QLineEdit::textChanged, public_key, [server, public_key]()
-    {
-        public_key->setEnabled(!server->text().trimmed().isEmpty());
-    });
-
-    connect(server, &QLineEdit::editingFinished, this, [server, public_key]()
-    {
-        SystemSettings settings;
-        const QString value = server->text().trimmed();
-
-        QSignalBlocker blocker(server);
-        if (!isValidUpdateServer(value))
-        {
-            server->setText(settings.updateServer());
-            public_key->setEnabled(!settings.updateServer().isEmpty());
-            return;
-        }
-
-        settings.setUpdateServer(value);
-        server->setText(value);
-
-        if (value.isEmpty())
-        {
-            settings.setUpdatePublicKey(QByteArray());
-            public_key->clear();
-        }
-
-        settings.sync();
-    });
-
-    connect(public_key, &QLineEdit::editingFinished, this, [public_key]()
-    {
-        SystemSettings settings;
-        const QByteArray value = public_key->text().trimmed().toLower().toLatin1();
-
-        QSignalBlocker blocker(public_key);
-        if (value.isEmpty() || isValidUpdatePublicKey(value))
-        {
-            settings.setUpdatePublicKey(QByteArray::fromHex(value));
-            settings.sync();
-            public_key->setText(QString::fromLatin1(value));
-        }
-        else
-        {
-            public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
-        }
-    });
-
-    Button* check = new Button(tr("Check for updates"), Button::Role::FILLED);
-    connect(check, &Button::clicked, this, &SettingsWidget::onShowUpdate);
-    layout->addWidget(check);
 }
 
 //--------------------------------------------------------------------------------------------------

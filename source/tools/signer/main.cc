@@ -25,14 +25,20 @@
 #include "base/logging.h"
 #include "base/crypto/random.h"
 #include "base/crypto/secure_byte_array.h"
-#include "base/crypto/signature.h"
 #include "base/files/file_util.h"
+#include "base/update/update_signatures.h"
 
 namespace {
 
-const qsizetype kKeySize = 32;
 const char kManifestFilter[] = "*.json";
+
+// An Ed25519 key writes <file>.sig for the applications before 3.7.0, a key of ML-DSA-87 and Ed25519
+// writes its signature into <file>.signatures.
 const char kSignatureSuffix[] = ".sig";
+const char kSignaturesSuffix[] = ".signatures";
+
+// The version that begins <file>.sig, followed by a colon and the Ed25519 signature in base64.
+const char kLegacyFormat[] = "1";
 
 //--------------------------------------------------------------------------------------------------
 void printUsage()
@@ -41,13 +47,13 @@ void printUsage()
               << std::endl
               << "  aspia_signer genkey <private-key>    creates a key and prints its public half"
               << std::endl
-              << "  aspia_signer sign <private-key> <file>...    writes <file>.sig next to each"
+              << "  aspia_signer sign <private-key> <file>...    writes a signature next to each"
               << " file"
               << std::endl
               << "  aspia_signer signdir <private-key> <directory>...    signs every json file"
               << " under the directory"
               << std::endl
-              << "  aspia_signer verify <public-key> <file>...    checks each <file>.sig"
+              << "  aspia_signer verify <public-key> <file>...    checks the signature of each file"
               << std::endl
               << "  aspia_signer verifydir <public-key> <directory>...    checks every json file"
               << " under the directory"
@@ -55,7 +61,32 @@ void printUsage()
               << std::endl
               << "A private key is a file. A public key is the key itself in hex or a file holding"
               << " the private key it belongs to."
+              << std::endl
+              << "A key of ML-DSA-87 and Ed25519 writes and checks its signature in"
+              << " <file>.signatures, the signatures of other keys there are kept. An Ed25519 key"
+              << " of the applications before 3.7.0 writes and checks <file>.sig."
               << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+QByteArray legacySignatureFile(const QByteArray& signature)
+{
+    return QByteArray(kLegacyFormat) + ':' + signature.toBase64();
+}
+
+//--------------------------------------------------------------------------------------------------
+QByteArray legacySignature(const QByteArray& signature_file)
+{
+    QByteArray buffer = signature_file.trimmed();
+
+    qsizetype separator = buffer.indexOf(':');
+    if (separator < 0 || buffer.first(separator) != kLegacyFormat)
+    {
+        std::cerr << "Signature file of another version" << std::endl;
+        return QByteArray();
+    }
+
+    return QByteArray::fromBase64(buffer.sliced(separator + 1));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -69,7 +100,7 @@ SecureByteArray readKey(const QString& file_path)
     }
 
     SecureByteArray key(QByteArray::fromHex(buffer.trimmed()));
-    if (key.size() != kKeySize)
+    if (key.size() != Ed25519Signature::kPrivateKeySize && key.size() != UpdateSignatures::kPrivateKeySize)
     {
         std::cerr << "Key file does not hold a key" << std::endl;
         return SecureByteArray();
@@ -90,11 +121,16 @@ QByteArray readPublicKey(const QString& key)
         if (private_key.isEmpty())
             return QByteArray();
 
-        return Signature::publicKey(private_key);
+        if (private_key.size() == Ed25519Signature::kPrivateKeySize)
+            return Ed25519Signature::publicKey(private_key);
+
+        return UpdateSignatures::publicKey(private_key);
     }
 
-    QByteArray public_key = QByteArray::fromHex(key.toLatin1());
-    if (public_key.size() != kKeySize)
+    const QByteArray hex = key.toLatin1().toLower();
+    QByteArray public_key = QByteArray::fromHex(hex);
+    if (public_key.toHex() != hex || (public_key.size() != Ed25519Signature::kPublicKeySize &&
+                                      !UpdateSignatures::isValidPublicKey(public_key)))
     {
         std::cerr << "Argument is neither a key file nor a public key" << std::endl;
         return QByteArray();
@@ -113,11 +149,14 @@ bool genKey(const QString& file_path)
         return false;
     }
 
-    SecureByteArray private_key(Random::byteArray(kKeySize));
+    SecureByteArray private_key(Random::byteArray(UpdateSignatures::kPrivateKeySize));
 
-    QByteArray public_key = Signature::publicKey(private_key);
+    QByteArray public_key = UpdateSignatures::publicKey(private_key);
     if (public_key.isEmpty())
+    {
+        std::cerr << "Unable to derive public key" << std::endl;
         return false;
+    }
 
     if (!writeFile(file_path, private_key.toByteArray().toHex()))
     {
@@ -141,13 +180,53 @@ bool sign(const SecureByteArray& private_key, const QString& file_path)
         return false;
     }
 
-    QByteArray signature = Signature::create(private_key, data);
-    if (signature.isEmpty())
-        return false;
+    const bool legacy = private_key.size() == Ed25519Signature::kPrivateKeySize;
+    const QString signature_path = file_path + (legacy ? kSignatureSuffix : kSignaturesSuffix);
 
-    QString signature_path = file_path + kSignatureSuffix;
+    QByteArray signature_file;
 
-    if (!writeFile(signature_path, Signature::tagged(signature)))
+    if (legacy)
+    {
+        QByteArray signature = Ed25519Signature::create(private_key, data);
+        if (signature.isEmpty())
+        {
+            std::cerr << "Unable to sign file" << std::endl;
+            return false;
+        }
+
+        signature_file = legacySignatureFile(signature);
+    }
+    else
+    {
+        UpdateSignatures signatures;
+
+        if (QFile::exists(signature_path))
+        {
+            QByteArray buffer;
+            std::optional<UpdateSignatures> existing;
+
+            if (readFile(signature_path, &buffer))
+                existing = UpdateSignatures::fromJson(buffer);
+
+            if (!existing)
+            {
+                std::cerr << "Unable to read signature file" << std::endl;
+                return false;
+            }
+
+            signatures = *existing;
+        }
+
+        if (!signatures.sign(private_key, data))
+        {
+            std::cerr << "Unable to sign file" << std::endl;
+            return false;
+        }
+
+        signature_file = signatures.toJson();
+    }
+
+    if (!writeFile(signature_path, signature_file))
     {
         std::cerr << "Unable to write signature file" << std::endl;
         return false;
@@ -198,14 +277,28 @@ bool verify(const QByteArray& public_key, const QString& file_path)
         return false;
     }
 
+    const bool legacy = public_key.size() == Ed25519Signature::kPublicKeySize;
+
     QByteArray signature;
-    if (!readFile(file_path + kSignatureSuffix, &signature))
+    if (!readFile(file_path + (legacy ? kSignatureSuffix : kSignaturesSuffix), &signature))
     {
         std::cerr << "Unable to read signature file" << std::endl;
         return false;
     }
 
-    if (!Signature::verify(public_key, data, Signature::untagged(signature)))
+    bool verified;
+
+    if (legacy)
+    {
+        verified = Ed25519Signature::verify(public_key, data, legacySignature(signature));
+    }
+    else
+    {
+        std::optional<UpdateSignatures> signatures = UpdateSignatures::fromJson(signature);
+        verified = signatures && signatures->verify({ public_key }, data);
+    }
+
+    if (!verified)
     {
         std::cout << file_path.toStdString() << " NOT SIGNED BY THIS KEY" << std::endl;
         return false;

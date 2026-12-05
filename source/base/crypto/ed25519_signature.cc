@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/crypto/signature.h"
+#include "base/crypto/ed25519_signature.h"
 
 #include "base/logging.h"
 #include "base/crypto/openssl_util.h"
@@ -24,20 +24,11 @@
 
 #include <openssl/evp.h>
 
-namespace {
-
-// Version 1 is Ed25519 over the bytes of the file with the signature in base64.
-const char kFormat[] = "1";
-const qsizetype kKeySize = 32;
-const qsizetype kSignatureSize = 64;
-
-} // namespace
-
 //--------------------------------------------------------------------------------------------------
 // static
-QByteArray Signature::publicKey(const SecureByteArray& private_key)
+QByteArray Ed25519Signature::publicKey(const SecureByteArray& private_key)
 {
-    if (private_key.size() != kKeySize)
+    if (private_key.size() != kPrivateKeySize)
     {
         LOG(ERROR) << "Invalid private key size:" << private_key.size();
         return QByteArray();
@@ -54,7 +45,7 @@ QByteArray Signature::publicKey(const SecureByteArray& private_key)
     }
 
     QByteArray public_key;
-    public_key.resize(kKeySize);
+    public_key.resize(kPublicKeySize);
 
     size_t public_key_size = static_cast<size_t>(public_key.size());
 
@@ -76,9 +67,9 @@ QByteArray Signature::publicKey(const SecureByteArray& private_key)
 
 //--------------------------------------------------------------------------------------------------
 // static
-QByteArray Signature::create(const SecureByteArray& private_key, const QByteArray& data)
+QByteArray Ed25519Signature::create(const SecureByteArray& private_key, const QByteArray& data)
 {
-    if (private_key.size() != kKeySize)
+    if (private_key.size() != kPrivateKeySize)
     {
         LOG(ERROR) << "Invalid private key size:" << private_key.size();
         return QByteArray();
@@ -131,9 +122,9 @@ QByteArray Signature::create(const SecureByteArray& private_key, const QByteArra
 
 //--------------------------------------------------------------------------------------------------
 // static
-bool Signature::verify(QByteArrayView public_key, QByteArrayView data, QByteArrayView signature)
+bool Ed25519Signature::verify(QByteArrayView public_key, QByteArrayView data, QByteArrayView signature)
 {
-    if (public_key.size() != kKeySize)
+    if (public_key.size() != kPublicKeySize)
     {
         LOG(ERROR) << "Invalid public key size:" << public_key.size();
         return false;
@@ -172,34 +163,4 @@ bool Signature::verify(QByteArrayView public_key, QByteArrayView data, QByteArra
                             static_cast<size_t>(signature.size()),
                             reinterpret_cast<const quint8*>(data.constData()),
                             static_cast<size_t>(data.size())) == 1;
-}
-
-//--------------------------------------------------------------------------------------------------
-// static
-QByteArray Signature::tagged(QByteArrayView signature)
-{
-    return QByteArray(kFormat) + ':' + signature.toByteArray().toBase64();
-}
-
-//--------------------------------------------------------------------------------------------------
-// static
-QByteArray Signature::untagged(QByteArrayView tagged_signature)
-{
-    QByteArray buffer = tagged_signature.toByteArray().trimmed();
-
-    qsizetype separator = buffer.indexOf(':');
-    if (separator < 0)
-    {
-        LOG(ERROR) << "Signature without a version";
-        return QByteArray();
-    }
-
-    QByteArray format = buffer.first(separator);
-    if (format != kFormat)
-    {
-        LOG(ERROR) << "Signature of version" << format << "and we check version" << kFormat;
-        return QByteArray();
-    }
-
-    return QByteArray::fromBase64(buffer.sliced(separator + 1));
 }

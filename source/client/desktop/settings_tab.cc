@@ -778,15 +778,11 @@ void SettingsTab::loadUpdateServer()
 {
     SystemSettings settings;
     QString server = settings.updateServer();
-    QString public_key = QString::fromLatin1(settings.updatePublicKey().toHex());
 
     ui->label_update_server_value->setText(server);
-    ui->label_update_public_key_value->setText(public_key);
 
     ui->label_update_server->setVisible(!server.isEmpty());
     ui->label_update_server_value->setVisible(!server.isEmpty());
-    ui->label_update_public_key->setVisible(!server.isEmpty() && !public_key.isEmpty());
-    ui->label_update_public_key_value->setVisible(!server.isEmpty() && !public_key.isEmpty());
 }
 
 //--------------------------------------------------------------------------------------------------

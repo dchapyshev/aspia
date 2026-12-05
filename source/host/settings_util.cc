@@ -33,6 +33,7 @@
 #include "base/net/address.h"
 #include "base/net/curl_util.h"
 #include "base/peer/user.h"
+#include "base/update/update_signatures.h"
 #include "host/database.h"
 #include "host/system_settings.h"
 
@@ -86,8 +87,6 @@ const char kProxyAddress[] = "address";
 const char kProxyPort[] = "port";
 const char kProxyUser[] = "user";
 const char kProxyPassword[] = "password";
-
-const int kUpdatePublicKeySize = 32;
 
 //--------------------------------------------------------------------------------------------------
 QJsonObject exportSystemSettings()
@@ -202,28 +201,32 @@ void importSystemSettings(const QJsonObject& obj)
 
     if (obj.contains(kUpdateServer))
     {
-        const QString server = obj[kUpdateServer].toString().trimmed();
-        const QByteArray key_hex = obj[kUpdatePublicKey].toString().trimmed().toLower().toLatin1();
-        const QByteArray key = QByteArray::fromHex(key_hex);
+        const QByteArray key_hex = obj[kUpdatePublicKey].toString().trimmed().toLatin1();
 
-        const QUrl url(server, QUrl::StrictMode);
-        const bool server_valid = server.isEmpty() || (url.isValid() && !url.host().isEmpty() &&
-            (url.scheme() == "https" || url.scheme() == "http"));
-        const bool key_valid = key_hex.isEmpty() ||
-            (key.size() == kUpdatePublicKeySize && key.toHex() == key_hex);
-
-        if (!server_valid || !key_valid || (server.isEmpty() && !key.isEmpty()))
-        {
-            LOG(WARNING) << "Skipping invalid update server:" << server;
-        }
-        else
-        {
-            settings.setUpdateServer(server);
-            settings.setUpdatePublicKey(key);
-        }
+        settings.setUpdateServer(obj[kUpdateServer].toString().trimmed());
+        settings.setUpdatePublicKey(QByteArray::fromHex(key_hex));
     }
 
     settings.sync();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool isValidUpdateServer(const QJsonObject& obj)
+{
+    if (!obj.contains(kUpdateServer))
+        return true;
+
+    const QString server = obj[kUpdateServer].toString().trimmed();
+    const QByteArray key_hex = obj[kUpdatePublicKey].toString().trimmed().toLower().toLatin1();
+    const QByteArray key = QByteArray::fromHex(key_hex);
+
+    const QUrl url(server, QUrl::StrictMode);
+    const bool server_valid = server.isEmpty() || (url.isValid() && !url.host().isEmpty() &&
+        (url.scheme() == "https" || url.scheme() == "http"));
+    const bool key_valid = key_hex.isEmpty() ||
+        (key.toHex() == key_hex && UpdateSignatures::isValidPublicKey(key));
+
+    return server_valid && key_valid && (!server.isEmpty() || key.isEmpty());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -351,13 +354,25 @@ bool SettingsUtil::importFromFile(const QString& path, bool silent, QWidget* par
         return false;
     }
 
+    QJsonObject root = doc.object();
+
+    if (!isValidUpdateServer(root.value(kSystem).toObject()))
+    {
+        LOG(ERROR) << "Invalid update server in the source file";
+        if (!silent)
+        {
+            showError(parent, tr("The source file contains an invalid update server address or public "
+                                 "key. Public keys of versions earlier than 3.7.0 are no longer supported."));
+        }
+        return false;
+    }
+
     if (!silent && !confirmOverwrite(parent))
     {
         LOG(INFO) << "Import canceled by user";
         return false;
     }
 
-    QJsonObject root = doc.object();
     importSystemSettings(root.value(kSystem).toObject());
 
     if (!importDatabase(root.value(kDatabase).toObject()))

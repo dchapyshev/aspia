@@ -49,7 +49,6 @@ LocalGroupEditor::LocalGroupEditor(QWidget* parent)
     edit_name_->setLabel(tr("Name"));
     edit_name_->setMaxLength(LocalGroupConfig::kMaxNameLength);
     edit_comment_->setLabel(tr("Comment"));
-    edit_comment_->setMaxLength(LocalGroupConfig::kMaxCommentLength);
 
     // A fixed hex keeps the error color readable on both light and dark surfaces and survives the
     // palette reset that the caption role applies on theme changes.

@@ -29,8 +29,9 @@
 
 #include "base/build_config.h"
 #include "base/version_constants.h"
+#include "base/crypto/generic_hash.h"
 #include "base/crypto/secure_byte_array.h"
-#include "base/crypto/signature.h"
+#include "base/update/update_signatures.h"
 
 namespace {
 
@@ -134,11 +135,11 @@ QByteArray manifest()
 }
 
 //--------------------------------------------------------------------------------------------------
-// The key of the tests. Test vector 1 of RFC 8032, section 7.1, so that nothing here depends on
-// randomness.
+// The key of the tests. The seed of ML-DSA-87 and test vector 1 of RFC 8032, section 7.1.
 SecureByteArray privateKey()
 {
     return SecureByteArray(QByteArray::fromHex(
+        "b7744534d2d6c61b0e7456992fdf09b80233342da5726a4257bbf15b9ac061e9"
         "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"));
 }
 
@@ -150,8 +151,11 @@ QHash<QString, QByteArray> withSignatures(const QHash<QString, QByteArray>& file
 
     for (auto it = files.constBegin(); it != files.constEnd(); ++it)
     {
+        UpdateSignatures signatures;
+        EXPECT_TRUE(signatures.sign(privateKey(), it.value()));
+
         result.insert(it.key(), it.value());
-        result.insert(it.key() + ".sig", Signature::tagged(Signature::create(privateKey(), it.value())));
+        result.insert(it.key() + ".signatures", signatures.toJson());
     }
 
     return result;
@@ -164,7 +168,7 @@ std::unique_ptr<UpdateChecker> checkerFor(const FileServer& server,
     std::unique_ptr<UpdateChecker> checker = std::make_unique<UpdateChecker>(channel, "host");
 
     checker->setServer(server.url());
-    checker->setPublicKeys({ Signature::publicKey(privateKey()) });
+    checker->setPublicKeys({ UpdateSignatures::publicKey(privateKey()) });
     return checker;
 }
 
@@ -315,18 +319,52 @@ TEST(UpdateCheckerTest, UnsignedFileFails)
 }
 
 //--------------------------------------------------------------------------------------------------
-// A signature is worth something only when it is ours. Test vector 2 of RFC 8032 stands for the
-// key of somebody else.
+// A signature is worth something only when it is ours.
 TEST(UpdateCheckerTest, FileSignedByAnotherKeyFails)
 {
     SecureByteArray another_key(QByteArray::fromHex(
+        "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
         "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb"));
 
+    UpdateSignatures signatures;
+    ASSERT_TRUE(signatures.sign(another_key, rules()));
+
     FileServer server({ { "/stable.json", rules() },
-                        { "/stable.json.sig",
-                          Signature::create(another_key, rules()).toBase64() } });
+                        { "/stable.json.signatures", signatures.toJson() } });
 
     std::unique_ptr<UpdateChecker> checker = checkerFor(server);
+    QSignalSpy spy(checker.get(), &UpdateChecker::sig_checkFinished);
+    QSignalSpy failed(checker.get(), &UpdateChecker::sig_checkFailed);
+
+    checker->start();
+
+    ASSERT_TRUE(failed.wait(15000));
+    EXPECT_TRUE(spy.isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
+// A signature of version 1 is taken neither from <file>.sig nor from <file>.signatures, even with the
+// Ed25519 key a server of its own was set up with before.
+TEST(UpdateCheckerTest, VersionOneSignatureFails)
+{
+    SecureByteArray ed25519_key(QByteArray::fromHex(
+        "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60"));
+    QByteArray public_key = Ed25519Signature::publicKey(ed25519_key);
+    QByteArray signature = Ed25519Signature::create(ed25519_key, rules());
+
+    QByteArray signatures = QString(R"({
+        "format": 1,
+        "signatures": [ { "scheme": 1, "key": "%1", "signature": "%2" } ]
+    })").arg(QString::fromLatin1(GenericHash::hash(GenericHash::SHA256, public_key).toHex()),
+             QString::fromLatin1(signature.toBase64())).toUtf8();
+
+    FileServer server({ { "/stable.json", rules() },
+                        { "/stable.json.sig", "1:" + signature.toBase64() },
+                        { "/stable.json.signatures", signatures } });
+
+    std::unique_ptr<UpdateChecker> checker = checkerFor(server);
+    checker->setPublicKeys({ public_key });
+
     QSignalSpy spy(checker.get(), &UpdateChecker::sig_checkFinished);
     QSignalSpy failed(checker.get(), &UpdateChecker::sig_checkFailed);
 

@@ -1,6 +1,6 @@
 Updates
 =======
-An update is a set of static files on a web server: two JSON files per release and a signature next
+An update is a set of static files on a web server: two JSON files per release and signatures next
 to each of them. There is no service behind them and no database, nothing is stored about the
 machine that asks, and publishing a release means uploading files and committing text.
 
@@ -17,13 +17,17 @@ offers it. So the manifests are shared, and a channel is one file with its rules
 updates/
   stable.json
   stable.json.sig
+  stable.json.signatures
   beta.json
   beta.json.sig
+  beta.json.signatures
   alpha.json
   alpha.json.sig
+  alpha.json.signatures
   versions/
     3.0.12.json
     3.0.12.json.sig
+    3.0.12.json.signatures
 ```
 
 There are three channels: `stable`, `beta` and `alpha`. A name that is not one of them is read as
@@ -183,34 +187,72 @@ next release, not by rewriting what was published.
 
 Signatures
 ----------
-Every file has `<name>.sig` next to it with one line in it:
+Every file has `<name>.signatures` next to it, and `<name>.sig` for the applications before 3.7.0.
+
+`<name>.signatures` is JSON:
+
+```json
+{
+    "format": 1,
+    "signatures": [
+        {
+            "ed25519": "<the Ed25519 signature in base64>",
+            "key": "<the SHA-256 of the public key in hex>",
+            "mldsa87": "<the ML-DSA-87 signature in base64>",
+            "scheme": 2
+        }
+    ]
+}
+```
+
+A file may carry several signatures: of two keys while a key is replaced, and of two schemes when a
+new one comes. It is good when one of them is made in a scheme the application knows by a key it
+has. A signature of a scheme the application does not know, or of a key it does not have, is passed
+over. A missing file, another `format` or more than 8 signatures mean the file is treated as absent.
+
+`scheme` is the version of the signature scheme, not the name of an algorithm: it covers everything
+that can change, the algorithms, what exactly is signed and how it is encoded. `key` names the key
+a signature is made with, so a key that signs a file again replaces its own signature and leaves the
+others where they are.
+
+Scheme 2 is ML-DSA-87 and Ed25519 over the bytes of the file, each signature in its own field. It is
+good only when both of them are. Its private key is the seed of ML-DSA-87 (32 bytes) followed by the
+private key of Ed25519 (32 bytes), its public key is the public key of ML-DSA-87 (2592 bytes)
+followed by the one of Ed25519 (32 bytes).
+
+`<name>.sig` holds one line, `1:` and the Ed25519 signature of the file in base64:
 
 ```
 1:xhTQ0HNUb8y9k5fZ8oDVTGpVJ0kHTqOaFqLkqz9F8Rk8mQeXhE6c0tIY1FZKQe7L5H1p8vF3sJmZ0rQyWm0nBw==
 ```
 
-The number before the colon is the version of the signature scheme, not the name of an algorithm:
-it covers everything that can change, the algorithm, what exactly is signed and how it is encoded.
-Version 1 is Ed25519 over the bytes of the file with the signature in base64. A version that is not
-known, or a missing signature, means the file is treated as absent.
+Only the applications before 3.7.0 read it, and it goes away with them.
 
 An application checks a signature against the public keys built into it. There is room for more
-than one, so a key can be replaced without cutting off the versions that know only the old one.
+than one: while a key is replaced, files carry the signatures of both keys, and the versions that
+know only the old one keep reading them. A server of one's own comes with a key of its own, which is
+entered in the settings of the client or the host in place of the built-in one. From 3.7.0 that is
+a key of scheme 2 as well, and an Ed25519 key entered before checks nothing.
 
 ```
-aspia_signer genkey <private-key>               creates a key and prints its public half
-aspia_signer sign <private-key> <file>...       writes <file>.sig next to each file
+aspia_signer genkey <private-key>               creates a key of scheme 2 and prints its public half
+aspia_signer sign <private-key> <file>...       writes a signature next to each file
 aspia_signer signdir <private-key> <dir>...     signs every json file under the directory
-aspia_signer verify <public-key> <file>...      checks each <file>.sig
+aspia_signer verify <public-key> <file>...      checks the signature of each file
 aspia_signer verifydir <public-key> <dir>...    checks every json file under the directory
 ```
+
+A key of scheme 2 writes and checks its signature in `<file>.signatures` and leaves the signatures
+of other keys there. An Ed25519 key writes and checks `<file>.sig`.
 
 A private key is a file. A public key is the key itself in hex or a file holding the private key it
 belongs to, so the same file works for signing and for checking.
 
-The whole `updates` directory is signed and checked in one go with `signdir` and `verifydir`. They take the manifests lying under the directory, subdirectories included, and not the
-signatures next to them. A signature does not depend on when it was made, so a file signed again
-keeps the bytes it had.
+`signdir` and `verifydir` take the manifests lying under the directory, subdirectories included,
+and not the signatures next to them. An Ed25519 signature is the same every time it is made, an
+ML-DSA-87 one is not: a file signed again gets a new `<name>.signatures` even when it did not
+change. So a release signs only the files it changed and checks the whole directory with
+`verifydir`.
 
 Signing is the last thing done to a file. A file edited after signing keeps the signature of what
 it used to be, and every application will read it as missing. Before publishing, verify with the
@@ -288,7 +330,8 @@ Publishing a release
 3. In the file of every channel that offers the release, move `targets.latest` to the new version
    and add an entry for the version that came before it. A less stable channel is never behind a
    more stable one: a release put into beta goes into alpha as well.
-4. Sign every file that changed and verify all of them with the public key.
+4. Sign every file that changed with both keys, the one of scheme 2 and the Ed25519 one, and verify
+   all of them with both public keys.
 5. Commit everything in one go. There is no intermediate state to be caught in.
 
 Nothing else in the files is touched. The installers of versions that entries still lead to,
@@ -298,8 +341,8 @@ Withdrawing a version
 ---------------------
 Removing the entry whose `source` is that version ends support for it: machines running it are told
 there is nothing, and they stay where they are until someone installs a new version by hand.
-A version withdrawn for good loses its manifest and its signature as well, and then nothing leads
-into it or out of it.
+A version withdrawn for good loses its manifest and its signature files as well, and then nothing
+leads into it or out of it.
 
 A release that should no longer be installed is taken back by moving the label to the previous
 version. The manifest and the packages can stay: without a rule leading to it, nothing reads them.

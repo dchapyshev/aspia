@@ -25,15 +25,10 @@
 #include "base/build_config.h"
 #include "base/logging.h"
 #include "base/time_types.h"
+#include "base/update/update_signatures.h"
 #include "client/desktop/ui_update_server_dialog.h"
 #include "client/storage/system_settings.h"
 #include "common/desktop/msg_box.h"
-
-namespace {
-
-const int kPublicKeyLength = 64;
-
-} // namespace
 
 //--------------------------------------------------------------------------------------------------
 UpdateServerDialog::UpdateServerDialog(QWidget* parent)
@@ -47,8 +42,7 @@ UpdateServerDialog::UpdateServerDialog(QWidget* parent)
 
     ui->edit_server->setPlaceholderText(kUpdateServer);
     ui->edit_server->setText(settings.updateServer());
-    ui->edit_public_key->setMaxLength(kPublicKeyLength);
-    ui->edit_public_key->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
+    ui->edit_public_key->setPlainText(QString::fromLatin1(settings.updatePublicKey().toHex()));
 
     connect(ui->buttonbox, &QDialogButtonBox::clicked, this, &UpdateServerDialog::onButtonBoxClicked);
 
@@ -71,7 +65,7 @@ void UpdateServerDialog::onButtonBoxClicked(QAbstractButton* button)
     }
 
     const QString server = ui->edit_server->text().trimmed();
-    const QString public_key = ui->edit_public_key->text().trimmed();
+    const QString public_key = ui->edit_public_key->toPlainText().simplified().remove(' ');
 
     if (!server.isEmpty())
     {
@@ -93,8 +87,9 @@ void UpdateServerDialog::onButtonBoxClicked(QAbstractButton* button)
     }
 
     const QByteArray public_key_hex = public_key.toLower().toLatin1();
-    if (!public_key.isEmpty() && (public_key.size() != kPublicKeyLength ||
-                                  QByteArray::fromHex(public_key_hex).toHex() != public_key_hex))
+    const QByteArray public_key_bytes = QByteArray::fromHex(public_key_hex);
+    if (!public_key.isEmpty() && (public_key_bytes.toHex() != public_key_hex ||
+                                  !UpdateSignatures::isValidPublicKey(public_key_bytes)))
     {
         MsgBox::warning(this, tr("An invalid public key was entered."));
         ui->edit_public_key->setFocus();
@@ -106,7 +101,7 @@ void UpdateServerDialog::onButtonBoxClicked(QAbstractButton* button)
 
     SystemSettings settings;
     settings.setUpdateServer(server);
-    settings.setUpdatePublicKey(QByteArray::fromHex(public_key_hex));
+    settings.setUpdatePublicKey(public_key_bytes);
 
     if (!settings.sync())
     {
