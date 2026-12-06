@@ -43,18 +43,15 @@
 
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
-#include "base/shared_pointer.h"
 #include "base/time_types.h"
 #include "base/peer/host_id.h"
 #include "client/desktop/file_dialog.h"
 #include "client/desktop/management/drag_and_drop.h"
-#include "client/desktop/management/host_telemetry_dialog.h"
 #include "client/desktop/management/router_host_dialog.h"
 #include "client/desktop/management/ui_router_hosts_widget.h"
 #include "client/router/router_controller.h"
 #include "common/desktop/icon_text_button.h"
 #include "common/desktop/msg_box.h"
-#include "common/desktop/router_error.h"
 #include "proto/router_admin.h"
 #include "proto/router_constants.h"
 
@@ -360,103 +357,6 @@ void RouterHostsWidget::onModifyHost()
     AutoQPointer<RouterHostDialog> dialog(new RouterHostDialog(host, this));
     if (dialog->exec() == QDialog::Accepted)
         fetchHosts();
-}
-
-//--------------------------------------------------------------------------------------------------
-void RouterHostsWidget::onDisconnectHost()
-{
-    const QList<RouterHost> hosts = selectedOnlineHosts();
-    if (hosts.isEmpty())
-    {
-        LOG(INFO) << "No selected online host";
-        return;
-    }
-
-    const int total = static_cast<int>(hosts.size());
-
-    QString message;
-    if (total == 1)
-        message = tr("Are you sure you want to disconnect host \"%1\"?").arg(hosts.front().computer_name);
-    else
-        message = tr("Are you sure you want to disconnect %n hosts?", "", total);
-
-    if (MsgBox::question(this, message) != MsgBox::Yes)
-    {
-        LOG(INFO) << "[ACTION] Disconnect hosts rejected by user";
-        return;
-    }
-
-    LOG(INFO) << "[ACTION] Disconnect hosts accepted by user:" << total;
-    sendHostRequests(hosts, &RouterSession::disconnectHost, [this](int failed)
-    {
-        return tr("Failed to disconnect %n of the selected hosts.", "", failed);
-    });
-}
-
-//--------------------------------------------------------------------------------------------------
-void RouterHostsWidget::onRemoveHost()
-{
-    const QList<RouterHost> hosts = selectedHosts();
-    if (hosts.isEmpty())
-    {
-        LOG(INFO) << "No selected host";
-        return;
-    }
-
-    const int total = static_cast<int>(hosts.size());
-
-    QString message = tr("Deleting a host will result in all its configuration for connecting "
-                         "to the router being deleted, and the application will be uninstalled "
-                         "on the host. This operation is irreversible. Are you sure you want to "
-                         "do this?");
-    if (total > 1)
-        message = tr("%n hosts will be deleted.", "", total) + "\n\n" + message;
-
-    if (MsgBox::importantQuestion(this, message, Seconds(10)) == MsgBox::No)
-    {
-        LOG(INFO) << "[ACTION] Remove hosts rejected by user";
-        return;
-    }
-
-    LOG(INFO) << "[ACTION] Remove hosts accepted by user:" << total;
-    sendHostRequests(hosts, &RouterSession::removeHost, [this](int failed)
-    {
-        return tr("Failed to remove %n of the selected hosts.", "", failed);
-    });
-}
-
-//--------------------------------------------------------------------------------------------------
-void RouterHostsWidget::onCheckHostUpdates()
-{
-    const QList<RouterHost> hosts = selectedOnlineHosts();
-    if (hosts.isEmpty())
-    {
-        LOG(INFO) << "No selected online host";
-        return;
-    }
-
-    LOG(INFO) << "[ACTION] Check host updates requested by user:" << hosts.size();
-    sendHostRequests(hosts, &RouterSession::checkHostUpdates, [this](int failed)
-    {
-        return tr("Failed to check for updates on %n of the selected hosts.", "", failed);
-    });
-}
-
-//--------------------------------------------------------------------------------------------------
-void RouterHostsWidget::onHostTelemetry()
-{
-    const QList<RouterHost> hosts = selectedHosts();
-    if (hosts.size() != 1)
-    {
-        LOG(INFO) << "No single selected host";
-        return;
-    }
-
-    const RouterHost& host = hosts.front();
-
-    LOG(INFO) << "[ACTION] Host telemetry requested by user";
-    AutoQPointer<HostTelemetryDialog> dialog(new HostTelemetryDialog(host, this));
-    dialog->exec();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -886,56 +786,5 @@ void RouterHostsWidget::saveHostsToFile()
         LOG(INFO) << "Unable to write file:" << file.errorString();
         MsgBox::warning(this, tr("Unable to write file."));
         return;
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-void RouterHostsWidget::sendHostRequests(const QList<RouterHost>& hosts, HostRequest request,
-                                         const std::function<QString(int)>& error_text)
-{
-    RouterSession* session = RouterController::session();
-    if (!session)
-        return;
-
-    struct Batch
-    {
-        int pending = 0;
-        int failed = 0;
-        std::string error_code;
-    };
-
-    const int total = static_cast<int>(hosts.size());
-
-    SharedPointer<Batch> batch(new Batch());
-    batch->pending = total;
-
-    for (const RouterHost& host : hosts)
-    {
-        const HostId host_id = host.host_id;
-
-        (session->*request)(host_id, { this,
-            [this, batch, total, error_text, host_id](const proto::router::HostResult& result)
-        {
-            if (result.error_code() != proto::router::kErrorOk)
-            {
-                LOG(ERROR) << "Request" << result.command_name() << "for host" << host_id
-                           << "failed:" << result.error_code();
-                ++batch->failed;
-                batch->error_code = result.error_code();
-            }
-
-            if (--batch->pending > 0)
-                return;
-
-            if (batch->failed > 0)
-            {
-                if (total == 1)
-                    MsgBox::warning(this, routerErrorText(batch->error_code));
-                else
-                    MsgBox::warning(this, error_text(batch->failed));
-            }
-
-            fetchHosts();
-        }});
     }
 }

@@ -27,6 +27,7 @@
 #include "client/config.h"
 #include "client/desktop/tab.h"
 #include "client/desktop/management/sidebar.h"
+#include "client/router/router_rpc.h"
 
 namespace Ui {
 class ManagementTab;
@@ -35,6 +36,10 @@ class ManagementTab;
 namespace proto::peer {
 enum SessionType : int;
 } // namespace proto::peer
+
+namespace proto::router {
+class HostResult;
+} // namespace proto::router
 
 class ContentWidget;
 class LocalGroupWidget;
@@ -45,6 +50,7 @@ class RouterClientsWidget;
 class RouterGroupWidget;
 class RouterHostsWidget;
 class RouterRelaysWidget;
+class RouterSession;
 class RouterStatusWidget;
 class RouterTempHostsWidget;
 class RouterUsersWidget;
@@ -122,6 +128,8 @@ private:
     void switchContent(ContentWidget* new_widget);
     void updateActionsState();
     RouterTempHostsWidget* currentTempHostsWidget() const;
+    QList<RouterHost> selectedRouterHosts() const;
+    QList<RouterHost> selectedOnlineRouterHosts() const;
     proto::peer::SessionType defaultSessionType() const;
 
     bool readLocalHost(qint64 entry_id, LocalHostConfig* host);
@@ -130,6 +138,10 @@ private:
     qint64 currentHostEntryId() const;
     void refreshItem(qint64 entry_id);
     void removeItem(qint64 entry_id);
+
+    using HostRequest = void (RouterSession::*)(HostId, RouterCallback<proto::router::HostResult>);
+    void sendHostRequests(const QList<RouterHost>& hosts, HostRequest request,
+                          const std::function<QString(int)>& error_text);
 
     std::unique_ptr<Ui::ManagementTab> ui;
 

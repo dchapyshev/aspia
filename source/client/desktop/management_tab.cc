@@ -35,6 +35,7 @@
 #include "client/desktop/file_dialog.h"
 #include "client/desktop/ui_management_tab.h"
 #include "client/desktop/management/content_widget.h"
+#include "client/desktop/management/host_telemetry_dialog.h"
 #include "client/desktop/management/local_group_widget.h"
 #include "client/desktop/management/local_host_dialog.h"
 #include "client/desktop/management/router_access_log_widget.h"
@@ -56,6 +57,7 @@
 #include "client/storage/user_settings.h"
 #include "common/desktop/credentials_dialog.h"
 #include "common/desktop/msg_box.h"
+#include "common/desktop/router_error.h"
 #include "common/desktop/session_type.h"
 #include "common/desktop/two_factor_code_dialog.h"
 #include "common/desktop/two_factor_enroll_dialog.h"
@@ -1359,8 +1361,19 @@ void ManagementTab::onAccessLogContextMenu(const QPoint& pos, int column)
 //--------------------------------------------------------------------------------------------------
 void ManagementTab::onRouterGroupContextMenu(const QPoint& pos)
 {
-    if (!router_group_widget_->hasSelectedHost())
+    const qsizetype count = router_group_widget_->selectedHosts().size();
+    if (count == 0)
         return;
+
+    RouterSession* session = RouterController::session();
+    const bool is_admin = session && session->config().sessionType() == proto::router::SESSION_TYPE_ADMIN;
+
+    // Only an administrator acts on several hosts at once.
+    const bool is_single = count == 1;
+    if (!is_single && !is_admin)
+        return;
+
+    const bool has_online = !router_group_widget_->selectedOnlineHosts().isEmpty();
 
     // Proxy the global action via a fresh menu entry: the local copy is always visible (so the
     // item shows up here) while the original ui->action_*_connect can stay hidden globally.
@@ -1370,16 +1383,32 @@ void ManagementTab::onRouterGroupContextMenu(const QPoint& pos)
         menu->addAction(action->icon(), action->text(), action, &QAction::triggered);
     };
 
-    addProxy(ui->action_desktop_connect);
-    addProxy(ui->action_terminal_connect);
-    addProxy(ui->action_file_transfer_connect);
-    addProxy(ui->action_chat_connect);
-    addProxy(ui->action_system_info_connect);
-
-    if (ui->action_edit_host->isVisible())
+    if (is_single)
     {
-        menu->addSeparator();
-        menu->addAction(ui->action_edit_host);
+        addProxy(ui->action_desktop_connect);
+        addProxy(ui->action_terminal_connect);
+        addProxy(ui->action_file_transfer_connect);
+        addProxy(ui->action_chat_connect);
+        addProxy(ui->action_system_info_connect);
+
+        if (ui->action_edit_host->isVisible())
+        {
+            menu->addSeparator();
+            menu->addAction(ui->action_edit_host);
+        }
+    }
+
+    if (is_admin)
+    {
+        if (has_online)
+        {
+            menu->addAction(ui->action_host_check_updates);
+            menu->addAction(ui->action_disconnect);
+        }
+
+        if (is_single)
+            menu->addAction(ui->action_host_telemetry);
+        menu->addAction(ui->action_host_remove);
     }
 
     menu->exec(pos);
@@ -1805,17 +1834,70 @@ void ManagementTab::onDisconnectAction()
         return;
     }
 
-    if (current_content_ == router_hosts_widget_)
-        router_hosts_widget_->onDisconnectHost();
+    const QList<RouterHost> hosts = selectedOnlineRouterHosts();
+    if (hosts.isEmpty())
+    {
+        LOG(INFO) << "No selected online host";
+        return;
+    }
+
+    const int total = static_cast<int>(hosts.size());
+
+    QString message;
+    if (total == 1)
+        message = tr("Are you sure you want to disconnect host \"%1\"?").arg(hosts.front().computer_name);
+    else
+        message = tr("Are you sure you want to disconnect %n hosts?", "", total);
+
+    if (MsgBox::question(this, message) != MsgBox::Yes)
+    {
+        LOG(INFO) << "[ACTION] Disconnect hosts rejected by user";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Disconnect hosts accepted by user:" << total;
+    sendHostRequests(hosts, &RouterSession::disconnectHost, [this](int failed)
+    {
+        return tr("Failed to disconnect %n of the selected hosts.", "", failed);
+    });
 }
 
 //--------------------------------------------------------------------------------------------------
 void ManagementTab::onRemoveHostAction()
 {
-    if (current_content_ == router_hosts_widget_)
-        router_hosts_widget_->onRemoveHost();
-    else if (current_content_ == router_temp_hosts_widget_)
+    if (current_content_ == router_temp_hosts_widget_)
+    {
         router_temp_hosts_widget_->onRemoveHost();
+        return;
+    }
+
+    const QList<RouterHost> hosts = selectedRouterHosts();
+    if (hosts.isEmpty())
+    {
+        LOG(INFO) << "No selected host";
+        return;
+    }
+
+    const int total = static_cast<int>(hosts.size());
+
+    QString message = tr("Deleting a host will result in all its configuration for connecting "
+                         "to the router being deleted, and the application will be uninstalled "
+                         "on the host. This operation is irreversible. Are you sure you want to "
+                         "do this?");
+    if (total > 1)
+        message = tr("%n hosts will be deleted.", "", total) + "\n\n" + message;
+
+    if (MsgBox::importantQuestion(this, message, Seconds(10)) == MsgBox::No)
+    {
+        LOG(INFO) << "[ACTION] Remove hosts rejected by user";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Remove hosts accepted by user:" << total;
+    sendHostRequests(hosts, &RouterSession::removeHost, [this](int failed)
+    {
+        return tr("Failed to remove %n of the selected hosts.", "", failed);
+    });
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1828,15 +1910,35 @@ void ManagementTab::onApproveHostAction()
 //--------------------------------------------------------------------------------------------------
 void ManagementTab::onCheckHostUpdatesAction()
 {
-    if (current_content_ == router_hosts_widget_)
-        router_hosts_widget_->onCheckHostUpdates();
+    const QList<RouterHost> hosts = selectedOnlineRouterHosts();
+    if (hosts.isEmpty())
+    {
+        LOG(INFO) << "No selected online host";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Check host updates requested by user:" << hosts.size();
+    sendHostRequests(hosts, &RouterSession::checkHostUpdates, [this](int failed)
+    {
+        return tr("Failed to check for updates on %n of the selected hosts.", "", failed);
+    });
 }
 
 //--------------------------------------------------------------------------------------------------
 void ManagementTab::onHostTelemetryAction()
 {
-    if (current_content_ == router_hosts_widget_)
-        router_hosts_widget_->onHostTelemetry();
+    const QList<RouterHost> hosts = selectedRouterHosts();
+    if (hosts.size() != 1)
+    {
+        LOG(INFO) << "No single selected host";
+        return;
+    }
+
+    const RouterHost& host = hosts.front();
+
+    LOG(INFO) << "[ACTION] Host telemetry requested by user";
+    AutoQPointer<HostTelemetryDialog> dialog(new HostTelemetryDialog(host, this));
+    dialog->exec();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1844,27 +1946,6 @@ void ManagementTab::onOnlineCheckToggled(bool checked)
 {
     UserSettings().setOnlineCheckEnabled(checked);
     local_group_widget_->setOnlineCheckEnabled(checked);
-}
-
-//--------------------------------------------------------------------------------------------------
-void ManagementTab::onRouterKeyChanged(const QString& address)
-{
-    const QString text =
-        tr("The key of router %1 does not match the key saved at the first connection.\n\n"
-           "This happens when the router is reinstalled or its keys are recreated. Otherwise someone "
-           "may be impersonating the router to intercept the connection and your password.\n\n"
-           "Replace the saved key and connect?").arg(address);
-
-    if (MsgBox::question(this, text) != MsgBox::Yes)
-    {
-        LOG(INFO) << "[ACTION] Replacing the router key rejected";
-        return;
-    }
-
-    LOG(INFO) << "[ACTION] Replacing the router key";
-
-    if (!RouterController::instance().replaceKey())
-        MsgBox::warning(this, tr("Failed to save the router."));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1935,6 +2016,27 @@ void ManagementTab::onTwoFactorRequired()
     // open() and not exec(): the prompt is modal, so it cannot be missed, but it does not spin a
     // nested event loop inside the delivery of the challenge that opened it.
     dialog->open();
+}
+
+//--------------------------------------------------------------------------------------------------
+void ManagementTab::onRouterKeyChanged(const QString& address)
+{
+    const QString text =
+        tr("The key of router %1 does not match the key saved at the first connection.\n\n"
+           "This happens when the router is reinstalled or its keys are recreated. Otherwise someone "
+           "may be impersonating the router to intercept the connection and your password.\n\n"
+           "Replace the saved key and connect?").arg(address);
+
+    if (MsgBox::question(this, text) != MsgBox::Yes)
+    {
+        LOG(INFO) << "[ACTION] Replacing the router key rejected";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Replacing the router key";
+
+    if (!RouterController::instance().replaceKey())
+        MsgBox::warning(this, tr("Failed to save the router."));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2139,6 +2241,20 @@ void ManagementTab::updateActionsState()
     {
         RouterSession* session = RouterController::session();
         ui->action_edit_host->setVisible(session && router_group_widget_->hasSelectedHost());
+
+        // Hosts are disconnected, removed and inspected over the administrator channel.
+        if (session && session->config().sessionType() == proto::router::SESSION_TYPE_ADMIN)
+        {
+            const bool has_host = router_group_widget_->hasSelectedHost();
+            const bool has_hosts = !router_group_widget_->selectedHosts().isEmpty();
+            const bool has_online = !router_group_widget_->selectedOnlineHosts().isEmpty();
+
+            ui->action_disconnect->setVisible(has_online);
+            ui->action_host_remove->setVisible(has_hosts);
+
+            ui->action_host_check_updates->setVisible(has_online);
+            ui->action_host_telemetry->setVisible(has_host);
+        }
     }
 
     ui->action_reload->setVisible(current_content_ && current_content_->canReload());
@@ -2154,6 +2270,28 @@ RouterTempHostsWidget* ManagementTab::currentTempHostsWidget() const
         return router_qs_hosts_widget_;
 
     return nullptr;
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<RouterHost> ManagementTab::selectedRouterHosts() const
+{
+    if (current_content_ == router_hosts_widget_)
+        return router_hosts_widget_->selectedHosts();
+    else if (current_content_ == router_group_widget_)
+        return router_group_widget_->selectedHosts();
+
+    return QList<RouterHost>();
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<RouterHost> ManagementTab::selectedOnlineRouterHosts() const
+{
+    if (current_content_ == router_hosts_widget_)
+        return router_hosts_widget_->selectedOnlineHosts();
+    else if (current_content_ == router_group_widget_)
+        return router_group_widget_->selectedOnlineHosts();
+
+    return QList<RouterHost>();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2288,4 +2426,58 @@ void ManagementTab::removeItem(qint64 entry_id)
         local_group_widget_->removeItem(entry_id);
     else if (current_content_ == search_widget_)
         search_widget_->removeItem(entry_id);
+}
+
+//--------------------------------------------------------------------------------------------------
+void ManagementTab::sendHostRequests(const QList<RouterHost>& hosts, HostRequest request,
+                                     const std::function<QString(int)>& error_text)
+{
+    RouterSession* session = RouterController::session();
+    if (!session)
+        return;
+
+    struct Batch
+    {
+        int pending = 0;
+        int failed = 0;
+        std::string error_code;
+    };
+
+    const int total = static_cast<int>(hosts.size());
+
+    SharedPointer<Batch> batch(new Batch());
+    batch->pending = total;
+
+    // The list the hosts were selected in is reloaded, even if the user has moved to another one.
+    ContentWidget* content = current_content_;
+
+    for (const RouterHost& host : hosts)
+    {
+        const HostId host_id = host.host_id;
+
+        (session->*request)(host_id, { this,
+            [this, batch, total, error_text, host_id, content](const proto::router::HostResult& result)
+        {
+            if (result.error_code() != proto::router::kErrorOk)
+            {
+                LOG(ERROR) << "Request" << result.command_name() << "for host" << host_id
+                           << "failed:" << result.error_code();
+                ++batch->failed;
+                batch->error_code = result.error_code();
+            }
+
+            if (--batch->pending > 0)
+                return;
+
+            if (batch->failed > 0)
+            {
+                if (total == 1)
+                    MsgBox::warning(this, routerErrorText(batch->error_code));
+                else
+                    MsgBox::warning(this, error_text(batch->failed));
+            }
+
+            content->reload();
+        }});
+    }
 }

@@ -46,6 +46,8 @@ public:
     bool hasSelectedHost() const;
     RouterHost selectedHost() const;
     HostConfig selectedHostConfig() const;
+    QList<RouterHost> selectedHosts() const;
+    QList<RouterHost> selectedOnlineHosts() const;
 
     // ContentWidget implementation.
     QVariantMap saveState() final;
@@ -82,7 +84,6 @@ private:
     void updateCountLabel();
     void updatePagination();
     void startDrag();
-    QList<RouterHost> selectedHosts() const;
 
     std::unique_ptr<Ui::RouterGroupWidget> ui;
     qint64 workspace_id_ = 0;

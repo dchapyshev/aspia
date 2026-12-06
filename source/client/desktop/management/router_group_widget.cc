@@ -192,6 +192,29 @@ HostConfig RouterGroupWidget::selectedHostConfig() const
 }
 
 //--------------------------------------------------------------------------------------------------
+QList<RouterHost> RouterGroupWidget::selectedHosts() const
+{
+    const QModelIndexList rows = ui->tree_host->selectionModel()->selectedRows();
+
+    QList<RouterHost> hosts;
+    for (const QModelIndex& index : rows)
+    {
+        if (const RouterHost* host = model_->hostAt(index.row()))
+            hosts.append(*host);
+    }
+
+    return hosts;
+}
+
+//--------------------------------------------------------------------------------------------------
+QList<RouterHost> RouterGroupWidget::selectedOnlineHosts() const
+{
+    QList<RouterHost> hosts = selectedHosts();
+    hosts.removeIf([](const RouterHost& host) { return !host.online; });
+    return hosts;
+}
+
+//--------------------------------------------------------------------------------------------------
 QVariantMap RouterGroupWidget::saveState()
 {
     QVariantMap state;
@@ -310,6 +333,9 @@ void RouterGroupWidget::onHostListReceived(const RouterHostList& list)
     updatePagination();
     updateCountLabel();
 
+    // The selected hosts may have gone online or offline, which decides the actions shown for them.
+    emit sig_currentChanged();
+
     // The page the list was fetched for is gone, so the tree was just emptied. Nothing else asks
     // for the page it was moved to, and the user would be left looking at nothing. The cached
     // answer for that page is from before the change, so it is not the one to show.
@@ -393,7 +419,14 @@ void RouterGroupWidget::onHostContextMenu(const QPoint& pos)
     if (!index.isValid())
         return;
 
-    ui->tree_host->setCurrentIndex(index);
+    // Only an administrator acts on several hosts at once; for anybody else the menu is for the
+    // clicked host alone.
+    RouterSession* session = RouterController::session();
+    const bool is_admin = session && session->config().sessionType() == proto::router::SESSION_TYPE_ADMIN;
+
+    if (!is_admin || !ui->tree_host->selectionModel()->isRowSelected(index.row()))
+        ui->tree_host->setCurrentIndex(index);
+
     emit sig_contextMenu(ui->tree_host->viewport()->mapToGlobal(pos));
 }
 
@@ -473,19 +506,4 @@ void RouterGroupWidget::startDrag()
     drag.setPixmap(icon.pixmap(icon.actualSize(QSize(16, 16))));
 
     drag.exec(Qt::MoveAction);
-}
-
-//--------------------------------------------------------------------------------------------------
-QList<RouterHost> RouterGroupWidget::selectedHosts() const
-{
-    const QModelIndexList rows = ui->tree_host->selectionModel()->selectedRows();
-
-    QList<RouterHost> hosts;
-    for (const QModelIndex& index : rows)
-    {
-        if (const RouterHost* host = model_->hostAt(index.row()))
-            hosts.append(*host);
-    }
-
-    return hosts;
 }
