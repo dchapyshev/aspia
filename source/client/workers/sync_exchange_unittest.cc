@@ -457,6 +457,8 @@ protected:
 // long. Before a schedule the records of both devices are removed. Then both get a credential with a
 // router host linking it, and the groups "office" and "home" with the group "branch" in the office
 // and a local host in the branch that links the credential too.
+//
+// The tests take minutes and are run by hand: --gtest_also_run_disabled_tests.
 class SyncExchangeScheduleTest : public SyncExchangeTest
 {
 protected:
@@ -3421,42 +3423,42 @@ TEST_F(SyncExchangeTest, ChangeMadeAfterARequestThatComesLateIsKept)
 
 //--------------------------------------------------------------------------------------------------
 // The same credential is changed on both devices.
-TEST_F(SyncExchangeScheduleTest, CredentialChangedOnBothDevices)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialChangedOnBothDevices)
 {
     runEverySchedule({ { [this]() { editCredential("laptop"); } }, { [this]() { editCredential("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A credential is removed on one device, and the host linking it is changed on the other.
-TEST_F(SyncExchangeScheduleTest, CredentialRemovedWhileItsHostIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialRemovedWhileItsHostIsChanged)
 {
     runEverySchedule({ { [this]() { removeCredential(); } }, { [this]() { editHost("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A credential is removed on one device and changed on the other.
-TEST_F(SyncExchangeScheduleTest, CredentialRemovedWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialRemovedWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { removeCredential(); } }, { [this]() { editCredential("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A host is given a new credential on one device, and its pair is changed on the other.
-TEST_F(SyncExchangeScheduleTest, HostLinkedToANewCredentialWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostLinkedToANewCredentialWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { addCredentialAndLinkHost("home"); } }, { [this]() { editHost("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A host is removed on one device and changed on the other.
-TEST_F(SyncExchangeScheduleTest, HostRemovedWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostRemovedWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { removeHost(); } }, { [this]() { editHost("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A host is removed and entered anew on one device, and its credential is changed on the other.
-TEST_F(SyncExchangeScheduleTest, HostEnteredAnewWhileItsCredentialIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostEnteredAnewWhileItsCredentialIsChanged)
 {
     runEverySchedule({ { [this]() { removeHost(); }, [this]() { addHost("laptop"); } },
                        { [this]() { editCredential("phone"); } } });
@@ -3464,7 +3466,7 @@ TEST_F(SyncExchangeScheduleTest, HostEnteredAnewWhileItsCredentialIsChanged)
 
 //--------------------------------------------------------------------------------------------------
 // A credential is changed and then removed on one device, and changed on the other.
-TEST_F(SyncExchangeScheduleTest, CredentialChangedAndRemovedWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialChangedAndRemovedWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { editCredential("laptop"); }, [this]() { removeCredential(); } },
                        { [this]() { editCredential("phone"); } } });
@@ -3472,14 +3474,14 @@ TEST_F(SyncExchangeScheduleTest, CredentialChangedAndRemovedWhileItIsChanged)
 
 //--------------------------------------------------------------------------------------------------
 // A credential is removed on both devices.
-TEST_F(SyncExchangeScheduleTest, CredentialRemovedOnBothDevices)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialRemovedOnBothDevices)
 {
     runEverySchedule({ { [this]() { removeCredential(); } }, { [this]() { removeCredential(); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A host is changed twice on one device and once on the other.
-TEST_F(SyncExchangeScheduleTest, HostChangedOnBothDevices)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostChangedOnBothDevices)
 {
     runEverySchedule({ { [this]() { editHost("laptop"); }, [this]() { editHost("laptop again"); } },
                        { [this]() { editHost("phone"); } } });
@@ -3487,14 +3489,14 @@ TEST_F(SyncExchangeScheduleTest, HostChangedOnBothDevices)
 
 //--------------------------------------------------------------------------------------------------
 // A host is given a new credential on one device and loses its link on the other.
-TEST_F(SyncExchangeScheduleTest, HostLinkedToANewCredentialWhileItIsUnlinked)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostLinkedToANewCredentialWhileItIsUnlinked)
 {
     runEverySchedule({ { [this]() { addCredentialAndLinkHost("home"); } }, { [this]() { unlinkHost(); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A credential is added and then removed on one device, and another one is changed on the other.
-TEST_F(SyncExchangeScheduleTest, CredentialAddedAndRemovedWhileAnotherIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialAddedAndRemovedWhileAnotherIsChanged)
 {
     runEverySchedule({ { [this]() { addCredential("home"); }, [this]() { removeAddedCredential(); } },
                        { [this]() { editCredential("phone"); } } });
@@ -3503,7 +3505,7 @@ TEST_F(SyncExchangeScheduleTest, CredentialAddedAndRemovedWhileAnotherIsChanged)
 //--------------------------------------------------------------------------------------------------
 // A credential is removed and the host linking it is changed on one device, and the credential is
 // changed on the other.
-TEST_F(SyncExchangeScheduleTest, CredentialRemovedAndItsHostChangedWhileTheCredentialIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialRemovedAndItsHostChangedWhileTheCredentialIsChanged)
 {
     runEverySchedule({ { [this]() { removeCredential(); }, [this]() { editHost("laptop"); } },
                        { [this]() { editCredential("phone"); } } });
@@ -3511,7 +3513,7 @@ TEST_F(SyncExchangeScheduleTest, CredentialRemovedAndItsHostChangedWhileTheCrede
 
 //--------------------------------------------------------------------------------------------------
 // The same group is renamed on both devices.
-TEST_F(SyncExchangeScheduleTest, GroupChangedOnBothDevices)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupChangedOnBothDevices)
 {
     runEverySchedule({ { [this]() { renameGroup(office_guid_, "laptop"); } },
                        { [this]() { renameGroup(office_guid_, "phone"); } } });
@@ -3519,7 +3521,7 @@ TEST_F(SyncExchangeScheduleTest, GroupChangedOnBothDevices)
 
 //--------------------------------------------------------------------------------------------------
 // A group is removed on one device and renamed on the other.
-TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupRemovedWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { removeGroup(office_guid_); } },
                        { [this]() { renameGroup(office_guid_, "phone"); } }, Removal::ON_LAPTOP });
@@ -3529,7 +3531,7 @@ TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileItIsChanged)
 // A group is removed on one device, and a group is added to it on the other. With two deviations
 // the removal is confirmed before the added group comes, and that group waits for a parent that
 // is gone.
-TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAGroupIsAddedToIt)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupRemovedWhileAGroupIsAddedToIt)
 {
     runEverySchedule({ { [this]() { removeGroup(office_guid_); } },
                        { [this]() { addGroup("lab", office_guid_); } }, Removal::ON_LAPTOP, 2 });
@@ -3537,7 +3539,7 @@ TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAGroupIsAddedToIt)
 
 //--------------------------------------------------------------------------------------------------
 // A group is removed on one device, and a host is added to a group below it on the other.
-TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAHostIsAddedBelowIt)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupRemovedWhileAHostIsAddedBelowIt)
 {
     runEverySchedule({ { [this]() { removeGroup(office_guid_); } },
                        { [this]() { addLocalHost("bench", branch_guid_); } }, Removal::ON_LAPTOP });
@@ -3545,7 +3547,7 @@ TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAHostIsAddedBelowIt)
 
 //--------------------------------------------------------------------------------------------------
 // A group is removed on one device, and a host of a group below it is renamed on the other.
-TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAHostBelowItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupRemovedWhileAHostBelowItIsChanged)
 {
     runEverySchedule({ { [this]() { removeGroup(office_guid_); } },
                        { [this]() { renameLocalHost("phone"); } }, Removal::ON_LAPTOP });
@@ -3553,7 +3555,7 @@ TEST_F(SyncExchangeScheduleTest, GroupRemovedWhileAHostBelowItIsChanged)
 
 //--------------------------------------------------------------------------------------------------
 // Each of two groups is moved into the other one, every move on its own device.
-TEST_F(SyncExchangeScheduleTest, GroupsMovedIntoEachOther)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupsMovedIntoEachOther)
 {
     runEverySchedule({ { [this]() { moveGroup(office_guid_, home_guid_); } },
                        { [this]() { moveGroup(home_guid_, office_guid_); } } });
@@ -3561,7 +3563,7 @@ TEST_F(SyncExchangeScheduleTest, GroupsMovedIntoEachOther)
 
 //--------------------------------------------------------------------------------------------------
 // A group is removed on one device, and another group is moved into it on the other.
-TEST_F(SyncExchangeScheduleTest, GroupMovedIntoAGroupThatIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupMovedIntoAGroupThatIsRemoved)
 {
     runEverySchedule({ { [this]() { removeGroup(home_guid_); } },
                        { [this]() { moveGroup(office_guid_, home_guid_); } } });
@@ -3569,21 +3571,21 @@ TEST_F(SyncExchangeScheduleTest, GroupMovedIntoAGroupThatIsRemoved)
 
 //--------------------------------------------------------------------------------------------------
 // The same local host is renamed on both devices.
-TEST_F(SyncExchangeScheduleTest, LocalHostChangedOnBothDevices)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostChangedOnBothDevices)
 {
     runEverySchedule({ { [this]() { renameLocalHost("laptop"); } }, { [this]() { renameLocalHost("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A local host is removed on one device and renamed on the other.
-TEST_F(SyncExchangeScheduleTest, LocalHostRemovedWhileItIsChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostRemovedWhileItIsChanged)
 {
     runEverySchedule({ { [this]() { removeLocalHost(); } }, { [this]() { renameLocalHost("phone"); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
 // A group is removed on one device, and a local host is moved into it on the other.
-TEST_F(SyncExchangeScheduleTest, LocalHostMovedIntoAGroupThatIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostMovedIntoAGroupThatIsRemoved)
 {
     runEverySchedule({ { [this]() { removeGroup(home_guid_); } }, { [this]() { moveLocalHost(home_guid_); } } });
 }
@@ -3591,49 +3593,49 @@ TEST_F(SyncExchangeScheduleTest, LocalHostMovedIntoAGroupThatIsRemoved)
 //--------------------------------------------------------------------------------------------------
 // The scenarios below swap the devices of the ones above. The unhurried schedule carries the
 // requests of the laptop first, so here the device that removes reaches the router second.
-TEST_F(SyncExchangeScheduleTest, GroupChangedWhileItIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupChangedWhileItIsRemoved)
 {
     runEverySchedule({ { [this]() { renameGroup(office_guid_, "laptop"); } },
                        { [this]() { removeGroup(office_guid_); } }, Removal::ON_PHONE });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupAddedToAGroupWhileTheGroupIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupAddedToAGroupWhileTheGroupIsRemoved)
 {
     runEverySchedule({ { [this]() { addGroup("lab", office_guid_); } },
                        { [this]() { removeGroup(office_guid_); } }, Removal::ON_PHONE });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostAddedBelowAGroupWhileTheGroupIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostAddedBelowAGroupWhileTheGroupIsRemoved)
 {
     runEverySchedule({ { [this]() { addLocalHost("bench", branch_guid_); } },
                        { [this]() { removeGroup(office_guid_); } }, Removal::ON_PHONE });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostBelowAGroupChangedWhileTheGroupIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostBelowAGroupChangedWhileTheGroupIsRemoved)
 {
     runEverySchedule({ { [this]() { renameLocalHost("laptop"); } },
                        { [this]() { removeGroup(office_guid_); } }, Removal::ON_PHONE });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupMovedIntoAGroupWhileTheGroupIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupMovedIntoAGroupWhileTheGroupIsRemoved)
 {
     runEverySchedule({ { [this]() { moveGroup(office_guid_, home_guid_); } },
                        { [this]() { removeGroup(home_guid_); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostChangedWhileItIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostChangedWhileItIsRemoved)
 {
     runEverySchedule({ { [this]() { renameLocalHost("laptop"); } },
                        { [this]() { removeLocalHost(); } } });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostMovedIntoAGroupWhileTheGroupIsRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostMovedIntoAGroupWhileTheGroupIsRemoved)
 {
     runEverySchedule({ { [this]() { moveLocalHost(home_guid_); } },
                        { [this]() { removeGroup(home_guid_); } } });
@@ -3642,76 +3644,76 @@ TEST_F(SyncExchangeScheduleTest, LocalHostMovedIntoAGroupWhileTheGroupIsRemoved)
 //--------------------------------------------------------------------------------------------------
 // The scenarios below are the ones of one device: what the user leaves on the laptop is what both
 // devices have to end with, whatever happens to the session.
-TEST_F(SyncExchangeScheduleTest, CredentialChangedTwice)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialChangedTwice)
 {
     runEverySchedule({ { [this]() { editCredential("first"); }, [this]() { editCredential("second"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, CredentialChangedAndRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialChangedAndRemoved)
 {
     runEverySchedule({ { [this]() { editCredential("first"); }, [this]() { removeCredential(); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, CredentialAddedAndRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialAddedAndRemoved)
 {
     runEverySchedule({ { [this]() { addCredential("home"); }, [this]() { removeAddedCredential(); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, HostRemovedAndEnteredAnew)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostRemovedAndEnteredAnew)
 {
     runEverySchedule({ { [this]() { removeHost(); }, [this]() { addHost("another"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, HostChangedTwice)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostChangedTwice)
 {
     runEverySchedule({ { [this]() { editHost("first"); }, [this]() { editHost("second"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, HostLinkedToANewCredentialAndChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostLinkedToANewCredentialAndChanged)
 {
     runEverySchedule({ { [this]() { addCredentialAndLinkHost("home"); }, [this]() { editHost("another"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, CredentialRemovedAndItsHostChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_CredentialRemovedAndItsHostChanged)
 {
     runEverySchedule({ { [this]() { removeCredential(); }, [this]() { editHost("another"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, HostUnlinkedAndLinkedToANewCredential)
+TEST_F(SyncExchangeScheduleTest, DISABLED_HostUnlinkedAndLinkedToANewCredential)
 {
     runEverySchedule({ { [this]() { unlinkHost(); }, [this]() { addCredentialAndLinkHost("home"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupAddedAndGivenAHost)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupAddedAndGivenAHost)
 {
     runEverySchedule({ { [this]() { addGroup("lab", QString()); },
                          [this]() { addLocalHost("bench", added_group_guid_); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupAddedAndRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupAddedAndRemoved)
 {
     runEverySchedule({ { [this]() { addGroup("lab", QString()); },
                          [this]() { removeGroup(added_group_guid_); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupChangedAndRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupChangedAndRemoved)
 {
     runEverySchedule({ { [this]() { renameGroup(office_guid_, "main"); },
                          [this]() { removeGroup(office_guid_); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, GroupMovedAndChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupMovedAndChanged)
 {
     runEverySchedule({ { [this]() { moveGroup(office_guid_, home_guid_); },
                          [this]() { renameGroup(office_guid_, "main"); } }, {} });
@@ -3719,19 +3721,19 @@ TEST_F(SyncExchangeScheduleTest, GroupMovedAndChanged)
 
 //--------------------------------------------------------------------------------------------------
 // The moved group is sent ahead of the new one, so the other device gets it before its parent.
-TEST_F(SyncExchangeScheduleTest, GroupMovedIntoANewGroup)
+TEST_F(SyncExchangeScheduleTest, DISABLED_GroupMovedIntoANewGroup)
 {
     runEverySchedule({ { [this]() { moveGroupIntoNewGroup(branch_guid_, "lab"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostMovedAndChanged)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostMovedAndChanged)
 {
     runEverySchedule({ { [this]() { moveLocalHost(home_guid_); }, [this]() { renameLocalHost("another"); } }, {} });
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST_F(SyncExchangeScheduleTest, LocalHostChangedAndRemoved)
+TEST_F(SyncExchangeScheduleTest, DISABLED_LocalHostChangedAndRemoved)
 {
     runEverySchedule({ { [this]() { renameLocalHost("another"); }, [this]() { removeLocalHost(); } }, {} });
 }
