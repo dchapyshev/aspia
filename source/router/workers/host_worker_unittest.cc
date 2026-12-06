@@ -133,6 +133,27 @@ public:
         return result;
     }
 
+    std::string_view removeHost(HostId host_id)
+    {
+        std::mutex lock;
+        std::condition_variable finished;
+        bool done = false;
+        std::string_view result;
+
+        worker_->post([&]()
+        {
+            result = worker_->doRemoveHost(host_id).error_code;
+
+            std::lock_guard guard(lock);
+            done = true;
+            finished.notify_one();
+        });
+
+        std::unique_lock guard(lock);
+        finished.wait(guard, [&]() { return done; });
+        return result;
+    }
+
 private:
     HostWorker* worker_;
 };
@@ -226,6 +247,7 @@ protected:
         std::atomic<HostId> assigned_host_id { kInvalidHostId };
         std::atomic<bool> authenticated { false };
         std::atomic<bool> disconnected { false };
+        std::atomic<bool> remove_command_received { false };
     };
 
     // What the router stores for a host is the hash of the key the host presents.
@@ -347,6 +369,8 @@ protected:
 
                 if (message.has_host_id_response())
                     peer->assigned_host_id = message.host_id_response().host_id();
+                else if (message.host_command().command_name() == proto::router::kCommandHostRemove)
+                    peer->remove_command_received = true;
             });
 
             peer->channel->connectTo("127.0.0.1", host_port_);
@@ -893,4 +917,42 @@ TEST_F(HostWorkerTest, PortableHostIsNotApproved)
     HostWorkerTestPeer peer(host_worker_);
     EXPECT_EQ(peer.approveHost(portable_host->assigned_host_id.load()),
               proto::router::kErrorAccessDenied);
+}
+
+//--------------------------------------------------------------------------------------------------
+// An unapproved host has no record to remove, so it is only told to remove itself. From then on it is
+// neither listed nor reachable, and it cannot be approved on its way out.
+TEST_F(HostWorkerTest, RemovedTempHostIsToldToRemoveItself)
+{
+    Peer* temp_host = connectTempHost();
+    ASSERT_TRUE(temp_host);
+
+    const HostId temp_id = temp_host->assigned_host_id.load();
+    ASSERT_TRUE(waitFor([temp_id]() { return SharedHosts::instance().contains(temp_id); }));
+
+    HostWorkerTestPeer peer(host_worker_);
+    EXPECT_EQ(peer.removeHost(temp_id), proto::router::kErrorOk);
+    EXPECT_TRUE(waitFor([temp_host]() { return temp_host->remove_command_received.load(); }));
+    EXPECT_FALSE(SharedHosts::instance().contains(temp_id));
+
+    const proto::router::TempHostList list = tempHostList(0, 1);
+    ASSERT_EQ(list.error_code(), proto::router::kErrorOk);
+    EXPECT_EQ(list.total_count(), 0);
+
+    EXPECT_EQ(peer.approveHost(temp_id), proto::router::kErrorInvalidEntryId);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The remove command uninstalls the application, and on the computer of a portable host that is the
+// installed host. The removal is refused.
+TEST_F(HostWorkerTest, PortableHostIsNotRemoved)
+{
+    Peer* portable_host = connectTempHost(true);
+    ASSERT_TRUE(portable_host);
+
+    HostWorkerTestPeer peer(host_worker_);
+    EXPECT_EQ(peer.removeHost(portable_host->assigned_host_id.load()),
+              proto::router::kErrorAccessDenied);
+    EXPECT_FALSE(waitFor([portable_host]() { return portable_host->remove_command_received.load(); },
+                         Seconds(1)));
 }

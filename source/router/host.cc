@@ -96,8 +96,8 @@ Host::~Host()
 
     // If a remove command was sent over this connection, the host has either processed it (and
     // disconnected/uninstalled) or got dropped before it could; either way the host_id will not
-    // resurface, so finalize the hosts_remove row here.
-    if (remove_command_sent_ && host_id_ != kInvalidHostId)
+    // resurface, so finalize the hosts_remove row here. A temporary host has no such row.
+    if (remove_command_sent_ && host_id_ != kInvalidHostId && !isTempHostId(host_id_))
     {
         if (database_.isValid())
         {

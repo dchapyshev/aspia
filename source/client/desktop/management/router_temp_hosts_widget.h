@@ -50,6 +50,7 @@ public:
 
 public slots:
     void onApproveHost();
+    void onRemoveHost();
 
 signals:
     void sig_currentChanged();

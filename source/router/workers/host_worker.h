@@ -72,7 +72,7 @@ public:
     void disconnectHost(HostId host_id, QObject* context, ResultCallback callback);
 
     // Schedules removal of |host_id| and, if the host is online, delivers the remove command
-    // to it.
+    // to it. A temporary host has nothing in the database and is only sent the command.
     void removeHost(HostId host_id, QObject* context, RemoveHostCallback callback);
 
     // Asks the online host |host_id| to check for updates. The callback receives false if

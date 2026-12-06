@@ -31,10 +31,12 @@
 #include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/shared_pointer.h"
+#include "base/time_types.h"
 #include "base/peer/host_id.h"
 #include "client/router/router_controller.h"
 #include "common/desktop/icon_text_button.h"
 #include "common/desktop/msg_box.h"
+#include "common/desktop/router_error.h"
 #include "proto/router_admin.h"
 #include "proto/router_constants.h"
 
@@ -274,6 +276,76 @@ void RouterTempHostsWidget::onApproveHost()
                     MsgBox::warning(this, tr("Failed to approve the host."));
                 else
                     MsgBox::warning(this, tr("Failed to approve %n of the selected hosts.", "", batch->failed));
+            }
+
+            fetchTempHosts();
+        }});
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void RouterTempHostsWidget::onRemoveHost()
+{
+    const QList<RouterTempHost> hosts = selectedHosts();
+    if (hosts.isEmpty())
+    {
+        LOG(INFO) << "No selected temporary host";
+        return;
+    }
+
+    const int total = static_cast<int>(hosts.size());
+
+    QString message = tr("Deleting a host will result in all its configuration for connecting "
+                         "to the router being deleted, and the application will be uninstalled "
+                         "on the host. This operation is irreversible. Are you sure you want to "
+                         "do this?");
+    if (total > 1)
+        message = tr("%n hosts will be deleted.", "", total) + "\n\n" + message;
+
+    if (MsgBox::importantQuestion(this, message, Seconds(10)) == MsgBox::No)
+    {
+        LOG(INFO) << "[ACTION] Remove temporary hosts rejected by user";
+        return;
+    }
+
+    RouterSession* session = RouterController::session();
+    if (!session)
+        return;
+
+    LOG(INFO) << "[ACTION] Remove temporary hosts accepted by user:" << total;
+
+    struct Batch
+    {
+        int pending = 0;
+        int failed = 0;
+        std::string error_code;
+    };
+
+    SharedPointer<Batch> batch(new Batch());
+    batch->pending = total;
+
+    for (const RouterTempHost& host : std::as_const(hosts))
+    {
+        const HostId temp_id = host.temp_id;
+
+        session->removeHost(temp_id, { this, [this, batch, total, temp_id](const proto::router::HostResult& result)
+        {
+            if (result.error_code() != proto::router::kErrorOk)
+            {
+                LOG(ERROR) << "Temporary host" << temp_id << "was not removed:" << result.error_code();
+                ++batch->failed;
+                batch->error_code = result.error_code();
+            }
+
+            if (--batch->pending > 0)
+                return;
+
+            if (batch->failed > 0)
+            {
+                if (total == 1)
+                    MsgBox::warning(this, routerErrorText(batch->error_code));
+                else
+                    MsgBox::warning(this, tr("Failed to remove %n of the selected hosts.", "", batch->failed));
             }
 
             fetchTempHosts();

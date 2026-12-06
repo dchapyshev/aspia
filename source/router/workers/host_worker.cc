@@ -397,7 +397,7 @@ proto::router::TempHostList HostWorker::doTempHostList(bool portable, qint64 off
     std::vector<Host*> temp_hosts;
     for (Host* host : std::as_const(hosts_))
     {
-        if (isTempHostId(host->hostId()) && host->isPortable() == portable)
+        if (isTempHostId(host->hostId()) && host->isPortable() == portable && !host->isRemoveCommandSent())
             temp_hosts.emplace_back(host);
     }
 
@@ -460,6 +460,37 @@ HostWorker::RemoveHostResult HostWorker::doRemoveHost(HostId host_id)
     RemoveHostResult result;
     result.error_code = proto::router::kErrorInternalError;
 
+    // A temporary host has no record in the database, so it is only told to remove itself.
+    if (isTempHostId(host_id))
+    {
+        Host* host = hostByHostId(host_id);
+        if (!host || host->isRemoveCommandSent())
+        {
+            LOG(ERROR) << "No live temporary session for host_id:" << host_id;
+            result.error_code = proto::router::kErrorInvalidEntryId;
+            return result;
+        }
+
+        // The remove command uninstalls the application, and on the computer of a portable host it
+        // is the installed host that would go.
+        if (host->isPortable())
+        {
+            LOG(ERROR) << "Attempt to remove a portable host:" << host_id;
+            result.error_code = proto::router::kErrorAccessDenied;
+            return result;
+        }
+
+        host->sendRemoveCommand();
+        publishHostState(host_id);
+
+        result.error_code = proto::router::kErrorOk;
+        result.scheduled = true;
+        result.online = true;
+
+        emit sig_notify(ClientWorker::NOTIFY_TEMP_HOSTS);
+        return result;
+    }
+
     Database& database = Database::instance();
     if (!database.isValid())
     {
@@ -514,7 +545,7 @@ std::string_view HostWorker::doApproveHost(HostId host_id)
     }
 
     Host* host = hostByHostId(host_id);
-    if (!host)
+    if (!host || host->isRemoveCommandSent())
         return proto::router::kErrorInvalidEntryId;
 
     if (host->isPortable())
