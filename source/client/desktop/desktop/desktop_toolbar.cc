@@ -253,11 +253,6 @@ DesktopToolBar::DesktopToolBar(QWidget* parent)
     // Default state matches the .ui defaults: pin off, toolbar hidden, frame visible.
     hide_timer_->start(MilliSeconds(0));
 
-#if defined(Q_OS_MACOS)
-    // MacOS has its own button to maximize the window to full screen.
-    ui->action_fullscreen->setVisible(false);
-#endif // defined(Q_OS_MACOS)
-
     showFullScreenButtons(false);
     adjustSize();
 }
@@ -726,6 +721,14 @@ void DesktopToolBar::setHostOs(HostOs os)
     }
 
     updateKeyCombinationsVisibility();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::resetFullscreenButton()
+{
+    LOG(INFO) << "Reset full screen button";
+    ui->action_fullscreen->setChecked(false);
+    showFullScreenButtons(false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1226,16 +1229,8 @@ void DesktopToolBar::showFullScreenButtons(bool show)
 {
     LOG(INFO) << "Show full screen buttons:" << show;
 
-    // MacOS does not have the ability to minimize a window from full screen mode. Therefore, for
-    // MacOS we disable the minimize button from full screen mode.
-    // For more info see: https://bugreports.qt.io/browse/QTBUG-62991
-#if defined(Q_OS_MACOS)
-    ui->action_minimize->setVisible(false);
-    ui->action_minimize->setEnabled(false);
-#else
     ui->action_minimize->setVisible(show);
     ui->action_minimize->setEnabled(show);
-#endif
 
     ui->action_close->setVisible(show);
     ui->action_close->setEnabled(show);

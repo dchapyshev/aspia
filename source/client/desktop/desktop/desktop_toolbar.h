@@ -76,6 +76,7 @@ public:
     void startRecording(bool enable);
     void setSendKeyCombinations(bool enable);
     void setHostOs(HostOs os);
+    void resetFullscreenButton();
 
     // Switches the toolbar between floating mode (used in a top-level desktop window) and tabbed
     // mode (used when the session is embedded in MainWindow's tab widget). In tabbed mode the

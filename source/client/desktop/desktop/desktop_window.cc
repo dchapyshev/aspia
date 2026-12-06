@@ -217,7 +217,7 @@ DesktopWindow::DesktopWindow(const proto::control::Config& desktop_config, QWidg
 
     connect(toolbar_, &DesktopToolBar::sig_startStatistics, this, &DesktopWindow::onMetricsRequest);
     connect(toolbar_, &DesktopToolBar::sig_pasteAsKeystrokes, this, &DesktopWindow::onPasteKeystrokes);
-    connect(toolbar_, &DesktopToolBar::sig_switchToFullscreen, this, &DesktopWindow::sig_fullscreenRequested);
+    connect(toolbar_, &DesktopToolBar::sig_switchToFullscreen, this, &DesktopWindow::onSwitchToFullscreen);
     connect(toolbar_, &DesktopToolBar::sig_actionsChanged, this, &DesktopWindow::sig_actionsChanged);
 
     desktop_->installEventFilter(this);
@@ -622,6 +622,37 @@ bool DesktopWindow::eventFilter(QObject* object, QEvent* event)
             }
         }
     }
+
+#if defined(Q_OS_MACOS)
+    QWindow* window = windowHandle();
+    if (object == window && event->type() == QEvent::WindowStateChange)
+    {
+        QWindowStateChangeEvent* state_event = static_cast<QWindowStateChangeEvent*>(event);
+        Qt::WindowStates old_state = state_event->oldState();
+        Qt::WindowStates new_state = window->windowStates();
+
+        if (is_minimized_from_full_screen_)
+        {
+            // macOS leaves full screen before it minimizes a window and restores the window without it.
+            if ((old_state & Qt::WindowMinimized) && !(new_state & Qt::WindowMinimized))
+            {
+                LOG(INFO) << "Restored after minimizing from full screen";
+                is_minimized_from_full_screen_ = false;
+                QMetaObject::invokeMethod(this, &DesktopWindow::showFullScreen, Qt::QueuedConnection);
+            }
+        }
+        else if ((old_state & Qt::WindowFullScreen) && !(new_state & Qt::WindowFullScreen))
+        {
+            LOG(INFO) << "Full screen left";
+            window->removeEventFilter(this);
+            toolbar_->resetFullscreenButton();
+
+            // Returning the session to its tab destroys |window| while it still handles this event,
+            // so the container is asked later.
+            QMetaObject::invokeMethod(this, [this]() { emit sig_fullscreenRequested(false); }, Qt::QueuedConnection);
+        }
+    }
+#endif // defined(Q_OS_MACOS)
 
     return QWidget::eventFilter(object, event);
 }
@@ -1346,6 +1377,29 @@ void DesktopWindow::onShowHidePanel()
     animation->setEndValue(QRect(QPoint(end_x, 0), end_panel_size));
     animation->setDuration(150);
     animation->start(QPropertyAnimation::DeleteWhenStopped);
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWindow::onSwitchToFullscreen(bool fullscreen)
+{
+#if defined(Q_OS_MACOS)
+    // macOS leaves full screen with an animation. The session goes back to the container when the
+    // window reports the end of it.
+    if (!fullscreen && isFullScreen())
+    {
+        LOG(INFO) << "Leaving full screen";
+        showNormal();
+        return;
+    }
+#endif // defined(Q_OS_MACOS)
+
+    emit sig_fullscreenRequested(fullscreen);
+
+#if defined(Q_OS_MACOS)
+    QWindow* window = windowHandle();
+    if (fullscreen && window)
+        window->installEventFilter(this);
+#endif // defined(Q_OS_MACOS)
 }
 
 //--------------------------------------------------------------------------------------------------

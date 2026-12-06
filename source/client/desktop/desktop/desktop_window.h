@@ -146,6 +146,7 @@ private slots:
     void onScrollTimer();
     void onPasteKeystrokes();
     void onShowHidePanel();
+    void onSwitchToFullscreen(bool fullscreen);
 
 private:
     void sendConfig(const proto::control::Config& config);
