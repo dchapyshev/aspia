@@ -887,113 +887,113 @@
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="141"/>
+        <location filename="../client/android/chat_window.cc" line="143"/>
         <source>User %1 has joined the chat</source>
         <translation>%1님이 채팅에 참여했습니다</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="144"/>
+        <location filename="../client/android/chat_window.cc" line="146"/>
         <source>User %1 has left the chat</source>
         <translation>%1님이 채팅에서 나갔습니다</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="147"/>
+        <location filename="../client/android/chat_window.cc" line="149"/>
         <source>User %1 is logged in</source>
         <translation>%1님이 로그인했습니다</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="150"/>
+        <location filename="../client/android/chat_window.cc" line="152"/>
         <source>User %1 is not logged in</source>
         <translation>%1님이 로그인하지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="153"/>
+        <location filename="../client/android/chat_window.cc" line="155"/>
         <source>There are no connected users</source>
         <translation>연결된 사용자가 없습니다</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="181"/>
-        <location filename="../client/android/chat_window.cc" line="378"/>
+        <location filename="../client/android/chat_window.cc" line="185"/>
+        <location filename="../client/android/chat_window.cc" line="404"/>
         <source>Chat</source>
         <translation>채팅</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="261"/>
+        <location filename="../client/android/chat_window.cc" line="276"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="289"/>
+        <location filename="../client/android/chat_window.cc" line="306"/>
         <source>The connection to the host has been lost.</source>
         <translation>호스트와의 연결이 끊어졌습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="301"/>
+        <location filename="../client/android/chat_window.cc" line="319"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>호스트 버전이 클라이언트보다 최신입니다. 응용 프로그램을 업데이트하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="329"/>
+        <location filename="../client/android/chat_window.cc" line="347"/>
         <source>%1 is typing...</source>
         <translation>%1님이 입력 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="492"/>
+        <location filename="../client/android/chat_window.cc" line="518"/>
         <source>Connecting...</source>
         <translation>연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="515"/>
+        <location filename="../client/android/chat_window.cc" line="541"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>라우터의 데이터가 손상되었습니다. 라우터를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="516"/>
+        <location filename="../client/android/chat_window.cc" line="542"/>
         <source>The specified router is unavailable.</source>
         <translation>지정한 라우터를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="522"/>
+        <location filename="../client/android/chat_window.cc" line="548"/>
         <source>Connecting to router...</source>
         <translation>라우터에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="543"/>
+        <location filename="../client/android/chat_window.cc" line="569"/>
         <source>Requesting connection to the host...</source>
         <translation>호스트에 연결을 요청하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="555"/>
+        <location filename="../client/android/chat_window.cc" line="581"/>
         <source>Error requesting connection via router.</source>
         <translation>라우터를 통한 연결을 요청하는 동안 오류가 발생했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="371"/>
+        <location filename="../client/android/chat_window.cc" line="397"/>
         <source>Save Chat</source>
         <translation>채팅 저장</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="371"/>
+        <location filename="../client/android/chat_window.cc" line="397"/>
         <source>Text files (*.txt)</source>
         <translation>텍스트 파일 (*.txt)</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="378"/>
+        <location filename="../client/android/chat_window.cc" line="404"/>
         <source>Could not open the file for writing.</source>
         <translation>쓰기 위해 파일을 열 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="401"/>
+        <location filename="../client/android/chat_window.cc" line="427"/>
         <source>Clear Chat</source>
         <translation>채팅 지우기</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="401"/>
+        <location filename="../client/android/chat_window.cc" line="427"/>
         <source>Clear the chat history?</source>
         <translation>채팅 기록을 지우시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/chat_window.cc" line="401"/>
+        <location filename="../client/android/chat_window.cc" line="427"/>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>
@@ -1120,32 +1120,32 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="107"/>
+        <location filename="../client/desktop/client_window.cc" line="99"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>호스트 다시 연결 대기 시간이 초과되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="281"/>
+        <location filename="../client/desktop/client_window.cc" line="273"/>
         <source>Session started.</source>
         <translation>세션이 시작되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="293"/>
+        <location filename="../client/desktop/client_window.cc" line="285"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="297"/>
+        <location filename="../client/desktop/client_window.cc" line="289"/>
         <source>Connecting to host %1:%2...</source>
         <translation>%1:%2 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="338"/>
+        <location filename="../client/desktop/client_window.cc" line="330"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>호스트를 아직 사용할 수 없습니다. 다시 연결을 기다리는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="358"/>
+        <location filename="../client/desktop/client_window.cc" line="350"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>호스트 버전이 클라이언트 버전보다 최신입니다(%1 &gt; %2). 응용 프로그램을 업데이트하십시오.</translation>
     </message>
@@ -2630,7 +2630,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1133"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1136"/>
         <source>Scale</source>
         <translation>배율</translation>
     </message>
@@ -2720,7 +2720,7 @@ Credentials replaced: %2</source>
     <message>
         <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Start recording</source>
         <translation>녹화 시작</translation>
     </message>
@@ -2752,69 +2752,69 @@ Credentials replaced: %2</source>
         <translation>세션 전환</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="467"/>
         <source>Resolution selection</source>
         <translation>해상도 선택</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="580"/>
         <source>Scripts</source>
         <translation>스크립트</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="643"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>원격 컴퓨터에서 &quot;%1&quot; 스크립트를 실행하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="691"/>
         <source>Stop recording</source>
         <translation>녹화 중지</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="941"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="944"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>원격 컴퓨터를 종료하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="956"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="989"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="992"/>
         <source>Confirmation</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="957"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="960"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>원격 컴퓨터를 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="965"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="998"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="968"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1001"/>
         <source>Wait for host</source>
         <translation>호스트 대기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="990"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="993"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>원격 컴퓨터를 안전 모드로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1022"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1025"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 끝내시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1037"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 잠그시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
         <source>Session %1</source>
         <translation>세션 %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1321"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
         <source>Session %1 (%2)</source>
         <translation>세션 %1 (%2)</translation>
     </message>
@@ -2855,203 +2855,208 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="84"/>
+        <location filename="../client/android/desktop_window.cc" line="88"/>
         <source>Session %1</source>
         <translation>세션 %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="85"/>
+        <location filename="../client/android/desktop_window.cc" line="89"/>
         <source>Session %1 (%2)</source>
         <translation>세션 %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="536"/>
+        <location filename="../client/android/desktop_window.cc" line="558"/>
         <source>Connecting...</source>
         <translation>연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="559"/>
+        <location filename="../client/android/desktop_window.cc" line="581"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>라우터의 데이터가 손상되었습니다. 라우터를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="560"/>
+        <location filename="../client/android/desktop_window.cc" line="582"/>
         <source>The specified router is unavailable.</source>
         <translation>지정한 라우터를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="566"/>
+        <location filename="../client/android/desktop_window.cc" line="588"/>
         <source>Connecting to router...</source>
         <translation>라우터에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="587"/>
+        <location filename="../client/android/desktop_window.cc" line="609"/>
         <source>Requesting connection to the host...</source>
         <translation>호스트에 연결을 요청하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="796"/>
+        <location filename="../client/android/desktop_window.cc" line="818"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="802"/>
+        <location filename="../client/android/desktop_window.cc" line="824"/>
         <source>Connection established.</source>
         <translation>연결되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="825"/>
+        <location filename="../client/android/desktop_window.cc" line="847"/>
         <source>The connection to the host has been lost.</source>
         <translation>호스트와의 연결이 끊어졌습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="838"/>
+        <location filename="../client/android/desktop_window.cc" line="861"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>호스트 버전이 클라이언트보다 최신입니다. 응용 프로그램을 업데이트하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="168"/>
+        <location filename="../client/android/desktop_window.cc" line="182"/>
         <source>Monitor %1</source>
         <translation>모니터 %1</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="176"/>
+        <location filename="../client/android/desktop_window.cc" line="113"/>
+        <source>Reconnect</source>
+        <translation>다시 연결</translation>
+    </message>
+    <message>
+        <location filename="../client/android/desktop_window.cc" line="190"/>
         <source>Power</source>
         <translation>전원</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="180"/>
+        <location filename="../client/android/desktop_window.cc" line="194"/>
         <source>Keyboard</source>
         <translation>키보드</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="186"/>
+        <location filename="../client/android/desktop_window.cc" line="200"/>
         <source>Ctrl+Alt+Del</source>
         <translation>Ctrl+Alt+Del</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="193"/>
+        <location filename="../client/android/desktop_window.cc" line="207"/>
         <source>Users</source>
         <translation>사용자</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="198"/>
+        <location filename="../client/android/desktop_window.cc" line="212"/>
         <source>Disconnect</source>
         <translation>연결 끊기</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="683"/>
-        <location filename="../client/android/desktop_window.cc" line="740"/>
+        <location filename="../client/android/desktop_window.cc" line="697"/>
+        <location filename="../client/android/desktop_window.cc" line="754"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="684"/>
+        <location filename="../client/android/desktop_window.cc" line="698"/>
         <source>Shutdown</source>
         <translation>시스템 종료</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="685"/>
+        <location filename="../client/android/desktop_window.cc" line="699"/>
         <source>Reboot</source>
         <translation>다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="690"/>
+        <location filename="../client/android/desktop_window.cc" line="704"/>
         <source>Safe Mode</source>
         <translation>안전 모드</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="691"/>
+        <location filename="../client/android/desktop_window.cc" line="705"/>
         <source>Logoff</source>
         <translation>로그오프</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="692"/>
+        <location filename="../client/android/desktop_window.cc" line="706"/>
         <source>Lock</source>
         <translation>잠금</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="708"/>
+        <location filename="../client/android/desktop_window.cc" line="722"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>원격 컴퓨터를 종료하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="712"/>
+        <location filename="../client/android/desktop_window.cc" line="726"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>원격 컴퓨터를 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="716"/>
+        <location filename="../client/android/desktop_window.cc" line="730"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>원격 컴퓨터를 안전 모드로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="720"/>
+        <location filename="../client/android/desktop_window.cc" line="734"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 끝내시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="724"/>
+        <location filename="../client/android/desktop_window.cc" line="738"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 잠그시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="779"/>
+        <location filename="../client/android/desktop_window.cc" line="793"/>
         <source>Confirmation</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="779"/>
+        <location filename="../client/android/desktop_window.cc" line="793"/>
         <source>Yes</source>
         <translation>예</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1191"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1222"/>
         <source>Save File</source>
         <translation>파일 저장</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1192"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>PNG 이미지 (*.png);;BMP 이미지 (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1254"/>
         <source>Could not save image</source>
         <translation>이미지를 저장할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1465"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
         <source>Invalid user name or password.</source>
         <translation>사용자 이름 또는 암호가 잘못되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1468"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
         <source>The password has expired.</source>
         <translation>암호가 만료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1471"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
         <source>The account is locked out.</source>
         <translation>계정이 잠겨 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1474"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
         <source>The account is disabled.</source>
         <translation>계정이 사용 안 함 상태입니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1579"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>원격 컴퓨터에서 스크립트를 실행할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1582"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>원격 컴퓨터에서 다른 스크립트가 이미 실행 중입니다. 완료될 때까지 기다린 후 다시 시도하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1554"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1608"/>
         <source>Script</source>
         <translation>스크립트</translation>
     </message>
@@ -3316,59 +3321,59 @@ Credentials replaced: %2</source>
         <translation>선택한 개체 보내기 (F11)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="245"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="255"/>
         <source>Failed to get list of drives: %1</source>
         <translation>드라이브 목록을 가져오지 못했습니다: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="262"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="275"/>
         <source>Failed to get list of files: %1</source>
         <translation>파일 목록을 가져오지 못했습니다: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="287"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="303"/>
         <source>Failed to create directory: %1</source>
         <translation>디렉터리를 만들지 못했습니다: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="299"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="315"/>
         <source>Failed to rename item: %1</source>
         <translation>항목 이름을 바꾸지 못했습니다: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="445"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="461"/>
         <source>%1 object(s) selected</source>
         <translation>개체 %1개 선택됨</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="473"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="489"/>
         <source>&amp;Send	F11</source>
         <translation>보내기(&amp;S)	F11</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="474"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="490"/>
         <source>&amp;Delete	Delete</source>
         <translation>삭제(&amp;D)	Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="484"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="500"/>
         <source>&amp;Create Folder</source>
         <translation>폴더 만들기(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="506"/>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="525"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="522"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="541"/>
         <source>Folder name can not be empty.</source>
         <translation>폴더 이름은 비워 둘 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="512"/>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="531"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="528"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="547"/>
         <source>Name contains invalid characters.</source>
         <translation>이름에 잘못된 문자가 포함되어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="209"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="219"/>
         <source>Are you sure you want to delete the selected items?</source>
         <translation>선택한 항목을 삭제하시겠습니까?</translation>
     </message>
@@ -3706,91 +3711,91 @@ Credentials replaced: %2</source>
 <context>
     <name>FileTransferWindow</name>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="61"/>
-        <location filename="../client/android/file_transfer_window.cc" line="193"/>
-        <location filename="../client/android/file_transfer_window.cc" line="446"/>
-        <location filename="../client/android/file_transfer_window.cc" line="457"/>
+        <location filename="../client/android/file_transfer_window.cc" line="63"/>
+        <location filename="../client/android/file_transfer_window.cc" line="208"/>
+        <location filename="../client/android/file_transfer_window.cc" line="469"/>
+        <location filename="../client/android/file_transfer_window.cc" line="480"/>
         <source>File Transfer</source>
         <translation>파일 전송</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="66"/>
-        <location filename="../client/android/file_transfer_window.cc" line="79"/>
+        <location filename="../client/android/file_transfer_window.cc" line="68"/>
+        <location filename="../client/android/file_transfer_window.cc" line="84"/>
         <source>This Device</source>
         <translation>이 장치</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="142"/>
+        <location filename="../client/android/file_transfer_window.cc" line="156"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="172"/>
+        <location filename="../client/android/file_transfer_window.cc" line="186"/>
         <source>The connection to the host has been lost.</source>
         <translation>호스트와의 연결이 끊어졌습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="182"/>
+        <location filename="../client/android/file_transfer_window.cc" line="197"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>호스트 버전이 클라이언트보다 최신입니다. 응용 프로그램을 업데이트하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="194"/>
+        <location filename="../client/android/file_transfer_window.cc" line="209"/>
         <source>There is no logged in user on the host. The session is unavailable.</source>
         <translation>호스트에 로그인한 사용자가 없습니다. 세션을 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="290"/>
+        <location filename="../client/android/file_transfer_window.cc" line="313"/>
         <source>Connecting...</source>
         <translation>연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="313"/>
+        <location filename="../client/android/file_transfer_window.cc" line="336"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>라우터의 데이터가 손상되었습니다. 라우터를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="314"/>
+        <location filename="../client/android/file_transfer_window.cc" line="337"/>
         <source>The specified router is unavailable.</source>
         <translation>지정한 라우터를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="320"/>
+        <location filename="../client/android/file_transfer_window.cc" line="343"/>
         <source>Connecting to router...</source>
         <translation>라우터에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="341"/>
+        <location filename="../client/android/file_transfer_window.cc" line="364"/>
         <source>Requesting connection to the host...</source>
         <translation>호스트에 연결을 요청하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="353"/>
+        <location filename="../client/android/file_transfer_window.cc" line="376"/>
         <source>Error requesting connection via router.</source>
         <translation>라우터를 통한 연결을 요청하는 동안 오류가 발생했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="447"/>
+        <location filename="../client/android/file_transfer_window.cc" line="470"/>
         <source>Open a destination folder on the other side first.</source>
         <translation>먼저 반대쪽에서 대상 폴더를 여십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="500"/>
+        <location filename="../client/android/file_transfer_window.cc" line="523"/>
         <source>Deleting</source>
         <translation>삭제 중</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="52"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
         <source>Local Computer</source>
         <translation>로컬 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
         <source>Remote Computer</source>
         <translation>원격 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="337"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="358"/>
         <source>Session error: %1</source>
         <translation>세션 오류: %1</translation>
     </message>
@@ -5157,7 +5162,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="1968"/>
+        <location filename="../client/desktop/management_tab.cc" line="2075"/>
         <source>Delete Host</source>
         <translation>호스트 삭제</translation>
     </message>
@@ -5294,267 +5299,312 @@ Credentials replaced: %2</source>
         <translation>상태 자동 새로 고침</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1013"/>
-        <location filename="../client/desktop/management_tab.cc" line="1092"/>
-        <location filename="../client/desktop/management_tab.cc" line="2184"/>
+        <location filename="../client/desktop/management_tab.cc" line="1015"/>
+        <location filename="../client/desktop/management_tab.cc" line="1094"/>
+        <location filename="../client/desktop/management_tab.cc" line="2329"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>로컬 데이터베이스에서 호스트 정보를 가져오지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1043"/>
+        <location filename="../client/desktop/management_tab.cc" line="1045"/>
         <source>(copy)</source>
         <translation>(복사본)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1048"/>
+        <location filename="../client/desktop/management_tab.cc" line="1050"/>
         <source>Failed to add the host to the local database.</source>
         <translation>로컬 데이터베이스에 호스트를 추가하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1110"/>
+        <location filename="../client/desktop/management_tab.cc" line="1112"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; 호스트를 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1141"/>
+        <location filename="../client/desktop/management_tab.cc" line="1143"/>
         <source>Unable to remove host</source>
         <translation>호스트를 제거할 수 없음</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1209"/>
-        <location filename="../client/desktop/management_tab.cc" line="1286"/>
-        <location filename="../client/desktop/management_tab.cc" line="1319"/>
-        <location filename="../client/desktop/management_tab.cc" line="1342"/>
+        <location filename="../client/desktop/management_tab.cc" line="1211"/>
+        <location filename="../client/desktop/management_tab.cc" line="1291"/>
+        <location filename="../client/desktop/management_tab.cc" line="1324"/>
+        <location filename="../client/desktop/management_tab.cc" line="1347"/>
         <source>Copy Row</source>
         <translation>행 복사</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1210"/>
-        <location filename="../client/desktop/management_tab.cc" line="1287"/>
-        <location filename="../client/desktop/management_tab.cc" line="1320"/>
-        <location filename="../client/desktop/management_tab.cc" line="1343"/>
+        <location filename="../client/desktop/management_tab.cc" line="1212"/>
+        <location filename="../client/desktop/management_tab.cc" line="1292"/>
+        <location filename="../client/desktop/management_tab.cc" line="1325"/>
+        <location filename="../client/desktop/management_tab.cc" line="1348"/>
         <source>Copy Value</source>
         <translation>값 복사</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1577"/>
+        <location filename="../client/desktop/management_tab.cc" line="1609"/>
         <source>Failed to delete the group.</source>
         <translation>그룹을 삭제하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1615"/>
-        <location filename="../client/desktop/management_tab.cc" line="1671"/>
+        <location filename="../client/desktop/management_tab.cc" line="1647"/>
+        <location filename="../client/desktop/management_tab.cc" line="1703"/>
         <source>The database is not available.</source>
         <translation>데이터베이스를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1621"/>
+        <location filename="../client/desktop/management_tab.cc" line="1653"/>
         <source>Create Backup</source>
         <translation>백업 만들기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1653"/>
+        <location filename="../client/desktop/management_tab.cc" line="1685"/>
         <source>Router exported</source>
         <translation>라우터를 내보냈습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1758"/>
+        <location filename="../client/desktop/management_tab.cc" line="1790"/>
         <source>Router imported</source>
         <translation>라우터를 가져왔습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2179"/>
+        <location filename="../client/desktop/management_tab.cc" line="2324"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>호스트의 데이터가 손상되었습니다. 호스트를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2199"/>
+        <location filename="../client/desktop/management_tab.cc" line="2344"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>라우터의 데이터가 손상되었습니다. 라우터를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2205"/>
+        <location filename="../client/desktop/management_tab.cc" line="2350"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>호스트에 라우터를 통해 연결하도록 되어 있지만 라우터가 설정되지 않았습니다. 라우터를 추가하거나 ID 대신 호스트 주소를 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2212"/>
+        <location filename="../client/desktop/management_tab.cc" line="2357"/>
         <source>Failed to read the router.</source>
         <translation>라우터를 읽지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2218"/>
+        <location filename="../client/desktop/management_tab.cc" line="2363"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>라우터가 꺼져 있습니다. 이 호스트에 연결하려면 라우터 설정에서 라우터를 켜십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1646"/>
+        <location filename="../client/desktop/management_tab.cc" line="1678"/>
         <source>Failed to create the backup.</source>
         <translation>백업을 만들지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1677"/>
-        <location filename="../client/desktop/management_tab.cc" line="1712"/>
+        <location filename="../client/desktop/management_tab.cc" line="1709"/>
+        <location filename="../client/desktop/management_tab.cc" line="1744"/>
         <source>Restore from Backup</source>
         <translation>백업에서 복원</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1694"/>
+        <location filename="../client/desktop/management_tab.cc" line="1726"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>현재 저장된 모든 내용이 삭제되고 백업에 있는 내용으로 바뀝니다. 계속하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1714"/>
+        <location filename="../client/desktop/management_tab.cc" line="1746"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>백업이 다른 설치본에서 만들어졌습니다. 해당 설치본의 마스터 암호를 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1739"/>
+        <location filename="../client/desktop/management_tab.cc" line="1771"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>백업에 데이터가 없으므로 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1747"/>
+        <location filename="../client/desktop/management_tab.cc" line="1779"/>
         <source>The file is not a valid backup.</source>
         <translation>파일이 올바른 백업이 아닙니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1751"/>
+        <location filename="../client/desktop/management_tab.cc" line="1783"/>
         <source>Failed to restore from the backup.</source>
         <translation>백업에서 복원하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1622"/>
-        <location filename="../client/desktop/management_tab.cc" line="1678"/>
+        <location filename="../client/desktop/management_tab.cc" line="1654"/>
+        <location filename="../client/desktop/management_tab.cc" line="1710"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Aspia 백업 (*.aspia-backup);;모든 파일 (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1638"/>
+        <location filename="../client/desktop/management_tab.cc" line="1670"/>
         <source>Unable to write the file.</source>
         <translation>파일을 쓸 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1743"/>
+        <location filename="../client/desktop/management_tab.cc" line="1775"/>
         <source>Unable to read the file.</source>
         <translation>파일을 읽을 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="845"/>
+        <location filename="../client/desktop/management_tab.cc" line="847"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>&quot;%1&quot; 세션 유형은 빠른 지원에서 사용할 수 없습니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1112"/>
+        <location filename="../client/desktop/management_tab.cc" line="1114"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>호스트 %n개를 삭제하시겠습니까?</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1143"/>
+        <location filename="../client/desktop/management_tab.cc" line="1145"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>선택한 호스트 중 %n개를 삭제하지 못했습니다.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1442"/>
+        <location filename="../client/desktop/management_tab.cc" line="1474"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; 스페이스를 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1462"/>
+        <location filename="../client/desktop/management_tab.cc" line="1494"/>
         <source>Failed to delete the space.</source>
         <translation>스페이스를 삭제하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1559"/>
+        <location filename="../client/desktop/management_tab.cc" line="1591"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>&quot;%1&quot; 그룹을 삭제하시겠습니까? 이 그룹 또는 하위 그룹에 할당된 호스트는 스페이스 루트로 이동됩니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1642"/>
+        <location filename="../client/desktop/management_tab.cc" line="1674"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>데이터베이스의 일부 레코드가 손상되었습니다. 해당 레코드를 수정하거나 삭제한 후 다시 시도하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1650"/>
+        <location filename="../client/desktop/management_tab.cc" line="1682"/>
         <source>Export completed successfully.</source>
         <translation>내보내기가 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1655"/>
+        <location filename="../client/desktop/management_tab.cc" line="1687"/>
         <source>Router hosts exported: %1</source>
         <translation>내보낸 라우터 호스트: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1656"/>
+        <location filename="../client/desktop/management_tab.cc" line="1688"/>
         <source>Local groups exported: %1</source>
         <translation>내보낸 로컬 그룹: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1657"/>
+        <location filename="../client/desktop/management_tab.cc" line="1689"/>
         <source>Local hosts exported: %1</source>
         <translation>내보낸 로컬 호스트: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1658"/>
+        <location filename="../client/desktop/management_tab.cc" line="1690"/>
         <source>Credentials exported: %1</source>
         <translation>내보낸 자격 증명: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1659"/>
+        <location filename="../client/desktop/management_tab.cc" line="1691"/>
         <source>Profiles exported: %1</source>
         <translation>내보낸 프로필: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1691"/>
+        <location filename="../client/desktop/management_tab.cc" line="1723"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>현재 저장된 모든 내용이 삭제되고 백업에 있는 내용으로 바뀝니다. 라우터와, 백업에 저장된 계정의 다른 장치에 있는 동기화된 데이터도 바뀝니다. 계속하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1731"/>
+        <location filename="../client/desktop/management_tab.cc" line="1763"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>지정한 암호로 파일의 암호를 해독할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1735"/>
+        <location filename="../client/desktop/management_tab.cc" line="1767"/>
         <source>Unsupported file format version.</source>
         <translation>지원되지 않는 파일 형식 버전입니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1755"/>
+        <location filename="../client/desktop/management_tab.cc" line="1787"/>
         <source>Import completed successfully.</source>
         <translation>가져오기가 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1760"/>
+        <location filename="../client/desktop/management_tab.cc" line="1792"/>
         <source>Router hosts imported: %1</source>
         <translation>가져온 라우터 호스트: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1761"/>
+        <location filename="../client/desktop/management_tab.cc" line="1793"/>
         <source>Local groups imported: %1</source>
         <translation>가져온 로컬 그룹: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1762"/>
+        <location filename="../client/desktop/management_tab.cc" line="1794"/>
         <source>Local hosts imported: %1</source>
         <translation>가져온 로컬 호스트: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1763"/>
+        <location filename="../client/desktop/management_tab.cc" line="1795"/>
         <source>Credentials imported: %1</source>
         <translation>가져온 자격 증명: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1764"/>
+        <location filename="../client/desktop/management_tab.cc" line="1796"/>
         <source>Profiles imported: %1</source>
         <translation>가져온 프로필: %1</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.cc" line="1848"/>
+        <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
+        <translation>&quot;%1&quot; 호스트의 연결을 끊으시겠습니까?</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management_tab.cc" line="1850"/>
+        <source>Are you sure you want to disconnect %n hosts?</source>
+        <translation>
+            <numerusform>호스트 %n개의 연결을 끊으시겠습니까?</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management_tab.cc" line="1861"/>
+        <source>Failed to disconnect %n of the selected hosts.</source>
+        <translation>
+            <numerusform>선택한 호스트 중 %n개의 연결을 끊지 못했습니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1883"/>
+        <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
+        <translation>호스트를 삭제하면 라우터 연결에 대한 모든 구성이 삭제되고 호스트에서 응용 프로그램이 제거됩니다. 이 작업은 되돌릴 수 없습니다. 정말로 계속하시겠습니까?</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management_tab.cc" line="1888"/>
+        <source>%n hosts will be deleted.</source>
+        <translation>
+            <numerusform>호스트 %n개가 삭제됩니다.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management_tab.cc" line="1899"/>
+        <source>Failed to remove %n of the selected hosts.</source>
+        <translation>
+            <numerusform>선택한 호스트 중 %n개를 삭제하지 못했습니다.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management_tab.cc" line="1923"/>
+        <source>Failed to check for updates on %n of the selected hosts.</source>
+        <translation>
+            <numerusform>선택한 호스트 중 %n개에서 업데이트를 확인하지 못했습니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="2025"/>
         <source>The key of router %1 does not match the key saved at the first connection.
 
 This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
@@ -5567,22 +5617,22 @@ Replace the saved key and connect?</source>
 저장된 키를 바꾸고 연결하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1862"/>
+        <location filename="../client/desktop/management_tab.cc" line="2039"/>
         <source>Failed to save the router.</source>
         <translation>라우터를 저장하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2027"/>
+        <location filename="../client/desktop/management_tab.cc" line="2134"/>
         <source>Delete Hosts</source>
         <translation>호스트 삭제</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2225"/>
+        <location filename="../client/desktop/management_tab.cc" line="2370"/>
         <source>The host has an invalid host ID.</source>
         <translation>호스트의 호스트 ID가 잘못되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2234"/>
+        <location filename="../client/desktop/management_tab.cc" line="2379"/>
         <source>The host has an incorrect address.</source>
         <translation>호스트의 주소가 잘못되었습니다.</translation>
     </message>
@@ -5792,7 +5842,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>NetworkWorker</name>
     <message>
-        <location filename="../client/workers/network_worker.cc" line="385"/>
+        <location filename="../client/workers/network_worker.cc" line="401"/>
         <source>Failed to connect to the relay server</source>
         <translation>릴레이 서버에 연결하지 못했습니다</translation>
     </message>
@@ -6789,12 +6839,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>Router2FA</name>
     <message>
-        <location filename="../client/router/router_2fa.cc" line="276"/>
+        <location filename="../client/router/router_2fa.cc" line="287"/>
         <source>Router %1 did not perform two-factor authentication. Signing in is not possible.</source>
         <translation>%1 라우터가 2단계 인증을 수행하지 않았습니다. 로그인할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_2fa.cc" line="296"/>
+        <location filename="../client/router/router_2fa.cc" line="307"/>
         <source>Signed in as another user. Data synchronization has been turned off.</source>
         <translation>다른 사용자로 로그인했습니다. 데이터 동기화가 꺼졌습니다.</translation>
     </message>
@@ -7092,7 +7142,7 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="56"/>
-        <location filename="../client/android/router_editor.cc" line="239"/>
+        <location filename="../client/android/router_editor.cc" line="242"/>
         <source>Reset Synchronization</source>
         <translation>동기화 다시 설정</translation>
     </message>
@@ -7138,37 +7188,37 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/android/router_editor.cc" line="201"/>
-        <location filename="../client/android/router_editor.cc" line="226"/>
+        <location filename="../client/android/router_editor.cc" line="229"/>
         <source>Failed to save the router.</source>
         <translation>라우터를 저장하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="217"/>
+        <location filename="../client/android/router_editor.cc" line="220"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>이 장치의 동기화된 데이터가 &quot;%1&quot; 계정의 저장소로 전송됩니다. 계속하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="220"/>
+        <location filename="../client/android/router_editor.cc" line="223"/>
         <source>Confirmation</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="220"/>
+        <location filename="../client/android/router_editor.cc" line="223"/>
         <source>Continue</source>
         <translation>계속</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="237"/>
+        <location filename="../client/android/router_editor.cc" line="240"/>
         <source>The data on the router and on the other devices will be replaced with the data of this device.</source>
         <translation>라우터와 다른 장치의 데이터가 이 장치의 데이터로 바뀝니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="239"/>
+        <location filename="../client/android/router_editor.cc" line="242"/>
         <source>Reset</source>
         <translation>다시 설정</translation>
     </message>
     <message>
-        <location filename="../client/android/router_editor.cc" line="243"/>
+        <location filename="../client/android/router_editor.cc" line="246"/>
         <source>Failed to reset the synchronization.</source>
         <translation>동기화를 다시 설정하지 못했습니다.</translation>
     </message>
@@ -7302,7 +7352,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>RouterGroupWidget</name>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_group_widget.cc" line="432"/>
+        <location filename="../client/desktop/management/router_group_widget.cc" line="465"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>호스트 %n개</numerusform>
@@ -7563,84 +7613,39 @@ Replace the saved key and connect?</source>
         <translation>페이지당 항목 수:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="148"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="145"/>
         <source>All spaces</source>
         <translation>모든 스페이스</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="149"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="146"/>
         <source>Not in any space</source>
         <translation>스페이스 없음</translation>
     </message>
-    <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="379"/>
-        <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
-        <translation>&quot;%1&quot; 호스트의 연결을 끊으시겠습니까?</translation>
-    </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="381"/>
-        <source>Are you sure you want to disconnect %n hosts?</source>
-        <translation>
-            <numerusform>호스트 %n개의 연결을 끊으시겠습니까?</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="392"/>
-        <source>Failed to disconnect %n of the selected hosts.</source>
-        <translation>
-            <numerusform>선택한 호스트 중 %n개의 연결을 끊지 못했습니다.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="408"/>
-        <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
-        <translation>호스트를 삭제하면 라우터 연결에 대한 모든 구성이 삭제되고 호스트에서 응용 프로그램이 제거됩니다. 이 작업은 되돌릴 수 없습니다. 정말로 계속하시겠습니까?</translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="413"/>
-        <source>%n hosts will be deleted.</source>
-        <translation>
-            <numerusform>호스트 %n개가 삭제됩니다.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="424"/>
-        <source>Failed to remove %n of the selected hosts.</source>
-        <translation>
-            <numerusform>선택한 호스트 중 %n개를 삭제하지 못했습니다.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="441"/>
-        <source>Failed to check for updates on %n of the selected hosts.</source>
-        <translation>
-            <numerusform>선택한 호스트 중 %n개에서 업데이트를 확인하지 못했습니다.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="688"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>호스트 %n개</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>Save File</source>
         <translation>파일 저장</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="829"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 파일 (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="840"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="740"/>
         <source>Could not open file for writing.</source>
         <translation>쓰기 위해 파일을 열 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="887"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="787"/>
         <source>Unable to write file.</source>
         <translation>파일을 쓸 수 없습니다.</translation>
     </message>
@@ -7797,52 +7802,71 @@ Replace the saved key and connect?</source>
 <context>
     <name>RouterTempHostsWidget</name>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="70"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="72"/>
         <source>Previous</source>
         <translation>이전</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="71"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="73"/>
         <source>Previous page</source>
         <translation>이전 페이지</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="75"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="77"/>
         <source>Next</source>
         <translation>다음</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="76"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="78"/>
         <source>Next page</source>
         <translation>다음 페이지</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="98"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="100"/>
         <source>Items per page:</source>
         <translation>페이지당 항목 수:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="227"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="229"/>
         <source>Approving a host will give it permanent access to the router. Are you sure you want to approve host &quot;%1&quot;?</source>
         <translation>호스트를 승인하면 라우터에 대한 영구 액세스 권한이 부여됩니다. &quot;%1&quot; 호스트를 승인하시겠습니까?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="234"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="236"/>
         <source>Approving hosts will give them permanent access to the router. Are you sure you want to approve %n hosts?</source>
         <translation>
             <numerusform>호스트를 승인하면 라우터에 대한 영구 액세스 권한이 부여됩니다. 호스트 %n개를 승인하시겠습니까?</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="274"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="276"/>
         <source>Failed to approve the host.</source>
         <translation>호스트를 승인하지 못했습니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="276"/>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="278"/>
         <source>Failed to approve %n of the selected hosts.</source>
         <translation>
             <numerusform>선택한 호스트 중 %n개를 승인하지 못했습니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="298"/>
+        <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
+        <translation>호스트를 삭제하면 라우터 연결에 대한 모든 구성이 삭제되고 호스트에서 응용 프로그램이 제거됩니다. 이 작업은 되돌릴 수 없습니다. 정말로 계속하시겠습니까?</translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="303"/>
+        <source>%n hosts will be deleted.</source>
+        <translation>
+            <numerusform>호스트 %n개가 삭제됩니다.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <location filename="../client/desktop/management/router_temp_hosts_widget.cc" line="348"/>
+        <source>Failed to remove %n of the selected hosts.</source>
+        <translation>
+            <numerusform>선택한 호스트 중 %n개를 삭제하지 못했습니다.</numerusform>
         </translation>
     </message>
 </context>
@@ -8490,6 +8514,19 @@ Replace the saved key and connect?</source>
     </message>
 </context>
 <context>
+    <name>SessionStatusWidget</name>
+    <message>
+        <location filename="../client/android/session_status_widget.cc" line="101"/>
+        <source>Reconnect</source>
+        <translation>다시 연결</translation>
+    </message>
+    <message>
+        <location filename="../client/android/session_status_widget.cc" line="102"/>
+        <source>Cancel</source>
+        <translation>취소</translation>
+    </message>
+</context>
+<context>
     <name>SessionType</name>
     <message>
         <location filename="../common/desktop/session_type.cc" line="33"/>
@@ -8956,7 +8993,7 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/desktop/settings_tab.cc" line="987"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1014"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1017"/>
         <source>Failed to save the router.</source>
         <translation>라우터를 저장하지 못했습니다.</translation>
     </message>
@@ -8976,7 +9013,7 @@ Replace the saved key and connect?</source>
         <translation>운영자</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1003"/>
+        <location filename="../client/desktop/settings_tab.cc" line="1006"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>이 장치의 동기화된 데이터가 &quot;%1&quot; 계정의 저장소로 전송됩니다. 계속하시겠습니까?</translation>
     </message>
@@ -9458,7 +9495,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>StatusOverlay</name>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="46"/>
+        <location filename="../client/desktop/status_overlay.cc" line="47"/>
+        <source>Reconnect</source>
+        <translation>다시 연결</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/status_overlay.cc" line="50"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
