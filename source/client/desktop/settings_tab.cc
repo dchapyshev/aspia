@@ -991,7 +991,10 @@ bool SettingsTab::saveRouter(RouterConfig router)
     if (stored_found == Database::FindResult::FOUND && stored.hasSameAccount(router))
     {
         if (stored.password() == router.password())
+        {
             router.setDeviceToken(stored.deviceToken());
+            router.setDeviceTokenUsedAt(stored.deviceTokenUsedAt());
+        }
     }
 
     if (stored_found == Database::FindResult::FOUND && stored.hasSameAddress(router))

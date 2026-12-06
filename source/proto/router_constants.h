@@ -47,6 +47,10 @@ namespace proto::router {
 // Size of a device token, in bytes.
 [[maybe_unused]] constexpr int kDeviceTokenSize = 32;
 
+// Bounds on the days a device token lives without use.
+[[maybe_unused]] constexpr int kMinDeviceTokenDays = 1;
+[[maybe_unused]] constexpr int kMaxDeviceTokenDays = 30;
+
 // Bound on the blocked_seconds of a TwoFactorChallenge.
 [[maybe_unused]] constexpr int64_t kMaxTwoFactorBlockSeconds = 24 * 60 * 60;
 

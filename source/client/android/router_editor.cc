@@ -205,7 +205,10 @@ void RouterEditor::onSaveClicked()
     if (stored_found == Database::FindResult::FOUND && stored.hasSameAccount(data))
     {
         if (stored.password() == data.password())
+        {
             data.setDeviceToken(stored.deviceToken());
+            data.setDeviceTokenUsedAt(stored.deviceTokenUsedAt());
+        }
     }
 
     if (stored_found == Database::FindResult::FOUND && stored.hasSameAddress(data))

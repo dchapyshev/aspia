@@ -20,6 +20,7 @@
 
 #include <gtest/gtest.h>
 
+#include <QDateTime>
 #include <QEventLoop>
 #include <QObject>
 #include <QTemporaryDir>
@@ -379,6 +380,83 @@ TEST_F(Router2FATest, IssuedTokenIsStoredInTheRecord)
     QByteArray raw;
     ASSERT_TRUE(OSCrypt::decryptBytes(stored->deviceToken(), &raw));
     EXPECT_EQ(raw, QByteArray::fromStdString(token));
+    EXPECT_NE(stored->deviceTokenUsedAt(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(Router2FATest, TokenUnusedForTooLongIsNotPresented)
+{
+    SharedPointer<RouterConfig> record = config("stored-device-token");
+    record->setDeviceTokenUsedAt(QDateTime::currentSecsSinceEpoch() -
+        static_cast<qint64>(proto::router::kMaxDeviceTokenDays) * 24 * 3600 - 60);
+    ASSERT_TRUE(RouterStore().save(*record));
+    Router2FA login(record);
+
+    Router2FATestPeer::receive(login, activeChallenge());
+
+    EXPECT_NE(login.twoFactorPrompt(), nullptr);
+
+    const std::optional<RouterConfig> stored = findRouter(Database::instance());
+    ASSERT_TRUE(stored.has_value());
+    EXPECT_TRUE(stored->deviceToken().isEmpty());
+    EXPECT_EQ(stored->deviceTokenUsedAt(), 0);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(Router2FATest, TokenUsedWithinTheBoundIsPresented)
+{
+    SharedPointer<RouterConfig> record = config("stored-device-token");
+    record->setDeviceTokenUsedAt(QDateTime::currentSecsSinceEpoch() -
+        static_cast<qint64>(proto::router::kMaxDeviceTokenDays) * 24 * 3600 + 60);
+    ASSERT_TRUE(RouterStore().save(*record));
+    Router2FA login(record);
+
+    Router2FATestPeer::receive(login, activeChallenge());
+
+    EXPECT_EQ(login.twoFactorPrompt(), nullptr);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(Router2FATest, TokenLoginRefreshesTheTimeOfUse)
+{
+    const qint64 used_at = QDateTime::currentSecsSinceEpoch() - 24 * 3600;
+
+    SharedPointer<RouterConfig> record = config("stored-device-token");
+    record->setDeviceTokenUsedAt(used_at);
+    ASSERT_TRUE(RouterStore().save(*record));
+    Router2FA login(record);
+
+    Router2FATestPeer::start(login, QVersionNumber(3, 0, 0));
+    Router2FATestPeer::receive(login, activeChallenge());
+    ASSERT_EQ(login.twoFactorPrompt(), nullptr);
+
+    proto::router::RouterToClient message;
+    message.mutable_login_result()->set_user_id(kUserId);
+    Router2FATestPeer::receive(login, message);
+
+    const std::optional<RouterConfig> stored = findRouter(Database::instance());
+    ASSERT_TRUE(stored.has_value());
+    EXPECT_GT(stored->deviceTokenUsedAt(), used_at);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A token stored by a version that kept no time of use.
+TEST_F(Router2FATest, TokenWithoutTheTimeOfUseIsPresentedAndGetsIt)
+{
+    seedRecord("stored-device-token");
+    Router2FA login(config("stored-device-token"));
+
+    Router2FATestPeer::start(login, QVersionNumber(3, 0, 0));
+    Router2FATestPeer::receive(login, activeChallenge());
+    ASSERT_EQ(login.twoFactorPrompt(), nullptr);
+
+    proto::router::RouterToClient message;
+    message.mutable_login_result()->set_user_id(kUserId);
+    Router2FATestPeer::receive(login, message);
+
+    const std::optional<RouterConfig> stored = findRouter(Database::instance());
+    ASSERT_TRUE(stored.has_value());
+    EXPECT_NE(stored->deviceTokenUsedAt(), 0);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -134,12 +134,20 @@ bool RouterConfig::isSyncConfirmationNeeded(const RouterConfig& edited) const
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterConfig::clearDeviceToken()
+{
+    device_token_.clear();
+    device_token_used_at_ = 0;
+}
+
+//--------------------------------------------------------------------------------------------------
 std::optional<QByteArray> RouterConfig::encryptedData() const
 {
     proto::storage::RouterBlob data;
     data.set_address(address_.toStdString());
     data.set_username(username_.toStdString());
     data.set_device_token(device_token_.toStdString());
+    data.set_device_token_used_at(device_token_used_at_);
     data.set_mlkem_public_key(mlkem_public_key_.toStdString());
     data.set_user_guid(user_guid_.toStdString());
     data.set_session_type(static_cast<quint32>(session_type_));
@@ -171,6 +179,7 @@ bool RouterConfig::setEncryptedData(const QByteArray& blob)
     username_.clear();
     password_.clear();
     device_token_.clear();
+    device_token_used_at_ = 0;
     mlkem_public_key_.clear();
     user_guid_.clear();
     sync_storage_id_.clear();
@@ -191,6 +200,7 @@ bool RouterConfig::setEncryptedData(const QByteArray& blob)
     username_ = QString::fromStdString(data.username());
     password_ = toSecureString(data.password());
     device_token_ = QByteArray::fromStdString(data.device_token());
+    device_token_used_at_ = data.device_token_used_at();
     mlkem_public_key_ = QByteArray::fromStdString(data.mlkem_public_key());
     user_guid_ = QString::fromStdString(data.user_guid());
     session_type_ = static_cast<proto::router::SessionType>(data.session_type());

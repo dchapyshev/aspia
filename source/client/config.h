@@ -68,7 +68,9 @@ public:
     const QByteArray& deviceToken() const { return device_token_; }
     void setDeviceToken(const QByteArray& value) { device_token_ = value; }
 
-    void clearDeviceToken() { device_token_.clear(); }
+    qint64 deviceTokenUsedAt() const { return device_token_used_at_; }
+    void setDeviceTokenUsedAt(qint64 value) { device_token_used_at_ = value; }
+    void clearDeviceToken();
 
     const QByteArray& mlkemPublicKey() const { return mlkem_public_key_; }
     void setMlkemPublicKey(const QByteArray& value) { mlkem_public_key_ = value; }
@@ -102,6 +104,7 @@ private:
     QString username_;
     SecureString password_;
     QByteArray device_token_;
+    qint64 device_token_used_at_ = 0;
     QByteArray mlkem_public_key_;
     QString user_guid_;
     QByteArray sync_storage_id_;

@@ -18,6 +18,7 @@
 
 #include "client/router/router_2fa.h"
 
+#include <QDateTime>
 #include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
@@ -202,6 +203,16 @@ void Router2FA::readTwoFactorChallenge(const proto::router::TwoFactorChallenge& 
                 return;
             }
 
+            const qint64 used_at = config_->deviceTokenUsedAt();
+            if (used_at != 0 && QDateTime::currentSecsSinceEpoch() - used_at >
+                    static_cast<qint64>(proto::router::kMaxDeviceTokenDays) * 24 * 3600)
+            {
+                LOG(INFO) << "Clearing device token unused for too long";
+                config_->clearDeviceToken();
+                if (!RouterStore().save(*config_))
+                    LOG(WARNING) << "Failed to clear stale device token";
+            }
+
             // A token from a previous successful TOTP asks nobody. The login passes on its own.
             // The stored copy is wrapped by the OS keystore; one that does not open right now
             // (another user or machine, a locked keychain) stays in the record untouched and
@@ -313,6 +324,7 @@ void Router2FA::readLoginResult(const proto::router::LoginResult& result)
         if (OSCrypt::encryptBytes(new_token, &wrapped) && !wrapped.isEmpty())
         {
             config_->setDeviceToken(wrapped);
+            config_->setDeviceTokenUsedAt(QDateTime::currentSecsSinceEpoch());
             config_changed = true;
         }
         else
@@ -325,6 +337,11 @@ void Router2FA::readLoginResult(const proto::router::LoginResult& result)
         // The router issues tokens of exactly one size, so anything else is not a token, and
         // storing it would only buy a doomed round of presenting it back.
         LOG(WARNING) << "Device token of unexpected size";
+    }
+    else if (!config_->deviceToken().isEmpty())
+    {
+        config_->setDeviceTokenUsedAt(QDateTime::currentSecsSinceEpoch());
+        config_changed = true;
     }
 
     if (config_changed && !RouterStore().save(*config_))

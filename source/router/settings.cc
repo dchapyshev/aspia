@@ -24,6 +24,7 @@
 #include "base/crypto/secure_string.h"
 #include "base/files/base_paths.h"
 #include "base/net/net_utils.h"
+#include "proto/router_constants.h"
 
 namespace {
 
@@ -410,11 +411,9 @@ void Settings::setDeviceTokenDays(quint16 days)
 //--------------------------------------------------------------------------------------------------
 quint16 Settings::deviceTokenDays() const
 {
-    static constexpr qint64 kMinDeviceTokenDays = 1;
-    static constexpr qint64 kMaxDeviceTokenDays = 30;
-
     const qint64 days = ini_.int64Value(kRouterSection, "device_token_days", kDefaultDeviceTokenDays);
-    const qint64 clamped = std::clamp(days, kMinDeviceTokenDays, kMaxDeviceTokenDays);
+    const qint64 clamped = std::clamp<qint64>(
+        days, proto::router::kMinDeviceTokenDays, proto::router::kMaxDeviceTokenDays);
     if (clamped != days)
         LOG(WARNING) << "Device token days" << days << "out of range, using" << clamped;
 
