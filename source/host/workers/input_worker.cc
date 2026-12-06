@@ -184,6 +184,8 @@ void InputWorker::onSetKeyboardLocked(bool locked)
 //--------------------------------------------------------------------------------------------------
 void InputWorker::onSetBlockInput(bool enable)
 {
+    is_input_blocked_ = enable;
+
     if (input_injector_)
     {
         input_injector_->setBlockInput(enable);
@@ -344,6 +346,9 @@ void InputWorker::updateInjectorForCaptureType(ScreenCapturer::Type type)
             // Injector types not owned by this worker (Wayland) never reach here.
             break;
     }
+
+    if (input_injector_ && is_input_blocked_)
+        input_injector_->setBlockInput(true);
 }
 
 //--------------------------------------------------------------------------------------------------

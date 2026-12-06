@@ -89,6 +89,7 @@ private:
     bool is_paused_ = false;
     bool is_mouse_locked_ = false;
     bool is_keyboard_locked_ = false;
+    bool is_input_blocked_ = false;
 
     QSize screen_size_;
     QSize desktop_size_;
