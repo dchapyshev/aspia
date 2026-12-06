@@ -118,7 +118,12 @@ pkgbuild \
 #--------------------------------------------------------------------------------------------------
 # Wrap into the distribution product archive (the artifact shipped to users).
 #--------------------------------------------------------------------------------------------------
-PRODUCTBUILD_ARGS=(--package "$COMPONENT_PKG")
+DISTRIBUTION="$WORK_DIR/distribution.xml"
+productbuild --synthesize --package "$COMPONENT_PKG" "$WORK_DIR/synthesized.xml"
+awk '{ print } /<installer-gui-script/ { print "    <title>Aspia Client</title>" }' \
+    "$WORK_DIR/synthesized.xml" > "$DISTRIBUTION"
+
+PRODUCTBUILD_ARGS=(--distribution "$DISTRIBUTION" --package-path "$WORK_DIR")
 if [ -n "${INSTALLER_SIGN_IDENTITY:-}" ]; then
     echo "Signing installer with: $INSTALLER_SIGN_IDENTITY"
     PRODUCTBUILD_ARGS+=(--sign "$INSTALLER_SIGN_IDENTITY" --timestamp)
