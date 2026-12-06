@@ -38,6 +38,7 @@ public:
 
     void setDriveList(const proto::file_transfer::DriveList& list);
     void setCurrentPath(const QString& path);
+    void setStartPath(const QString& path);
     QString currentPath() const;
     QString previousPath() const;
     QString pathAt(const QModelIndex& index) const;

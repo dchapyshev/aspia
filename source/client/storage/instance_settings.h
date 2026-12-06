@@ -21,6 +21,8 @@
 
 #include <QSettings>
 
+class HostConfig;
+
 // Stores non-critical UI/preference settings.
 class InstanceSettings
 {
@@ -49,6 +51,12 @@ public:
 
     bool isRouterGroupExpanded(qint64 group_id) const;
     void setRouterGroupExpanded(qint64 group_id, bool expanded);
+
+    QString fileTransferLocalPath() const;
+    void setFileTransferLocalPath(const QString& path);
+
+    QString fileTransferRemotePath(const HostConfig& host) const;
+    void setFileTransferRemotePath(const HostConfig& host, const QString& path);
 
 private:
     QSettings settings_;

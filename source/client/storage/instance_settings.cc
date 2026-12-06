@@ -26,6 +26,7 @@
 #include "version.h"
 #include "base/logging.h"
 #include "base/files/base_paths.h"
+#include "client/config.h"
 
 namespace {
 
@@ -40,6 +41,7 @@ const QString kQuickConnectHistoryParam = "quick_connect_history";
 const QString kLocalGroupExpandedParam = "local_group_expanded";
 const QString kWorkspaceExpandedParam = "workspace_expanded";
 const QString kRouterGroupExpandedParam = "router_group_expanded";
+const QString kFileTransferPathParam = "file_transfer_path";
 
 //--------------------------------------------------------------------------------------------------
 QString scopedKey(const QString& prefix, qint64 entry_id)
@@ -55,6 +57,27 @@ void writeExpanded(QSettings& settings, const QString& key, bool expanded, bool 
         settings.remove(key);
     else
         settings.setValue(key, expanded);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString remotePathKey(const HostConfig& host)
+{
+    if (!host.hasPermanentId())
+        return QString();
+
+    if (host.entryId() > 0)
+        return scopedKey(kFileTransferPathParam + "/remote/local", host.entryId());
+
+    return kFileTransferPathParam + "/remote/router/" + QString::number(stringToHostId(host.address()));
+}
+
+//--------------------------------------------------------------------------------------------------
+void writePath(QSettings& settings, const QString& key, const QString& path)
+{
+    if (path.isEmpty())
+        settings.remove(key);
+    else
+        settings.setValue(key, path);
 }
 
 } // namespace
@@ -75,6 +98,7 @@ InstanceSettings::InstanceSettings()
             settings_.remove(kLocalGroupExpandedParam);
             settings_.remove(kWorkspaceExpandedParam);
             settings_.remove(kRouterGroupExpandedParam);
+            settings_.remove(kFileTransferPathParam);
         }
     });
 }
@@ -194,4 +218,34 @@ bool InstanceSettings::isRouterGroupExpanded(qint64 group_id) const
 void InstanceSettings::setRouterGroupExpanded(qint64 group_id, bool expanded)
 {
     writeExpanded(settings_, scopedKey(kRouterGroupExpandedParam, group_id), expanded, true);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString InstanceSettings::fileTransferLocalPath() const
+{
+    return settings_.value(kFileTransferPathParam + "/local").toString();
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstanceSettings::setFileTransferLocalPath(const QString& path)
+{
+    writePath(settings_, kFileTransferPathParam + "/local", path);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString InstanceSettings::fileTransferRemotePath(const HostConfig& host) const
+{
+    const QString key = remotePathKey(host);
+    if (key.isEmpty())
+        return QString();
+
+    return settings_.value(key).toString();
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstanceSettings::setFileTransferRemotePath(const HostConfig& host, const QString& path)
+{
+    const QString key = remotePathKey(host);
+    if (!key.isEmpty())
+        writePath(settings_, key, path);
 }

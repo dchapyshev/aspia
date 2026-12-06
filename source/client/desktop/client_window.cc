@@ -59,18 +59,9 @@ qint64 nextClientId()
 }
 
 //--------------------------------------------------------------------------------------------------
-bool canSaveCredentials(const HostConfig& host)
-{
-    if (host.entryId() > 0)
-        return true;
-
-    return isHostId(host.address()) && !isTempHostId(stringToHostId(host.address()));
-}
-
-//--------------------------------------------------------------------------------------------------
 std::optional<std::pair<QString, SecureString>> storedCredentials(const HostConfig& host)
 {
-    if (!canSaveCredentials(host))
+    if (!host.hasPermanentId())
         return std::nullopt;
 
     return host.entryId() > 0 ?
@@ -205,7 +196,7 @@ NetworkWorker* ClientWindow::networkWorker() const
 qint64 ClientWindow::osCredentialId() const
 {
     const HostConfig& host = session_state_->host();
-    if (!canSaveCredentials(host))
+    if (!host.hasPermanentId())
         return 0;
 
     if (host.entryId() > 0)
@@ -228,7 +219,7 @@ qint64 ClientWindow::osCredentialId() const
 void ClientWindow::setOsCredentialId(qint64 credential_id)
 {
     const HostConfig& host = session_state_->host();
-    if (!canSaveCredentials(host))
+    if (!host.hasPermanentId())
         return;
 
     const bool saved = host.entryId() > 0 ?
@@ -543,7 +534,7 @@ void ClientWindow::setClientTitle(const HostConfig& host, proto::peer::SessionTy
 //--------------------------------------------------------------------------------------------------
 bool ClientWindow::askCredentials(HostConfig* host)
 {
-    const bool can_save_credentials = canSaveCredentials(*host);
+    const bool can_save_credentials = host->hasPermanentId();
 
     AutoQPointer<AuthorizationDialog> auth_dialog(new AuthorizationDialog(this));
 

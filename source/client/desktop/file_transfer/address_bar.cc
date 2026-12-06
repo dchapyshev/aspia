@@ -79,6 +79,12 @@ void AddressBar::setCurrentPath(const QString& path)
 }
 
 //--------------------------------------------------------------------------------------------------
+void AddressBar::setStartPath(const QString& path)
+{
+    model_->setCurrentPath(path);
+}
+
+//--------------------------------------------------------------------------------------------------
 QString AddressBar::currentPath() const
 {
     return currentData().toString();

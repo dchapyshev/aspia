@@ -116,11 +116,13 @@ private:
 
     void setFilePanelsEnabled(bool enabled);
     FilePanel* filePanel(FileTask::Target target) const;
+    QString openedFolder(FileTask::Target target) const;
     MsgBox* shownMessageBox() const;
 
     std::unique_ptr<Ui::FileTransferWindow> ui;
     QPointer<FileWorker> file_worker_;
     bool replace_existing_ = false;
+    bool session_started_ = false;
 
     Q_DISABLE_COPY_MOVE(FileTransferWindow)
 };

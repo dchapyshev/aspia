@@ -58,6 +58,7 @@ public:
     void setMirrored(bool mirrored);
 
     QString currentPath() const;
+    void setStartPath(const QString& path);
     void openPath(const QString& path);
     bool isCurrentPathListed() const;
     QList<FileTransfer::Item> items() const;
@@ -116,6 +117,7 @@ private:
     bool transfer_enabled_ = false;
     bool mirrored_ = false;
     bool refreshing_ = false;
+    bool start_path_pending_ = false;
 
     Q_DISABLE_COPY_MOVE(FilePanel)
 };

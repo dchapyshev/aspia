@@ -25,6 +25,7 @@
 #include "client/desktop/file_transfer/file_remove_widget.h"
 #include "client/desktop/file_transfer/file_transfer_widget.h"
 #include "client/desktop/file_transfer/ui_file_transfer_window.h"
+#include "client/storage/instance_settings.h"
 #include "client/workers/file_worker.h"
 #include "common/desktop/msg_box.h"
 #include "proto/peer.h"
@@ -143,6 +144,16 @@ void FileTransferWindow::onRegisterWorkers()
 void FileTransferWindow::onSessionStarted()
 {
     LOG(INFO) << "File transfer session started";
+
+    if (!session_started_)
+    {
+        session_started_ = true;
+
+        InstanceSettings settings;
+        ui->local_panel->setStartPath(settings.fileTransferLocalPath());
+        ui->remote_panel->setStartPath(settings.fileTransferRemotePath(sessionState()->host()));
+    }
+
     show();
     activateWindow();
     refresh();
@@ -165,14 +176,20 @@ void FileTransferWindow::closeEvent(QCloseEvent* event)
         ui->remove_widget->requestStop();
     }
 
+    if (session_started_)
+    {
+        InstanceSettings settings;
+        settings.setFileTransferLocalPath(openedFolder(FileTask::Target::LOCAL));
+        settings.setFileTransferRemotePath(sessionState()->host(), openedFolder(FileTask::Target::REMOTE));
+    }
+
     ClientWindow::closeEvent(event);
 }
 
 //--------------------------------------------------------------------------------------------------
 QString FileTransferWindow::mcpCurrentPath(FileTask::Target target) const
 {
-    const QString path = filePanel(target)->currentPath();
-    return path == AddressBarModel::computerPath() ? QString() : path;
+    return openedFolder(target);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -612,6 +629,13 @@ void FileTransferWindow::setFilePanelsEnabled(bool enabled)
 FilePanel* FileTransferWindow::filePanel(FileTask::Target target) const
 {
     return target == FileTask::Target::LOCAL ? ui->local_panel : ui->remote_panel;
+}
+
+//--------------------------------------------------------------------------------------------------
+QString FileTransferWindow::openedFolder(FileTask::Target target) const
+{
+    const QString path = filePanel(target)->currentPath();
+    return path == AddressBarModel::computerPath() ? QString() : path;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -128,6 +128,16 @@ QString FilePanel::currentPath() const
 }
 
 //--------------------------------------------------------------------------------------------------
+void FilePanel::setStartPath(const QString& path)
+{
+    if (path.isEmpty())
+        return;
+
+    ui->address_bar->setStartPath(path);
+    start_path_pending_ = true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void FilePanel::openPath(const QString& path)
 {
     ui->address_bar->setCurrentPath(path);
@@ -259,7 +269,11 @@ void FilePanel::onFileList(
 {
     if (error_code != proto::file_transfer::ERROR_CODE_SUCCESS)
     {
-        showError(tr("Failed to get list of files: %1").arg(fileErrorToString(error_code)));
+        if (start_path_pending_)
+            LOG(INFO) << "Unable to open the start path:" << error_code;
+        else
+            showError(tr("Failed to get list of files: %1").arg(fileErrorToString(error_code)));
+
         ui->address_bar->setCurrentPath(ui->address_bar->previousPath());
     }
     else
@@ -274,6 +288,8 @@ void FilePanel::onFileList(
         connect(selection_model, &QItemSelectionModel::selectionChanged,
                 this, &FilePanel::onListSelectionChanged);
     }
+
+    start_path_pending_ = false;
 
     // Request completed. Turn on the panel.
     setEnabled(true);

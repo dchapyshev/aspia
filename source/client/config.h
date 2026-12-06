@@ -409,6 +409,8 @@ public:
     qint64 entryId() const { return entry_id_; }
     void setEntryId(qint64 id) { entry_id_ = id; }
 
+    bool hasPermanentId() const;
+
     const QString& address() const { return address_; }
     void setAddress(const QString& value) { address_ = value; }
 
