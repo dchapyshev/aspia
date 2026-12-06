@@ -72,7 +72,7 @@ private:
     QPoint last_mouse_pos_;
     quint32 last_mouse_mask_ = 0;
 
-    TouchInjector touch_injector_;
+    std::unique_ptr<TouchInjector> touch_injector_;
 
     QTimer* text_timer_ = nullptr;
     QQueue<PendingInput> pending_input_;

@@ -409,7 +409,11 @@ void InputInjectorWin::injectMouseEvent(const proto::input::MouseEvent& event)
 void InputInjectorWin::injectTouchEvent(const proto::input::TouchEvent& event)
 {
     switchToInputDesktop();
-    touch_injector_.injectTouchEvent(event);
+
+    if (!touch_injector_)
+        touch_injector_ = std::make_unique<TouchInjector>();
+
+    touch_injector_->injectTouchEvent(event);
 }
 
 //--------------------------------------------------------------------------------------------------
