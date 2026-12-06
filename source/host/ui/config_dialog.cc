@@ -147,54 +147,6 @@ ConfigDialog::ConfigDialog(QWidget* parent)
     connect(ui->button_export, &QPushButton::clicked, this, &ConfigDialog::onExport);
 #endif // defined(Q_OS_WINDOWS)
 
-    ui->combobox_update_check_freq->addItem(tr("Once a day"), 1);
-    ui->combobox_update_check_freq->addItem(tr("Once a week"), 7);
-    ui->combobox_update_check_freq->addItem(tr("Once a month"), 30);
-
-    ui->combobox_update_channel->addItem(tr("Stable"), kStableUpdateChannel);
-    ui->combobox_update_channel->addItem(tr("Beta"), kBetaUpdateChannel);
-    ui->combobox_update_channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
-
-    connect(ui->combobox_update_check_freq, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, [this](int /* index */)
-    {
-        setConfigChanged(FROM_HERE, true);
-    });
-
-    connect(ui->checkbox_auto_update, &QCheckBox::toggled, this, [this](bool checked)
-    {
-        setConfigChanged(FROM_HERE, true);
-
-        ui->label_update_check_freq->setEnabled(checked);
-        ui->combobox_update_check_freq->setEnabled(checked);
-    });
-
-    connect(ui->combobox_update_channel, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &ConfigDialog::onConfigChanged);
-
-    ui->edit_update_server->setPlaceholderText(kUpdateServer);
-
-    connect(ui->edit_update_server, &QLineEdit::textChanged, this, &ConfigDialog::onConfigChanged);
-    connect(ui->edit_update_public_key, &QPlainTextEdit::textChanged, this, &ConfigDialog::onConfigChanged);
-
-    connect(ui->button_check_updates, &QPushButton::clicked, this, [this]()
-    {
-        QVersionNumber maximum_version;
-        if (Database::instance().isRouterEnabled())
-        {
-            maximum_version = HostStorage().routerVersion();
-            if (maximum_version.isNull())
-                maximum_version = kCurrentVersion;
-        }
-
-        SystemSettings settings;
-        AutoQPointer<UpdateDialog> dialog(
-            new UpdateDialog(settings.updateServer(), settings.updatePublicKey(), settings.updateChannel(),
-                             "host", Database::instance().proxySettings(), maximum_version,
-                             UpdateDialog::Action::ASK, this));
-        dialog->exec();
-    });
-
     ui->combo_video_capturer->addItem(
         tr("Default"), static_cast<quint32>(ScreenCapturer::Type::UNKNOWN));
 
@@ -345,6 +297,58 @@ ConfigDialog::ConfigDialog(QWidget* parent)
 
     connect(ui->edit_router_address, &QLineEdit::textEdited, this, &ConfigDialog::onConfigChanged);
     connect(ui->edit_router_public_key, &QPlainTextEdit::textChanged, this, &ConfigDialog::onConfigChanged);
+
+    //---------------------------------------------------------------------------------------------
+    // Updates Tab
+    //---------------------------------------------------------------------------------------------
+
+    ui->combobox_update_check_freq->addItem(tr("Once a day"), 1);
+    ui->combobox_update_check_freq->addItem(tr("Once a week"), 7);
+    ui->combobox_update_check_freq->addItem(tr("Once a month"), 30);
+
+    ui->combobox_update_channel->addItem(tr("Stable"), kStableUpdateChannel);
+    ui->combobox_update_channel->addItem(tr("Beta"), kBetaUpdateChannel);
+    ui->combobox_update_channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
+
+    connect(ui->combobox_update_check_freq, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, [this](int /* index */)
+    {
+        setConfigChanged(FROM_HERE, true);
+    });
+
+    connect(ui->checkbox_auto_update, &QCheckBox::toggled, this, [this](bool checked)
+    {
+        setConfigChanged(FROM_HERE, true);
+
+        ui->label_update_check_freq->setEnabled(checked);
+        ui->combobox_update_check_freq->setEnabled(checked);
+    });
+
+    connect(ui->combobox_update_channel, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &ConfigDialog::onConfigChanged);
+
+    ui->edit_update_server->setPlaceholderText(kUpdateServer);
+
+    connect(ui->edit_update_server, &QLineEdit::textChanged, this, &ConfigDialog::onConfigChanged);
+    connect(ui->edit_update_public_key, &QPlainTextEdit::textChanged, this, &ConfigDialog::onConfigChanged);
+
+    connect(ui->button_check_updates, &QPushButton::clicked, this, [this]()
+    {
+        QVersionNumber maximum_version;
+        if (Database::instance().isRouterEnabled())
+        {
+            maximum_version = HostStorage().routerVersion();
+            if (maximum_version.isNull())
+                maximum_version = kCurrentVersion;
+        }
+
+        SystemSettings settings;
+        AutoQPointer<UpdateDialog> dialog(
+            new UpdateDialog(settings.updateServer(), settings.updatePublicKey(), settings.updateChannel(),
+                             "host", Database::instance().proxySettings(), maximum_version,
+                             UpdateDialog::Action::ASK, this));
+        dialog->exec();
+    });
 
     //---------------------------------------------------------------------------------------------
     // Users Tab
