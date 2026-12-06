@@ -36,7 +36,7 @@ public:
     // Shows the overlay with an in-progress message (busy indicator visible) or a final error
     // message (busy indicator hidden). Hide the overlay with hide() once the session is up.
     void setProgress(const QString& message);
-    void setError(const QString& message);
+    void setError(const QString& message, bool can_reconnect);
 
     QString message() const;
     bool isBusy() const;
@@ -44,6 +44,7 @@ public:
 signals:
     // Emitted when the user clicks the close button to cancel the connection or dismiss an error.
     void sig_closeRequested();
+    void sig_reconnectRequested();
 
 protected:
     // QObject implementation.
@@ -54,6 +55,7 @@ private:
 
     QLabel* message_label_ = nullptr;
     QProgressBar* busy_bar_ = nullptr;
+    QPushButton* reconnect_button_ = nullptr;
     QPushButton* close_button_ = nullptr;
 
     Q_DISABLE_COPY_MOVE(StatusOverlay)

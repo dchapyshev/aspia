@@ -47,6 +47,7 @@ class Capabilities;
 } // namespace proto::control
 
 class BottomSheet;
+class Button;
 class Database;
 class DesktopView;
 class FloatingActionButton;
@@ -112,6 +113,7 @@ private slots:
     void onShowStatistics();
     void onKeyboardInsetChanged(int inset);
     void onApplicationStateChanged(Qt::ApplicationState state);
+    void onReconnect();
 
 private:
     // Drops the credentials kept for a host of a router after the host refused them.
@@ -121,11 +123,11 @@ private:
     void fetchConnectionOffer();
     void requestConnectionOffer(RouterSession* session);
     void startNewSession();
-    void reconnect();
     void showPowerActions();
     void showSessionActions();
     void triggerPowerAction(proto::power::Control::Action action, const QString& confirm_text);
     void setStatusText(const QString& text);
+    void setErrorText(const QString& text, bool can_reconnect);
 
     void onStatusChanged(NetworkWorker::Status status, const QVariant& data);
     void onScreenListChanged(const proto::screen::ScreenList& screen_list);
@@ -166,6 +168,7 @@ private:
 
     DesktopView* view_ = nullptr;
     Label* label_status_ = nullptr;
+    Button* button_reconnect_ = nullptr;
     FloatingActionButton* fab_ = nullptr;
     KeyBar* key_bar_ = nullptr;
     bool connected_ = false;

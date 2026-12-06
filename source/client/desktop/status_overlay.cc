@@ -19,6 +19,7 @@
 #include "client/desktop/status_overlay.h"
 
 #include <QEvent>
+#include <QHBoxLayout>
 #include <QLabel>
 #include <QProgressBar>
 #include <QPushButton>
@@ -43,15 +44,24 @@ StatusOverlay::StatusOverlay(QWidget* parent)
     busy_bar_->setTextVisible(false);
     busy_bar_->setFixedWidth(240);
 
+    reconnect_button_ = new QPushButton(tr("Reconnect"), this);
+    connect(reconnect_button_, &QPushButton::clicked, this, &StatusOverlay::sig_reconnectRequested);
+
     close_button_ = new QPushButton(tr("Close"), this);
     connect(close_button_, &QPushButton::clicked, this, &StatusOverlay::sig_closeRequested);
+
+    QHBoxLayout* buttons_layout = new QHBoxLayout();
+    buttons_layout->addStretch();
+    buttons_layout->addWidget(reconnect_button_);
+    buttons_layout->addWidget(close_button_);
+    buttons_layout->addStretch();
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setSpacing(12);
     layout->addStretch();
     layout->addWidget(message_label_);
     layout->addWidget(busy_bar_, 0, Qt::AlignHCenter);
-    layout->addWidget(close_button_, 0, Qt::AlignHCenter);
+    layout->addLayout(buttons_layout);
     layout->addStretch();
 
     // Track the parent to always cover it entirely and stay on top of siblings created later.
@@ -65,12 +75,14 @@ StatusOverlay::~StatusOverlay() = default;
 //--------------------------------------------------------------------------------------------------
 void StatusOverlay::setProgress(const QString& message)
 {
+    reconnect_button_->hide();
     showMessage(message, true);
 }
 
 //--------------------------------------------------------------------------------------------------
-void StatusOverlay::setError(const QString& message)
+void StatusOverlay::setError(const QString& message, bool can_reconnect)
 {
+    reconnect_button_->setVisible(can_reconnect);
     showMessage(message, false);
 }
 

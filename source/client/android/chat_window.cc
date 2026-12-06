@@ -30,6 +30,7 @@
 #include <QJsonObject>
 #include <QResizeEvent>
 #include <QSaveFile>
+#include <QStackedWidget>
 #include <QTextStream>
 #include <QTimer>
 #include <QVBoxLayout>
@@ -46,6 +47,7 @@
 #include "client/session_state.h"
 #include "client/android/chat_view.h"
 #include "client/android/host_key_dialog.h"
+#include "client/android/session_status_widget.h"
 #include "client/router/router_controller.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/profile_store.h"
@@ -166,6 +168,8 @@ ChatWindow::ChatWindow(const HostConfig& host, bool credentials_saved, QWidget* 
       credentials_saved_(credentials_saved),
       display_name_(SettingsStore().displayName()),
       app_bar_(new AppBar(this)),
+      stack_(new QStackedWidget(this)),
+      status_widget_(new SessionStatusWidget(this)),
       view_(new ChatView(this)),
       typing_throttle_(new QTimer(this)),
       typing_clear_timer_(new QTimer(this))
@@ -182,20 +186,31 @@ ChatWindow::ChatWindow(const HostConfig& host, bool credentials_saved, QWidget* 
     app_bar_->setBackVisible(true);
     connect(app_bar_, &AppBar::sig_backClicked, this, &ChatWindow::sig_closed);
 
-    IconButton* save_button = new IconButton(":/img/material/save.svg", this);
-    IconButton* clear_button = new IconButton(":/img/material/delete.svg", this);
-    connect(save_button, &IconButton::clicked, this, &ChatWindow::onSaveChat);
-    connect(clear_button, &IconButton::clicked, this, &ChatWindow::onClearChat);
-    app_bar_->setActions({ save_button, clear_button });
+    // The actions belong to the chat page and are put on the app bar only while it is shown.
+    button_save_ = new IconButton(":/img/material/save.svg", this);
+    button_clear_ = new IconButton(":/img/material/delete.svg", this);
+    button_save_->hide();
+    button_clear_->hide();
+    connect(button_save_, &IconButton::clicked, this, &ChatWindow::onSaveChat);
+    connect(button_clear_, &IconButton::clicked, this, &ChatWindow::onClearChat);
+
+    connect(status_widget_, &SessionStatusWidget::sig_reconnectRequested,
+            this, &ChatWindow::onReconnect);
+    connect(status_widget_, &SessionStatusWidget::sig_cancelRequested,
+            this, &ChatWindow::sig_closed);
 
     connect(view_, &ChatView::sig_sendText, this, &ChatWindow::onSendText);
     connect(view_, &ChatView::sig_typing, this, &ChatWindow::onTyping);
+
+    // The chat is shown only while the session is connected.
+    stack_->addWidget(status_widget_);
+    stack_->addWidget(view_);
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
     layout->addWidget(app_bar_);
-    layout->addWidget(view_, 1);
+    layout->addWidget(stack_, 1);
 
     connect(QGuiApplication::inputMethod(), &QInputMethod::keyboardRectangleChanged,
             this, &ChatWindow::updateKeyboardInset);
@@ -264,6 +279,8 @@ void ChatWindow::onStatusChanged(NetworkWorker::Status status, const QVariant& d
         case NetworkWorker::Status::HOST_CONNECTED:
             view_->setStatusText(QString());
             view_->setInputEnabled(true);
+            stack_->setCurrentWidget(view_);
+            app_bar_->setActions({ button_save_, button_clear_ });
             break;
 
         case NetworkWorker::Status::HOST_DISCONNECTED:
@@ -286,7 +303,8 @@ void ChatWindow::onStatusChanged(NetworkWorker::Status status, const QVariant& d
             }
             else
             {
-                setStatusText(tr("The connection to the host has been lost."));
+                setErrorText(tr("The connection to the host has been lost."),
+                             NetworkWorker::canReconnectAfter(error_code));
             }
 
             view_->setInputEnabled(false);
@@ -294,7 +312,7 @@ void ChatWindow::onStatusChanged(NetworkWorker::Status status, const QVariant& d
         break;
 
         case NetworkWorker::Status::RELAY_ERROR:
-            setStatusText(data.toString());
+            setErrorText(data.toString(), true);
             break;
 
         case NetworkWorker::Status::VERSION_MISMATCH:
@@ -338,6 +356,14 @@ void ChatWindow::onChatMessage(const proto::chat::Chat& chat)
             appendHistory({ 0, QString(), text, false, true });
         }
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void ChatWindow::onReconnect()
+{
+    LOG(INFO) << "Reconnecting to host";
+    worker_manager_.reset();
+    start();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -511,9 +537,9 @@ void ChatWindow::fetchConnectionOffer()
     const RouterStatus router_status = RouterController::status();
     if (router_status == RouterStatus::OFFLINE || router_status == RouterStatus::UNREADABLE)
     {
-        setStatusText(router_status == RouterStatus::UNREADABLE ?
+        setErrorText(router_status == RouterStatus::UNREADABLE ?
             tr("The data of the router is damaged. Edit the router and enter it again.") :
-            tr("The specified router is unavailable."));
+            tr("The specified router is unavailable."), router_status == RouterStatus::OFFLINE);
         return;
     }
 
@@ -552,7 +578,7 @@ void ChatWindow::requestConnectionOffer(RouterSession* session)
             return;
         }
 
-        setStatusText(tr("Error requesting connection via router."));
+        setErrorText(tr("Error requesting connection via router."), true);
     } });
 }
 
@@ -616,7 +642,16 @@ void ChatWindow::onSendText(const QString& text)
 //--------------------------------------------------------------------------------------------------
 void ChatWindow::setStatusText(const QString& text)
 {
-    view_->setStatusText(text);
+    status_widget_->setText(text);
+    stack_->setCurrentWidget(status_widget_);
+    app_bar_->setActions({});
+}
+
+//--------------------------------------------------------------------------------------------------
+void ChatWindow::setErrorText(const QString& text, bool can_reconnect)
+{
+    setStatusText(text);
+    status_widget_->setReconnectVisible(can_reconnect);
 }
 
 //--------------------------------------------------------------------------------------------------

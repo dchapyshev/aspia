@@ -51,6 +51,8 @@ public:
     explicit NetworkWorker(quint32 udp_methods);
     ~NetworkWorker() final;
 
+    static bool canReconnectAfter(TcpChannel::ErrorCode error_code);
+
     enum class Status
     {
         STARTED,

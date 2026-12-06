@@ -35,10 +35,12 @@ class Chat;
 class AppBar;
 class ChatView;
 class IconButton;
+class QStackedWidget;
 class QTimer;
 class RouterSession;
 class SessionKeeper;
 class SessionState;
+class SessionStatusWidget;
 class WorkerManager;
 
 class ChatWindow final : public QWidget
@@ -65,6 +67,7 @@ private slots:
     void onChannelMessage(const QByteArray& buffer);
     void onStatusChanged(NetworkWorker::Status status, const QVariant& data);
     void onChatMessage(const proto::chat::Chat& chat);
+    void onReconnect();
 
     // Lifts the content by however much the on-screen keyboard overlaps the window. Android's
     // adjustResize is unreliable here (it sometimes leaves the window full height with the keyboard
@@ -99,6 +102,7 @@ private:
     void sendChatMessage(const proto::chat::Chat& chat);
     void onSendText(const QString& text);
     void setStatusText(const QString& text);
+    void setErrorText(const QString& text, bool can_reconnect);
 
     void loadHistory();
     void saveHistory() const;
@@ -117,6 +121,10 @@ private:
     SessionKeeper* session_keeper_ = nullptr;
 
     AppBar* app_bar_ = nullptr;
+    IconButton* button_save_ = nullptr;
+    IconButton* button_clear_ = nullptr;
+    QStackedWidget* stack_ = nullptr;
+    SessionStatusWidget* status_widget_ = nullptr;
     ChatView* view_ = nullptr;
     QTimer* typing_throttle_ = nullptr;
     QTimer* typing_clear_timer_ = nullptr;

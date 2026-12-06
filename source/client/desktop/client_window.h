@@ -123,7 +123,7 @@ protected:
 
     // Replaces the window contents with an error message in the status overlay. The session stays
     // open; the operator closes it or reconnects.
-    void onErrorOccurred(const QString& message);
+    void onErrorOccurred(const QString& message, bool can_reconnect);
 
     // Registers a worker. May be called only from onRegisterWorkers().
     void addWorker(std::unique_ptr<Worker> worker);
@@ -154,6 +154,7 @@ private slots:
     void onDragPoll();
     void onNetworkStatusChanged(NetworkWorker::Status status, const QVariant& data);
     void onNetworkConnected();
+    void onReconnect();
 
 private:
     void saveHostCredentials(const HostConfig& host, qint64 credential_id);

@@ -21,6 +21,7 @@
 #include <QGridLayout>
 #include <QPointF>
 #include <QTimer>
+#include <QVBoxLayout>
 
 #include "base/gui_application.h"
 #include "base/logging.h"
@@ -43,6 +44,7 @@
 #include "client/workers/network_worker.h"
 #include "client/workers/video_worker.h"
 #include "common/android/bottom_sheet.h"
+#include "common/android/button.h"
 #include "common/android/floating_action_button.h"
 #include "common/android/label.h"
 #include "common/android/message_dialog.h"
@@ -68,6 +70,8 @@ constexpr int kFabMargin = 16;
 // The status text is limited to this fraction of the window width, so short messages stay on one
 // line and only a genuinely long one wraps.
 constexpr double kStatusWidthFactor = 0.9;
+
+constexpr int kStatusSpacing = 16;
 
 //--------------------------------------------------------------------------------------------------
 // A session is offered for switching when it is the console session or an active one (matches the
@@ -105,10 +109,20 @@ DesktopWindow::DesktopWindow(const HostConfig& host, bool credentials_saved, QWi
     label_status_->setWordWrap(true);
     label_status_->setStyleSheet("color: white;");
 
+    // No parent here so that the layout stacks the button above the view, like the status label.
+    button_reconnect_ = new Button(tr("Reconnect"), Button::Role::FILLED);
+    button_reconnect_->hide();
+    connect(button_reconnect_, &Button::clicked, this, &DesktopWindow::onReconnect);
+
+    QVBoxLayout* status_layout = new QVBoxLayout();
+    status_layout->setSpacing(kStatusSpacing);
+    status_layout->addWidget(label_status_);
+    status_layout->addWidget(button_reconnect_, 0, Qt::AlignHCenter);
+
     QGridLayout* layout = new QGridLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(view_, 0, 0);
-    layout->addWidget(label_status_, 0, 0, Qt::AlignCenter);
+    layout->addLayout(status_layout, 0, 0, Qt::AlignCenter);
 
     fab_ = new FloatingActionButton(":/img/material/more_vert.svg", this);
     connect(fab_, &FloatingActionButton::sig_clicked, this, &DesktopWindow::onShowActions);
@@ -471,7 +485,15 @@ void DesktopWindow::onApplicationStateChanged(Qt::ApplicationState state)
     // The connection was established before but is now down (Android dropped it while backgrounded),
     // so reconnect as soon as the app is active again.
     if (state == Qt::ApplicationActive && was_connected_ && !connected_)
-        reconnect();
+        onReconnect();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWindow::onReconnect()
+{
+    LOG(INFO) << "Reconnecting to host";
+    worker_manager_.reset();
+    start();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -555,9 +577,9 @@ void DesktopWindow::fetchConnectionOffer()
     const RouterStatus router_status = RouterController::status();
     if (router_status == RouterStatus::OFFLINE || router_status == RouterStatus::UNREADABLE)
     {
-        setStatusText(router_status == RouterStatus::UNREADABLE ?
+        setErrorText(router_status == RouterStatus::UNREADABLE ?
             tr("The data of the router is damaged. Edit the router and enter it again.") :
-            tr("The specified router is unavailable."));
+            tr("The specified router is unavailable."), router_status == RouterStatus::OFFLINE);
         return;
     }
 
@@ -596,7 +618,7 @@ void DesktopWindow::requestConnectionOffer(RouterSession* session)
             return;
         }
 
-        setStatusText(routerErrorText(offer.error_code()));
+        setErrorText(routerErrorText(offer.error_code()), true);
     } });
 }
 
@@ -664,14 +686,6 @@ void DesktopWindow::startNewSession()
     worker_manager_->start();
 
     emit sig_startConnection(session_state_);
-}
-
-//--------------------------------------------------------------------------------------------------
-void DesktopWindow::reconnect()
-{
-    LOG(INFO) << "Reconnecting after returning to foreground";
-    worker_manager_.reset();
-    start();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -785,6 +799,14 @@ void DesktopWindow::setStatusText(const QString& text)
 {
     label_status_->setText(text);
     label_status_->setVisible(true);
+    button_reconnect_->hide();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWindow::setErrorText(const QString& text, bool can_reconnect)
+{
+    setStatusText(text);
+    button_reconnect_->setVisible(can_reconnect);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -822,7 +844,8 @@ void DesktopWindow::onStatusChanged(NetworkWorker::Status status, const QVariant
             }
             else
             {
-                setStatusText(tr("The connection to the host has been lost."));
+                setErrorText(tr("The connection to the host has been lost."),
+                             NetworkWorker::canReconnectAfter(error_code));
             }
 
             view_->setFrame(SharedFrame());
@@ -831,7 +854,7 @@ void DesktopWindow::onStatusChanged(NetworkWorker::Status status, const QVariant
         break;
 
         case NetworkWorker::Status::RELAY_ERROR:
-            setStatusText(data.toString());
+            setErrorText(data.toString(), true);
             break;
 
         case NetworkWorker::Status::VERSION_MISMATCH:

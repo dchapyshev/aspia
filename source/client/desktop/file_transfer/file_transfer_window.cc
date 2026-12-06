@@ -96,7 +96,11 @@ void FileTransferWindow::refresh()
 //--------------------------------------------------------------------------------------------------
 void FileTransferWindow::onInternalReset()
 {
-    // Nothing
+    if (!ui->transfer_widget->isHidden())
+        ui->transfer_widget->stop();
+
+    if (!ui->remove_widget->isHidden())
+        ui->remove_widget->stop();
 }
 
 //--------------------------------------------------------------------------------------------------

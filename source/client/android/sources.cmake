@@ -85,6 +85,8 @@ collect_sources(SOURCE_CLIENT_ANDROID
     search_widget.h
     session_keeper_android.cc
     session_keeper_android.h
+    session_status_widget.cc
+    session_status_widget.h
     settings_widget.cc
     settings_widget.h
     statistics_dialog.cc

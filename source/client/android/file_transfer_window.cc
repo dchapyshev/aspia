@@ -20,6 +20,7 @@
 
 #include <QHBoxLayout>
 #include <QResizeEvent>
+#include <QStackedWidget>
 #include <QVBoxLayout>
 
 #include "base/logging.h"
@@ -31,6 +32,7 @@
 #include "client/android/file_panel_widget.h"
 #include "client/android/file_progress_sheet.h"
 #include "client/android/host_key_dialog.h"
+#include "client/android/session_status_widget.h"
 #include "client/router/router_controller.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/profile_store.h"
@@ -39,7 +41,6 @@
 #include "client/workers/file_worker.h"
 #include "client/workers/network_worker.h"
 #include "common/android/app_bar.h"
-#include "common/android/label.h"
 #include "common/android/message_dialog.h"
 #include "common/android/tab_bar.h"
 #include "proto/peer.h"
@@ -52,7 +53,8 @@ FileTransferWindow::FileTransferWindow(const HostConfig& host, bool credentials_
       host_(host),
       credentials_saved_(credentials_saved),
       app_bar_(new AppBar(this)),
-      label_status_(new Label(QString(), Label::Role::CAPTION, this)),
+      stack_(new QStackedWidget(this)),
+      status_widget_(new SessionStatusWidget(this)),
       local_panel_(new FilePanelWidget(FileTask::Target::LOCAL, this)),
       remote_panel_(new FilePanelWidget(FileTask::Target::REMOTE, this))
 {
@@ -72,7 +74,10 @@ FileTransferWindow::FileTransferWindow(const HostConfig& host, bool credentials_
     local_panel_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
     remote_panel_->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
 
-    label_status_->setAlignment(Qt::AlignCenter);
+    connect(status_widget_, &SessionStatusWidget::sig_reconnectRequested,
+            this, &FileTransferWindow::onReconnect);
+    connect(status_widget_, &SessionStatusWidget::sig_cancelRequested,
+            this, &FileTransferWindow::sig_closed);
 
     // Switcher shown only on a narrow screen.
     tab_bar_ = new TabBar(this);
@@ -86,13 +91,22 @@ FileTransferWindow::FileTransferWindow(const HostConfig& host, bool credentials_
     panels_layout_->addWidget(local_panel_, 1);
     panels_layout_->addWidget(remote_panel_, 1);
 
+    // The panels are shown only while the session is connected.
+    session_page_ = new QWidget(this);
+    QVBoxLayout* session_layout = new QVBoxLayout(session_page_);
+    session_layout->setContentsMargins(0, 0, 0, 0);
+    session_layout->setSpacing(0);
+    session_layout->addWidget(panels, 1);
+    session_layout->addWidget(tab_bar_);
+
+    stack_->addWidget(status_widget_);
+    stack_->addWidget(session_page_);
+
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
     layout->setSpacing(0);
     layout->addWidget(app_bar_);
-    layout->addWidget(label_status_);
-    layout->addWidget(panels, 1);
-    layout->addWidget(tab_bar_);
+    layout->addWidget(stack_, 1);
 
     initPanel(local_panel_, FileTask::Target::LOCAL);
     initPanel(remote_panel_, FileTask::Target::REMOTE);
@@ -144,7 +158,7 @@ void FileTransferWindow::onStatusChanged(NetworkWorker::Status status, const QVa
 
         case NetworkWorker::Status::HOST_CONNECTED:
             connected_ = true;
-            label_status_->setVisible(false);
+            stack_->setCurrentWidget(session_page_);
             local_panel_->refresh();
             remote_panel_->refresh();
             break;
@@ -169,13 +183,14 @@ void FileTransferWindow::onStatusChanged(NetworkWorker::Status status, const QVa
             }
             else
             {
-                setStatusText(tr("The connection to the host has been lost."));
+                setErrorText(tr("The connection to the host has been lost."),
+                             NetworkWorker::canReconnectAfter(error_code));
             }
         }
         break;
 
         case NetworkWorker::Status::RELAY_ERROR:
-            setStatusText(data.toString());
+            setErrorText(data.toString(), true);
             break;
 
         case NetworkWorker::Status::VERSION_MISMATCH:
@@ -225,6 +240,14 @@ void FileTransferWindow::onCreateDirectory(
         local_panel_->onCreateDirectory(error_code);
     else
         remote_panel_->onCreateDirectory(error_code);
+}
+
+//--------------------------------------------------------------------------------------------------
+void FileTransferWindow::onReconnect()
+{
+    LOG(INFO) << "Reconnecting to host";
+    worker_manager_.reset();
+    start();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -309,9 +332,9 @@ void FileTransferWindow::fetchConnectionOffer()
     const RouterStatus router_status = RouterController::status();
     if (router_status == RouterStatus::OFFLINE || router_status == RouterStatus::UNREADABLE)
     {
-        setStatusText(router_status == RouterStatus::UNREADABLE ?
+        setErrorText(router_status == RouterStatus::UNREADABLE ?
             tr("The data of the router is damaged. Edit the router and enter it again.") :
-            tr("The specified router is unavailable."));
+            tr("The specified router is unavailable."), router_status == RouterStatus::OFFLINE);
         return;
     }
 
@@ -350,7 +373,7 @@ void FileTransferWindow::requestConnectionOffer(RouterSession* session)
             return;
         }
 
-        setStatusText(tr("Error requesting connection via router."));
+        setErrorText(tr("Error requesting connection via router."), true);
     } });
 }
 
@@ -561,6 +584,13 @@ void FileTransferWindow::applyLayout()
 //--------------------------------------------------------------------------------------------------
 void FileTransferWindow::setStatusText(const QString& text)
 {
-    label_status_->setText(text);
-    label_status_->setVisible(true);
+    status_widget_->setText(text);
+    stack_->setCurrentWidget(status_widget_);
+}
+
+//--------------------------------------------------------------------------------------------------
+void FileTransferWindow::setErrorText(const QString& text, bool can_reconnect)
+{
+    setStatusText(text);
+    status_widget_->setReconnectVisible(can_reconnect);
 }

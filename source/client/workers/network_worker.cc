@@ -61,6 +61,22 @@ NetworkWorker::~NetworkWorker()
 }
 
 //--------------------------------------------------------------------------------------------------
+// static
+bool NetworkWorker::canReconnectAfter(TcpChannel::ErrorCode error_code)
+{
+    switch (error_code)
+    {
+        case TcpChannel::ErrorCode::ACCESS_DENIED:
+        case TcpChannel::ErrorCode::SESSION_DENIED:
+        case TcpChannel::ErrorCode::VERSION_ERROR:
+        case TcpChannel::ErrorCode::KEY_CHANGED:
+            return false;
+        default:
+            return true;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 void NetworkWorker::onStartConnection(std::shared_ptr<SessionState> session_state)
 {
     if (session_state_)

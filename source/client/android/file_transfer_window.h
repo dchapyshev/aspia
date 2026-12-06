@@ -38,13 +38,14 @@ class List;
 class AppBar;
 class FilePanelWidget;
 class FileWorker;
-class Label;
 class RouterSession;
 class SessionKeeper;
 class SessionState;
+class SessionStatusWidget;
 class TabBar;
 class WorkerManager;
 class QHBoxLayout;
+class QStackedWidget;
 class QWidget;
 
 // File transfer session screen for the Android client: a top app bar and two file panels (this
@@ -85,6 +86,7 @@ private slots:
     void onFileList(FileTask::Target target, proto::file_transfer::ErrorCode error_code,
                     const proto::file_transfer::List& file_list);
     void onCreateDirectory(FileTask::Target target, proto::file_transfer::ErrorCode error_code);
+    void onReconnect();
 
 private:
     // Drops the credentials kept for a host of a router after the host refused them.
@@ -101,6 +103,7 @@ private:
     void setActivePanel(int index);
     void applyLayout();
     void setStatusText(const QString& text);
+    void setErrorText(const QString& text, bool can_reconnect);
 
     HostConfig host_;
 
@@ -113,7 +116,9 @@ private:
     SessionKeeper* session_keeper_ = nullptr;
 
     AppBar* app_bar_ = nullptr;
-    Label* label_status_ = nullptr;
+    QStackedWidget* stack_ = nullptr;
+    SessionStatusWidget* status_widget_ = nullptr;
+    QWidget* session_page_ = nullptr;
     FilePanelWidget* local_panel_ = nullptr;
     FilePanelWidget* remote_panel_ = nullptr;
     TabBar* tab_bar_ = nullptr;
