@@ -248,6 +248,10 @@ protected:
         std::atomic<bool> authenticated { false };
         std::atomic<bool> disconnected { false };
         std::atomic<bool> remove_command_received { false };
+
+        // Written by the thread of the peer before the flag is raised.
+        std::string update_params;
+        std::atomic<bool> update_command_received { false };
     };
 
     // What the router stores for a host is the hash of the key the host presents.
@@ -307,7 +311,14 @@ protected:
                     return;
 
                 if (message.has_host_id_response())
+                {
                     peer->assigned_host_id = message.host_id_response().host_id();
+                }
+                else if (message.host_command().command_name() == proto::router::kCommandHostUpdate)
+                {
+                    peer->update_params = message.host_command().params();
+                    peer->update_command_received = true;
+                }
             });
 
             peer->channel->connectTo("127.0.0.1", host_port_);
@@ -454,6 +465,12 @@ protected:
         query.addUInt64(host_id_);
 
         return query.next() == SqlQuery::StepResult::ROW && query.columnInt64(0) != 0;
+    }
+
+    // Asks for the update of the host the way the update worker does, through the queue of the worker.
+    void updateHost(const QByteArray& params)
+    {
+        host_worker_->post([this, params]() { host_worker_->onUpdateHost(host_id_, params); });
     }
 
     // Removes the host the way the administrator console does, from another worker thread.
@@ -955,4 +972,52 @@ TEST_F(HostWorkerTest, PortableHostIsNotRemoved)
               proto::router::kErrorAccessDenied);
     EXPECT_FALSE(waitFor([portable_host]() { return portable_host->remove_command_received.load(); },
                          Seconds(1)));
+}
+
+//--------------------------------------------------------------------------------------------------
+// The update worker asks for the update of a connected host, and the host gets the command with the
+// parameters as they are.
+TEST_F(HostWorkerTest, ConnectedHostIsSentTheUpdateCommand)
+{
+    Peer* peer = connectHost();
+    ASSERT_TRUE(peer);
+
+    const QByteArray params = R"({"key":"a2V5","port":8064,"version":"3.8.1"})";
+    updateHost(params);
+
+    ASSERT_TRUE(waitFor([peer]() { return peer->update_command_received.load(); }));
+    EXPECT_EQ(QByteArray::fromStdString(peer->update_params), params);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The command for a host that is gone is dropped, not kept for the time the host comes back.
+TEST_F(HostWorkerTest, UpdateCommandForDisconnectedHostIsDropped)
+{
+    Peer* first = connectHost();
+    ASSERT_TRUE(first);
+
+    closePeer(first);
+    ASSERT_TRUE(waitFor([this]() { return !SharedHosts::instance().contains(host_id_); }));
+
+    updateHost(R"({"version":"3.8.1"})");
+
+    Peer* second = connectHost();
+    ASSERT_TRUE(second);
+    EXPECT_FALSE(waitFor([second]() { return second->update_command_received.load(); }, Seconds(1)));
+}
+
+//--------------------------------------------------------------------------------------------------
+// A host that is told to remove itself is not sent the update command, connected as it still is.
+TEST_F(HostWorkerTest, UpdateCommandForHostBeingRemovedIsDropped)
+{
+    Peer* peer = connectHost();
+    ASSERT_TRUE(peer);
+    ASSERT_TRUE(waitFor([this]() { return SharedHosts::instance().contains(host_id_); }));
+
+    removeHost();
+    ASSERT_TRUE(waitFor([this]() { return !SharedHosts::instance().contains(host_id_); }));
+    ASSERT_FALSE(peer->disconnected.load());
+
+    updateHost(R"({"version":"3.8.1"})");
+    EXPECT_FALSE(waitFor([peer]() { return peer->update_command_received.load(); }, Seconds(1)));
 }

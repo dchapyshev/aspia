@@ -19,12 +19,18 @@
 collect_sources(SOURCE_BASE_UPDATE
     console_updater.cc
     console_updater.h
+    update_channel.cc
+    update_channel.h
     update_checker.cc
     update_checker.h
+    update_client.cc
+    update_client.h
     update_info.cc
     update_info.h
     update_installer.cc
     update_installer.h
+    update_platform.cc
+    update_platform.h
     update_signatures.cc
     update_signatures.h)
 

@@ -55,6 +55,13 @@ void HttpFileDownloader::setProxy(const ProxySettings& proxy)
 }
 
 //--------------------------------------------------------------------------------------------------
+void HttpFileDownloader::setMaxFileSize(qint64 max_size)
+{
+    CHECK(max_size >= 0);
+    max_file_size_ = max_size;
+}
+
+//--------------------------------------------------------------------------------------------------
 static int debugFunc(
     CURL* /* handle */, curl_infotype type, char* data, size_t size, void* /* clientp */)
 {
@@ -116,6 +123,7 @@ void HttpFileDownloader::run()
     curl_easy_setopt(curl.get(), CURLOPT_CONNECTTIMEOUT, kConnectTimeout);
     curl_easy_setopt(curl.get(), CURLOPT_LOW_SPEED_LIMIT, kMinSpeed);
     curl_easy_setopt(curl.get(), CURLOPT_LOW_SPEED_TIME, kMinSpeedTime);
+    curl_easy_setopt(curl.get(), CURLOPT_MAXFILESIZE_LARGE, static_cast<curl_off_t>(max_file_size_));
     curl_easy_setopt(curl.get(), CURLOPT_FOLLOWLOCATION, 1);
     curl_easy_setopt(curl.get(), CURLOPT_PROTOCOLS_STR, "http,https");
     curl_easy_setopt(curl.get(), CURLOPT_REDIR_PROTOCOLS_STR, "http,https");

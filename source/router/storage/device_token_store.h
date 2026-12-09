@@ -67,7 +67,7 @@ public:
     std::string_view revokeAll(qint64 user_id);
 
     // Removes the tokens of every user that nobody presented for longer than |ttl_days|.
-    bool prune(quint16 ttl_days);
+    bool prune(int ttl_days);
 
     // Fills |tokens| with the device tokens of |user_id|. The router never exposes token material
     // to admins, only the opaque numeric id and timestamp metadata. Returns kErrorNotFound if the

@@ -26,7 +26,9 @@ collect_sources(SOURCE_ROUTER_WORKERS
     relay_worker.cc
     relay_worker.h
     stun_worker.cc
-    stun_worker.h)
+    stun_worker.h
+    update_worker.cc
+    update_worker.h)
 
 collect_sources(SOURCE_ROUTER_WORKERS_TESTS
     client_worker_unittest.cc

@@ -64,6 +64,7 @@ public:
         NOTIFY_USERS      = 1u << 4,
         NOTIFY_WORKSPACES = 1u << 5,
         NOTIFY_GROUPS     = 1u << 6,
+        NOTIFY_UPDATES    = 1u << 7,
     };
 
     static constexpr size_t kMaxClientsPerUser = 32;

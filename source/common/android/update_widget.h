@@ -40,7 +40,7 @@ public:
     ~UpdateWidget() final;
 
     void setMaximumVersion(const QVersionNumber& version);
-    void check(const QString& server, const QByteArray& public_key, const QString& channel);
+    void check(const QString& server, const QString& channel);
 
 private slots:
     void onCheckFinished(const UpdateInfo& update_info);
@@ -78,7 +78,6 @@ private:
     Label* label_description_ = nullptr;
 
     QString server_;
-    QByteArray public_key_;
     QString channel_;
     QVersionNumber maximum_version_;
     UpdateInfo update_info_;

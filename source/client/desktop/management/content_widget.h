@@ -39,7 +39,8 @@ public:
         ROUTER_HOSTS,
         ROUTER_TEMP_HOSTS,
         ROUTER_QS_HOSTS,
-        ROUTER_ACCESS_LOG
+        ROUTER_ACCESS_LOG,
+        ROUTER_UPDATES
     };
 
     // Checkable action that carries a tree-view column index. Content widgets use it to build

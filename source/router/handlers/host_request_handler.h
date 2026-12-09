@@ -32,9 +32,9 @@ class HostSearchResult;
 
 class Database;
 
-// The requests over the stored host records. The host commands of the admin channel (disconnect,
-// remove, update check, approve) act on live sessions instead of the database and stay with
-// HostWorker. Everything here needs only the database, so the logic lives in this unit instead of
+// The requests over the stored host records. The other host commands of the admin channel
+// (disconnect, remove, update check, approve) act on live sessions instead of the database and stay
+// with HostWorker. Everything here needs only the database, so the logic lives in this unit instead of
 // inside the sessions, which stay thin adapters that frame the reply, mark the online hosts from
 // the live session table and turn the returned side effects into signals - the whole surface is
 // testable against a temporary database. Queries fill the reply message (that is their whole
@@ -43,6 +43,10 @@ class Database;
 // The host edit of the manager channel.
 RequestResult handleHostRequest(Database& database, const RequestCaller& caller,
                                 const proto::router::HostRequest& request);
+
+// The update channel command of the admin channel. Only an administrator chooses which releases a
+// host gets, so the command has no caller to check: the admin session is the only one to pass it.
+RequestResult handleHostChannelRequest(Database& database, const proto::router::HostRequest& request);
 
 // The hosts the session may see. Fills |out| completely except for request_id (session framing)
 // and the Host.online flag, which reflects live session state the database does not track.

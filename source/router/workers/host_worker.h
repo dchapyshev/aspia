@@ -87,6 +87,11 @@ public:
     // Fire-and-forget: if the host has disconnected, the offer is dropped.
     void sendConnectionOffer(HostId host_id, const proto::router::ConnectionOffer& offer);
 
+public slots:
+    // Sends the update command with |params| to the host |host_id|. If the host has disconnected,
+    // the command is dropped.
+    void onUpdateHost(HostId host_id, const QByteArray& params);
+
 signals:
     // Emitted from the worker thread when host state changes; |flags| are ClientWorker NOTIFY_* bits.
     void sig_notify(quint32 flags);

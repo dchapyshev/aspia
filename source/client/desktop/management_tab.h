@@ -53,6 +53,7 @@ class RouterRelaysWidget;
 class RouterSession;
 class RouterStatusWidget;
 class RouterTempHostsWidget;
+class RouterUpdatesWidget;
 class RouterUsersWidget;
 class SearchWidget;
 
@@ -98,6 +99,7 @@ private slots:
     void onClientContextMenu(const QPoint& pos, int column);
     void onRelayContextMenu(const QPoint& pos, int column);
     void onAccessLogContextMenu(const QPoint& pos, int column);
+    void onVersionContextMenu(const QPoint& pos);
     void onRouterGroupContextMenu(const QPoint& pos);
     void onAddUserAction();
     void onEditUserAction();
@@ -118,7 +120,10 @@ private slots:
     void onRemoveHostAction();
     void onApproveHostAction();
     void onCheckHostUpdatesAction();
+    void onHostUpdateChannelAction(QAction* action);
     void onHostTelemetryAction();
+    void onChangeUpdateApprovalAction();
+    void onCheckUpdatesAction();
     void onOnlineCheckToggled(bool checked);
     void onTwoFactorRequired();
     void onRouterKeyChanged(const QString& address);
@@ -127,6 +132,7 @@ private:
     void showNextTwoFactorPrompt();
     void switchContent(ContentWidget* new_widget);
     void updateActionsState();
+    void addUpdateChannelMenu(QMenu* menu);
     RouterTempHostsWidget* currentTempHostsWidget() const;
     QList<RouterHost> selectedRouterHosts() const;
     QList<RouterHost> selectedOnlineRouterHosts() const;
@@ -139,8 +145,8 @@ private:
     void refreshItem(qint64 entry_id);
     void removeItem(qint64 entry_id);
 
-    using HostRequest = void (RouterSession::*)(HostId, RouterCallback<proto::router::HostResult>);
-    void sendHostRequests(const QList<RouterHost>& hosts, HostRequest request,
+    using HostRequest = std::function<void(RouterSession*, HostId, RouterCallback<proto::router::HostResult>)>;
+    void sendHostRequests(const QList<RouterHost>& hosts, const HostRequest& request,
                           const std::function<QString(int)>& error_text);
 
     std::unique_ptr<Ui::ManagementTab> ui;
@@ -159,6 +165,7 @@ private:
     RouterClientsWidget* router_clients_widget_ = nullptr;
     RouterRelaysWidget* router_relays_widget_ = nullptr;
     RouterAccessLogWidget* router_access_log_widget_ = nullptr;
+    RouterUpdatesWidget* router_updates_widget_ = nullptr;
     RouterStatusWidget* router_status_widget_ = nullptr;
     SearchWidget* search_widget_ = nullptr;
 

@@ -338,6 +338,24 @@
     <string>Approve</string>
    </property>
   </action>
+  <action name="action_update_check">
+   <property name="icon">
+    <iconset resource="../../common/resources/common.qrc">
+     <normaloff>:/img/update-search.svg</normaloff>:/img/update-search.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Check for Updates</string>
+   </property>
+  </action>
+  <action name="action_update_approval">
+   <property name="icon">
+    <iconset resource="../../common/resources/common.qrc">
+     <normaloff>:/img/update-modify.svg</normaloff>:/img/update-modify.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Change Approval</string>
+   </property>
+  </action>
   <action name="action_save">
    <property name="icon">
     <iconset resource="../../common/resources/common.qrc">

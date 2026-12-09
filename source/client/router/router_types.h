@@ -88,6 +88,7 @@ struct RouterHost
     qint64 last_connect = 0;
     qint64 last_modify = 0;
     bool online = false;
+    QString update_channel;
 };
 
 struct RouterHostList

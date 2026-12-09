@@ -22,6 +22,7 @@
 #include <QIcon>
 #include <QLocale>
 
+#include "base/build_config.h"
 #include "base/logging.h"
 #include "proto/router_client.h"
 
@@ -156,6 +157,9 @@ proto::router::HostSort HostListModel::hostSort(int section, Qt::SortOrder order
         case Column::VERSION:
             sort.set_field(proto::router::HostSort::FIELD_VERSION);
             break;
+        case Column::UPDATE_CHANNEL:
+            sort.set_field(proto::router::HostSort::FIELD_UPDATE_CHANNEL);
+            break;
         case Column::ARCH:
             sort.set_field(proto::router::HostSort::FIELD_CPU_ARCH);
             break;
@@ -252,6 +256,9 @@ QVariant HostListModel::headerData(int section, Qt::Orientation orientation, int
         case Column::VERSION:
             return tr("Version");
 
+        case Column::UPDATE_CHANNEL:
+            return tr("Update Channel");
+
         case Column::ARCH:
             return tr("Architecture");
 
@@ -299,6 +306,19 @@ QString HostListModel::textAt(const RouterHost& host, Column column) const
 
         case Column::VERSION:
             return host.version;
+
+        case Column::UPDATE_CHANNEL:
+        {
+            if (host.update_channel.isEmpty())
+                return tr("None");
+            if (host.update_channel == kStableUpdateChannel)
+                return tr("Stable");
+            if (host.update_channel == kBetaUpdateChannel)
+                return tr("Beta");
+            if (host.update_channel == kAlphaUpdateChannel)
+                return tr("Alpha");
+            return host.update_channel;
+        }
 
         case Column::ARCH:
             return host.cpu_arch;

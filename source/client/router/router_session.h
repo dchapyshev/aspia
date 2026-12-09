@@ -115,6 +115,24 @@ public:
                         RouterCallback<proto::router::PeerResult> callback);
 
     //----------------------------------------------------------------------------------------------
+    // Admin: updates of the hosts.
+    //----------------------------------------------------------------------------------------------
+
+    // The versions ready on the router and the channels each of them is approved for.
+    void requestUpdateState(RouterCallback<proto::router::UpdateState> callback);
+
+    // Hands |version| out to the hosts of |channel| and of the channels less stable than it.
+    void approveUpdate(const QString& version, const QString& channel,
+                       RouterCallback<proto::router::UpdateResult> callback);
+
+    // Stops handing |version| and the newer versions out to the hosts of |channel| and more stable ones.
+    void revokeUpdate(const QString& version, const QString& channel,
+                      RouterCallback<proto::router::UpdateResult> callback);
+
+    // Checks the update source now instead of waiting for the next check of the router.
+    void checkUpdates(RouterCallback<proto::router::UpdateResult> callback);
+
+    //----------------------------------------------------------------------------------------------
     // Host operations.
     //----------------------------------------------------------------------------------------------
 
@@ -123,6 +141,10 @@ public:
     void removeHost(HostId host_id, RouterCallback<proto::router::HostResult> callback);
     void approveHost(HostId host_id, RouterCallback<proto::router::HostResult> callback);
     void checkHostUpdates(HostId host_id, RouterCallback<proto::router::HostResult> callback);
+
+    // An empty |channel| takes the host out of the automatic updates of the router.
+    void changeHostUpdateChannel(HostId host_id, const QString& channel,
+                                 RouterCallback<proto::router::HostResult> callback);
     void requestHostTelemetry(HostId host_id, RouterCallback<proto::router::HostTelemetryResult> callback);
 
     // A record that breaks the protocol bounds is answered with its error code without a request.

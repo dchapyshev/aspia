@@ -33,14 +33,15 @@ using Column = HostListModel::Column;
 // The layout of the host list of an administrator.
 const QList<Column> kHostsLayout = { Column::HOST_ID, Column::DISPLAY_NAME, Column::COMPUTER_NAME,
                                      Column::ADDRESS, Column::COMMENT,
-                                     Column::WORKSPACE, Column::OS, Column::VERSION, Column::ARCH,
-                                     Column::LAST_CONNECT, Column::LAST_MODIFY, Column::STATUS };
+                                     Column::WORKSPACE, Column::OS, Column::VERSION, Column::UPDATE_CHANNEL,
+                                     Column::ARCH, Column::LAST_CONNECT, Column::LAST_MODIFY,
+                                     Column::STATUS };
 
 // The layout of the host list of a group. Its first two columns are the other way round and it has
 // no workspace of its own to name.
 const QList<Column> kGroupLayout = { Column::DISPLAY_NAME, Column::HOST_ID, Column::COMPUTER_NAME,
                                      Column::ADDRESS, Column::COMMENT,
-                                     Column::OS, Column::VERSION, Column::ARCH,
+                                     Column::OS, Column::VERSION, Column::UPDATE_CHANNEL, Column::ARCH,
                                      Column::LAST_CONNECT, Column::LAST_MODIFY, Column::STATUS };
 
 // Where the tester of Qt reports what it found. It has no way to fail a test of gtest by itself,
@@ -127,10 +128,12 @@ protected:
         first.last_connect = 1000;
         first.last_modify = 2000;
         first.online = true;
+        first.update_channel = "stable";
 
         RouterHost second = makeHost(HostId(10), "host10", "beta");
         second.workspace_id = 20;
         second.last_connect = 3000;
+        second.update_channel = "alpha";
 
         RouterHost third = makeHost(HostId(2), QString(), "gamma");
         third.workspace_id = 10;
@@ -310,6 +313,19 @@ TEST_F(HostListModelTest, StatusFollowsTheHost)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The channel is named for the user, and an empty one is how a host is taken out of the automatic
+// updates.
+TEST_F(HostListModelTest, UpdateChannelIsNamed)
+{
+    HostListModel* model = makeModel(kGroupLayout);
+    model->setHosts(hosts());
+
+    EXPECT_EQ(textAt(model, 0, Column::UPDATE_CHANNEL), QString("Stable"));
+    EXPECT_EQ(textAt(model, 1, Column::UPDATE_CHANNEL), QString("Alpha"));
+    EXPECT_EQ(textAt(model, 2, Column::UPDATE_CHANNEL), QString("None"));
+}
+
+//--------------------------------------------------------------------------------------------------
 // A host that never connected has no time to show, and zero is not a time.
 TEST_F(HostListModelTest, UnsetTimestampIsShownAsNothing)
 {
@@ -344,6 +360,10 @@ TEST_F(HostListModelTest, HostSortFollowsTheColumnOfTheSection)
         hosts_model->hostSort(hosts_model->sectionOf(Column::STATUS), Qt::DescendingOrder);
     EXPECT_EQ(by_status.field(), proto::router::HostSort::FIELD_STATUS);
     EXPECT_TRUE(by_status.descending());
+
+    const proto::router::HostSort by_channel =
+        group_model->hostSort(group_model->sectionOf(Column::UPDATE_CHANNEL), Qt::AscendingOrder);
+    EXPECT_EQ(by_channel.field(), proto::router::HostSort::FIELD_UPDATE_CHANNEL);
 
     const proto::router::HostSort without_section = hosts_model->hostSort(-1, Qt::DescendingOrder);
     EXPECT_EQ(without_section.field(), proto::router::HostSort::FIELD_HOST_ID);

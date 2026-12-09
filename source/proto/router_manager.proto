@@ -41,6 +41,9 @@ message HostRequest
     //                only an admin moves a host between workspaces.
     // "update"     - Force the host to check for updates immediately. Only host.host_id is read;
     //                the host must be online. Admin-only.
+    // "channel"    - Set the update channel of the host. Only host.host_id and
+    //                host.update_channel are read; an empty channel takes the host out of the
+    //                automatic updates. Does not move host.revision. Admin-only.
     int64 request_id    = 1;
     string command_name = 2;
     Host host           = 3;

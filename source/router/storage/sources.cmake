@@ -32,6 +32,8 @@ collect_sources(SOURCE_ROUTER_STORAGE
     host_store.h
     sync_storage.cc
     sync_storage.h
+    update_storage.cc
+    update_storage.h
     user_store.cc
     user_store.h
     workspace_store.cc
@@ -44,5 +46,6 @@ collect_sources(SOURCE_ROUTER_STORAGE_TESTS
     email_queue_unittest.cc
     host_store_unittest.cc
     sync_storage_unittest.cc
+    update_storage_unittest.cc
     user_store_unittest.cc
     workspace_store_unittest.cc)

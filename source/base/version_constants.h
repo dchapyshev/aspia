@@ -28,5 +28,6 @@ extern const QVersionNumber kVersion_3_0_34;
 extern const QVersionNumber kVersion_3_2_0;
 extern const QVersionNumber kVersion_3_3_0;
 extern const QVersionNumber kVersion_3_7_0;
+extern const QVersionNumber kVersion_3_8_0;
 
 #endif // BASE_VERSION_CONSTANTS_H

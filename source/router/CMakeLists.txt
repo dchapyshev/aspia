@@ -42,7 +42,13 @@ list(APPEND SOURCE_ROUTER_CORE
     shared_hosts.cc
     shared_hosts.h
     shared_key_pool.cc
-    shared_key_pool.h)
+    shared_key_pool.h
+    update_approvals.cc
+    update_approvals.h
+    update_instance.cc
+    update_instance.h
+    update_mirror.cc
+    update_mirror.h)
 
 list(APPEND SOURCE_ROUTER
     main.cc)
@@ -58,7 +64,10 @@ list(APPEND SOURCE_ROUTER_TESTS
     router_test_worker.h
     settings_unittest.cc
     shared_state_unittest.cc
-    tests_main.cc)
+    tests_main.cc
+    update_approvals_unittest.cc
+    update_instance_unittest.cc
+    update_mirror_unittest.cc)
 
 include(handlers/sources.cmake)
 include(storage/sources.cmake)

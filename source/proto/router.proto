@@ -30,6 +30,7 @@ enum SessionType
     SESSION_TYPE_HOST     = 4;
     SESSION_TYPE_RELAY    = 8;
     SESSION_TYPE_MANAGER  = 16;
+    SESSION_TYPE_UPDATE   = 32;
 }
 
 enum ChannelId

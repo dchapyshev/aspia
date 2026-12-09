@@ -119,7 +119,7 @@ TEST_F(RouterDatabaseTest, UsersTableOf342GainsTheGuidColumn)
 
     SqlQuery version(raw, "PRAGMA user_version");
     ASSERT_EQ(version.next(), SqlQuery::StepResult::ROW);
-    EXPECT_EQ(version.columnInt64(0), 2);
+    EXPECT_EQ(version.columnInt64(0), 3);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -143,5 +143,29 @@ TEST_F(RouterDatabaseTest, HostsTableOf352GainsTheOnlineColumn)
 
     SqlQuery version(raw, "PRAGMA user_version");
     ASSERT_EQ(version.next(), SqlQuery::StepResult::ROW);
-    EXPECT_EQ(version.columnInt64(0), 2);
+    EXPECT_EQ(version.columnInt64(0), 3);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The hosts table of 3.7.1 has no update_channel column. Opening such a database adds it, and every
+// host starts in the stable channel.
+TEST_F(RouterDatabaseTest, HostsTableOf371GainsTheUpdateChannelColumn)
+{
+    ASSERT_TRUE(execRaw("INSERT INTO hosts (key) VALUES (X'01')"));
+    ASSERT_TRUE(execRaw("ALTER TABLE hosts DROP COLUMN update_channel"));
+    ASSERT_TRUE(execRaw("PRAGMA user_version = 2"));
+
+    Database reopened;
+    ASSERT_TRUE(reopened.open(file_path_));
+
+    SqlDatabase raw;
+    ASSERT_TRUE(raw.open(file_path_));
+
+    SqlQuery update_channel(raw, "SELECT update_channel FROM hosts");
+    ASSERT_EQ(update_channel.next(), SqlQuery::StepResult::ROW);
+    EXPECT_EQ(update_channel.columnText(0), "stable");
+
+    SqlQuery version(raw, "PRAGMA user_version");
+    ASSERT_EQ(version.next(), SqlQuery::StepResult::ROW);
+    EXPECT_EQ(version.columnInt64(0), 3);
 }

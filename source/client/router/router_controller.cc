@@ -613,6 +613,8 @@ void RouterController::onRouterMessage(quint8 channel_id, const QByteArray& buff
                 emit sig_workspacesChanged();
             if (notification.groups_dirty())
                 emit sig_groupsChanged();
+            if (notification.updates_dirty())
+                emit sig_updatesChanged();
         }
     }
     else

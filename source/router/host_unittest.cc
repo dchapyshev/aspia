@@ -438,3 +438,22 @@ TEST_F(HostTest, UnknownKeyIsRefused)
         EXPECT_TRUE(announced_.isEmpty());
     });
 }
+
+//--------------------------------------------------------------------------------------------------
+// The update command carries its params to the host as given.
+TEST_F(HostTest, UpdateCommandCarriesItsParams)
+{
+    withHost([](Host& host, LoopbackChannel* channel)
+    {
+        host.start();
+        channel->clearSent();
+
+        host.sendUpdateCommand("{\"version\":\"3.8.0\"}");
+
+        const std::optional<proto::router::RouterToHost> message = lastMessage(channel);
+        ASSERT_TRUE(message.has_value());
+        ASSERT_TRUE(message->has_host_command());
+        EXPECT_EQ(message->host_command().command_name(), proto::router::kCommandHostUpdate);
+        EXPECT_EQ(message->host_command().params(), "{\"version\":\"3.8.0\"}");
+    });
+}

@@ -106,6 +106,8 @@ signals:
     void sig_clientConnected();
     void sig_removeHost();
     void sig_checkUpdates();
+    void sig_updateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
+                              const QVersionNumber& version);
 
 private slots:
     void onTcpReady();
@@ -121,6 +123,7 @@ private:
     void hostIdRequest();
     void sendTelemetry();
     void readConnectionOffer(const proto::router::ConnectionOffer& offer);
+    void readUpdateCommand(const std::string& params);
     void renewOneTimePassword();
     User createOneTimeUser() const;
 

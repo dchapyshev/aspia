@@ -106,6 +106,7 @@ bool ensureSchema(SqlDatabase& db)
              "\"last_modify\" INTEGER NOT NULL DEFAULT 0,"
              "\"telemetry\" TEXT NOT NULL DEFAULT '',"
              "\"online\" INTEGER NOT NULL DEFAULT 0,"
+             "\"update_channel\" TEXT NOT NULL DEFAULT 'stable',"
              "PRIMARY KEY(\"id\" AUTOINCREMENT))"))
     {
         return false;
@@ -303,6 +304,21 @@ bool migrateTables(SqlDatabase& db)
         if (!db.exec("PRAGMA user_version = 2"))
         {
             LOG(ERROR) << "Unable to update the schema to version 2:" << db.lastError();
+            return false;
+        }
+    }
+
+    //----------------------------------------------------------------------------------------------
+    // 3.7.x -> 3.8.0
+    //----------------------------------------------------------------------------------------------
+    if (version < 3)
+    {
+        if (!db.addColumn("hosts", "update_channel", "TEXT NOT NULL DEFAULT 'stable'"))
+            return false;
+
+        if (!db.exec("PRAGMA user_version = 3"))
+        {
+            LOG(ERROR) << "Unable to update the schema to version 3:" << db.lastError();
             return false;
         }
     }

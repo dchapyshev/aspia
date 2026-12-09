@@ -112,6 +112,19 @@ void HostWorker::sendConnectionOffer(HostId host_id, const proto::router::Connec
 }
 
 //--------------------------------------------------------------------------------------------------
+void HostWorker::onUpdateHost(HostId host_id, const QByteArray& params)
+{
+    Host* host = hostByHostId(host_id);
+    if (!host || host->isRemoveCommandSent())
+    {
+        LOG(WARNING) << "Host with id" << host_id << "is no longer connected. Update command dropped";
+        return;
+    }
+
+    host->sendUpdateCommand(params.toStdString());
+}
+
+//--------------------------------------------------------------------------------------------------
 void HostWorker::onPrepare()
 {
     const Settings& settings = Settings::instance();
@@ -531,7 +544,7 @@ bool HostWorker::doUpdateHost(HostId host_id)
     if (!host)
         return false;
 
-    host->sendUpdateCommand();
+    host->sendUpdateCommand(std::string());
     return true;
 }
 

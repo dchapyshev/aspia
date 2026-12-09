@@ -57,13 +57,10 @@ void UpdateWorker::onPrepare()
     }
 
     SystemSettings settings;
-    QByteArray public_key = settings.updatePublicKey();
 
     update_checker_ = new UpdateChecker(user_settings.updateChannel(), kClientUpdatePackage, this);
     update_checker_->setServer(settings.updateServer());
     update_checker_->setProxy(proxy.settings());
-    if (!public_key.isEmpty())
-        update_checker_->setPublicKeys({ public_key });
 
     connect(update_checker_, &UpdateChecker::sig_checkFinished,
             this, &UpdateWorker::onUpdateCheckFinished);

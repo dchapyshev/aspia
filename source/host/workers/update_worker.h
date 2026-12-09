@@ -25,6 +25,7 @@
 
 class HttpFileDownloader;
 class UpdateChecker;
+class UpdateClient;
 class UpdateInstaller;
 
 class UpdateWorker final : public Worker
@@ -38,6 +39,9 @@ public:
 public slots:
     // Starts an update check unless one is already in progress.
     void onCheckUpdates();
+
+    void onUpdateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
+                            const QVersionNumber& version);
 
 signals:
     void sig_updateCheckFinished();
@@ -54,14 +58,21 @@ private slots:
     void onFileDownloaderError(const QString& error);
     void onFileDownloaderCompleted();
     void onFileDownloaderProgress(int percentage);
+    void onUpdateClientCheckFinished(const UpdateInfo& update_info);
+    void onUpdateClientCheckFailed();
+    void onUpdateClientDownloadCompleted();
+    void onUpdateClientDownloadFailed();
 
 private:
     void checkForUpdates();
+    QString createPackageFile(const UpdateInfo& update_info);
+    void installPackage();
     void setCheckResult(const char* result);
 
     ScopedQPointer<UpdateChecker> update_checker_;
     ScopedQPointer<HttpFileDownloader> update_downloader_;
     ScopedQPointer<UpdateInstaller> update_installer_;
+    ScopedQPointer<UpdateClient> update_client_;
 
     Q_DISABLE_COPY_MOVE(UpdateWorker)
 };

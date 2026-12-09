@@ -45,7 +45,7 @@ namespace {
 // Upper sanity bound on the router-reported host count, used only for pagination.
 const qint64 kMaxHostCount = 500000;
 
-const char kColumnsKey[] = "columns";
+const char kColumnsKey[] = "columns2";
 
 } // namespace
 
@@ -67,6 +67,7 @@ RouterGroupWidget::RouterGroupWidget(QWidget* parent)
                                  HostListModel::Column::COMMENT,
                                  HostListModel::Column::OS,
                                  HostListModel::Column::VERSION,
+                                 HostListModel::Column::UPDATE_CHANNEL,
                                  HostListModel::Column::ARCH,
                                  HostListModel::Column::LAST_CONNECT,
                                  HostListModel::Column::LAST_MODIFY,
@@ -95,6 +96,8 @@ RouterGroupWidget::RouterGroupWidget(QWidget* parent)
         model_->sectionOf(HostListModel::Column::OS), 140);
     ui->tree_host->header()->resizeSection(
         model_->sectionOf(HostListModel::Column::VERSION), 65);
+    ui->tree_host->header()->resizeSection(
+        model_->sectionOf(HostListModel::Column::UPDATE_CHANNEL), 110);
     ui->tree_host->header()->resizeSection(
         model_->sectionOf(HostListModel::Column::LAST_CONNECT), 150);
     ui->tree_host->header()->resizeSection(

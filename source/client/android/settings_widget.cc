@@ -199,7 +199,7 @@ bool SettingsWidget::isEditorPage() const
 void SettingsWidget::onShowUpdate()
 {
     SystemSettings settings;
-    update_page_->check(settings.updateServer(), settings.updatePublicKey(), UserSettings().updateChannel());
+    update_page_->check(settings.updateServer(), UserSettings().updateChannel());
 
     stack_->setCurrentWidget(update_page_);
     emit sig_titleChanged(tr("Update"), true);

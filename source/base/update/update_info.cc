@@ -22,7 +22,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
+#include <QUrl>
 
+#include "base/build_config.h"
 #include "base/logging.h"
 
 namespace {
@@ -115,13 +117,12 @@ std::optional<QVersionNumber> UpdateInfo::targetVersion(
         return version;
     }
 
-    LOG(INFO) << "No rule for version" << current.toString();
     return QVersionNumber();
 }
 
 //--------------------------------------------------------------------------------------------------
 // static
-std::optional<UpdateInfo> UpdateInfo::fromManifest(const QByteArray& buffer,
+std::optional<UpdateInfo> UpdateInfo::fromManifest(const QByteArray& buffer, const QString& server,
                                                    const QString& package, const QString& os,
                                                    const QString& arch, const QString& format)
 {
@@ -150,16 +151,27 @@ std::optional<UpdateInfo> UpdateInfo::fromManifest(const QByteArray& buffer,
         }
     }
 
+    const QVersionNumber version = QVersionNumber::fromString(root.value("version").toString());
+
     // The files of a release lie in one directory, so the manifest names it once and an entry
-    // names nothing but the file.
-    QString path = root.value("path").toString();
+    // names nothing but the file. That path leads to the official source, and a mirror of it keeps
+    // the directory as files/<version> of its own. The official source is told by its host and path,
+    // however the scheme and the port are written.
+    const QUrl official_url(kUpdateServer);
+    const QUrl server_url(server);
+
+    const bool is_mirror = !server.isEmpty() &&
+        (server_url.host() != official_url.host() ||
+         server_url.adjusted(QUrl::StripTrailingSlash).path() != official_url.path());
+
+    QString path = is_mirror ? server + "/files/" + version.toString() : root.value("path").toString();
     while (path.endsWith('/'))
         path.chop(1);
 
     QString file_name = file.value("file").toString();
 
     UpdateInfo update_info;
-    update_info.version_ = QVersionNumber::fromString(root.value("version").toString());
+    update_info.version_ = version;
     update_info.description_ = root.value("description").toString();
     update_info.sha256_ = file.value("sha256").toString().toLower();
     update_info.format_ = file.value("format").toString();

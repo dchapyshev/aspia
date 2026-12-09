@@ -26,6 +26,7 @@ const char* const kCommandHostModify     = "modify";
 const char* const kCommandHostUpdate     = "update";
 const char* const kCommandHostApprove    = "approve";
 const char* const kCommandHostTelemetry  = "telemetry";
+const char* const kCommandHostChannel    = "channel";
 
 const char* const kCommandRelayDisconnect = "disconnect";
 
@@ -47,6 +48,10 @@ const char* const kCommandGroupModify = "modify";
 const char* const kCommandGroupDelete = "delete";
 
 const char* const kCommandPeerDisconnect = "disconnect";
+
+const char* const kCommandUpdateApprove = "approve";
+const char* const kCommandUpdateRevoke  = "revoke";
+const char* const kCommandUpdateCheck   = "check";
 
 const char* const kErrorOk              = "ok";
 const char* const kErrorInvalidRequest  = "invalid_request";

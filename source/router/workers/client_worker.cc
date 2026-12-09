@@ -45,6 +45,7 @@
 #include "router/storage/user_store.h"
 #include "router/workers/host_worker.h"
 #include "router/workers/relay_worker.h"
+#include "router/workers/update_worker.h"
 
 namespace {
 
@@ -85,6 +86,11 @@ void ClientWorker::onPrepare()
             [this]() { onNotifyChanged(NOTIFY_RELAYS); }, Qt::QueuedConnection);
     connect(this, &ClientWorker::sig_clientsChanged,
             relay_worker, &RelayWorker::onClientsChanged, Qt::QueuedConnection);
+
+    UpdateWorker* update_worker = findWorker<UpdateWorker>();
+    CHECK(update_worker);
+    connect(update_worker, &UpdateWorker::sig_updateStateChanged, this,
+            [this]() { onNotifyChanged(NOTIFY_UPDATES); }, Qt::QueuedConnection);
 
     const Settings& settings = Settings::instance();
 
@@ -245,9 +251,10 @@ void ClientWorker::onTimer(TimePoint now)
     const bool users      = (dirty_mask_ & NOTIFY_USERS)      != 0;
     const bool workspaces = (dirty_mask_ & NOTIFY_WORKSPACES) != 0;
     const bool groups     = (dirty_mask_ & NOTIFY_GROUPS)     != 0;
+    const bool updates    = (dirty_mask_ & NOTIFY_UPDATES)    != 0;
     dirty_mask_ = 0;
 
-    // Admin gets the full bitmask (temp-hosts/hosts/relays/clients/users/workspaces/groups).
+    // Admin gets the full bitmask (temp-hosts/hosts/relays/clients/users/workspaces/groups/updates).
     QByteArray admin_payload;
     {
         proto::router::RouterToClient message;
@@ -259,6 +266,7 @@ void ClientWorker::onTimer(TimePoint now)
         notification->set_users_dirty(users);
         notification->set_workspaces_dirty(workspaces);
         notification->set_groups_dirty(groups);
+        notification->set_updates_dirty(updates);
         admin_payload = serialize(message);
     }
 

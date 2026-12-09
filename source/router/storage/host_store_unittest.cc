@@ -264,6 +264,30 @@ TEST_F(HostStoreTest, HostsAreSortedByTheirStatus)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The channels go from the most stable one to the least one, not by their names, and the hosts out
+// of the automatic updates come last.
+TEST_F(HostStoreTest, HostsAreSortedByTheStabilityOfTheirUpdateChannel)
+{
+    const char* const kChannels[] = { "alpha", "", "stable", "beta" };
+
+    QList<HostId> host_ids;
+    for (const char* channel : kChannels)
+    {
+        const HostId host_id = addHost("hash-" + std::to_string(host_ids.size()));
+        ASSERT_NE(host_id, kInvalidHostId);
+        ASSERT_EQ(hosts_.setUpdateChannel(host_id, channel), proto::router::kErrorOk);
+        host_ids.append(host_id);
+    }
+
+    proto::router::HostSort sort;
+    sort.set_field(proto::router::HostSort::FIELD_UPDATE_CHANNEL);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[2], host_ids[3], host_ids[0], host_ids[1] }));
+
+    sort.set_descending(true);
+    EXPECT_EQ(sortedHostIds(sort), QList<HostId>({ host_ids[1], host_ids[0], host_ids[3], host_ids[2] }));
+}
+
+//--------------------------------------------------------------------------------------------------
 TEST_F(HostStoreTest, HostListRefusesAnUnknownSortField)
 {
     ASSERT_NE(addHost("hash-1"), kInvalidHostId);
@@ -604,6 +628,65 @@ TEST_F(HostStoreTest, FailedHostEntryReadIsNotAMissingHost)
 }
 
 //--------------------------------------------------------------------------------------------------
+// Every host is listed with its update channel and OS, online or not, the most recently connected
+// first. A new host is in the stable channel.
+TEST_F(HostStoreTest, EveryHostIsListedWithItsUpdateChannel)
+{
+    const HostId stable_id = addHost("hash-1");
+    const HostId beta_id = addHost("hash-2");
+    ASSERT_NE(stable_id, kInvalidHostId);
+    ASSERT_NE(beta_id, kInvalidHostId);
+
+    ASSERT_TRUE(execRaw(QString("UPDATE hosts SET os_name='Windows 11', last_connect=1 WHERE id=%1").arg(stable_id)));
+    ASSERT_TRUE(execRaw(QString("UPDATE hosts SET update_channel='beta', os_name='Android 14', last_connect=2 "
+                                "WHERE id=%1").arg(beta_id)));
+
+    proto::router::HostList host_list;
+    hosts_.list(&host_list);
+    ASSERT_EQ(host_list.error_code(), proto::router::kErrorOk);
+    ASSERT_EQ(host_list.host_size(), 2);
+
+    EXPECT_EQ(host_list.host(0).host_id(), beta_id);
+    EXPECT_EQ(host_list.host(0).update_channel(), "beta");
+    EXPECT_EQ(host_list.host(0).os_name(), "Android 14");
+
+    EXPECT_EQ(host_list.host(1).host_id(), stable_id);
+    EXPECT_EQ(host_list.host(1).update_channel(), "stable");
+    EXPECT_EQ(host_list.host(1).os_name(), "Windows 11");
+}
+
+//--------------------------------------------------------------------------------------------------
+// The update channel is set apart from the operator edit: the revision stays, so an edit built
+// before the channel was changed is still accepted, and the edit leaves the channel alone.
+TEST_F(HostStoreTest, UpdateChannelIsSetApartFromTheEdit)
+{
+    const HostId host_id = addHost("hash-1");
+    ASSERT_NE(host_id, kInvalidHostId);
+    EXPECT_EQ(findHost(host_id).update_channel(), "stable");
+
+    const qint64 revision = findHost(host_id).revision();
+
+    ASSERT_EQ(hosts_.setUpdateChannel(host_id, "alpha"), proto::router::kErrorOk);
+    EXPECT_EQ(findHost(host_id).update_channel(), "alpha");
+    EXPECT_EQ(findHost(host_id).revision(), revision);
+
+    ASSERT_EQ(hosts_.modify(host_id, revision, 0, 0, "display", "note"), proto::router::kErrorOk);
+    EXPECT_EQ(findHost(host_id).update_channel(), "alpha");
+
+    // Setting the channel the host already has is not an error.
+    EXPECT_EQ(hosts_.setUpdateChannel(host_id, "alpha"), proto::router::kErrorOk);
+
+    ASSERT_EQ(hosts_.setUpdateChannel(host_id, std::string_view()), proto::router::kErrorOk);
+    EXPECT_TRUE(findHost(host_id).update_channel().empty());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostStoreTest, UpdateChannelOfUnknownHostIsNotFound)
+{
+    EXPECT_EQ(hosts_.setUpdateChannel(HostId(54321), "beta"), proto::router::kErrorNotFound);
+}
+
+//--------------------------------------------------------------------------------------------------
 // Removal takes the entry out at once, before the host acknowledges the command, so from that
 // moment the host reads as one the router does not have.
 TEST_F(HostStoreTest, ScheduledRemovalTakesTheHostEntryOut)
@@ -652,7 +735,8 @@ TEST_F(HostStoreTest, UnassignedHostKeepsItsComment)
     const HostId host_id = addHost("hash-1");
     ASSERT_NE(host_id, kInvalidHostId);
 
-    ASSERT_EQ(hosts_.modify(host_id, findHost(host_id).revision(), 0, 0, "display", "note"), proto::router::kErrorOk);
+    ASSERT_EQ(hosts_.modify(host_id, findHost(host_id).revision(), 0, 0, "display", "note"),
+              proto::router::kErrorOk);
 
     const proto::router::Host host = findHost(host_id);
     EXPECT_EQ(host.workspace_id(), 0);

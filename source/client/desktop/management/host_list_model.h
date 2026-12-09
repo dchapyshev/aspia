@@ -48,6 +48,7 @@ public:
         WORKSPACE,
         OS,
         VERSION,
+        UPDATE_CHANNEL,
         ARCH,
         LAST_CONNECT,
         LAST_MODIFY,

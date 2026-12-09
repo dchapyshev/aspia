@@ -60,9 +60,6 @@ public:
     QString updateServer() const;
     void setUpdateServer(const QString& server);
 
-    QByteArray updatePublicKey() const;
-    void setUpdatePublicKey(const QByteArray& key);
-
 private:
     mutable QSettings settings_;
 

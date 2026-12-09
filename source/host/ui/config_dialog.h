@@ -62,6 +62,7 @@ private:
     bool isConfigChanged() const;
     void reloadAll();
     void updateProxyFields();
+    void updateUpdatesTab();
     void reloadUserList();
 
     std::unique_ptr<Ui::ConfigDialog> ui;

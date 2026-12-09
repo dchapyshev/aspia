@@ -211,7 +211,7 @@ void SettingsWidget::onShowUpdate()
 
     SystemSettings settings;
     update_page_->setMaximumVersion(maximum_version);
-    update_page_->check(settings.updateServer(), settings.updatePublicKey(), settings.updateChannel());
+    update_page_->check(settings.updateServer(), settings.updateChannel());
 
     stack_->setCurrentWidget(update_page_);
     emit sig_titleChanged(tr("Update"), true);

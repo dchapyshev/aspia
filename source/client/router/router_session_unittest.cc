@@ -425,6 +425,21 @@ TEST_F(RouterSessionTest, HostListIsParsedAndCached)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The update channel of a host comes with the host, and an empty one stays empty: it takes the host
+// out of the automatic updates.
+TEST_F(RouterSessionTest, UpdateChannelOfHostIsParsed)
+{
+    proto::router::HostList list = hostList(kWorkspaceId, { HostId(1), HostId(2) }, 2);
+    list.mutable_host(0)->set_update_channel("beta");
+
+    const RouterHostList delivered = fetchHosts(list);
+
+    ASSERT_EQ(delivered.hosts.size(), 2);
+    EXPECT_EQ(delivered.hosts.at(0).update_channel, "beta");
+    EXPECT_TRUE(delivered.hosts.at(1).update_channel.isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
 // The temp-host conversation on the client channel: the reply carries the count of the whole
 // list next to the page, and the caller receives both.
 TEST_F(RouterSessionTest, TempHostListIsParsed)

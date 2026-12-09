@@ -171,7 +171,7 @@ TEST(UpdateInfoTest, BrokenRulesAreRejected)
 TEST(UpdateInfoTest, ManifestIsParsed)
 {
     std::optional<UpdateInfo> update_info =
-        UpdateInfo::fromManifest(manifestJson(), "host", "windows", "x86_64", "msi");
+        UpdateInfo::fromManifest(manifestJson(), QString(), "host", "windows", "x86_64", "msi");
 
     ASSERT_TRUE(update_info.has_value());
     ASSERT_TRUE(update_info->isValid());
@@ -195,7 +195,7 @@ TEST(UpdateInfoTest, PlatformWithoutFilesIsNotOffered)
     for (const char* const* platform : kPlatforms)
     {
         std::optional<UpdateInfo> update_info = UpdateInfo::fromManifest(
-            manifestJson(), platform[0], platform[1], platform[2], QString());
+            manifestJson(), QString(), platform[0], platform[1], platform[2], QString());
 
         ASSERT_TRUE(update_info.has_value()) << platform[1];
         EXPECT_FALSE(update_info->isValid()) << platform[1];
@@ -208,17 +208,17 @@ TEST(UpdateInfoTest, PlatformWithoutFilesIsNotOffered)
 TEST(UpdateInfoTest, PreferredFormatIsTaken)
 {
     std::optional<UpdateInfo> rpm =
-        UpdateInfo::fromManifest(manifestJson(), "host", "linux", "x86_64", "rpm");
+        UpdateInfo::fromManifest(manifestJson(), QString(), "host", "linux", "x86_64", "rpm");
     ASSERT_TRUE(rpm.has_value());
     EXPECT_EQ(rpm->url(), QString(kPath) + "/host.rpm");
 
     std::optional<UpdateInfo> any =
-        UpdateInfo::fromManifest(manifestJson(), "host", "linux", "x86_64", QString());
+        UpdateInfo::fromManifest(manifestJson(), QString(), "host", "linux", "x86_64", QString());
     ASSERT_TRUE(any.has_value());
     EXPECT_EQ(any->url(), QString(kPath) + "/host.deb");
 
     std::optional<UpdateInfo> missing =
-        UpdateInfo::fromManifest(manifestJson(), "host", "linux", "x86_64", "msi");
+        UpdateInfo::fromManifest(manifestJson(), QString(), "host", "linux", "x86_64", "msi");
     ASSERT_TRUE(missing.has_value());
     EXPECT_EQ(missing->url(), QString(kPath) + "/host.deb");
 }
@@ -227,7 +227,7 @@ TEST(UpdateInfoTest, PreferredFormatIsTaken)
 TEST(UpdateInfoTest, ManifestWithoutDescriptionIsValid)
 {
     std::optional<UpdateInfo> update_info =
-        UpdateInfo::fromManifest(manifestJson("3.0.6", QString(), kFile, kSha256),
+        UpdateInfo::fromManifest(manifestJson("3.0.6", QString(), kFile, kSha256), QString(),
                                  "host", "windows", "x86_64", "msi");
 
     ASSERT_TRUE(update_info.has_value());
@@ -239,19 +239,19 @@ TEST(UpdateInfoTest, TooLongDescriptionIsRejected)
 {
     QString description = QString("a").repeated(4097);
 
-    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", description, kFile, kSha256),
+    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", description, kFile, kSha256), QString(),
                                           "host", "windows", "x86_64", "msi").has_value());
 }
 
 //--------------------------------------------------------------------------------------------------
 TEST(UpdateInfoTest, BrokenFileNameIsRejected)
 {
-    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", QString(), kSha256),
+    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", QString(), kSha256), QString(),
                                           "host", "windows", "x86_64", "msi").has_value());
 
     QString long_name = QString("a").repeated(256);
 
-    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", long_name, kSha256),
+    EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", long_name, kSha256), QString(),
                                           "host", "windows", "x86_64", "msi").has_value());
 }
 
@@ -267,7 +267,64 @@ TEST(UpdateInfoTest, ManifestWithoutPathIsRejected)
         }
     })").arg(QString(kFile), QString(kSha256)).toUtf8();
 
-    EXPECT_FALSE(UpdateInfo::fromManifest(json, "host", "windows", "x86_64", "msi").has_value());
+    EXPECT_FALSE(UpdateInfo::fromManifest(json, QString(), "host", "windows", "x86_64", "msi").has_value());
+}
+
+//--------------------------------------------------------------------------------------------------
+// A mirror keeps the files of a release itself, so the file is taken from it and not from the
+// official source the manifest names.
+TEST(UpdateInfoTest, FileOfMirrorIsTakenFromMirror)
+{
+    std::optional<UpdateInfo> update_info = UpdateInfo::fromManifest(
+        manifestJson(), "https://updates.example.com/aspia", "host", "windows", "x86_64", "msi");
+
+    ASSERT_TRUE(update_info.has_value());
+    ASSERT_TRUE(update_info->isValid());
+    EXPECT_EQ(update_info->url(), QString("https://updates.example.com/aspia/files/3.0.6/") + kFile);
+    EXPECT_EQ(update_info->sha256(), QString(kSha256));
+}
+
+//--------------------------------------------------------------------------------------------------
+// The official server is not a mirror however its address is written, so its file is taken from the
+// path the manifest names.
+TEST(UpdateInfoTest, FileOfOfficialServerIsTakenFromPath)
+{
+    const char* const kServers[] =
+    {
+        "https://aspia.org/updates",
+        "https://aspia.org/updates/",
+        "https://ASPIA.org/updates",
+        "http://aspia.org/updates",
+        "https://aspia.org:443/updates"
+    };
+
+    for (const char* server : kServers)
+    {
+        std::optional<UpdateInfo> update_info =
+            UpdateInfo::fromManifest(manifestJson(), server, "host", "windows", "x86_64", "msi");
+
+        ASSERT_TRUE(update_info.has_value()) << server;
+        EXPECT_EQ(update_info->url(), QString(kUrl)) << server;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+// The path is not used with a mirror, so a manifest without it is read from a mirror all the same.
+TEST(UpdateInfoTest, ManifestWithoutPathIsReadFromMirror)
+{
+    QByteArray json = QString(R"({
+        "format": 1,
+        "version": "3.0.6",
+        "packages": {
+            "host": { "windows": { "x86_64": [ { "format": "msi", "file": "%1", "sha256": "%2" } ] } }
+        }
+    })").arg(QString(kFile), QString(kSha256)).toUtf8();
+
+    std::optional<UpdateInfo> update_info =
+        UpdateInfo::fromManifest(json, "https://updates.example.com/aspia", "host", "windows", "x86_64", "msi");
+
+    ASSERT_TRUE(update_info.has_value());
+    EXPECT_EQ(update_info->url(), QString("https://updates.example.com/aspia/files/3.0.6/") + kFile);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -284,7 +341,7 @@ TEST(UpdateInfoTest, BrokenSha256IsRejected)
 
     for (const char* sha256 : kHashes)
     {
-        EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", kUrl, sha256),
+        EXPECT_FALSE(UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", kUrl, sha256), QString(),
                                               "host", "windows", "x86_64", "msi").has_value())
             << sha256;
     }
@@ -295,7 +352,7 @@ TEST(UpdateInfoTest, BrokenSha256IsRejected)
 TEST(UpdateInfoTest, Sha256IsLowerCased)
 {
     std::optional<UpdateInfo> update_info =
-        UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", kUrl, QString(kSha256).toUpper()),
+        UpdateInfo::fromManifest(manifestJson("3.0.6", "Release", kUrl, QString(kSha256).toUpper()), QString(),
                                  "host", "windows", "x86_64", "msi");
 
     ASSERT_TRUE(update_info.has_value());
@@ -315,14 +372,14 @@ TEST(UpdateInfoTest, BrokenManifestIsRejected)
 
     for (const char* answer : kAnswers)
     {
-        EXPECT_FALSE(UpdateInfo::fromManifest(QByteArray(answer), "host", "windows", "x86_64",
+        EXPECT_FALSE(UpdateInfo::fromManifest(QByteArray(answer), QString(), "host", "windows", "x86_64",
                                               "msi").has_value()) << answer;
     }
 
     // A manifest without a single package is readable, and what it says is that the release was
     // built for nobody.
     std::optional<UpdateInfo> empty = UpdateInfo::fromManifest(
-        QByteArray(R"({ "format": 1, "packages": {} })"), "host", "windows", "x86_64", "msi");
+        QByteArray(R"({ "format": 1, "packages": {} })"), QString(), "host", "windows", "x86_64", "msi");
 
     ASSERT_TRUE(empty.has_value());
     EXPECT_FALSE(empty->isValid());

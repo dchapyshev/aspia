@@ -70,8 +70,8 @@ public:
     // hosts_remove row for this host_id is finalized. TCP delivers the command reliably; the
     // host's disconnect is treated as a proof of receipt.
     void sendRemoveCommand();
-    // Sends the "update" host command, asking the host to check for updates immediately.
-    void sendUpdateCommand();
+    // Sends the "update" host command. Empty |params| ask the host to check for updates immediately.
+    void sendUpdateCommand(const std::string& params);
 
 signals:
     void sig_started(qint64 session_id);

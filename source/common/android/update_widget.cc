@@ -140,7 +140,7 @@ void UpdateWidget::setMaximumVersion(const QVersionNumber& version)
 }
 
 //--------------------------------------------------------------------------------------------------
-void UpdateWidget::check(const QString& server, const QByteArray& public_key, const QString& channel)
+void UpdateWidget::check(const QString& server, const QString& channel)
 {
     // The screen is left and entered again while the update it started is downloading, and a check
     // over it would take away the package the installation is waiting for.
@@ -148,7 +148,6 @@ void UpdateWidget::check(const QString& server, const QByteArray& public_key, co
         return;
 
     server_ = server;
-    public_key_ = public_key;
     channel_ = channel;
     update_info_ = UpdateInfo();
 
@@ -172,8 +171,6 @@ void UpdateWidget::check(const QString& server, const QByteArray& public_key, co
     checker_ = new UpdateChecker(channel_, package_, this);
     checker_->setServer(server_);
     checker_->setMaximumVersion(maximum_version_);
-    if (!public_key_.isEmpty())
-        checker_->setPublicKeys({ public_key_ });
 
     connect(checker_, &UpdateChecker::sig_checkFinished, this, &UpdateWidget::onCheckFinished);
     connect(checker_, &UpdateChecker::sig_checkFailed, this, &UpdateWidget::onCheckFailed);
@@ -304,7 +301,7 @@ void UpdateWidget::onUpdateClicked()
 void UpdateWidget::onCheckClicked()
 {
     LOG(INFO) << "[ACTION] Check for updates again";
-    check(server_, public_key_, channel_);
+    check(server_, channel_);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -76,6 +76,15 @@ protected:
         return request;
     }
 
+    proto::router::HostRequest makeChannelRequest(HostId host_id, std::string_view update_channel)
+    {
+        proto::router::HostRequest request;
+        request.set_command_name(proto::router::kCommandHostChannel);
+        request.mutable_host()->set_host_id(host_id);
+        request.mutable_host()->set_update_channel(std::string(update_channel));
+        return request;
+    }
+
     qint64 addGroup(qint64 workspace_id, const QString& name)
     {
         qint64 entry_id = -1;
@@ -138,6 +147,67 @@ TEST_F(HostRequestHandlerTest, OversizedFieldsAreRejected)
     const proto::router::Host stored = findHost(host_id_);
     EXPECT_TRUE(stored.display_name().empty());
     EXPECT_TRUE(stored.comment().empty());
+}
+
+//--------------------------------------------------------------------------------------------------
+// Only an administrator chooses the update channel, and that is a command of its own. The edit
+// of the manager channel ignores a channel it carries.
+TEST_F(HostRequestHandlerTest, MemberEditDoesNotChangeUpdateChannel)
+{
+    proto::router::HostRequest request = makeRequest(host_id_, 0, "display");
+    request.mutable_host()->set_update_channel("beta");
+
+    EXPECT_EQ(handle(request).error_code, proto::router::kErrorOk);
+
+    const proto::router::Host stored = findHost(host_id_);
+    EXPECT_EQ(stored.display_name(), "display");
+    EXPECT_EQ(stored.update_channel(), "stable");
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostRequestHandlerTest, ChannelCommandSetsUpdateChannelAndNotifies)
+{
+    const qint64 revision = findHost(host_id_).revision();
+
+    const RequestResult result = handleHostChannelRequest(db_, makeChannelRequest(host_id_, "beta"));
+
+    EXPECT_EQ(result.error_code, proto::router::kErrorOk);
+    EXPECT_EQ(result.notify_flags, quint32(ClientWorker::NOTIFY_HOSTS));
+
+    const proto::router::Host stored = findHost(host_id_);
+    EXPECT_EQ(stored.update_channel(), "beta");
+    EXPECT_EQ(stored.revision(), revision);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A channel the router does not mirror would silently leave the host without updates, so it is refused.
+TEST_F(HostRequestHandlerTest, UnknownUpdateChannelIsRejected)
+{
+    for (const char* channel : { "nightly", "Stable", " " })
+    {
+        const RequestResult result = handleHostChannelRequest(db_, makeChannelRequest(host_id_, channel));
+        EXPECT_EQ(result.error_code, proto::router::kErrorInvalidData) << channel;
+        EXPECT_EQ(result.notify_flags, 0u) << channel;
+    }
+
+    EXPECT_EQ(findHost(host_id_).update_channel(), "stable");
+}
+
+//--------------------------------------------------------------------------------------------------
+// An empty channel is how a host is taken out of the automatic updates.
+TEST_F(HostRequestHandlerTest, EmptyUpdateChannelIsAccepted)
+{
+    EXPECT_EQ(handleHostChannelRequest(db_, makeChannelRequest(host_id_, std::string_view())).error_code,
+              proto::router::kErrorOk);
+    EXPECT_TRUE(findHost(host_id_).update_channel().empty());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(HostRequestHandlerTest, UpdateChannelOfUnknownHostIsNotFound)
+{
+    const RequestResult result = handleHostChannelRequest(db_, makeChannelRequest(HostId(54321), "beta"));
+    EXPECT_EQ(result.error_code, proto::router::kErrorNotFound);
+    EXPECT_EQ(result.notify_flags, 0u);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -798,6 +798,8 @@ void ServiceWorker::connectToRouter(const Location& location)
     CHECK(update_worker);
     connect(router_manager_, &RouterManager::sig_checkUpdates,
             update_worker, &UpdateWorker::onCheckUpdates, Qt::QueuedConnection);
+    connect(router_manager_, &RouterManager::sig_updateFromRouter,
+            update_worker, &UpdateWorker::onUpdateFromRouter, Qt::QueuedConnection);
     connect(update_worker, &UpdateWorker::sig_updateCheckFinished,
             router_manager_, &RouterManager::onTelemetryChanged, Qt::QueuedConnection);
 

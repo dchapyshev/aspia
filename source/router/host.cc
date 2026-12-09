@@ -180,10 +180,12 @@ void Host::sendRemoveCommand()
 }
 
 //--------------------------------------------------------------------------------------------------
-void Host::sendUpdateCommand()
+void Host::sendUpdateCommand(const std::string& params)
 {
     proto::router::RouterToHost message;
-    message.mutable_host_command()->set_command_name(proto::router::kCommandHostUpdate);
+    proto::router::HostCommand* host_command = message.mutable_host_command();
+    host_command->set_command_name(proto::router::kCommandHostUpdate);
+    host_command->set_params(params);
     sendMessage(0, serialize(message));
 }
 

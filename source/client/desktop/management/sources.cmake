@@ -75,6 +75,9 @@ collect_sources(SOURCE_CLIENT_CORE_DESKTOP_MANAGEMENT_TAB
     router_status_widget.ui
     router_temp_hosts_widget.cc
     router_temp_hosts_widget.h
+    router_updates_widget.cc
+    router_updates_widget.h
+    router_updates_widget.ui
     router_user_dialog.cc
     router_user_dialog.h
     router_user_dialog.ui

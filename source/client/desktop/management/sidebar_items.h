@@ -42,7 +42,8 @@ public:
         ROUTER_CLIENTS,
         ROUTER_RELAYS,
         ROUTER_QS_HOSTS,
-        ROUTER_ACCESS_LOG
+        ROUTER_ACCESS_LOG,
+        ROUTER_UPDATES
     };
 
     Type itemType() const { return type_; }
@@ -163,6 +164,15 @@ class SidebarRouterAccessLog final : public SidebarItem
 
 public:
     explicit SidebarRouterAccessLog(QTreeWidgetItem* parent);
+};
+
+//--------------------------------------------------------------------------------------------------
+class SidebarRouterUpdates final : public SidebarItem
+{
+    Q_DECLARE_TR_FUNCTIONS(SidebarRouterUpdates)
+
+public:
+    explicit SidebarRouterUpdates(QTreeWidgetItem* parent);
 };
 
 //--------------------------------------------------------------------------------------------------

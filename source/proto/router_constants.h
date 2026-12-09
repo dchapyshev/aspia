@@ -81,6 +81,7 @@ extern const char* const kCommandHostModify;
 extern const char* const kCommandHostUpdate;
 extern const char* const kCommandHostApprove;
 extern const char* const kCommandHostTelemetry;
+extern const char* const kCommandHostChannel;
 
 // Command names for RelayRequest.
 extern const char* const kCommandRelayDisconnect;
@@ -109,6 +110,11 @@ extern const char* const kCommandGroupDelete;
 
 // Command names for PeerRequest.
 extern const char* const kCommandPeerDisconnect;
+
+// Command names for UpdateRequest.
+extern const char* const kCommandUpdateApprove;
+extern const char* const kCommandUpdateRevoke;
+extern const char* const kCommandUpdateCheck;
 
 // Error codes of the router results.
 extern const char* const kErrorOk;

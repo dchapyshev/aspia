@@ -227,6 +227,15 @@
         <file>ai-online.svg</file>
         <file>dashboard-layout.svg</file>
         <file>database.svg</file>
+        <file>update.svg</file>
+        <file>update-add.svg</file>
+        <file>update-approved.svg</file>
+        <file>update-declined.svg</file>
+        <file>update-locked.svg</file>
+        <file>update-modify.svg</file>
+        <file>update-remove.svg</file>
+        <file>update-search.svg</file>
+        <file>update-unapproved.svg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file alias="JetBrainsMono-Regular.ttf">fonts/JetBrainsMono-Regular.ttf</file>

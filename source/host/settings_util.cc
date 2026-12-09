@@ -33,7 +33,6 @@
 #include "base/net/address.h"
 #include "base/net/curl_util.h"
 #include "base/peer/user.h"
-#include "base/update/update_signatures.h"
 #include "host/database.h"
 #include "host/system_settings.h"
 
@@ -55,7 +54,6 @@ const char kApplicationShutdownDisabled[] = "application_shutdown_disabled";
 const char kAutoUpdateEnabled[] = "auto_update_enabled";
 const char kUpdateCheckFrequency[] = "update_check_frequency";
 const char kUpdateServer[] = "update_server";
-const char kUpdatePublicKey[] = "update_public_key";
 
 const char kSeedKey[] = "seed_key";
 const char kTcpPort[] = "tcp_port";
@@ -100,7 +98,6 @@ QJsonObject exportSystemSettings()
     obj[kAutoUpdateEnabled] = settings.isAutoUpdateEnabled();
     obj[kUpdateCheckFrequency] = settings.updateCheckFrequency();
     obj[kUpdateServer] = settings.updateServer();
-    obj[kUpdatePublicKey] = QString::fromLatin1(settings.updatePublicKey().toHex());
     return obj;
 }
 
@@ -200,12 +197,7 @@ void importSystemSettings(const QJsonObject& obj)
         settings.setUpdateCheckFrequency(obj[kUpdateCheckFrequency].toInt());
 
     if (obj.contains(kUpdateServer))
-    {
-        const QByteArray key_hex = obj[kUpdatePublicKey].toString().trimmed().toLatin1();
-
         settings.setUpdateServer(obj[kUpdateServer].toString().trimmed());
-        settings.setUpdatePublicKey(QByteArray::fromHex(key_hex));
-    }
 
     settings.sync();
 }
@@ -217,16 +209,11 @@ bool isValidUpdateServer(const QJsonObject& obj)
         return true;
 
     const QString server = obj[kUpdateServer].toString().trimmed();
-    const QByteArray key_hex = obj[kUpdatePublicKey].toString().trimmed().toLower().toLatin1();
-    const QByteArray key = QByteArray::fromHex(key_hex);
+    if (server.isEmpty())
+        return true;
 
     const QUrl url(server, QUrl::StrictMode);
-    const bool server_valid = server.isEmpty() || (url.isValid() && !url.host().isEmpty() &&
-        (url.scheme() == "https" || url.scheme() == "http"));
-    const bool key_valid = key_hex.isEmpty() ||
-        (key.toHex() == key_hex && UpdateSignatures::isValidPublicKey(key));
-
-    return server_valid && key_valid && (!server.isEmpty() || key.isEmpty());
+    return url.isValid() && !url.host().isEmpty() && (url.scheme() == "https" || url.scheme() == "http");
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -361,8 +348,7 @@ bool SettingsUtil::importFromFile(const QString& path, bool silent, QWidget* par
         LOG(ERROR) << "Invalid update server in the source file";
         if (!silent)
         {
-            showError(parent, tr("The source file contains an invalid update server address or public "
-                                 "key. Public keys of versions earlier than 3.7.0 are no longer supported."));
+            showError(parent, tr("The source file contains an invalid update server address."));
         }
         return false;
     }

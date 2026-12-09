@@ -28,7 +28,6 @@
 namespace {
 
 const QString kUpdateServerParam = "update/address";
-const QString kUpdatePublicKeyParam = "update/public_key";
 
 //--------------------------------------------------------------------------------------------------
 QString filePath()
@@ -84,16 +83,4 @@ QString SystemSettings::updateServer() const
 void SystemSettings::setUpdateServer(const QString& server)
 {
     settings_.setValue(kUpdateServerParam, server);
-}
-
-//--------------------------------------------------------------------------------------------------
-QByteArray SystemSettings::updatePublicKey() const
-{
-    return QByteArray::fromHex(settings_.value(kUpdatePublicKeyParam).toString().toLatin1());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SystemSettings::setUpdatePublicKey(const QByteArray& public_key)
-{
-    settings_.setValue(kUpdatePublicKeyParam, QString::fromLatin1(public_key.toHex()));
 }

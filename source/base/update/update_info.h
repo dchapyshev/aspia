@@ -40,12 +40,15 @@ public:
                                                        const QVersionNumber& current);
 
     // The file of |package| built for this OS and architecture, taken from the manifest of one
-    // version. |format| is the package format to prefer; with an empty one, or when the manifest
-    // has no file of that format, the first file listed is taken. An invalid answer means the
-    // release has no build for this platform, and no value at all that the manifest is broken.
-    static std::optional<UpdateInfo> fromManifest(const QByteArray& buffer, const QString& package,
-                                                  const QString& os, const QString& arch,
-                                                  const QString& format);
+    // version that came from |server|. |format| is the package format to prefer; with an empty one,
+    // or when the manifest has no file of that format, the first file listed is taken. The file of
+    // the official server, or of an empty |server|, lies at the path the manifest names; any other
+    // server is a mirror of it and keeps the file in its files/<version> directory. An invalid
+    // answer means the release has no build for this platform, and no value at all that the
+    // manifest is broken.
+    static std::optional<UpdateInfo> fromManifest(const QByteArray& buffer, const QString& server,
+                                                  const QString& package, const QString& os,
+                                                  const QString& arch, const QString& format);
 
     bool isValid() const { return valid_; }
     const QVersionNumber& version() const { return version_; }

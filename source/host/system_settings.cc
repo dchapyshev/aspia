@@ -34,7 +34,6 @@ const QString kUpdateChannel = "update/channel";
 const QString kUpdateAutoUpdate = "update/auto_update";
 const QString kUpdateCheckFrequency = "update/check_frequency";
 const QString kUpdateServerAddress = "update/address";
-const QString kUpdatePublicKey = "update/public_key";
 
 } // namespace
 
@@ -161,16 +160,4 @@ QString SystemSettings::updateServer() const
 void SystemSettings::setUpdateServer(const QString& server)
 {
     settings_.setValue(kUpdateServerAddress, server);
-}
-
-//--------------------------------------------------------------------------------------------------
-QByteArray SystemSettings::updatePublicKey() const
-{
-    return QByteArray::fromHex(settings_.value(kUpdatePublicKey).toString().toLatin1());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SystemSettings::setUpdatePublicKey(const QByteArray& key)
-{
-    settings_.setValue(kUpdatePublicKey, QString::fromLatin1(key.toHex()));
 }

@@ -76,6 +76,7 @@ signals:
     void sig_usersChanged();
     void sig_workspacesChanged();
     void sig_groupsChanged();
+    void sig_updatesChanged();
     void sig_credentialsChanged();
     void sig_profilesChanged();
     void sig_localGroupsChanged();

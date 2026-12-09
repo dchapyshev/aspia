@@ -176,6 +176,8 @@ const char* hostSortExpression(proto::router::HostSort::Field field)
             return "last_modify";
         case proto::router::HostSort::FIELD_STATUS:
             return "online";
+        case proto::router::HostSort::FIELD_UPDATE_CHANNEL:
+            return "(CASE update_channel WHEN 'stable' THEN 0 WHEN 'beta' THEN 1 WHEN 'alpha' THEN 2 ELSE 3 END)";
         default:
             return nullptr;
     }
@@ -662,6 +664,34 @@ std::string_view HostStore::modify(HostId host_id, qint64 base_revision, qint64 
 }
 
 //--------------------------------------------------------------------------------------------------
+std::string_view HostStore::setUpdateChannel(HostId host_id, std::string_view update_channel)
+{
+    if (!isValid())
+    {
+        LOG(ERROR) << "Database is not valid";
+        return proto::router::kErrorInternalError;
+    }
+
+    SqlQuery query(db(), "UPDATE hosts SET update_channel=? WHERE id=?");
+    query.addText(update_channel);
+    query.addUInt64(host_id);
+
+    if (!query.exec())
+    {
+        LOG(ERROR) << "Unable to execute query:" << db().lastError();
+        return proto::router::kErrorInternalError;
+    }
+
+    if (db().changes() == 0)
+    {
+        LOG(ERROR) << "Host not found:" << host_id;
+        return proto::router::kErrorNotFound;
+    }
+
+    return proto::router::kErrorOk;
+}
+
+//--------------------------------------------------------------------------------------------------
 void HostStore::list(const proto::router::HostFilter& filter, const proto::router::HostSort& sort,
     qint64 offset, qint64 count, proto::router::HostList* out) const
 {
@@ -696,7 +726,7 @@ void HostStore::list(const proto::router::HostFilter& filter, const proto::route
 
     const std::string sql = strCat({
         "SELECT id, revision, workspace_id, group_id, display_name, computer_name, cpu_arch, "
-        "version, os_name, address, comment, last_connect, last_modify FROM hosts",
+        "version, os_name, address, comment, last_connect, last_modify, update_channel FROM hosts",
         hostFilterClause(filter),
         " ORDER BY ", sort_expression, sort.descending() ? " DESC" : "", ", id LIMIT ? OFFSET ?"});
 
@@ -741,6 +771,7 @@ void HostStore::list(const proto::router::HostFilter& filter, const proto::route
         host->set_comment(query.columnTextView(10));
         host->set_last_connect(query.columnInt64(11));
         host->set_last_modify(query.columnInt64(12));
+        host->set_update_channel(query.columnTextView(13));
     }
 
     out->set_error_code(proto::router::kErrorOk);
@@ -776,7 +807,7 @@ void HostStore::list(qint64 workspace_id, qint64 group_id, const proto::router::
     const bool any_group = group_id < 0;
     const std::string sql = strCat({
         "SELECT id, revision, workspace_id, group_id, display_name, computer_name, cpu_arch, "
-        "version, os_name, address, comment, last_connect, last_modify "
+        "version, os_name, address, comment, last_connect, last_modify, update_channel "
         "FROM hosts WHERE workspace_id=?",
         any_group ? "" : " AND group_id=?",
         " ORDER BY ", sort_expression, sort.descending() ? " DESC" : "", ", id LIMIT ? OFFSET ?"});
@@ -824,6 +855,44 @@ void HostStore::list(qint64 workspace_id, qint64 group_id, const proto::router::
         host->set_comment(query.columnTextView(10));
         host->set_last_connect(query.columnInt64(11));
         host->set_last_modify(query.columnInt64(12));
+        host->set_update_channel(query.columnTextView(13));
+    }
+
+    out->set_error_code(proto::router::kErrorOk);
+}
+
+//--------------------------------------------------------------------------------------------------
+void HostStore::list(proto::router::HostList* out) const
+{
+    if (!isValid())
+    {
+        LOG(ERROR) << "Database is not valid";
+        out->set_error_code(proto::router::kErrorInternalError);
+        return;
+    }
+
+    SqlQuery query(db(), "SELECT id, update_channel, os_name, version FROM hosts ORDER BY last_connect DESC, id");
+
+    for (;;)
+    {
+        const SqlQuery::StepResult step = query.next();
+        if (step == SqlQuery::StepResult::FAILED)
+        {
+            // An error reply must not carry the partial list scanned so far.
+            LOG(ERROR) << "Unable to execute query:" << db().lastError();
+            out->clear_host();
+            out->set_error_code(proto::router::kErrorInternalError);
+            return;
+        }
+
+        if (step == SqlQuery::StepResult::DONE)
+            break;
+
+        proto::router::Host* host = out->add_host();
+        host->set_host_id(query.columnUInt64(0));
+        host->set_update_channel(query.columnTextView(1));
+        host->set_os_name(query.columnTextView(2));
+        host->set_version(query.columnTextView(3));
     }
 
     out->set_error_code(proto::router::kErrorOk);
@@ -999,7 +1068,7 @@ void HostStore::search(std::string_view query_text, const std::set<qint64>& work
 
     const std::string sql =
         "SELECT id, revision, workspace_id, group_id, display_name, computer_name, cpu_arch, "
-        "version, os_name, address, comment, last_connect, last_modify" +
+        "version, os_name, address, comment, last_connect, last_modify, update_channel" +
         where + " ORDER BY display_name LIMIT ? OFFSET ?";
 
     SqlQuery query(db(), sql);
@@ -1050,6 +1119,7 @@ void HostStore::search(std::string_view query_text, const std::set<qint64>& work
         host->set_comment(query.columnTextView(10));
         host->set_last_connect(query.columnInt64(11));
         host->set_last_modify(query.columnInt64(12));
+        host->set_update_channel(query.columnTextView(13));
     }
 
     out->set_error_code(proto::router::kErrorOk);

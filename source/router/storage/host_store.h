@@ -83,6 +83,13 @@ public:
     std::string_view modify(HostId host_id, qint64 base_revision, qint64 workspace_id,
         qint64 group_id, std::string_view display_name, std::string_view comment);
 
+    // Sets the update channel of a host, an empty one takes it out of the automatic updates.
+    // |update_channel| is stored as given, the caller checks that the router knows it. The channel
+    // is not edited together with the other fields, so the revision stays and an edit built on it
+    // is still accepted. Returns kErrorNotFound for an unknown host and kErrorInternalError when
+    // the database fails.
+    std::string_view setUpdateChannel(HostId host_id, std::string_view update_channel);
+
     // Appends every host in the database (admin-only call site) that passes |filter| to |out| and
     // sets its error_code, reading rows straight into the protobuf message. A filter with more
     // workspaces than kMaxHostFilterWorkspaces or with a negative one is refused, as is |sort| with
@@ -99,6 +106,11 @@ public:
     // above.
     void list(qint64 workspace_id, qint64 group_id, const proto::router::HostSort& sort, qint64 offset,
         qint64 count, proto::router::HostList* out) const;
+
+    // Appends every host in the database to |out|, the most recently connected first, without a page,
+    // and sets its error_code. Made for the update of hosts: fills only Host.host_id,
+    // Host.update_channel, Host.os_name and Host.version.
+    void list(proto::router::HostList* out) const;
 
     // Reads into |count| the host count in the same scope as the matching list() overload. Used
     // by the client to drive pagination UI without fetching the full list. Returns

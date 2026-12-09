@@ -24,7 +24,6 @@
 class ComboBox;
 class LineEdit;
 class Switch;
-class TextArea;
 
 class UpdateSettingsWidget final : public ScrollArea
 {
@@ -47,7 +46,6 @@ private:
     Switch* check_on_startup_ = nullptr;
     ComboBox* channel_ = nullptr;
     LineEdit* server_ = nullptr;
-    TextArea* public_key_ = nullptr;
 
     Q_DISABLE_COPY_MOVE(UpdateSettingsWidget)
 };

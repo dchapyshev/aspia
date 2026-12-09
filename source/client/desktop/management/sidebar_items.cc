@@ -203,6 +203,14 @@ SidebarRouterAccessLog::SidebarRouterAccessLog(QTreeWidgetItem* parent)
 }
 
 //--------------------------------------------------------------------------------------------------
+SidebarRouterUpdates::SidebarRouterUpdates(QTreeWidgetItem* parent)
+    : SidebarItem(ROUTER_UPDATES, /*group_id=*/-1, parent)
+{
+    setText(0, tr("Updates"));
+    setIcon(0, QIcon(":/img/update.svg"));
+}
+
+//--------------------------------------------------------------------------------------------------
 SidebarRouterRelays::SidebarRouterRelays(QTreeWidgetItem* parent)
     : SidebarItem(ROUTER_RELAYS, /*group_id=*/-1, parent)
 {

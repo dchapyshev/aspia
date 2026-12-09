@@ -43,6 +43,7 @@ list(APPEND SOURCE_PROTO
     router_peer.proto
     router_relay.proto
     router_sync.proto
+    router_update.proto
     storage.proto
     stun.proto
     system_info.proto

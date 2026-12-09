@@ -725,8 +725,8 @@ void SettingsTab::onCheckForUpdatesClicked()
 
     SystemSettings settings;
     AutoQPointer<UpdateDialog> dialog(new UpdateDialog(
-        settings.updateServer(), settings.updatePublicKey(), ui->combobox_update_channel->currentData().toString(),
-        "client", proxy.settings(), QVersionNumber(), UpdateDialog::Action::ASK, this));
+        settings.updateServer(), ui->combobox_update_channel->currentData().toString(), "client", proxy.settings(),
+        QVersionNumber(), UpdateDialog::Action::ASK, this));
     dialog->exec();
 }
 

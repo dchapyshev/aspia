@@ -46,6 +46,7 @@
 #include "router/workers/host_worker.h"
 #include "router/workers/relay_worker.h"
 #include "router/workers/stun_worker.h"
+#include "router/workers/update_worker.h"
 
 namespace {
 
@@ -508,6 +509,7 @@ int main(int argc, char* argv[])
     application.addWorker(std::make_unique<HostWorker>());
     application.addWorker(std::make_unique<RelayWorker>());
     application.addWorker(std::make_unique<StunWorker>());
+    application.addWorker(std::make_unique<UpdateWorker>());
 
     return Service().exec(application);
 }

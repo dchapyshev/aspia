@@ -20,6 +20,7 @@
 
 #include <set>
 
+#include "base/build_config.h"
 #include "base/logging.h"
 #include "base/string_util.h"
 #include "base/peer/host_id.h"
@@ -143,6 +144,30 @@ RequestResult handleHostRequest(Database& database, const RequestCaller& caller,
 
     result.error_code = proto::router::kErrorOk;
     result.notify_flags = ClientWorker::NOTIFY_HOSTS;
+    return result;
+}
+
+//--------------------------------------------------------------------------------------------------
+RequestResult handleHostChannelRequest(Database& database, const proto::router::HostRequest& request)
+{
+    RequestResult result;
+
+    const HostId host_id = request.host().host_id();
+
+    // An empty channel takes the host out of the automatic updates.
+    const QString update_channel = QString::fromStdString(request.host().update_channel());
+    if (!update_channel.isEmpty() &&
+        std::find(kUpdateChannels.cbegin(), kUpdateChannels.cend(), update_channel) == kUpdateChannels.cend())
+    {
+        LOG(ERROR) << "Unknown update channel" << update_channel << "for host" << host_id;
+        result.error_code = proto::router::kErrorInvalidData;
+        return result;
+    }
+
+    result.error_code = HostStore(database).setUpdateChannel(host_id, request.host().update_channel());
+    if (result.error_code == proto::router::kErrorOk)
+        result.notify_flags = ClientWorker::NOTIFY_HOSTS;
+
     return result;
 }
 

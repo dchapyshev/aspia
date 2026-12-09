@@ -25,6 +25,7 @@
 #include "base/version_constants.h"
 #include "base/net/http_file_downloader.h"
 #include "base/update/update_checker.h"
+#include "base/update/update_client.h"
 #include "base/update/update_info.h"
 #include "base/update/update_installer.h"
 #include "host/database.h"
@@ -69,7 +70,7 @@ UpdateWorker::~UpdateWorker()
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onCheckUpdates()
 {
-    if (update_checker_ || update_downloader_ || update_installer_)
+    if (update_checker_ || update_downloader_ || update_installer_ || update_client_)
     {
         LOG(INFO) << "Update already in progress";
         return;
@@ -95,14 +96,11 @@ void UpdateWorker::onCheckUpdates()
     }
 
     SystemSettings settings;
-    QByteArray public_key = settings.updatePublicKey();
 
     update_checker_ = new UpdateChecker(settings.updateChannel(), kHostUpdatePackage, this);
     update_checker_->setServer(settings.updateServer());
     update_checker_->setProxy(Database::instance().proxySettings());
     update_checker_->setMaximumVersion(router_version);
-    if (!public_key.isEmpty())
-        update_checker_->setPublicKeys({ public_key });
 
     connect(update_checker_, &UpdateChecker::sig_checkFinished,
             this, &UpdateWorker::onUpdateCheckFinished);
@@ -111,6 +109,52 @@ void UpdateWorker::onCheckUpdates()
 
     LOG(INFO) << "Start checking for updates";
     update_checker_->start();
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onUpdateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
+                                      const QVersionNumber& version)
+{
+    if (update_client_)
+    {
+        LOG(INFO) << "Update already in progress";
+        return;
+    }
+
+    if (update_checker_)
+    {
+        update_checker_->disconnect(this);
+        update_checker_.reset();
+    }
+
+    if (update_downloader_)
+    {
+        update_downloader_->disconnect(this);
+        update_downloader_.reset();
+    }
+
+    update_installer_.reset();
+
+    HostStorage storage;
+    storage.setLastUpdateCheck(std::time(nullptr));
+    storage.setUpdateRetryTime(0);
+    storage.setUpdateCheckResult(QString());
+    storage.setUpdateInstallVersion(QString());
+
+    update_client_ = new UpdateClient(kHostUpdatePackage, this);
+    update_client_->setProxy(Database::instance().proxySettings());
+
+    connect(update_client_, &UpdateClient::sig_checkFinished,
+            this, &UpdateWorker::onUpdateClientCheckFinished);
+    connect(update_client_, &UpdateClient::sig_checkFailed,
+            this, &UpdateWorker::onUpdateClientCheckFailed);
+    connect(update_client_, &UpdateClient::sig_downloadCompleted,
+            this, &UpdateWorker::onUpdateClientDownloadCompleted);
+    connect(update_client_, &UpdateClient::sig_downloadFailed,
+            this, &UpdateWorker::onUpdateClientDownloadFailed);
+
+    LOG(INFO) << "Start updating to version" << version << "from the router";
+    update_client_->start(address, port, public_key, version);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -152,6 +196,13 @@ void UpdateWorker::onStop()
         update_downloader_.reset();
     }
 
+    if (update_client_)
+    {
+        update_client_->disconnect(this);
+        update_client_.reset();
+    }
+
+    // The installer goes last: it removes the package, and that is not done while the package is open.
     update_installer_.reset();
 }
 
@@ -164,7 +215,8 @@ void UpdateWorker::onTimer(TimePoint /* now */)
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onUpdateCheckFinished(const UpdateInfo& update_info)
 {
-    CHECK(update_checker_);
+    if (!update_checker_)
+        return;
 
     do
     {
@@ -177,24 +229,9 @@ void UpdateWorker::onUpdateCheckFinished(const UpdateInfo& update_info)
 
         LOG(INFO) << "New version available:" << update_info.version().toString();
 
-        if (!UpdateInstaller::isSupported(update_info.format()))
-        {
-            LOG(ERROR) << "Package of format" << update_info.format() << "cannot be installed here";
-            setCheckResult(kResultUnsupportedPackage);
-            break;
-        }
-
-        update_installer_ = new UpdateInstaller(UpdateInstaller::Mode::SERVICE, this);
-
-        QString file_path = update_installer_->createPackageFile(update_info);
+        QString file_path = createPackageFile(update_info);
         if (file_path.isEmpty())
-        {
-            update_installer_.reset();
-            setCheckResult(kResultInstallFailed);
             break;
-        }
-
-        HostStorage().setUpdateInstallVersion(update_info.version().toString());
 
         update_downloader_ = new HttpFileDownloader(update_info.url(), file_path, this);
         update_downloader_->setProxy(Database::instance().proxySettings());
@@ -217,7 +254,8 @@ void UpdateWorker::onUpdateCheckFinished(const UpdateInfo& update_info)
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onUpdateCheckFailed()
 {
-    CHECK(update_checker_);
+    if (!update_checker_)
+        return;
 
     LOG(ERROR) << "Error while retrieving update information";
 
@@ -231,8 +269,10 @@ void UpdateWorker::onUpdateCheckFailed()
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onFileDownloaderError(const QString& error)
 {
+    if (!update_downloader_)
+        return;
+
     LOG(ERROR) << "Unable to download update:" << error;
-    CHECK(update_downloader_);
 
     update_downloader_->disconnect(this);
     update_downloader_.reset();
@@ -245,26 +285,10 @@ void UpdateWorker::onFileDownloaderError(const QString& error)
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onFileDownloaderCompleted()
 {
-    CHECK(update_downloader_);
-    CHECK(update_installer_);
+    if (!update_downloader_)
+        return;
 
-    setCheckResult(kResultInstallStarted);
-
-    // Nothing waits for the installer here. The package restarts the service that started it.
-    UpdateInstaller::Result result = update_installer_->install();
-
-    if (result == UpdateInstaller::Result::DAMAGED)
-    {
-        LOG(ERROR) << "Update package does not match the manifest";
-        setCheckResult(kResultDamagedPackage);
-    }
-    else if (result == UpdateInstaller::Result::FAILED)
-    {
-        LOG(ERROR) << "Unable to start the installation of the update";
-        setCheckResult(kResultInstallFailed);
-    }
-
-    update_installer_.reset();
+    installPackage();
 
     update_downloader_->disconnect(this);
     update_downloader_.reset();
@@ -277,8 +301,68 @@ void UpdateWorker::onFileDownloaderProgress(int percentage)
 }
 
 //--------------------------------------------------------------------------------------------------
+void UpdateWorker::onUpdateClientCheckFinished(const UpdateInfo& update_info)
+{
+    CHECK(update_client_);
+
+    LOG(INFO) << "Router offers version" << update_info.version();
+
+    QString file_path = createPackageFile(update_info);
+    if (file_path.isEmpty())
+    {
+        update_client_->disconnect(this);
+        update_client_.reset();
+        return;
+    }
+
+    update_client_->download(file_path);
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onUpdateClientCheckFailed()
+{
+    CHECK(update_client_);
+
+    LOG(ERROR) << "Unable to take the update from the router";
+
+    update_client_->disconnect(this);
+    update_client_.reset();
+
+    setCheckResult(kResultCheckFailed);
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onUpdateClientDownloadCompleted()
+{
+    CHECK(update_client_);
+
+    installPackage();
+
+    update_client_->disconnect(this);
+    update_client_.reset();
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onUpdateClientDownloadFailed()
+{
+    CHECK(update_client_);
+
+    LOG(ERROR) << "Unable to download the update from the router";
+
+    update_client_->disconnect(this);
+    update_client_.reset();
+    update_installer_.reset();
+
+    setCheckResult(kResultDownloadFailed);
+}
+
+//--------------------------------------------------------------------------------------------------
 void UpdateWorker::checkForUpdates()
 {
+    // The router updates the hosts connected to it.
+    if (Database::instance().isRouterEnabled())
+        return;
+
     SystemSettings settings;
     if (!settings.isAutoUpdateEnabled())
         return;
@@ -310,6 +394,54 @@ void UpdateWorker::checkForUpdates()
         return;
 
     onCheckUpdates();
+}
+
+//--------------------------------------------------------------------------------------------------
+QString UpdateWorker::createPackageFile(const UpdateInfo& update_info)
+{
+    if (!UpdateInstaller::isSupported(update_info.format()))
+    {
+        LOG(ERROR) << "Package of format" << update_info.format() << "cannot be installed here";
+        setCheckResult(kResultUnsupportedPackage);
+        return QString();
+    }
+
+    update_installer_ = new UpdateInstaller(UpdateInstaller::Mode::SERVICE, this);
+
+    QString file_path = update_installer_->createPackageFile(update_info);
+    if (file_path.isEmpty())
+    {
+        update_installer_.reset();
+        setCheckResult(kResultInstallFailed);
+        return QString();
+    }
+
+    HostStorage().setUpdateInstallVersion(update_info.version().toString());
+    return file_path;
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::installPackage()
+{
+    CHECK(update_installer_);
+
+    setCheckResult(kResultInstallStarted);
+
+    // Nothing waits for the installer here. The package restarts the service that started it.
+    UpdateInstaller::Result result = update_installer_->install();
+
+    if (result == UpdateInstaller::Result::DAMAGED)
+    {
+        LOG(ERROR) << "Update package does not match the manifest";
+        setCheckResult(kResultDamagedPackage);
+    }
+    else if (result == UpdateInstaller::Result::FAILED)
+    {
+        LOG(ERROR) << "Unable to start the installation of the update";
+        setCheckResult(kResultInstallFailed);
+    }
+
+    update_installer_.reset();
 }
 
 //--------------------------------------------------------------------------------------------------

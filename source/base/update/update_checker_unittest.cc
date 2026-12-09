@@ -197,7 +197,8 @@ TEST(UpdateCheckerTest, UpdateIsOffered)
     ASSERT_TRUE(update_info.isValid());
     EXPECT_EQ(update_info.version(), nextVersion());
     EXPECT_EQ(update_info.description(), QString("A new version of the program."));
-    EXPECT_TRUE(update_info.url().startsWith("https://files.aspia.net/beta/"));
+    // The test server is not the official one, so it is a mirror and keeps the files itself.
+    EXPECT_TRUE(update_info.url().startsWith(server.url() + "/files/" + nextVersion().toString() + "/"));
     EXPECT_EQ(update_info.sha256().size(), 64);
 }
 

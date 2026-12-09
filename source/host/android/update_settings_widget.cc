@@ -23,13 +23,11 @@
 
 #include "base/build_config.h"
 #include "base/logging.h"
-#include "base/update/update_signatures.h"
 #include "common/android/button.h"
 #include "common/android/combo_box.h"
 #include "common/android/label.h"
 #include "common/android/line_edit.h"
 #include "common/android/message_dialog.h"
-#include "common/android/text_area.h"
 #include "host/system_settings.h"
 
 namespace {
@@ -48,21 +46,13 @@ bool isValidUpdateServer(const QString& server)
            (url.scheme() == "https" || url.scheme() == "http");
 }
 
-//--------------------------------------------------------------------------------------------------
-bool isValidUpdatePublicKey(const QByteArray& hex)
-{
-    const QByteArray public_key = QByteArray::fromHex(hex);
-    return public_key.toHex() == hex && UpdateSignatures::isValidPublicKey(public_key);
-}
-
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
 UpdateSettingsWidget::UpdateSettingsWidget(QWidget* parent)
     : ScrollArea(parent),
       channel_(new ComboBox()),
-      server_(new LineEdit()),
-      public_key_(new TextArea())
+      server_(new LineEdit())
 {
     QWidget* content = new QWidget(this);
 
@@ -77,11 +67,8 @@ UpdateSettingsWidget::UpdateSettingsWidget(QWidget* parent)
 
     server_->setLabel(tr("Update server"));
 
-    public_key_->setLabel(tr("Public key"));
-    public_key_->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Expanding);
-
-    Label* hint = new Label(tr("If the update server is not specified, the default one is used. "
-                               "If the public key is not specified, the built-in one is used."),
+    Label* hint = new Label(tr("If the update server is not specified, the official one is used. "
+                               "Any other server must be a mirror of the official updates."),
                             Label::Role::CAPTION);
     hint->setWordWrap(true);
 
@@ -89,16 +76,11 @@ UpdateSettingsWidget::UpdateSettingsWidget(QWidget* parent)
 
     layout->addWidget(channel_);
     layout->addWidget(server_);
-    layout->addWidget(public_key_, 1);
     layout->addWidget(hint);
     layout->addWidget(check);
+    layout->addStretch(1);
 
     setWidget(content);
-
-    connect(server_, &QLineEdit::textChanged, this, [this]()
-    {
-        public_key_->setEnabled(!server_->text().trimmed().isEmpty());
-    });
 
     connect(check, &Button::clicked, this, [this]()
     {
@@ -117,8 +99,6 @@ void UpdateSettingsWidget::load()
 
     channel_->setCurrentIndex(qMax(0, channel_->findData(settings.updateChannel())));
     server_->setText(settings.updateServer());
-    public_key_->setText(QString::fromLatin1(settings.updatePublicKey().toHex()));
-    public_key_->setEnabled(!settings.updateServer().isEmpty());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -139,15 +119,6 @@ bool UpdateSettingsWidget::writeSettings()
         return false;
     }
 
-    const QByteArray public_key =
-        server.isEmpty() ? QByteArray() : public_key_->text().simplified().remove(' ').toLower().toLatin1();
-    if (!public_key.isEmpty() && !isValidUpdatePublicKey(public_key))
-    {
-        LOG(ERROR) << "Invalid update public key of" << public_key.size() << "characters";
-        MessageDialog::info(this, tr("Error"), tr("An invalid public key was entered."));
-        return false;
-    }
-
     const QString channel = channel_->currentData().toString();
 
     SystemSettings settings;
@@ -155,7 +126,6 @@ bool UpdateSettingsWidget::writeSettings()
 
     settings.setUpdateChannel(channel);
     settings.setUpdateServer(server);
-    settings.setUpdatePublicKey(QByteArray::fromHex(public_key));
     settings.sync();
 
     if (channel_changed)

@@ -18,7 +18,6 @@
 
 #include "base/update/update_checker.h"
 
-#include <QStandardPaths>
 #include <QVersionNumber>
 
 #include <optional>
@@ -27,11 +26,8 @@
 #include "base/logging.h"
 #include "base/version_constants.h"
 #include "base/net/curl_util.h"
+#include "base/update/update_platform.h"
 #include "base/update/update_signatures.h"
-
-#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-#include "base/linux/linux_util.h"
-#endif // defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
 
 namespace {
 
@@ -157,49 +153,6 @@ void UpdateChecker::check()
         return;
     }
 
-    QString os;
-#if defined(Q_OS_WINDOWS)
-    os = "windows";
-#elif defined(Q_OS_ANDROID)
-    os = "android";
-#elif defined(Q_OS_LINUX)
-    os = "linux";
-#elif defined(Q_OS_MACOS)
-    os = "macosx";
-#else
-#error Unknown OS
-#endif
-
-    QString arch;
-#if defined(Q_PROCESSOR_X86_64)
-    arch = "x86_64";
-#elif defined(Q_PROCESSOR_X86_32)
-    arch = "x86";
-#elif defined(Q_PROCESSOR_ARM_32)
-    arch = "arm";
-#elif defined(Q_PROCESSOR_ARM_64)
-    arch = "arm64";
-#else
-#error Unknown architecture
-#endif
-
-    QString format;
-#if defined(Q_OS_WINDOWS)
-    format = "msi";
-#elif defined(Q_OS_ANDROID)
-    format = "apk";
-#elif defined(Q_OS_LINUX)
-    // ALT Linux has apt-get, but it installs rpm packages.
-    if (LinuxUtil::isAltLinux())
-        format = "rpm";
-    else if (!QStandardPaths::findExecutable("apt-get").isEmpty())
-        format = "deb";
-    else if (!QStandardPaths::findExecutable("dnf").isEmpty())
-        format = "rpm";
-#elif defined(Q_OS_MACOS)
-    format = "pkg";
-#endif
-
     QByteArray rules = downloadSigned(server_ + "/" + channel_ + ".json");
     if (interrupted_.load(std::memory_order_relaxed))
         return;
@@ -216,6 +169,9 @@ void UpdateChecker::check()
         emit sig_checkFailed();
         return;
     }
+
+    if (target_version->isNull())
+        LOG(INFO) << "No rule for version" << kCurrentVersion.toString();
 
     if (!maximum_version_.isNull() && *target_version > maximum_version_)
     {
@@ -241,7 +197,8 @@ void UpdateChecker::check()
         return;
     }
 
-    std::optional<UpdateInfo> update_info = UpdateInfo::fromManifest(manifest, package_, os, arch, format);
+    std::optional<UpdateInfo> update_info = UpdateInfo::fromManifest(
+        manifest, server_, package_, UpdatePlatform::os(), UpdatePlatform::arch(), UpdatePlatform::format());
     if (update_info && update_info->isValid() && update_info->version() != *target_version)
     {
         LOG(ERROR) << "Manifest of version" << target_version->toString()

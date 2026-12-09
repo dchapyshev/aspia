@@ -38,6 +38,9 @@ public:
     // The file is downloaded through the proxy of |proxy| if it is enabled.
     void setProxy(const ProxySettings& proxy);
 
+    // A file larger than |max_size| bytes is not downloaded. Zero sets no limit.
+    void setMaxFileSize(qint64 max_size);
+
 signals:
     void sig_downloadError(const QString& error);
     void sig_downloadCompleted();
@@ -56,6 +59,7 @@ private:
     const QString url_;
     const QString file_path_;
     ProxySettings proxy_;
+    qint64 max_file_size_ = 0;
     QFile file_;
 
     Q_DISABLE_COPY_MOVE(HttpFileDownloader)

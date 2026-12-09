@@ -281,7 +281,7 @@ std::string_view DeviceTokenStore::revokeAll(qint64 user_id)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool DeviceTokenStore::prune(quint16 ttl_days)
+bool DeviceTokenStore::prune(int ttl_days)
 {
     if (!isValid())
     {
@@ -289,7 +289,7 @@ bool DeviceTokenStore::prune(quint16 ttl_days)
         return false;
     }
 
-    if (!ttl_days)
+    if (ttl_days <= 0)
     {
         LOG(ERROR) << "Invalid client device token lifetime:" << ttl_days;
         return false;

@@ -1,0 +1,70 @@
+//
+// Aspia Project
+// Copyright (C) 2016-2026 Dmitry Chapyshev <dmitry@aspia.ru>
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+
+syntax = "proto3";
+
+option optimize_for = LITE_RUNTIME;
+
+package proto.router;
+
+message UpdateManifestRequest
+{
+    int64 request_id = 1;
+    string version   = 2;
+}
+
+message UpdateManifest
+{
+    int64 request_id  = 1;
+    string error_code = 2; // "ok" | "not_found" | "invalid_request"
+    string version    = 3;
+    bytes manifest    = 4;
+    bytes signatures  = 5;
+}
+
+message UpdateFileRequest
+{
+    int64 request_id = 1;
+    string version   = 2;
+    string package   = 3;
+    string os        = 4;
+    string arch      = 5;
+    string format    = 6;
+    int64 offset     = 7;
+}
+
+message UpdateFilePart
+{
+    int64 request_id  = 1;
+    string error_code = 2; // "ok" | "not_found" | "invalid_request"
+    int64 offset      = 3;
+    int64 file_size   = 4;
+    bytes data        = 5;
+}
+
+message UpdateServerToPeer
+{
+    UpdateManifest update_manifest  = 1;
+    UpdateFilePart update_file_part = 2;
+}
+
+message PeerToUpdateServer
+{
+    UpdateManifestRequest update_manifest_request = 1;
+    UpdateFileRequest update_file_request         = 2;
+}

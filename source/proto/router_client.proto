@@ -112,20 +112,21 @@ message HostStatus
 
 message Host
 {
-    int64 revision       = 1;
-    uint64 host_id       = 2;  // hosts.id - the dialable host identifier.
-    int64 workspace_id   = 3;  // 0 means the host is not assigned to any workspace.
-    int64 group_id       = 4;  // 0 means the host is at the workspace root.
-    string display_name  = 5;  // Display label, editable from a manager or admin session.
-    string computer_name = 6;  // Plain OS hostname reported by the host.
-    string cpu_arch      = 7;  // CPU architecture reported by the host.
-    string version       = 8;  // Aspia version reported by the host.
-    string os_name       = 9;  // Operating system name reported by the host.
-    string address       = 10; // Last seen peer address.
-    string comment       = 11; // Note, editable from a manager or admin session.
-    int64 last_connect   = 12; // Unix timestamp of the last connection.
-    int64 last_modify    = 13; // Unix timestamp of the last operator edit.
-    bool online          = 14; // Live host session currently exists for this host_id.
+    int64 revision        = 1;
+    uint64 host_id        = 2;  // hosts.id - the dialable host identifier.
+    int64 workspace_id    = 3;  // 0 means the host is not assigned to any workspace.
+    int64 group_id        = 4;  // 0 means the host is at the workspace root.
+    string display_name   = 5;  // Display label, editable from a manager or admin session.
+    string computer_name  = 6;  // Plain OS hostname reported by the host.
+    string cpu_arch       = 7;  // CPU architecture reported by the host.
+    string version        = 8;  // Aspia version reported by the host.
+    string os_name        = 9;  // Operating system name reported by the host.
+    string address        = 10; // Last seen peer address.
+    string comment        = 11; // Note, editable from a manager or admin session.
+    int64 last_connect    = 12; // Unix timestamp of the last connection.
+    int64 last_modify     = 13; // Unix timestamp of the last operator edit.
+    bool online           = 14; // Live host session currently exists for this host_id.
+    string update_channel = 15; // "stable", "beta", "alpha" or empty for no automatic updates.
 }
 
 message HostFilter
@@ -143,18 +144,19 @@ message HostSort
 {
     enum Field
     {
-        FIELD_HOST_ID       = 0;
-        FIELD_NAME          = 1;
-        FIELD_COMPUTER_NAME = 2;
-        FIELD_ADDRESS       = 3;
-        FIELD_COMMENT       = 4;
-        FIELD_WORKSPACE     = 5;
-        FIELD_OS_NAME       = 6;
-        FIELD_VERSION       = 7;
-        FIELD_CPU_ARCH      = 8;
-        FIELD_LAST_CONNECT  = 9;
-        FIELD_LAST_MODIFY   = 10;
-        FIELD_STATUS        = 11;
+        FIELD_HOST_ID        = 0;
+        FIELD_NAME           = 1;
+        FIELD_COMPUTER_NAME  = 2;
+        FIELD_ADDRESS        = 3;
+        FIELD_COMMENT        = 4;
+        FIELD_WORKSPACE      = 5;
+        FIELD_OS_NAME        = 6;
+        FIELD_VERSION        = 7;
+        FIELD_CPU_ARCH       = 8;
+        FIELD_LAST_CONNECT   = 9;
+        FIELD_LAST_MODIFY    = 10;
+        FIELD_STATUS         = 11;
+        FIELD_UPDATE_CHANNEL = 12;
     }
 
     Field field     = 1;
@@ -255,6 +257,7 @@ message Notification
     bool users_dirty      = 5;
     bool workspaces_dirty = 6;
     bool groups_dirty     = 7;
+    bool updates_dirty    = 8;
 }
 
 // 2FA stage that runs between successful SRP authentication and the LoginResult that opens the

@@ -63,7 +63,7 @@ const qint64 kMaxHostCount = 500000;
 // The workspace filter item that narrows nothing. The item of the hosts without a workspace is 0.
 const qint64 kAllWorkspaces = -1;
 
-const char kColumnsKey[] = "columns";
+const char kColumnsKey[] = "columns2";
 
 } // namespace
 
@@ -85,6 +85,7 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
                                  HostListModel::Column::WORKSPACE,
                                  HostListModel::Column::OS,
                                  HostListModel::Column::VERSION,
+                                 HostListModel::Column::UPDATE_CHANNEL,
                                  HostListModel::Column::ARCH,
                                  HostListModel::Column::LAST_CONNECT,
                                  HostListModel::Column::LAST_MODIFY,
@@ -114,6 +115,7 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
     header->resizeSection(model_->sectionOf(HostListModel::Column::WORKSPACE), 115);
     header->resizeSection(model_->sectionOf(HostListModel::Column::OS), 140);
     header->resizeSection(model_->sectionOf(HostListModel::Column::VERSION), 70);
+    header->resizeSection(model_->sectionOf(HostListModel::Column::UPDATE_CHANNEL), 110);
     header->resizeSection(model_->sectionOf(HostListModel::Column::ARCH), 90);
     header->resizeSection(model_->sectionOf(HostListModel::Column::LAST_CONNECT), 150);
     header->resizeSection(model_->sectionOf(HostListModel::Column::LAST_MODIFY), 150);
@@ -757,6 +759,7 @@ void RouterHostsWidget::saveHostsToFile()
         host_object.insert("workspace", workspaceNameById(info.workspace_id));
         host_object.insert("architecture", info.cpu_arch);
         host_object.insert("version", info.version);
+        host_object.insert("update_channel", info.update_channel);
 
         if (info.last_connect > 0)
         {
