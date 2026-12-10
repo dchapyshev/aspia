@@ -106,7 +106,7 @@ QString buildGroupPath(qint64 group_id, const QHash<qint64, LocalGroupConfig>& g
         current = it.value().parentId();
     }
 
-    parts.prepend(QCoreApplication::translate("Sidebar", "Local"));
+    parts.prepend(QCoreApplication::translate("Sidebar", "Personal"));
 
     return parts.join(" / ");
 }

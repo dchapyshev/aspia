@@ -404,8 +404,8 @@ void LocalWidget::onImport()
         lines.append(tr("Router imported"));
 
     lines << tr("Router hosts imported: %1").arg(report.router_hosts)
-          << tr("Local groups imported: %1").arg(report.local_groups)
-          << tr("Local hosts imported: %1").arg(report.local_hosts)
+          << tr("Personal groups imported: %1").arg(report.local_groups)
+          << tr("Personal hosts imported: %1").arg(report.local_hosts)
           << tr("Credentials imported: %1").arg(report.credentials)
           << tr("Profiles imported: %1").arg(report.profiles);
 

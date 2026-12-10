@@ -146,7 +146,7 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
 
     app_bar_->setSearchMaxLength(static_cast<int>(proto::router::kMaxHostQueryLength));
 
-    nav_bar_->addItem(tr("Local"), ":/img/folder.svg");
+    nav_bar_->addItem(tr("Personal"), ":/img/folder.svg");
     nav_bar_->addItem(tr("Remote"), ":/img/workspace.svg");
     nav_bar_->addItem(tr("Router"), ":/img/stack.svg");
     nav_bar_->addItem(tr("Settings"), ":/img/settings.svg");
@@ -337,7 +337,7 @@ void AndroidMainWindow::onSectionChanged(int index)
     switch (index)
     {
         case SECTION_LOCAL:
-            app_bar_->setTitle(tr("Local"));
+            app_bar_->setTitle(tr("Personal"));
             break;
 
         case SECTION_REMOTE:
@@ -385,7 +385,7 @@ void AndroidMainWindow::onLocalTitleChanged(const QString& title, bool back_visi
     if (nav_bar_->currentIndex() != SECTION_LOCAL)
         return;
 
-    app_bar_->setTitle(title.isEmpty() ? tr("Local") : title);
+    app_bar_->setTitle(title.isEmpty() ? tr("Personal") : title);
     app_bar_->setBackVisible(back_visible);
 }
 

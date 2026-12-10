@@ -1726,8 +1726,8 @@ void ManagementTab::onExportBookAction()
         lines.append(tr("Router exported"));
 
     lines << tr("Router hosts exported: %1").arg(report.router_hosts)
-          << tr("Local groups exported: %1").arg(report.local_groups)
-          << tr("Local hosts exported: %1").arg(report.local_hosts)
+          << tr("Personal groups exported: %1").arg(report.local_groups)
+          << tr("Personal hosts exported: %1").arg(report.local_hosts)
           << tr("Credentials exported: %1").arg(report.credentials)
           << tr("Profiles exported: %1").arg(report.profiles);
 
@@ -1831,8 +1831,8 @@ void ManagementTab::onImportBookAction()
         lines.append(tr("Router imported"));
 
     lines << tr("Router hosts imported: %1").arg(report.router_hosts)
-          << tr("Local groups imported: %1").arg(report.local_groups)
-          << tr("Local hosts imported: %1").arg(report.local_hosts)
+          << tr("Personal groups imported: %1").arg(report.local_groups)
+          << tr("Personal hosts imported: %1").arg(report.local_hosts)
           << tr("Credentials imported: %1").arg(report.credentials)
           << tr("Profiles imported: %1").arg(report.profiles);
 

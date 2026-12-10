@@ -319,7 +319,7 @@ bool LocalHostDialog::loadGroups()
         entry.name = group.name();
     }
 
-    ui->combo_group->loadGroups(tr("Local"), QIcon(":/img/folder.svg"), group_entries);
+    ui->combo_group->loadGroups(tr("Personal"), QIcon(":/img/folder.svg"), group_entries);
     return true;
 }
 

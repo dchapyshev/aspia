@@ -148,7 +148,7 @@ Sidebar::Sidebar(QWidget* parent)
     LocalGroupConfig local_root_data;
     local_root_data.setId(0);
     local_root_data.setParentId(0);
-    local_root_data.setName(tr("Local"));
+    local_root_data.setName(tr("Personal"));
 
     // Create local root after the router so it appears at the bottom.
     local_root_ = new SidebarLocalGroup(local_root_data, tree_widget_);
@@ -1232,7 +1232,7 @@ void Sidebar::startDrag()
     {
         SidebarLocalGroup* group_item = static_cast<SidebarLocalGroup*>(item);
 
-        // Don't allow dragging the root "Local" group.
+        // Don't allow dragging the root "Personal" group.
         if (group_item->groupId() == 0)
             return;
 

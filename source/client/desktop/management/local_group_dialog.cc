@@ -219,6 +219,6 @@ void LocalGroupDialog::onLoadData()
         entry.name = group.name();
     }
 
-    ui->combo_parent_group->loadGroups(tr("Local"), QIcon(":/img/folder.svg"), entries, group_id_);
+    ui->combo_parent_group->loadGroups(tr("Personal"), QIcon(":/img/folder.svg"), entries, group_id_);
     ui->combo_parent_group->selectGroup(parent_id_);
 }
