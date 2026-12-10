@@ -625,20 +625,26 @@ TEST_F(UpdateInstanceTest, PeerThatStopsReadingIsDroppedWhenItsTimeIsOut)
         authenticator->setPeerPublicKey(key_pair.publicKey());
         authenticator->setSessionType(proto::router::SESSION_TYPE_UPDATE);
 
-        // The channel stays paused after the handshake, so the peer never reads the replies. They are
-        // fewer than the server refuses to keep.
+        bool authenticated = false;
+
+        // The channel stays paused after the handshake, so the peer never reads the replies.
         TcpChannelNative peer(TcpChannel::Type::DIRECT, authenticator);
-        QObject::connect(&peer, &TcpChannel::sig_authenticated, &peer, [&]()
-        {
-            for (qint64 request_id = 1; request_id <= 12; ++request_id)
-                peer.send(0, fileRequest(request_id, "3.8.0", "host", "windows", 0));
-        });
+        QObject::connect(&peer, &TcpChannel::sig_authenticated, &peer, [&]() { authenticated = true; });
 
         peer.connectTo("127.0.0.1", port, kWaitTimeout);
 
+        qint64 request_id = 0;
+
+        // The socket buffers of the system take in an unknown number of replies, up to 10 MB on Linux. The
+        // parts are asked for one by one until the replies pile up, and never as many as the server refuses.
         const TimePoint deadline = Clock::now() + kWaitTimeout;
         while ((!router_end || router_end->pendingBytes() < 4 * kFilePartSize) && !dropped && Clock::now() < deadline)
+        {
+            if (authenticated && router_end && peer.pendingBytes() == 0 && router_end->totalRx() == peer.totalTx())
+                peer.send(0, fileRequest(++request_id, "3.8.0", "host", "windows", 0));
+
             QCoreApplication::processEvents(QEventLoop::WaitForMoreEvents);
+        }
 
         ASSERT_FALSE(dropped);
         ASSERT_NE(router_end, nullptr);
