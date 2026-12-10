@@ -317,6 +317,27 @@ message UpdateState
     repeated UpdateVersionState version = 3; // Newest first.
 }
 
+message UpdatingHost
+{
+    uint64 host_id        = 1;
+    string computer_name  = 2;
+    string host_version   = 3; // Version the host is updated from.
+    string target_version = 4; // Version the host is updated to.
+    int64 start_time      = 5; // Unix timestamp of the update command.
+}
+
+message UpdatingHostListRequest
+{
+    int64 request_id = 1;
+}
+
+message UpdatingHostList
+{
+    int64 request_id           = 1;
+    string error_code          = 2; // "ok"
+    repeated UpdatingHost host = 3;
+}
+
 message UpdateRequest
 {
     // "approve" - Hand |version| out to the hosts of |channel| and of the channels less stable than it.
@@ -355,24 +376,26 @@ message RouterToAdmin
     HostTelemetryResult host_telemetry_result = 12;
     AccessLogList access_log_list             = 13;
     UpdateState update_state                  = 14;
-    UpdateResult update_result                = 15;
+    UpdatingHostList updating_host_list       = 15;
+    UpdateResult update_result                = 16;
 }
 
 message AdminToRouter
 {
-    RelayListRequest relay_list_request          = 1;
-    RelayRequest relay_request                   = 2;
-    HostRequest host_request                     = 3;
-    ClientListRequest client_list_request        = 4;
-    ClientRequest client_request                 = 5;
-    UserListRequest user_list_request            = 6;
-    UserRequest user_request                     = 7;
-    UserTokenListRequest user_token_list_request = 8;
-    UserTokenRequest user_token_request          = 9;
-    PeerRequest peer_request                     = 10;
-    WorkspaceRequest workspace_request           = 11;
-    HostTelemetryRequest host_telemetry_request  = 12;
-    AccessLogListRequest access_log_list_request = 13;
-    UpdateStateRequest update_state_request      = 14;
-    UpdateRequest update_request                 = 15;
+    RelayListRequest relay_list_request                = 1;
+    RelayRequest relay_request                         = 2;
+    HostRequest host_request                           = 3;
+    ClientListRequest client_list_request              = 4;
+    ClientRequest client_request                       = 5;
+    UserListRequest user_list_request                  = 6;
+    UserRequest user_request                           = 7;
+    UserTokenListRequest user_token_list_request       = 8;
+    UserTokenRequest user_token_request                = 9;
+    PeerRequest peer_request                           = 10;
+    WorkspaceRequest workspace_request                 = 11;
+    HostTelemetryRequest host_telemetry_request        = 12;
+    AccessLogListRequest access_log_list_request       = 13;
+    UpdateStateRequest update_state_request            = 14;
+    UpdatingHostListRequest updating_host_list_request = 15;
+    UpdateRequest update_request                       = 16;
 }

@@ -22,11 +22,11 @@
 #include <QJsonObject>
 
 #include "base/build_config.h"
+#include "base/version_constants.h"
 #include "base/net/net_utils.h"
 #include "base/net/tcp_server.h"
 #include "proto/router_constants.h"
 #include "router/settings.h"
-#include "router/shared_hosts.h"
 #include "router/update_instance.h"
 #include "router/storage/host_store.h"
 #include "router/workers/host_worker.h"
@@ -73,6 +73,12 @@ UpdateWorker::~UpdateWorker()
 void UpdateWorker::requestUpdateState(QObject* context, UpdateStateCallback callback)
 {
     request(context, [this]() { return doRequestUpdateState(); }, std::move(callback));
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::requestUpdatingHostList(QObject* context, UpdatingHostListCallback callback)
+{
+    request(context, [this]() { return doRequestUpdatingHostList(); }, std::move(callback));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -321,6 +327,29 @@ proto::router::UpdateState UpdateWorker::doRequestUpdateState()
 }
 
 //--------------------------------------------------------------------------------------------------
+proto::router::UpdatingHostList UpdateWorker::doRequestUpdatingHostList() const
+{
+    proto::router::UpdatingHostList list;
+
+    const qint64 wall_now = secondsSinceEpoch();
+    const TimePoint monotonic_now = Clock::now();
+
+    for (auto it = updating_hosts_.cbegin(); it != updating_hosts_.cend(); ++it)
+    {
+        proto::router::UpdatingHost* updating_host = list.add_host();
+        updating_host->set_host_id(it.key());
+        updating_host->set_computer_name(it->computer_name);
+        updating_host->set_host_version(it->host_version.toString().toStdString());
+        updating_host->set_target_version(it->target_version.toString().toStdString());
+        updating_host->set_start_time(
+            wall_now - DurationCast<Seconds>(monotonic_now - it->start_time).count());
+    }
+
+    list.set_error_code(proto::router::kErrorOk);
+    return list;
+}
+
+//--------------------------------------------------------------------------------------------------
 std::string_view UpdateWorker::doApproveVersion(const QString& version, const QString& channel)
 {
     std::optional<UpdateApprovals> approvals = readApprovals();
@@ -474,7 +503,7 @@ void UpdateWorker::removeUnusedReleases()
         used_versions.emplaceBack(approval.version);
 
     for (const UpdatingHost& host : std::as_const(updating_hosts_))
-        used_versions.emplaceBack(host.version);
+        used_versions.emplaceBack(host.target_version);
 
     const QList<QVersionNumber> release_versions = mirror_->releaseVersions();
     for (const QVersionNumber& version : release_versions)
@@ -495,7 +524,7 @@ void UpdateWorker::updateHosts(TimePoint now)
     for (auto it = updating_hosts_.begin(); it != updating_hosts_.end();)
     {
         std::optional<SharedHosts::Host> host = shared_hosts.find(it.key());
-        if (host.has_value() && host->version >= it->version)
+        if (host.has_value() && host->version >= it->target_version)
         {
             it = updating_hosts_.erase(it);
         }
@@ -504,7 +533,7 @@ void UpdateWorker::updateHosts(TimePoint now)
             if (host.has_value())
             {
                 LOG(WARNING) << "Host" << it.key() << "has not updated in time";
-                stalled_hosts_.insert(it.key(), StalledHost{ host->version, it->version });
+                stalled_hosts_.insert(it.key(), StalledHost{ host->version, it->target_version });
             }
 
             it = updating_hosts_.erase(it);
@@ -553,7 +582,7 @@ void UpdateWorker::updateHosts(TimePoint now)
             continue;
 
         std::optional<SharedHosts::Host> online_host = shared_hosts.find(host_id);
-        if (!online_host.has_value())
+        if (!online_host.has_value() || online_host->version < kVersion_3_8_0)
             continue;
 
         std::optional<QVersionNumber> target_version = mirror_->targetVersion(channel, online_host->version);
@@ -584,7 +613,7 @@ void UpdateWorker::updateHosts(TimePoint now)
             stalled_hosts_.erase(stalled_host);
         }
 
-        sendUpdateCommand(host_id, online_host->version, *target_version, now);
+        sendUpdateCommand(host_id, *online_host, *target_version, now);
 
         if (updating_hosts_.size() >= max_updates_)
             return;
@@ -593,15 +622,15 @@ void UpdateWorker::updateHosts(TimePoint now)
 
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::sendUpdateCommand(
-    HostId host_id, const QVersionNumber& host_version, const QVersionNumber& version, TimePoint now)
+    HostId host_id, const SharedHosts::Host& host, const QVersionNumber& target_version, TimePoint now)
 {
     QJsonObject params;
-    params.insert("version", version.toString());
+    params.insert("version", target_version.toString());
     params.insert("port", Settings::instance().updateMirrorPort());
     params.insert("key", QString::fromLatin1(public_key_.toBase64()));
 
-    LOG(INFO) << "Host" << host_id << "of version" << host_version << "is updated to" << version;
+    LOG(INFO) << "Host" << host_id << "of version" << host.version << "is updated to" << target_version;
 
-    updating_hosts_.insert(host_id, UpdatingHost{ version, now });
+    updating_hosts_.insert(host_id, UpdatingHost{ host.computer_name, host.version, target_version, now });
     emit sig_updateHost(host_id, QJsonDocument(params).toJson(QJsonDocument::Compact));
 }

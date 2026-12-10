@@ -354,6 +354,16 @@ void RouterSession::requestUpdateState(RouterCallback<proto::router::UpdateState
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterSession::listUpdatingHosts(RouterCallback<proto::router::UpdatingHostList> callback)
+{
+    proto::router::AdminToRouter message;
+    auto* request = message.mutable_updating_host_list_request();
+    request->set_request_id(rpc_.nextRequestId());
+    rpc_.registerPending(request, std::move(callback));
+    send(proto::router::CHANNEL_ID_ADMIN, message);
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterSession::approveUpdate(const QString& version, const QString& channel,
                                   RouterCallback<proto::router::UpdateResult> callback)
 {
@@ -834,6 +844,10 @@ void RouterSession::onMessageReceived(const proto::router::RouterToAdmin& messag
     else if (message.has_update_state())
     {
         rpc_.dispatch(message.update_state().request_id(), message.update_state());
+    }
+    else if (message.has_updating_host_list())
+    {
+        rpc_.dispatch(message.updating_host_list().request_id(), message.updating_host_list());
     }
     else if (message.has_update_result())
     {

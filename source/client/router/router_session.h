@@ -121,6 +121,9 @@ public:
     // The versions ready on the router and the channels each of them is approved for.
     void requestUpdateState(RouterCallback<proto::router::UpdateState> callback);
 
+    // The hosts the router updates right now.
+    void listUpdatingHosts(RouterCallback<proto::router::UpdatingHostList> callback);
+
     // Hands |version| out to the hosts of |channel| and of the channels less stable than it.
     void approveUpdate(const QString& version, const QString& channel,
                        RouterCallback<proto::router::UpdateResult> callback);

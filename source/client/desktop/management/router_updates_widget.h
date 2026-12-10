@@ -23,6 +23,8 @@
 
 #include "client/desktop/management/content_widget.h"
 
+class QTimer;
+
 namespace Ui {
 class RouterUpdatesWidget;
 } // namespace Ui
@@ -30,6 +32,7 @@ class RouterUpdatesWidget;
 namespace proto::router {
 class UpdateResult;
 class UpdateState;
+class UpdatingHostList;
 } // namespace proto::router
 
 class RouterUpdatesWidget final : public ContentWidget
@@ -57,19 +60,27 @@ signals:
     void sig_currentChanged();
     void sig_contextMenu(const QPoint& global_pos);
 
+protected:
+    // QWidget implementation.
+    void showEvent(QShowEvent* event) final;
+    void hideEvent(QHideEvent* event) final;
+
 private slots:
     void onUpdateStateReceived(const proto::router::UpdateState& state);
+    void onUpdatingHostListReceived(const proto::router::UpdatingHostList& list);
     void onUpdateResultReceived(const proto::router::UpdateResult& result);
     void onContextMenu(const QPoint& pos);
     void onHeaderContextMenu(const QPoint& pos);
 
 private:
     void fetchState();
+    void fetchHosts();
     QString channelName(const QString& channel) const;
     QString channelNames(const QStringList& channels) const;
     QString approvalName(const QString& channel) const;
 
     std::unique_ptr<Ui::RouterUpdatesWidget> ui;
+    QTimer* hosts_timer_ = nullptr;
     bool shown_ = false;
     bool load_error_shown_ = false;
 

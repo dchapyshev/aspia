@@ -19,8 +19,11 @@
 #ifndef ROUTER_WORKERS_UPDATE_WORKER_H
 #define ROUTER_WORKERS_UPDATE_WORKER_H
 
+#include <QMap>
+
 #include "base/peer/host_id.h"
 #include "base/threading/worker.h"
+#include "router/shared_hosts.h"
 #include "router/update_approvals.h"
 #include "router/update_mirror.h"
 
@@ -36,12 +39,14 @@ public:
     ~UpdateWorker() final;
 
     using UpdateStateCallback = std::function<void(proto::router::UpdateState&&)>;
+    using UpdatingHostListCallback = std::function<void(proto::router::UpdatingHostList&&)>;
     using ErrorCodeCallback = std::function<void(std::string_view)>;
 
     // Asynchronous request-response API of the admin sessions. Must be called from a worker thread:
     // the request is processed in the update worker thread and |callback| is invoked in the calling
     // thread, unless |context| is destroyed first.
     void requestUpdateState(QObject* context, UpdateStateCallback callback);
+    void requestUpdatingHostList(QObject* context, UpdatingHostListCallback callback);
     void approveVersion(const QString& version, const QString& channel, QObject* context, ErrorCodeCallback callback);
     void revokeVersion(const QString& version, const QString& channel, QObject* context, ErrorCodeCallback callback);
     void checkUpdates(QObject* context, ErrorCodeCallback callback);
@@ -65,6 +70,7 @@ private slots:
 
 private:
     proto::router::UpdateState doRequestUpdateState();
+    proto::router::UpdatingHostList doRequestUpdatingHostList() const;
     std::string_view doApproveVersion(const QString& version, const QString& channel);
     std::string_view doRevokeVersion(const QString& version, const QString& channel);
     std::string_view doCheckUpdates();
@@ -73,7 +79,7 @@ private:
     void removeUnusedApprovals();
     void removeUnusedReleases();
     void updateHosts(TimePoint now);
-    void sendUpdateCommand(HostId host_id, const QVersionNumber& host_version, const QVersionNumber& version,
+    void sendUpdateCommand(HostId host_id, const SharedHosts::Host& host, const QVersionNumber& target_version,
                            TimePoint now);
 
     UpdateStorage storage_;
@@ -87,13 +93,15 @@ private:
 
     struct UpdatingHost
     {
-        QVersionNumber version;
+        std::string computer_name;
+        QVersionNumber host_version;
+        QVersionNumber target_version;
         TimePoint start_time;
     };
 
     // The hosts sent the update command, with the version they are updated to. A host keeps its place
     // until it comes with that version or the time runs out, offline or not.
-    QHash<HostId, UpdatingHost> updating_hosts_;
+    QMap<HostId, UpdatingHost> updating_hosts_;
 
     struct StalledHost
     {

@@ -18,8 +18,12 @@
 
 #include "client/desktop/management/router_updates_widget.h"
 
+#include <QDateTime>
 #include <QInputDialog>
+#include <QLocale>
 #include <QMenu>
+#include <QSplitter>
+#include <QTimer>
 
 #include "base/auto_qpointer.h"
 #include "base/build_config.h"
@@ -31,13 +35,24 @@
 
 namespace {
 
+const char kSplitterKey[] = "splitter";
 const char kColumnsKey[] = "columns";
+const char kHostsColumnsKey[] = "hosts_columns";
 
 enum Column
 {
     COLUMN_VERSION = 0,
     COLUMN_READY_CHANNELS = 1,
     COLUMN_APPROVED_CHANNELS = 2
+};
+
+enum HostColumn
+{
+    HOST_COLUMN_HOST_ID = 0,
+    HOST_COLUMN_COMPUTER_NAME = 1,
+    HOST_COLUMN_VERSION = 2,
+    HOST_COLUMN_TARGET_VERSION = 3,
+    HOST_COLUMN_START_TIME = 4
 };
 
 const int kReadyChannelsRole = Qt::UserRole;
@@ -133,6 +148,12 @@ RouterUpdatesWidget::RouterUpdatesWidget(QWidget* parent)
     header->resizeSection(COLUMN_VERSION, 150);
     header->resizeSection(COLUMN_READY_CHANNELS, 200);
 
+    QHeaderView* hosts_header = ui->tree_hosts->header();
+    hosts_header->resizeSection(HOST_COLUMN_HOST_ID, 150);
+    hosts_header->resizeSection(HOST_COLUMN_COMPUTER_NAME, 200);
+    hosts_header->resizeSection(HOST_COLUMN_VERSION, 100);
+    hosts_header->resizeSection(HOST_COLUMN_TARGET_VERSION, 100);
+
     connect(ui->tree_versions, &QTreeWidget::currentItemChanged, this, &RouterUpdatesWidget::sig_currentChanged);
 
     ui->tree_versions->setContextMenuPolicy(Qt::CustomContextMenu);
@@ -140,6 +161,11 @@ RouterUpdatesWidget::RouterUpdatesWidget(QWidget* parent)
 
     header->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header, &QHeaderView::customContextMenuRequested, this, &RouterUpdatesWidget::onHeaderContextMenu);
+
+    hosts_timer_ = new QTimer(this);
+    hosts_timer_->setSingleShot(true);
+    hosts_timer_->setInterval(Seconds(5));
+    connect(hosts_timer_, &QTimer::timeout, this, &RouterUpdatesWidget::fetchHosts);
 
     connect(&RouterController::instance(), &RouterController::sig_updatesChanged, this, [this]()
     {
@@ -159,6 +185,7 @@ void RouterUpdatesWidget::showRouter()
 {
     shown_ = true;
     ui->tree_versions->clear();
+    ui->tree_hosts->clear();
     fetchState();
 }
 
@@ -172,22 +199,34 @@ bool RouterUpdatesWidget::canChangeApproval() const
 QVariantMap RouterUpdatesWidget::saveState()
 {
     QVariantMap state;
+    state.insert(kSplitterKey, ui->splitter->saveState());
     state.insert(kColumnsKey, ui->tree_versions->header()->saveState());
+    state.insert(kHostsColumnsKey, ui->tree_hosts->header()->saveState());
     return state;
 }
 
 //--------------------------------------------------------------------------------------------------
 void RouterUpdatesWidget::restoreState(const QVariantMap& state)
 {
+    const QByteArray splitter_state = state.value(kSplitterKey).toByteArray();
     const QByteArray columns_state = state.value(kColumnsKey).toByteArray();
+    const QByteArray hosts_columns_state = state.value(kHostsColumnsKey).toByteArray();
+
+    if (!splitter_state.isEmpty())
+        ui->splitter->restoreState(splitter_state);
+
     if (!columns_state.isEmpty())
         ui->tree_versions->header()->restoreState(columns_state);
+
+    if (!hosts_columns_state.isEmpty())
+        ui->tree_hosts->header()->restoreState(hosts_columns_state);
 }
 
 //--------------------------------------------------------------------------------------------------
 void RouterUpdatesWidget::reload()
 {
     fetchState();
+    fetchHosts();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -307,6 +346,20 @@ void RouterUpdatesWidget::onCheckUpdates()
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterUpdatesWidget::showEvent(QShowEvent* event)
+{
+    ContentWidget::showEvent(event);
+    fetchHosts();
+}
+
+//--------------------------------------------------------------------------------------------------
+void RouterUpdatesWidget::hideEvent(QHideEvent* event)
+{
+    hosts_timer_->stop();
+    ContentWidget::hideEvent(event);
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterUpdatesWidget::onUpdateStateReceived(const proto::router::UpdateState& state)
 {
     if (state.error_code() != proto::router::kErrorOk)
@@ -355,6 +408,41 @@ void RouterUpdatesWidget::onUpdateStateReceived(const proto::router::UpdateState
     }
 
     emit sig_currentChanged();
+}
+
+//--------------------------------------------------------------------------------------------------
+void RouterUpdatesWidget::onUpdatingHostListReceived(const proto::router::UpdatingHostList& list)
+{
+    if (isVisible())
+        hosts_timer_->start();
+
+    if (list.error_code() != proto::router::kErrorOk)
+    {
+        LOG(ERROR) << "Unable to get the list of the hosts being updated:" << list.error_code();
+        return;
+    }
+
+    const QTreeWidgetItem* current = ui->tree_hosts->currentItem();
+    const QString current_host_id = current ? current->text(HOST_COLUMN_HOST_ID) : QString();
+
+    ui->tree_hosts->clear();
+
+    for (const proto::router::UpdatingHost& host : list.host())
+    {
+        const QString host_id = QString::number(host.host_id());
+
+        QTreeWidgetItem* item = new QTreeWidgetItem(ui->tree_hosts);
+        item->setIcon(HOST_COLUMN_HOST_ID, QIcon(":/img/update.svg"));
+        item->setText(HOST_COLUMN_HOST_ID, host_id);
+        item->setText(HOST_COLUMN_COMPUTER_NAME, QString::fromStdString(host.computer_name()));
+        item->setText(HOST_COLUMN_VERSION, QString::fromStdString(host.host_version()));
+        item->setText(HOST_COLUMN_TARGET_VERSION, QString::fromStdString(host.target_version()));
+        item->setText(HOST_COLUMN_START_TIME, QLocale::system().toString(
+            QDateTime::fromSecsSinceEpoch(host.start_time()), QLocale::ShortFormat));
+
+        if (host_id == current_host_id)
+            ui->tree_hosts->setCurrentItem(item);
+    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -409,6 +497,18 @@ void RouterUpdatesWidget::fetchState()
         return;
 
     session->requestUpdateState({ this, &RouterUpdatesWidget::onUpdateStateReceived });
+}
+
+//--------------------------------------------------------------------------------------------------
+void RouterUpdatesWidget::fetchHosts()
+{
+    hosts_timer_->stop();
+
+    RouterSession* session = RouterController::session();
+    if (!session || session->config().sessionType() != proto::router::SESSION_TYPE_ADMIN)
+        return;
+
+    session->listUpdatingHosts({ this, &RouterUpdatesWidget::onUpdatingHostListReceived });
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -98,6 +98,8 @@ void ClientAdmin::onSessionMessage(quint8 channel_id, const QByteArray& buffer)
         doAccessLogListRequest(message.access_log_list_request());
     else if (message.has_update_state_request())
         doUpdateStateRequest(message.update_state_request());
+    else if (message.has_updating_host_list_request())
+        doUpdatingHostListRequest(message.updating_host_list_request());
     else if (message.has_update_request())
         doUpdateRequest(message.update_request());
     else
@@ -137,6 +139,22 @@ void ClientAdmin::doUserListRequest(const proto::router::UserListRequest& reques
 }
 
 //--------------------------------------------------------------------------------------------------
+void ClientAdmin::doUserRequest(const proto::router::UserRequest& request)
+{
+    const RequestResult handled = handleUserRequest(database(), requestCaller(), request);
+
+    proto::router::RouterToAdmin message;
+    proto::router::UserResult* result = message.mutable_user_result();
+    result->set_request_id(request.request_id());
+    result->set_command_name(request.command_name());
+    result->set_error_code(handled.error_code);
+
+    sendMessage(proto::router::CHANNEL_ID_ADMIN, serialize(message));
+
+    applyRequestResult(handled);
+}
+
+//--------------------------------------------------------------------------------------------------
 void ClientAdmin::doUserTokenListRequest(const proto::router::UserTokenListRequest& request)
 {
     proto::router::RouterToAdmin message;
@@ -155,22 +173,6 @@ void ClientAdmin::doUserTokenRequest(const proto::router::UserTokenRequest& requ
 
     proto::router::RouterToAdmin message;
     proto::router::UserTokenResult* result = message.mutable_user_token_result();
-    result->set_request_id(request.request_id());
-    result->set_command_name(request.command_name());
-    result->set_error_code(handled.error_code);
-
-    sendMessage(proto::router::CHANNEL_ID_ADMIN, serialize(message));
-
-    applyRequestResult(handled);
-}
-
-//--------------------------------------------------------------------------------------------------
-void ClientAdmin::doUserRequest(const proto::router::UserRequest& request)
-{
-    const RequestResult handled = handleUserRequest(database(), requestCaller(), request);
-
-    proto::router::RouterToAdmin message;
-    proto::router::UserResult* result = message.mutable_user_result();
     result->set_request_id(request.request_id());
     result->set_command_name(request.command_name());
     result->set_error_code(handled.error_code);
@@ -445,6 +447,24 @@ void ClientAdmin::doUpdateStateRequest(const proto::router::UpdateStateRequest& 
         proto::router::UpdateState* update_state = message.mutable_update_state();
         update_state->Swap(&state);
         update_state->set_request_id(request_id);
+        sendMessage(proto::router::CHANNEL_ID_ADMIN, serialize(message));
+    });
+}
+
+//--------------------------------------------------------------------------------------------------
+void ClientAdmin::doUpdatingHostListRequest(const proto::router::UpdatingHostListRequest& request)
+{
+    UpdateWorker* update_worker = CoreApplication::findWorker<UpdateWorker>();
+    CHECK(update_worker);
+
+    const auto request_id = request.request_id();
+
+    update_worker->requestUpdatingHostList(this, [this, request_id](proto::router::UpdatingHostList&& list)
+    {
+        proto::router::RouterToAdmin message;
+        proto::router::UpdatingHostList* updating_host_list = message.mutable_updating_host_list();
+        updating_host_list->Swap(&list);
+        updating_host_list->set_request_id(request_id);
         sendMessage(proto::router::CHANNEL_ID_ADMIN, serialize(message));
     });
 }
