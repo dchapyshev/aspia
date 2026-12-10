@@ -75,6 +75,10 @@ ProfileEditor::ProfileEditor(QWidget* parent)
     label_error_->setWordWrap(true);
     label_error_->setVisible(false);
 
+    Label* label_unsupported = new Label(tr("Some settings have no effect if Aspia Host or the operating system it "
+                                            "runs on does not support them."), Label::Role::CAPTION);
+    label_unsupported->setWordWrap(true);
+
     Button* save = new Button(tr("Save"), Button::Role::FILLED);
 
     button_delete_ = new Button(tr("Delete"), Button::Role::TEXT);
@@ -107,6 +111,9 @@ ProfileEditor::ProfileEditor(QWidget* parent)
     form_layout->addWidget(switch_udp_pcp_);
     form_layout->addWidget(switch_udp_natpmp_);
     form_layout->addWidget(switch_udp_upnp_);
+
+    form_layout->addSpacing(kSectionSpacing);
+    form_layout->addWidget(label_unsupported);
 
     form_layout->addSpacing(kSectionSpacing);
     form_layout->addWidget(save);

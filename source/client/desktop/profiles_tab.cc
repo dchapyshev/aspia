@@ -90,6 +90,11 @@ ProfilesTab::ProfilesTab(QWidget* parent)
     ui->layout_profiles_outer->addWidget(ui->profiles_content, 2);
     ui->layout_profiles_outer->addStretch(1);
 
+    ui->label_unsupported->setMaximumWidth(kMaxContentWidth);
+    ui->layout_unsupported->insertStretch(0, 1);
+    ui->layout_unsupported->setStretch(1, 2);
+    ui->layout_unsupported->addStretch(1);
+
     // A scroll area fills the page with the window color, the pane of the tab has the base one.
     ui->scroll_profiles->viewport()->setAutoFillBackground(false);
     ui->scroll_profiles->widget()->setAutoFillBackground(false);
