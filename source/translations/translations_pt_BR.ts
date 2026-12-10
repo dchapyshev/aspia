@@ -7972,78 +7972,99 @@ Substituir a chave salva e conectar?</translation>
 <context>
     <name>RouterUpdatesWidget</name>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="51"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="55"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="100"/>
         <source>Version</source>
         <translation>Versão</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="56"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="60"/>
         <source>Offered In</source>
         <translation>Oferecida nos canais</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="61"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="65"/>
         <source>Approved For</source>
         <translation>Aprovada para os canais</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="213"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="90"/>
+        <source>Host ID</source>
+        <translation>ID do host</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="95"/>
+        <source>Computer Name</source>
+        <translation>Nome do computador</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="105"/>
+        <source>Updating To</source>
+        <translation>Atualizando para</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="110"/>
+        <source>Start Time</source>
+        <translation>Hora de início</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="252"/>
         <source>Select Channels</source>
         <translation>Selecionar canais</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="214"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="253"/>
         <source>Install version %1 on the hosts of the channels:</source>
         <translation>Instalar a versão %1 nos hosts dos canais:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="256"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="295"/>
         <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
         <translation>A versão %1 e as versões mais recentes não serão mais instaladas nos hosts dos canais: %2. Os hosts já atualizados ou em atualização para essas versões as manterão. Continuar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="284"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="323"/>
         <source>Version %1 will be installed on the hosts of the channels: %2. Continue?</source>
         <translation>A versão %1 será instalada nos hosts dos canais: %2. Continuar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="320"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="373"/>
         <source>Failed to get list of updates.</source>
         <translation>Falha ao obter a lista de atualizações.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="350"/>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="451"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="403"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="551"/>
         <source>No channels</source>
         <translation>Nenhum canal</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="518"/>
         <source>Stable</source>
         <translation>Estável</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="421"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="521"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="424"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="524"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="443"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="543"/>
         <source>All channels</source>
         <translation>Todos os canais</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="446"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="546"/>
         <source>Beta and Alpha</source>
         <translation>Beta e Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="449"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="549"/>
         <source>Alpha only</source>
         <translation>Somente Alfa</translation>
     </message>

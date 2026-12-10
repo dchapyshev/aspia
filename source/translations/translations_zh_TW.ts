@@ -7926,78 +7926,99 @@ Replace the saved key and connect?</source>
 <context>
     <name>RouterUpdatesWidget</name>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="51"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="55"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="100"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="56"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="60"/>
         <source>Offered In</source>
         <translation>已提供的頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="61"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="65"/>
         <source>Approved For</source>
         <translation>已核准的頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="213"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="90"/>
+        <source>Host ID</source>
+        <translation>主機 ID</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="95"/>
+        <source>Computer Name</source>
+        <translation>電腦名稱</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="105"/>
+        <source>Updating To</source>
+        <translation>更新至</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="110"/>
+        <source>Start Time</source>
+        <translation>開始時間</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="252"/>
         <source>Select Channels</source>
         <translation>選擇頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="214"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="253"/>
         <source>Install version %1 on the hosts of the channels:</source>
         <translation>將版本 %1 安裝到下列頻道的主機上：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="256"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="295"/>
         <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
         <translation>版本 %1 及較新版本將不再安裝到下列頻道的主機上：%2。已更新或正在更新到這些版本的主機將保留這些版本。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="284"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="323"/>
         <source>Version %1 will be installed on the hosts of the channels: %2. Continue?</source>
         <translation>版本 %1 將安裝到下列頻道的主機上：%2。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="320"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="373"/>
         <source>Failed to get list of updates.</source>
         <translation>無法取得更新清單。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="350"/>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="451"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="403"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="551"/>
         <source>No channels</source>
         <translation>無頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="518"/>
         <source>Stable</source>
         <translation>穩定版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="421"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="521"/>
         <source>Beta</source>
         <translation>測試版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="424"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="524"/>
         <source>Alpha</source>
         <translation>早期測試版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="443"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="543"/>
         <source>All channels</source>
         <translation>所有頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="446"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="546"/>
         <source>Beta and Alpha</source>
         <translation>測試版和早期測試版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="449"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="549"/>
         <source>Alpha only</source>
         <translation>僅早期測試版</translation>
     </message>

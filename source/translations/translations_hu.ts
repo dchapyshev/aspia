@@ -7926,78 +7926,99 @@ Lecseréli a mentett kulcsot, és csatlakozik?</translation>
 <context>
     <name>RouterUpdatesWidget</name>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="51"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="55"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="100"/>
         <source>Version</source>
         <translation>Verzió</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="56"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="60"/>
         <source>Offered In</source>
         <translation>Felkínált csatornák</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.ui" line="61"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="65"/>
         <source>Approved For</source>
         <translation>Jóváhagyott csatornák</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="213"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="90"/>
+        <source>Host ID</source>
+        <translation>Gazdagép ID</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="95"/>
+        <source>Computer Name</source>
+        <translation>Számítógép neve</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="105"/>
+        <source>Updating To</source>
+        <translation>Célverzió</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="110"/>
+        <source>Start Time</source>
+        <translation>Kezdés ideje</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="252"/>
         <source>Select Channels</source>
         <translation>Csatornák kiválasztása</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="214"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="253"/>
         <source>Install version %1 on the hosts of the channels:</source>
         <translation>A(z) %1 verzió telepítése a következő csatornák gazdagépeire:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="256"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="295"/>
         <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
         <translation>A(z) %1 verzió és az annál újabb verziók a továbbiakban nem lesznek telepítve a következő csatornák gazdagépeire: %2. Az ezekre már frissített vagy éppen frissülő gazdagépek ezeken a verziókon maradnak. Folytatja?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="284"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="323"/>
         <source>Version %1 will be installed on the hosts of the channels: %2. Continue?</source>
         <translation>A(z) %1 verzió a következő csatornák gazdagépeire lesz telepítve: %2. Folytatja?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="320"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="373"/>
         <source>Failed to get list of updates.</source>
         <translation>Nem sikerült lekérni a frissítések listáját.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="350"/>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="451"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="403"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="551"/>
         <source>No channels</source>
         <translation>Nincs csatorna</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="418"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="518"/>
         <source>Stable</source>
         <translation>Stabil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="421"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="521"/>
         <source>Beta</source>
         <translation>Béta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="424"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="524"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="443"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="543"/>
         <source>All channels</source>
         <translation>Minden csatorna</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="446"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="546"/>
         <source>Beta and Alpha</source>
         <translation>Béta és Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="449"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="549"/>
         <source>Alpha only</source>
         <translation>Csak Alfa</translation>
     </message>
