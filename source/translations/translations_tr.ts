@@ -6307,69 +6307,74 @@ Kaydedilen anahtar değiştirilip bağlanılsın mı?</translation>
     </message>
     <message>
         <location filename="../client/android/profile_editor.cc" line="78"/>
+        <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
+        <translation>Aspia Host veya üzerinde çalıştığı işletim sistemi desteklemiyorsa bazı ayarlar etkili olmaz.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="82"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="80"/>
-        <location filename="../client/android/profile_editor.cc" line="325"/>
+        <location filename="../client/android/profile_editor.cc" line="84"/>
+        <location filename="../client/android/profile_editor.cc" line="332"/>
         <source>Delete</source>
         <translation>Sil</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="92"/>
+        <location filename="../client/android/profile_editor.cc" line="96"/>
         <source>Remote Desktop</source>
         <translation>Uzak Masaüstü</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="104"/>
+        <location filename="../client/android/profile_editor.cc" line="108"/>
         <source>UDP Connections</source>
         <translation>UDP Bağlantıları</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="195"/>
+        <location filename="../client/android/profile_editor.cc" line="202"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Profil hasarlı. Bunu düzeltin veya silin.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="235"/>
+        <location filename="../client/android/profile_editor.cc" line="242"/>
         <source>Name cannot be empty.</source>
         <translation>Ad boş olamaz.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/profile_editor.cc" line="242"/>
+        <location filename="../client/android/profile_editor.cc" line="249"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Ad çok uzun. Maksimum ad uzunluğu %n karakterdir.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="252"/>
+        <location filename="../client/android/profile_editor.cc" line="259"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="264"/>
+        <location filename="../client/android/profile_editor.cc" line="271"/>
         <source>A profile with this name already exists.</source>
         <translation>Bu ada sahip bir profil zaten var.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="313"/>
+        <location filename="../client/android/profile_editor.cc" line="320"/>
         <source>Failed to save the profile.</source>
         <translation>Profil kaydedilemedi.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="324"/>
+        <location filename="../client/android/profile_editor.cc" line="331"/>
         <source>Delete Profile</source>
         <translation>Profili Sil</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="325"/>
+        <location filename="../client/android/profile_editor.cc" line="332"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; profili silinsin mi?</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="339"/>
         <source>Failed to delete the profile.</source>
         <translation>Profil silinemedi.</translation>
     </message>
@@ -6492,126 +6497,131 @@ Kaydedilen anahtar değiştirilip bağlanılsın mı?</translation>
         <translation>UPnP protokolüne izin ver</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="332"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
+        <translation>Aspia Host veya üzerinde çalıştığı işletim sistemi desteklemiyorsa bazı ayarlar etkili olmaz.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="357"/>
         <source>Add Profile...</source>
         <translation>Profil Ekle...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
         <source>Rename Profile...</source>
         <translation>Profili Yeniden Adlandır...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="350"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="375"/>
         <source>Delete Profile</source>
         <translation>Profili Sil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="97"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
         <source>None</source>
         <translation>Yok</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="107"/>
         <source>Automatic</source>
         <translation>Otomatik</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="103"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="108"/>
         <source>Low</source>
         <translation>Düşük</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="104"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="109"/>
         <source>Medium</source>
         <translation>Orta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="105"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="110"/>
         <source>High</source>
         <translation>Yüksek</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="188"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="193"/>
         <source>Add Profile</source>
         <translation>Profil Ekle</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="198"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="203"/>
         <source>Unable to add profile.</source>
         <translation>Profil eklenemiyor.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="220"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="231"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="389"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="225"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="236"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="394"/>
         <source>Failed to read the profile.</source>
         <translation>Profil okunamadı.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="224"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="229"/>
         <source>Rename Profile</source>
         <translation>Profili Yeniden Adlandır</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="239"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="244"/>
         <source>Unable to rename profile.</source>
         <translation>Profil yeniden adlandırılamıyor.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="257"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; profilini silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="265"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="270"/>
         <source>Unable to delete profile.</source>
         <translation>Profil silinemiyor.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="312"/>
         <source>Choose path</source>
         <translation>Yol seçin</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="326"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="331"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Profil listesi okunamadı.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="337"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="342"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="387"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="392"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Profil hasarlı. Bunu düzeltin veya silin.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="489"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="494"/>
         <source>Name:</source>
         <translation>Ad:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="505"/>
         <source>Name cannot be empty.</source>
         <translation>Ad boş olamaz.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="507"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="512"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Ad çok uzun. Maksimum ad uzunluğu %n karakterdir.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="525"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="530"/>
         <source>A profile with this name already exists.</source>
         <translation>Bu ada sahip bir profil zaten var.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="556"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="561"/>
         <source>Unable to save profile.</source>
         <translation>Profil kaydedilemiyor.</translation>
     </message>
