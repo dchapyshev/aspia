@@ -353,7 +353,7 @@
      <normaloff>:/img/update-modify.svg</normaloff>:/img/update-modify.svg</iconset>
    </property>
    <property name="text">
-    <string>Change Approval</string>
+    <string>Select Channels</string>
    </property>
   </action>
   <action name="action_save">
