@@ -294,7 +294,7 @@
     <name>AddressBarModel</name>
     <message>
         <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="84"/>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="503"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="513"/>
         <source>Home Folder</source>
         <translation>Αρχικός φάκελος</translation>
     </message>
@@ -325,106 +325,99 @@
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="108"/>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="524"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="534"/>
         <source>Internal Storage</source>
         <translation>Εσωτερικός χώρος αποθήκευσης</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="112"/>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="527"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="537"/>
         <source>SD Card</source>
         <translation>Κάρτα SD</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="334"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="344"/>
         <source>Computer</source>
         <translation>Υπολογιστής</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="451"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="461"/>
         <source>Name</source>
         <translation>Όνομα</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="454"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="464"/>
         <source>Type</source>
         <translation>Τύπος</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="488"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="498"/>
         <source>Optical Drive</source>
         <translation>Μονάδα οπτικού δίσκου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="491"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="501"/>
         <source>Removable Drive</source>
         <translation>Αφαιρούμενη μονάδα δίσκου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="494"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="504"/>
         <source>Fixed Drive</source>
         <translation>Σταθερή μονάδα δίσκου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="497"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="507"/>
         <source>Network Drive</source>
         <translation>Μονάδα δίσκου δικτύου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="500"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="510"/>
         <source>RAM Drive</source>
         <translation>Μονάδα δίσκου RAM</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="506"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="516"/>
         <source>Desktop Folder</source>
         <translation>Φάκελος επιφάνειας εργασίας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="509"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="519"/>
         <source>Downloads Folder</source>
         <translation>Φάκελος λήψεων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="512"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="522"/>
         <source>Documents Folder</source>
         <translation>Φάκελος εγγράφων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="515"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="525"/>
         <source>Pictures Folder</source>
         <translation>Φάκελος εικόνων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="518"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="528"/>
         <source>Root Directory</source>
         <translation>Ριζικός κατάλογος</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="521"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="531"/>
         <source>Camera Folder</source>
         <translation>Φάκελος κάμερας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="530"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="540"/>
         <source>Folder</source>
         <translation>Φάκελος</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="533"/>
+        <location filename="../client/desktop/file_transfer/address_bar_model.cc" line="543"/>
         <source>Unknown Drive</source>
         <translation>Άγνωστη μονάδα δίσκου</translation>
     </message>
 </context>
 <context>
     <name>AndroidMainWindow</name>
-    <message>
-        <location filename="../client/android/main_window.cc" line="149"/>
-        <location filename="../client/android/main_window.cc" line="340"/>
-        <location filename="../client/android/main_window.cc" line="388"/>
-        <source>Local</source>
-        <translation>Τοπικά</translation>
-    </message>
     <message>
         <location filename="../client/android/main_window.cc" line="150"/>
         <location filename="../client/android/main_window.cc" line="344"/>
@@ -508,6 +501,13 @@
         <location filename="../client/android/main_window.cc" line="510"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Τα δεδομένα του κεντρικού υπολογιστή είναι κατεστραμμένα. Επεξεργαστείτε τον κεντρικό υπολογιστή και εισαγάγετέ τα ξανά.</translation>
+    </message>
+    <message>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="340"/>
+        <location filename="../client/android/main_window.cc" line="388"/>
+        <source>Personal</source>
+        <translation>Προσωπικά</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="826"/>
@@ -3332,44 +3332,44 @@ Credentials replaced: %2</source>
         <translation>Δεν ήταν δυνατή η λήψη της λίστας αρχείων: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="303"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="306"/>
         <source>Failed to create directory: %1</source>
         <translation>Δεν ήταν δυνατή η δημιουργία του καταλόγου: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="315"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="318"/>
         <source>Failed to rename item: %1</source>
         <translation>Δεν ήταν δυνατή η μετονομασία του στοιχείου: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="461"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="464"/>
         <source>%1 object(s) selected</source>
         <translation>Επιλέχθηκαν %1 αντικείμενα</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="522"/>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="541"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="525"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="544"/>
         <source>Folder name can not be empty.</source>
         <translation>Το όνομα του φακέλου δεν μπορεί να είναι κενό.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="528"/>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="547"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="531"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="550"/>
         <source>Name contains invalid characters.</source>
         <translation>Το όνομα περιέχει μη έγκυρους χαρακτήρες.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="489"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="492"/>
         <source>&amp;Send	F11</source>
         <translation>&amp;Αποστολή	F11</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="490"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="493"/>
         <source>&amp;Delete	Delete</source>
         <translation>&amp;Διαγραφή	Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_panel.cc" line="500"/>
+        <location filename="../client/desktop/file_transfer/file_panel.cc" line="503"/>
         <source>&amp;Create Folder</source>
         <translation>&amp;Δημιουργία φακέλου</translation>
     </message>
@@ -4369,11 +4369,6 @@ Credentials replaced: %2</source>
         <translation>Δεν ήταν δυνατή η ανάγνωση της ομάδας.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_group_dialog.cc" line="222"/>
-        <source>Local</source>
-        <translation>Τοπικά</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/management/local_group_dialog.cc" line="101"/>
         <source>Name cannot be empty.</source>
         <translation>Το όνομα δεν μπορεί να είναι κενό.</translation>
@@ -4414,6 +4409,11 @@ Credentials replaced: %2</source>
         <location filename="../client/desktop/management/local_group_dialog.cc" line="169"/>
         <source>Unable to modify group</source>
         <translation>Δεν είναι δυνατή η τροποποίηση της ομάδας</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/local_group_dialog.cc" line="222"/>
+        <source>Personal</source>
+        <translation>Προσωπικά</translation>
     </message>
 </context>
 <context>
@@ -4562,11 +4562,6 @@ Credentials replaced: %2</source>
         <translation>Προσθήκη κεντρικού υπολογιστή</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_dialog.cc" line="322"/>
-        <source>Local</source>
-        <translation>Τοπικά</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/management/local_host_dialog.cc" line="152"/>
         <source>Name cannot be empty.</source>
         <translation>Το όνομα δεν μπορεί να είναι κενό.</translation>
@@ -4636,6 +4631,11 @@ Credentials replaced: %2</source>
         <location filename="../client/desktop/management/local_host_dialog.cc" line="307"/>
         <source>Failed to read the list of groups.</source>
         <translation>Δεν ήταν δυνατή η ανάγνωση της λίστας ομάδων.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/local_host_dialog.cc" line="322"/>
+        <source>Personal</source>
+        <translation>Προσωπικά</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/local_host_dialog.cc" line="339"/>
@@ -4854,16 +4854,6 @@ Credentials replaced: %2</source>
         <translation>Κεντρικοί υπολογιστές δρομολογητών που εισήχθησαν: %1</translation>
     </message>
     <message>
-        <location filename="../client/android/local_widget.cc" line="407"/>
-        <source>Local groups imported: %1</source>
-        <translation>Τοπικές ομάδες που εισήχθησαν: %1</translation>
-    </message>
-    <message>
-        <location filename="../client/android/local_widget.cc" line="408"/>
-        <source>Local hosts imported: %1</source>
-        <translation>Τοπικοί κεντρικοί υπολογιστές που εισήχθησαν: %1</translation>
-    </message>
-    <message>
         <location filename="../client/android/local_widget.cc" line="409"/>
         <source>Credentials imported: %1</source>
         <translation>Διαπιστευτήρια που εισήχθησαν: %1</translation>
@@ -4934,6 +4924,16 @@ Credentials replaced: %2</source>
         <location filename="../client/android/local_widget.cc" line="404"/>
         <source>Router imported</source>
         <translation>Ο δρομολογητής εισήχθη</translation>
+    </message>
+    <message>
+        <location filename="../client/android/local_widget.cc" line="407"/>
+        <source>Personal groups imported: %1</source>
+        <translation>Προσωπικές ομάδες που εισήχθησαν: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/local_widget.cc" line="408"/>
+        <source>Personal hosts imported: %1</source>
+        <translation>Προσωπικοί κεντρικοί υπολογιστές που εισήχθησαν: %1</translation>
     </message>
     <message>
         <location filename="../client/android/local_widget.cc" line="443"/>
@@ -5428,6 +5428,16 @@ Credentials replaced: %2</source>
         <translation>Ο δρομολογητής εξήχθη</translation>
     </message>
     <message>
+        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <source>Personal groups exported: %1</source>
+        <translation>Προσωπικές ομάδες που εξήχθησαν: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1730"/>
+        <source>Personal hosts exported: %1</source>
+        <translation>Προσωπικοί κεντρικοί υπολογιστές που εξήχθησαν: %1</translation>
+    </message>
+    <message>
         <location filename="../client/desktop/management_tab.cc" line="1764"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>Ό,τι είναι αποθηκευμένο τώρα θα διαγραφεί και θα αντικατασταθεί με το περιεχόμενο του αντιγράφου ασφαλείας. Τα συγχρονισμένα δεδομένα στον δρομολογητή και στις άλλες συσκευές του λογαριασμού που είναι αποθηκευμένος στο αντίγραφο ασφαλείας θα αντικατασταθούν επίσης. Συνέχεια;</translation>
@@ -5436,6 +5446,16 @@ Credentials replaced: %2</source>
         <location filename="../client/desktop/management_tab.cc" line="1831"/>
         <source>Router imported</source>
         <translation>Ο δρομολογητής εισήχθη</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1834"/>
+        <source>Personal groups imported: %1</source>
+        <translation>Προσωπικές ομάδες που εισήχθησαν: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.cc" line="1835"/>
+        <source>Personal hosts imported: %1</source>
+        <translation>Προσωπικοί κεντρικοί υπολογιστές που εισήχθησαν: %1</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.cc" line="1889"/>
@@ -5584,16 +5604,6 @@ Replace the saved key and connect?</source>
         <translation>Κεντρικοί υπολογιστές δρομολογητών που εξήχθησαν: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
-        <source>Local groups exported: %1</source>
-        <translation>Τοπικές ομάδες που εξήχθησαν: %1</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/management_tab.cc" line="1730"/>
-        <source>Local hosts exported: %1</source>
-        <translation>Τοπικοί κεντρικοί υπολογιστές που εξήχθησαν: %1</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/management_tab.cc" line="1731"/>
         <source>Credentials exported: %1</source>
         <translation>Διαπιστευτήρια που εξήχθησαν: %1</translation>
@@ -5643,16 +5653,6 @@ Replace the saved key and connect?</source>
         <location filename="../client/desktop/management_tab.cc" line="1833"/>
         <source>Router hosts imported: %1</source>
         <translation>Κεντρικοί υπολογιστές δρομολογητών που εισήχθησαν: %1</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/management_tab.cc" line="1834"/>
-        <source>Local groups imported: %1</source>
-        <translation>Τοπικές ομάδες που εισήχθησαν: %1</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/management_tab.cc" line="1835"/>
-        <source>Local hosts imported: %1</source>
-        <translation>Τοπικοί κεντρικοί υπολογιστές που εισήχθησαν: %1</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.cc" line="1836"/>
@@ -9502,12 +9502,6 @@ Replace the saved key and connect?</source>
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../client/desktop/management/search_widget.cc" line="109"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="151"/>
-        <source>Local</source>
-        <translation>Τοπικά</translation>
-    </message>
-    <message>
         <location filename="../client/desktop/management/sidebar.cc" line="176"/>
         <location filename="../client/desktop/management/sidebar.cc" line="231"/>
         <location filename="../client/desktop/management/sidebar.cc" line="292"/>
@@ -9613,6 +9607,12 @@ Replace the saved key and connect?</source>
         <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
         <source>Failed to move the host to the selected group.</source>
         <translation>Δεν ήταν δυνατή η μετακίνηση του κεντρικού υπολογιστή στην επιλεγμένη ομάδα.</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/search_widget.cc" line="109"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="151"/>
+        <source>Personal</source>
+        <translation>Προσωπικά</translation>
     </message>
 </context>
 <context>
