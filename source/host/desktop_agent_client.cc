@@ -418,7 +418,6 @@ void DesktopAgentClient::sendCapabilities()
     add_flag(kFlagCursorPosition, true);
     add_flag(kFlagCursorShape, true);
     add_flag(kFlagPasteAsKeystrokes, true);
-    add_flag(kFlagDesktopWallpaper, true);
     add_flag(kFlagLockAtDisconnect, !portable || elevated);
     add_flag(kFlagPowerControl, !portable || elevated);
     add_flag(kFlagSelectScreen, true);
@@ -428,11 +427,13 @@ void DesktopAgentClient::sendCapabilities()
     add_flag(kFlagOSWindows, true);
     add_flag(kFlagBlockInput, !portable);
     add_flag(kFlagDesktopEffects, true);
+    add_flag(kFlagDesktopWallpaper, true);
     add_flag(kFlagFileClipboard, true);
     add_flag(kFlagPortable, portable);
     add_flag(kFlagElevated, elevated);
 #elif defined(Q_OS_LINUX)
     add_flag(kFlagOSLinux, true);
+    add_flag(kFlagDesktopWallpaper, true);
 #elif defined(Q_OS_MACOS)
     add_flag(kFlagOSMacOS, true);
     add_flag(kFlagFileClipboard, true);

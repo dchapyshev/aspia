@@ -19,9 +19,6 @@
 #ifndef HOST_DESKTOP_ENVIRONMENT_MAC_H
 #define HOST_DESKTOP_ENVIRONMENT_MAC_H
 
-#include <QHash>
-#include <QString>
-
 #include "host/desktop_environment.h"
 
 class DesktopEnvironmentMac final : public DesktopEnvironment
@@ -37,10 +34,6 @@ protected:
     void revertAll() final;
 
 private:
-    // Original desktop image file per display id, saved before it is replaced with a solid color. An
-    // empty value means the display had no picture (a solid background) to restore.
-    QHash<quint32, QString> saved_wallpaper_;
-
     Q_DISABLE_COPY(DesktopEnvironmentMac)
 };
 
