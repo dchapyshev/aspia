@@ -177,6 +177,16 @@ QModelIndex AddressBarModel::currentPathIndex() const
 }
 
 //--------------------------------------------------------------------------------------------------
+QModelIndex AddressBarModel::restorePreviousPath()
+{
+    const QString path = previous_path_;
+    const QModelIndex index = setCurrentPath(path);
+
+    previous_path_ = computerPath();
+    return index;
+}
+
+//--------------------------------------------------------------------------------------------------
 QString AddressBarModel::pathAt(const QModelIndex& index) const
 {
     return data(index, Qt::UserRole).toString();

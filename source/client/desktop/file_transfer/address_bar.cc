@@ -85,15 +85,17 @@ void AddressBar::setStartPath(const QString& path)
 }
 
 //--------------------------------------------------------------------------------------------------
-QString AddressBar::currentPath() const
+void AddressBar::restorePreviousPath()
 {
-    return currentData().toString();
+    const QModelIndex index = model_->restorePreviousPath();
+    if (index.isValid())
+        onPathIndexChanged(index);
 }
 
 //--------------------------------------------------------------------------------------------------
-QString AddressBar::previousPath() const
+QString AddressBar::currentPath() const
 {
-    return model_->previousPath();
+    return currentData().toString();
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -274,7 +274,10 @@ void FilePanel::onFileList(
         else
             showError(tr("Failed to get list of files: %1").arg(fileErrorToString(error_code)));
 
-        ui->address_bar->setCurrentPath(ui->address_bar->previousPath());
+        ui->address_bar->restorePreviousPath();
+
+        if (!ui->address_bar->hasCurrentPath())
+            refresh();
     }
     else
     {
