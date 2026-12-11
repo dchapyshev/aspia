@@ -94,6 +94,4 @@ collect_sources(SOURCE_CLIENT_ANDROID
     two_factor_dialog.cc
     two_factor_dialog.h
     unlock_widget.cc
-    unlock_widget.h
-    update_settings_widget.cc
-    update_settings_widget.h)
+    unlock_widget.h)

@@ -156,7 +156,10 @@ include(net/sources.cmake)
 include(peer/sources.cmake)
 include(sql/sources.cmake)
 include(threading/sources.cmake)
-include(update/sources.cmake)
+
+if (NOT ANDROID)
+    include(update/sources.cmake)
+endif()
 
 if (WIN32)
     include(win/sources.cmake)

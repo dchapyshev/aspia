@@ -80,10 +80,6 @@ if (ANDROID)
         QT_ANDROID_MIN_SDK_VERSION 33
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android/packaging")
 
-    if (NOT ASPIA_GOOGLE_PLAY)
-        qt_add_android_permission(aspia_host NAME android.permission.REQUEST_INSTALL_PACKAGES)
-    endif()
-
     return()
 endif()
 

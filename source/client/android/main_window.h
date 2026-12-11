@@ -21,7 +21,6 @@
 
 #include <QPointer>
 
-#include "base/update/update_info.h"
 #include "client/android/unlock_widget.h"
 
 namespace proto::peer {
@@ -85,13 +84,9 @@ private:
     void showNextTwoFactorPrompt();
 
     // After the first unlock reloads the content that depends on the data cryptor, after the next ones
-    // asks the question of the router that waited for the unlock. The update that waited is offered
-    // after any of them.
+    // asks the question of the router that waited for the unlock.
     void onUnlocked();
 
-    // Asks whether to install |update_info| and opens the update page on agreement. A check that ends
-    // while the lock screen is up leaves the question until the unlock.
-    void showUpdatePrompt(const UpdateInfo& update_info);
     void showRouterKeyPrompt(const QString& address);
 
     void lock(UnlockWidget::BiometricPrompt biometric_prompt);
@@ -133,9 +128,6 @@ private:
     // When the app went to the background (invalid while in the foreground).
     TimePoint background_since_;
 
-    // An offered update that arrived while the lock screen was up, and whether the first unlock has
-    // happened already.
-    UpdateInfo pending_update_;
     QString pending_router_key_address_;
     bool unlocked_ = false;
 

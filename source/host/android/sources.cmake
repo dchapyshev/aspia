@@ -48,8 +48,6 @@ collect_sources(SOURCE_HOST_ANDROID
     server_worker.h
     settings_widget.cc
     settings_widget.h
-    update_settings_widget.cc
-    update_settings_widget.h
     user_editor_widget.cc
     user_editor_widget.h
     users_widget.cc

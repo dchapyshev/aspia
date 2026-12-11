@@ -113,8 +113,6 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
             server_, &ServerWorker::onShareStarted, Qt::QueuedConnection);
     connect(settings, &SettingsWidget::sig_routerSettingsChanged,
             server_, &ServerWorker::onRouterSettingsChanged, Qt::QueuedConnection);
-    connect(settings, &SettingsWidget::sig_updateSettingsChanged,
-            server_, &ServerWorker::onUpdateSettingsChanged, Qt::QueuedConnection);
     connect(settings, &SettingsWidget::sig_usersChanged,
             server_, &ServerWorker::onUsersChanged, Qt::QueuedConnection);
     connect(settings, &SettingsWidget::sig_passwordProtectionChanged,

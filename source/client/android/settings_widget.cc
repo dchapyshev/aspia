@@ -28,17 +28,14 @@
 #include <QVBoxLayout>
 
 #include "base/auto_qpointer.h"
-#include "base/build_config.h"
 #include "base/gui_application.h"
 #include "client/android/biometric_gate.h"
 #include "client/android/credentials_widget.h"
 #include "client/android/master_password_dialog.h"
 #include "client/android/master_password_widget.h"
 #include "client/android/profiles_widget.h"
-#include "client/android/update_settings_widget.h"
 #include "client/storage/master_password.h"
 #include "client/storage/settings_store.h"
-#include "client/storage/system_settings.h"
 #include "client/storage/unlock_store.h"
 #include "client/storage/user_settings.h"
 #include "common/android/about_widget.h"
@@ -52,7 +49,6 @@
 #include "common/android/message_dialog.h"
 #include "common/android/scroll_area.h"
 #include "common/android/switch.h"
-#include "common/android/update_widget.h"
 
 namespace {
 
@@ -70,24 +66,19 @@ SettingsWidget::SettingsWidget(QWidget* parent)
       credentials_page_(new CredentialsWidget()),
       profiles_page_(new ProfilesWidget()),
       about_page_(new AboutWidget()),
-      update_page_(new UpdateWidget(kClientUpdatePackage)),
-      update_settings_page_(new UpdateSettingsWidget()),
       master_password_page_(new MasterPasswordWidget()),
       button_credentials_(new IconButton(":/img/material/key.svg", this)),
       button_profiles_(new IconButton(":/img/material/dashboard.svg", this)),
-      button_overflow_(new IconButton(":/img/material/more_vert.svg", this)),
-      button_save_(new IconButton(":/img/done.svg", this))
+      button_overflow_(new IconButton(":/img/material/more_vert.svg", this))
 {
     // The actions live in the app bar; AppBar::setActions() reparents and shows them. Hidden by
     // default so they do not linger in this widget.
     button_credentials_->hide();
     button_profiles_->hide();
     button_overflow_->hide();
-    button_save_->hide();
     connect(button_credentials_, &IconButton::clicked, this, &SettingsWidget::onShowCredentials);
     connect(button_profiles_, &IconButton::clicked, this, &SettingsWidget::onShowProfiles);
     connect(button_overflow_, &IconButton::clicked, this, &SettingsWidget::onShowMenu);
-    connect(button_save_, &IconButton::clicked, update_settings_page_, &UpdateSettingsWidget::save);
 
     connect(credentials_page_, &CredentialsWidget::sig_titleChanged,
             this, &SettingsWidget::onCredentialsTitleChanged);
@@ -98,9 +89,6 @@ SettingsWidget::SettingsWidget(QWidget* parent)
             this, &SettingsWidget::onProfilesActionsChanged);
     connect(master_password_page_, &MasterPasswordWidget::sig_finished,
             this, &SettingsWidget::onMasterPasswordChanged);
-    connect(update_settings_page_, &UpdateSettingsWidget::sig_saved, this, &SettingsWidget::goBack);
-    connect(update_settings_page_, &UpdateSettingsWidget::sig_checkRequested,
-            this, &SettingsWidget::onShowUpdate);
 
     buildSettings();
 
@@ -108,8 +96,6 @@ SettingsWidget::SettingsWidget(QWidget* parent)
     stack_->addWidget(credentials_page_);
     stack_->addWidget(profiles_page_);
     stack_->addWidget(about_page_);
-    stack_->addWidget(update_page_);
-    stack_->addWidget(update_settings_page_);
     stack_->addWidget(master_password_page_);
 
     QVBoxLayout* layout = new QVBoxLayout(this);
@@ -129,9 +115,7 @@ QList<QWidget*> SettingsWidget::appBarActions() const
         return profiles_page_->appBarActions();
     if (isAboutPage())
         return about_page_->appBarActions();
-    if (isUpdateSettingsPage())
-        return { button_save_ };
-    if (isUpdatePage() || isMasterPasswordPage())
+    if (isMasterPasswordPage())
         return {};
     return { button_credentials_, button_profiles_, button_overflow_ };
 }
@@ -153,17 +137,8 @@ void SettingsWidget::goBack()
         return;
     }
 
-    if (isUpdatePage())
-    {
-        onShowUpdateSettings();
+    if (!isCredentialsPage() && !isProfilesPage() && !isAboutPage() && !isMasterPasswordPage())
         return;
-    }
-
-    if (!isCredentialsPage() && !isProfilesPage() && !isAboutPage() && !isUpdateSettingsPage() &&
-        !isMasterPasswordPage())
-    {
-        return;
-    }
 
     master_password_page_->clear();
     stack_->setCurrentWidget(settings_page_);
@@ -193,17 +168,6 @@ bool SettingsWidget::isEditorPage() const
         return !profiles_page_->isListPage();
 
     return isMasterPasswordPage();
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsWidget::onShowUpdate()
-{
-    SystemSettings settings;
-    update_page_->check(settings.updateServer(), UserSettings().updateChannel());
-
-    stack_->setCurrentWidget(update_page_);
-    emit sig_titleChanged(tr("Update"), true);
-    emit sig_appBarActionsChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -267,25 +231,13 @@ void SettingsWidget::onShowAbout()
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsWidget::onShowUpdateSettings()
-{
-    update_settings_page_->load();
-    stack_->setCurrentWidget(update_settings_page_);
-    emit sig_titleChanged(tr("Updates"), true);
-    emit sig_appBarActionsChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
 void SettingsWidget::onShowMenu()
 {
-    enum { kAbout, kChangeDatabase, kUpdates };
+    enum { kAbout, kChangeDatabase };
 
     Menu* menu = new Menu(this);
     menu->addItem(tr("About"), ":/img/material/info.svg");
     menu->addItem(tr("Change Database"), ":/img/material/lock.svg");
-#if !defined(ASPIA_GOOGLE_PLAY)
-    menu->addItem(tr("Updates"), ":/img/material/refresh.svg");
-#endif // !defined(ASPIA_GOOGLE_PLAY)
 
     connect(menu, &Menu::sig_triggered, this, [this](int index)
     {
@@ -293,7 +245,6 @@ void SettingsWidget::onShowMenu()
         {
             case kAbout: onShowAbout(); break;
             case kChangeDatabase: emit sig_changeDatabaseRequested(); break;
-            case kUpdates: onShowUpdateSettings(); break;
             default: break;
         }
     });
@@ -343,18 +294,6 @@ bool SettingsWidget::isProfilesPage() const
 bool SettingsWidget::isAboutPage() const
 {
     return stack_->currentWidget() == about_page_;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool SettingsWidget::isUpdatePage() const
-{
-    return stack_->currentWidget() == update_page_;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool SettingsWidget::isUpdateSettingsPage() const
-{
-    return stack_->currentWidget() == update_settings_page_;
 }
 
 //--------------------------------------------------------------------------------------------------

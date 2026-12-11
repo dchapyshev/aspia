@@ -29,13 +29,11 @@
 class QVBoxLayout;
 class QStackedWidget;
 class AboutWidget;
-class UpdateWidget;
 class CredentialsWidget;
 class ProfilesWidget;
 class MasterPasswordWidget;
 class IconButton;
 class ScrollArea;
-class UpdateSettingsWidget;
 
 class SettingsWidget final : public QWidget
 {
@@ -56,10 +54,6 @@ public:
     // Returns true while the editor of a credential, of a profile or of the master password is open.
     bool isEditorPage() const;
 
-public slots:
-    // Opens the update page and starts a check on it.
-    void onShowUpdate();
-
 signals:
     // Requests the host bar to show |title| with a back button (a sub-page) or the default state.
     void sig_titleChanged(const QString& title, bool back_visible);
@@ -78,7 +72,6 @@ private slots:
     void onShowCredentials();
     void onShowProfiles();
     void onShowAbout();
-    void onShowUpdateSettings();
     void onShowMenu();
     void onAddFolder();
 
@@ -87,8 +80,6 @@ private:
     bool isCredentialsPage() const;
     bool isProfilesPage() const;
     bool isAboutPage() const;
-    bool isUpdatePage() const;
-    bool isUpdateSettingsPage() const;
     bool isMasterPasswordPage() const;
 
     void buildSettings();
@@ -110,13 +101,10 @@ private:
     CredentialsWidget* credentials_page_ = nullptr;
     ProfilesWidget* profiles_page_ = nullptr;
     AboutWidget* about_page_ = nullptr;
-    UpdateWidget* update_page_ = nullptr;
-    UpdateSettingsWidget* update_settings_page_ = nullptr;
     MasterPasswordWidget* master_password_page_ = nullptr;
     IconButton* button_credentials_ = nullptr;
     IconButton* button_profiles_ = nullptr;
     IconButton* button_overflow_ = nullptr;
-    IconButton* button_save_ = nullptr;
 
     UserSettings settings_;
 

@@ -272,8 +272,9 @@ public key, which is exactly what the applications will do.
 What an application does
 ------------------------
 First it works out what it is. The operating system and the architecture come from the build; the
-package format it prefers is `msi` on Windows, `apk` on Android, `pkg` on macOS, and on Linux `deb`
-when `apt-get` is on the machine or `rpm` when `dnf` is.
+package format it prefers is `msi` on Windows, `pkg` on macOS, and on Linux `deb` when `apt-get` is
+on the machine or `rpm` when `dnf` is. The Android applications do not update themselves since
+3.9.0, and the `apk` files of a manifest are there for the older ones.
 
 1. Reads `<channel>.json` and its signature.
 2. Finds the entry for its own version and resolves the target, a label through `targets`. Nothing
@@ -284,8 +285,7 @@ when `apt-get` is on the machine or `rpm` when `dnf` is.
 5. Downloads the file into a directory only its owner can write to, and compares the hash with the
    manifest. A file that does not match is refused and nothing is started.
 6. Hands the package to the system. Windows gets `msiexec /i`, quiet when nobody is watching;
-   macOS `installer -pkg`; Linux `apt-get install -y` or `dnf install -y`; Android passes the file
-   to the installer of the system, which asks the user.
+   macOS `installer -pkg`; Linux `apt-get install -y` or `dnf install -y`.
 
 What this asks of the hosting:
 

@@ -56,7 +56,7 @@ public:
     const QString& url() const { return url_; }
     const QString& sha256() const { return sha256_; }
 
-    // Package format of the file: what the system is asked to install (msi, deb, rpm, pkg, apk).
+    // Package format of the file: what the system is asked to install (msi, deb, rpm, pkg).
     const QString& format() const { return format_; }
 
 private:

@@ -52,11 +52,6 @@ public:
     // the system may know nothing about, and then the update is left to the user.
     static bool isSupported(const QString& format);
 
-    // True when the system lets this application install a package right now. Where it does not,
-    // the user has to allow it first, and openInstallPermission takes them where that is done.
-    static bool canInstall();
-    static void openInstallPermission();
-
     // Removes the packages the updates before this one left behind. The installer of the system
     // reads the package after this process has let it go, so it cannot be taken away when the
     // installation starts.

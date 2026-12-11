@@ -20,9 +20,9 @@
 
 #include <QStandardPaths>
 
-#if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#if defined(Q_OS_LINUX)
 #include "base/linux/linux_util.h"
-#endif // defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
+#endif // defined(Q_OS_LINUX)
 
 //--------------------------------------------------------------------------------------------------
 // static
@@ -31,8 +31,6 @@ QString UpdatePlatform::os()
     QString os;
 #if defined(Q_OS_WINDOWS)
     os = "windows";
-#elif defined(Q_OS_ANDROID)
-    os = "android";
 #elif defined(Q_OS_LINUX)
     os = "linux";
 #elif defined(Q_OS_MACOS)
@@ -71,8 +69,6 @@ QString UpdatePlatform::format()
     QString format;
 #if defined(Q_OS_WINDOWS)
     format = "msi";
-#elif defined(Q_OS_ANDROID)
-    format = "apk";
 #elif defined(Q_OS_LINUX)
     // ALT Linux has apt-get, but it installs rpm packages.
     if (LinuxUtil::isAltLinux())

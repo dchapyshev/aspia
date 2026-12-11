@@ -46,7 +46,6 @@
 #include "client/storage/master_password.h"
 #include "client/storage/router_host_store.h"
 #include "client/storage/router_store.h"
-#include "client/workers/update_worker.h"
 #include "common/android/app_bar.h"
 #include "common/android/bottom_navigation_bar.h"
 #include "common/android/bottom_sheet.h"
@@ -183,20 +182,6 @@ AndroidMainWindow::AndroidMainWindow(QWidget* parent)
 
     connect(nav_bar_, &BottomNavigationBar::sig_currentChanged,
             this, &AndroidMainWindow::onSectionChanged);
-
-#if !defined(ASPIA_GOOGLE_PLAY)
-    connect(GuiApplication::findWorker<UpdateWorker>(), &UpdateWorker::sig_updateAvailable,
-            this, [this](const UpdateInfo& update_info)
-    {
-        if (!unlock_widget_->isHidden())
-        {
-            pending_update_ = update_info;
-            return;
-        }
-
-        showUpdatePrompt(update_info);
-    }, Qt::QueuedConnection);
-#endif // !defined(ASPIA_GOOGLE_PLAY)
 
     onSectionChanged(nav_bar_->currentIndex());
 
@@ -723,14 +708,6 @@ void AndroidMainWindow::onUnlocked()
 
         showRouterKeyPrompt(address);
     }
-
-    if (pending_update_.isValid())
-    {
-        UpdateInfo update_info = pending_update_;
-        pending_update_ = UpdateInfo();
-
-        showUpdatePrompt(update_info);
-    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -761,22 +738,6 @@ void AndroidMainWindow::showRouterKeyPrompt(const QString& address)
 
     if (!RouterController::instance().replaceKey())
         MessageDialog::info(this, tr("Error"), tr("Failed to save the router."));
-}
-
-//--------------------------------------------------------------------------------------------------
-void AndroidMainWindow::showUpdatePrompt(const UpdateInfo& update_info)
-{
-    if (!MessageDialog::confirm(this, tr("Update"),
-            tr("Version %1 is available.").arg(update_info.version().toString()), tr("Open")))
-    {
-        return;
-    }
-
-    nav_bar_->setCurrentIndex(SECTION_SETTINGS);
-
-    SettingsWidget* settings = qobject_cast<SettingsWidget*>(stack_content_->widget(SECTION_SETTINGS));
-    if (settings)
-        settings->onShowUpdate();
 }
 
 //--------------------------------------------------------------------------------------------------

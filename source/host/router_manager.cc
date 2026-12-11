@@ -526,7 +526,6 @@ void RouterManager::sendTelemetry()
         return;
 
     HostStorage storage;
-    SystemSettings settings;
 
     service_start_count_ = storage.serviceStartCount();
     successful_login_count_ = storage.successfulLoginCount();
@@ -550,10 +549,12 @@ void RouterManager::sendTelemetry()
     router.insert("connects_since_start", storage.routerConnectCountSinceStart());
 
     QJsonObject update;
+#if !defined(Q_OS_ANDROID)
+    // The mobile host does not update itself.
+    SystemSettings settings;
+
     update.insert("channel", settings.updateChannel());
     update.insert("address", settings.updateServer());
-#if !defined(Q_OS_ANDROID)
-    // The mobile host checks for updates only on request.
     update.insert("auto_update", settings.isAutoUpdateEnabled());
     update.insert("check_frequency", settings.updateCheckFrequency());
     update.insert("last_check_time", storage.lastUpdateCheck());
@@ -588,8 +589,10 @@ void RouterManager::sendTelemetry()
     telemetry.insert("general", general);
     telemetry.insert("connects", connects);
     telemetry.insert("router", router);
-    telemetry.insert("update", update);
     telemetry.insert("users", users);
+
+    if (!update.isEmpty())
+        telemetry.insert("update", update);
 
     if (!security.isEmpty())
         telemetry.insert("security", security);
