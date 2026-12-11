@@ -239,6 +239,9 @@ void UpdateInstance::readFileRequest(const proto::router::UpdateFileRequest& req
             part->set_error_code(proto::router::kErrorOk);
             part->set_file_size(file_size);
             part->set_data(data.toStdString());
+
+            if (file_size > 0)
+                emit sig_downloadProgress(static_cast<int>((request.offset() + data.size()) * 100 / file_size));
         }
         else
         {

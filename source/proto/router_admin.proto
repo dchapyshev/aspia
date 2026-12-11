@@ -319,11 +319,21 @@ message UpdateState
 
 message UpdatingHost
 {
+    enum State
+    {
+        STATE_COMMAND_SENT = 0;
+        STATE_DOWNLOADING  = 1;
+        STATE_FAILED       = 2;
+        STATE_INSTALLING   = 3;
+    }
+
     uint64 host_id        = 1;
     string computer_name  = 2;
     string host_version   = 3; // Version the host is updated from.
     string target_version = 4; // Version the host is updated to.
     int64 start_time      = 5; // Unix timestamp of the update command.
+    State state           = 6;
+    int32 progress        = 7; // Percent of the installer sent to the host.
 }
 
 message UpdatingHostListRequest

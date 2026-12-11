@@ -495,6 +495,37 @@ TEST_F(UpdateInstanceTest, ManifestRequestTellsGuidOfUpdate)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The installer takes two parts, the second one is half as long as the first.
+TEST_F(UpdateInstanceTest, ProgressFollowsSentParts)
+{
+    worker_->invoke([&]()
+    {
+        UpdateMirror mirror(mirror_directory_, QString(), { UpdateSignatures::publicKey(privateKey()) }, kStableUpdateChannel);
+        mirror.findReadyReleases();
+
+        LoopbackChannel channel(proto::router::SESSION_TYPE_UPDATE);
+        ASSERT_NE(channel.routerEnd(), nullptr);
+
+        UpdateInstance instance(mirror, channel.routerEnd(), nullptr);
+        allowUpdate(&instance);
+
+        QList<int> progress;
+        QObject::connect(&instance, &UpdateInstance::sig_downloadProgress, &instance,
+                         [&](int percentage) { progress.append(percentage); });
+        instance.start();
+
+        channel.receive(0, manifestRequest(1, kReadyVersion));
+        EXPECT_TRUE(progress.isEmpty());
+
+        channel.receive(0, fileRequest(2, kReadyVersion, "host", "windows", 0));
+        EXPECT_EQ(progress, (QList<int>{ 66 }));
+
+        channel.receive(0, fileRequest(3, kReadyVersion, "host", "windows", kFilePartSize));
+        EXPECT_EQ(progress, (QList<int>{ 66, 100 }));
+    });
+}
+
+//--------------------------------------------------------------------------------------------------
 // Nothing is sent to a peer whose update is not allowed, and it can not get the file without the manifest.
 TEST_F(UpdateInstanceTest, FileIsNotSentBeforeManifest)
 {

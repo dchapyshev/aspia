@@ -259,6 +259,7 @@ void UpdateWorker::onNewConnection()
         UpdateInstance* instance = new UpdateInstance(*mirror_, channel.release(), this);
         instances_.emplaceBack(instance);
         connect(instance, &UpdateInstance::sig_manifestRequest, this, &UpdateWorker::onManifestRequest);
+        connect(instance, &UpdateInstance::sig_downloadProgress, this, &UpdateWorker::onDownloadProgress);
         connect(instance, &UpdateInstance::sig_finished, this, &UpdateWorker::onInstanceFinished);
         instance->start();
     }
@@ -270,22 +271,29 @@ void UpdateWorker::onManifestRequest(const proto::router::UpdateManifestRequest&
     UpdateInstance* instance = dynamic_cast<UpdateInstance*>(sender());
     CHECK(instance);
 
-    const QString update_guid = QString::fromStdString(request.update_guid());
-
-    for (auto it = updating_hosts_.begin(); it != updating_hosts_.end(); ++it)
+    auto it = findUpdatingHost(QString::fromStdString(request.update_guid()));
+    if (it == updating_hosts_.end() || it->state != proto::router::UpdatingHost::STATE_COMMAND_SENT)
     {
-        if (it->update_guid != update_guid || it->is_update_guid_used)
-            continue;
-
-        LOG(INFO) << "Host" << it.key() << "has come for its update";
-
-        it->is_update_guid_used = true;
-        instance->sendManifest(request);
+        LOG(ERROR) << "Unknown or used guid of update:" << request.update_guid();
+        removeInstance(instance);
         return;
     }
 
-    LOG(ERROR) << "Unknown or used guid of update:" << update_guid;
-    removeInstance(instance);
+    LOG(INFO) << "Host" << it.key() << "has come for its update";
+
+    it->state = proto::router::UpdatingHost::STATE_DOWNLOADING;
+    instance->sendManifest(request);
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onDownloadProgress(int percentage)
+{
+    UpdateInstance* instance = dynamic_cast<UpdateInstance*>(sender());
+    CHECK(instance);
+
+    auto it = findUpdatingHost(instance->updateGuid());
+    if (it != updating_hosts_.end())
+        it->progress = percentage;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -367,6 +375,8 @@ proto::router::UpdatingHostList UpdateWorker::doRequestUpdatingHostList() const
         updating_host->set_target_version(it->target_version.toString().toStdString());
         updating_host->set_start_time(
             wall_now - DurationCast<Seconds>(monotonic_now - it->start_time).count());
+        updating_host->set_state(it->state);
+        updating_host->set_progress(it->progress);
     }
 
     list.set_error_code(proto::router::kErrorOk);
@@ -540,9 +550,25 @@ void UpdateWorker::removeUnusedReleases()
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::removeInstance(UpdateInstance* instance)
 {
+    auto it = findUpdatingHost(instance->updateGuid());
+    if (it != updating_hosts_.end())
+    {
+        it->state = it->progress == 100 ?
+            proto::router::UpdatingHost::STATE_INSTALLING : proto::router::UpdatingHost::STATE_FAILED;
+    }
+
     instances_.removeOne(instance);
     instance->disconnect();
     instance->deleteLater();
+}
+
+//--------------------------------------------------------------------------------------------------
+QMap<HostId, UpdateWorker::UpdatingHost>::iterator UpdateWorker::findUpdatingHost(const QString& update_guid)
+{
+    return std::find_if(updating_hosts_.begin(), updating_hosts_.end(), [&update_guid](const UpdatingHost& host)
+    {
+        return host.update_guid == update_guid;
+    });
 }
 
 //--------------------------------------------------------------------------------------------------

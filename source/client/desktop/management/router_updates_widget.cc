@@ -52,7 +52,8 @@ enum HostColumn
     HOST_COLUMN_COMPUTER_NAME = 1,
     HOST_COLUMN_VERSION = 2,
     HOST_COLUMN_TARGET_VERSION = 3,
-    HOST_COLUMN_START_TIME = 4
+    HOST_COLUMN_START_TIME = 4,
+    HOST_COLUMN_STATUS = 5
 };
 
 const int kReadyChannelsRole = Qt::UserRole;
@@ -153,6 +154,7 @@ RouterUpdatesWidget::RouterUpdatesWidget(QWidget* parent)
     hosts_header->resizeSection(HOST_COLUMN_COMPUTER_NAME, 200);
     hosts_header->resizeSection(HOST_COLUMN_VERSION, 100);
     hosts_header->resizeSection(HOST_COLUMN_TARGET_VERSION, 100);
+    hosts_header->resizeSection(HOST_COLUMN_START_TIME, 150);
 
     connect(ui->tree_versions, &QTreeWidget::currentItemChanged, this, &RouterUpdatesWidget::sig_currentChanged);
 
@@ -439,6 +441,7 @@ void RouterUpdatesWidget::onUpdatingHostListReceived(const proto::router::Updati
         item->setText(HOST_COLUMN_TARGET_VERSION, QString::fromStdString(host.target_version()));
         item->setText(HOST_COLUMN_START_TIME, QLocale::system().toString(
             QDateTime::fromSecsSinceEpoch(host.start_time()), QLocale::ShortFormat));
+        item->setText(HOST_COLUMN_STATUS, hostStatus(host));
 
         if (host_id == current_host_id)
             ui->tree_hosts->setCurrentItem(item);
@@ -549,4 +552,26 @@ QString RouterUpdatesWidget::approvalName(const QString& channel) const
         return tr("Alpha only");
 
     return tr("No channels");
+}
+
+//--------------------------------------------------------------------------------------------------
+QString RouterUpdatesWidget::hostStatus(const proto::router::UpdatingHost& host) const
+{
+    switch (host.state())
+    {
+        case proto::router::UpdatingHost::STATE_COMMAND_SENT:
+            return tr("Command sent");
+
+        case proto::router::UpdatingHost::STATE_DOWNLOADING:
+            return tr("Downloading (%1%)").arg(host.progress());
+
+        case proto::router::UpdatingHost::STATE_FAILED:
+            return tr("Update failed");
+
+        case proto::router::UpdatingHost::STATE_INSTALLING:
+            return tr("Installing");
+
+        default:
+            return QString();
+    }
 }

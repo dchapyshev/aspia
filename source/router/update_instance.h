@@ -45,6 +45,7 @@ public:
 
 signals:
     void sig_manifestRequest(const proto::router::UpdateManifestRequest& request);
+    void sig_downloadProgress(int percentage);
     void sig_finished();
 
 private slots:

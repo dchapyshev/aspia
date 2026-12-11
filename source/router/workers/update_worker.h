@@ -70,10 +70,22 @@ private slots:
     void onDownloadFinished(bool succeeded);
     void onNewConnection();
     void onManifestRequest(const proto::router::UpdateManifestRequest& request);
+    void onDownloadProgress(int percentage);
     void onInstanceFinished();
     void onUpdateMirror();
 
 private:
+    struct UpdatingHost
+    {
+        std::string computer_name;
+        QVersionNumber host_version;
+        QVersionNumber target_version;
+        TimePoint start_time;
+        QString update_guid;
+        proto::router::UpdatingHost::State state = proto::router::UpdatingHost::STATE_COMMAND_SENT;
+        int progress = 0;
+    };
+
     proto::router::UpdateState doRequestUpdateState();
     proto::router::UpdatingHostList doRequestUpdatingHostList() const;
     std::string_view doApproveVersion(const QString& version, const QString& channel);
@@ -84,6 +96,7 @@ private:
     void removeUnusedApprovals();
     void removeUnusedReleases();
     void removeInstance(UpdateInstance* instance);
+    QMap<HostId, UpdatingHost>::iterator findUpdatingHost(const QString& update_guid);
     void updateHosts(TimePoint now);
     void sendUpdateCommand(HostId host_id, const SharedHosts::Host& host, const QVersionNumber& target_version,
                            TimePoint now);
@@ -96,16 +109,6 @@ private:
     qsizetype max_updates_ = 0;
     TimePoint next_mirror_update_;
     TimePoint next_hosts_update_;
-
-    struct UpdatingHost
-    {
-        std::string computer_name;
-        QVersionNumber host_version;
-        QVersionNumber target_version;
-        TimePoint start_time;
-        QString update_guid;
-        bool is_update_guid_used = false;
-    };
 
     // The hosts sent the update command, with the version they are updated to. A host keeps its place
     // until it comes with that version or the time runs out, offline or not.

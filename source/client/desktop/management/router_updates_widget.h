@@ -32,6 +32,7 @@ class RouterUpdatesWidget;
 namespace proto::router {
 class UpdateResult;
 class UpdateState;
+class UpdatingHost;
 class UpdatingHostList;
 } // namespace proto::router
 
@@ -78,6 +79,7 @@ private:
     QString channelName(const QString& channel) const;
     QString channelNames(const QStringList& channels) const;
     QString approvalName(const QString& channel) const;
+    QString hostStatus(const proto::router::UpdatingHost& host) const;
 
     std::unique_ptr<Ui::RouterUpdatesWidget> ui;
     QTimer* hosts_timer_ = nullptr;
