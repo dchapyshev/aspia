@@ -22,6 +22,7 @@
 #include <QVersionNumber>
 
 #include "base/scoped_qpointer.h"
+#include "proto/router_admin.h"
 
 class HttpFileDownloader;
 
@@ -43,6 +44,7 @@ public:
     void download();
     void findReadyReleases();
     bool isDownloading() const;
+    const proto::router::UpdateDownload& downloadState() const { return download_state_; }
 
     QList<QVersionNumber> releaseVersions() const;
     std::optional<QList<QVersionNumber>> channelVersions(const QString& channel) const;
@@ -63,6 +65,7 @@ signals:
 private slots:
     void onDownloadError(const QString& error);
     void onDownloadCompleted();
+    void onDownloadProgress(int percentage);
 
 private:
     enum class Stage { RULES, MANIFESTS, INSTALLERS };
@@ -132,6 +135,7 @@ private:
     QList<FileToDownload> downloads_;
     Stage stage_ = Stage::RULES;
     bool download_failed_ = false;
+    proto::router::UpdateDownload download_state_;
 
     Q_DISABLE_COPY_MOVE(UpdateMirror)
 };

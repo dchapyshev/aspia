@@ -24,6 +24,7 @@
 
 #include "base/build_config.h"
 #include "base/logging.h"
+#include "base/time_types.h"
 #include "base/version_constants.h"
 #include "base/crypto/generic_hash.h"
 #include "base/files/base_paths.h"
@@ -802,12 +803,22 @@ void UpdateMirror::onDownloadCompleted()
 }
 
 //--------------------------------------------------------------------------------------------------
+void UpdateMirror::onDownloadProgress(int percentage)
+{
+    download_state_.set_progress(percentage);
+}
+
+//--------------------------------------------------------------------------------------------------
 void UpdateMirror::startDownloads(Stage stage, const QList<FileToDownload>& downloads)
 {
     LOG(INFO) << "Downloading" << downloads.size() << "file(s) of stage" << stage;
 
     stage_ = stage;
     downloads_ = downloads;
+
+    download_state_.set_state(stage == Stage::INSTALLERS ?
+        proto::router::UpdateDownload::STATE_DOWNLOADING : proto::router::UpdateDownload::STATE_CHECKING);
+    download_state_.set_file_count(static_cast<qint32>(downloads.size()));
 
     downloadNext();
 }
@@ -819,7 +830,12 @@ void UpdateMirror::downloadNext()
     {
         const FileToDownload download = downloads_.takeFirst();
 
-        const QString directory = QFileInfo(download.file_path).absolutePath();
+        const QFileInfo file_info(download.file_path);
+        download_state_.set_file_name(file_info.completeBaseName().toStdString());
+        download_state_.set_file_number(download_state_.file_count() - static_cast<qint32>(downloads_.size()));
+        download_state_.set_progress(0);
+
+        const QString directory = file_info.absolutePath();
         if (!QDir().mkpath(directory))
         {
             LOG(ERROR) << "Unable to create directory" << directory << "for" << download.url;
@@ -831,6 +847,7 @@ void UpdateMirror::downloadNext()
 
         connect(downloader_, &HttpFileDownloader::sig_downloadError, this, &UpdateMirror::onDownloadError);
         connect(downloader_, &HttpFileDownloader::sig_downloadCompleted, this, &UpdateMirror::onDownloadCompleted);
+        connect(downloader_, &HttpFileDownloader::sig_downloadProgress, this, &UpdateMirror::onDownloadProgress);
 
         downloader_->start();
         return;
@@ -871,6 +888,10 @@ void UpdateMirror::finishStage()
                 LOG(WARNING) << "Update mirror is downloaded in part";
             else
                 LOG(INFO) << "Update mirror is downloaded";
+
+            download_state_.set_state(download_failed_ ?
+                proto::router::UpdateDownload::STATE_FAILED : proto::router::UpdateDownload::STATE_FINISHED);
+            download_state_.set_finish_time(secondsSinceEpoch());
 
             emit sig_downloadFinished(!download_failed_);
             break;

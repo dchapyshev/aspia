@@ -30,10 +30,11 @@ class RouterUpdatesWidget;
 } // namespace Ui
 
 namespace proto::router {
+class UpdateDownload;
+class UpdateProgress;
 class UpdateResult;
 class UpdateState;
 class UpdatingHost;
-class UpdatingHostList;
 } // namespace proto::router
 
 class RouterUpdatesWidget final : public ContentWidget
@@ -68,21 +69,22 @@ protected:
 
 private slots:
     void onUpdateStateReceived(const proto::router::UpdateState& state);
-    void onUpdatingHostListReceived(const proto::router::UpdatingHostList& list);
+    void onUpdateProgressReceived(const proto::router::UpdateProgress& progress);
     void onUpdateResultReceived(const proto::router::UpdateResult& result);
     void onContextMenu(const QPoint& pos);
     void onHeaderContextMenu(const QPoint& pos);
 
 private:
     void fetchState();
-    void fetchHosts();
+    void fetchProgress();
     QString channelName(const QString& channel) const;
     QString channelNames(const QStringList& channels) const;
     QString approvalName(const QString& channel) const;
     QString hostStatus(const proto::router::UpdatingHost& host) const;
+    QString downloadStatus(const proto::router::UpdateDownload& download) const;
 
     std::unique_ptr<Ui::RouterUpdatesWidget> ui;
-    QTimer* hosts_timer_ = nullptr;
+    QTimer* progress_timer_ = nullptr;
     bool shown_ = false;
     bool load_error_shown_ = false;
 

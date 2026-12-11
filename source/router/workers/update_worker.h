@@ -43,14 +43,14 @@ public:
     ~UpdateWorker() final;
 
     using UpdateStateCallback = std::function<void(proto::router::UpdateState&&)>;
-    using UpdatingHostListCallback = std::function<void(proto::router::UpdatingHostList&&)>;
+    using UpdateProgressCallback = std::function<void(proto::router::UpdateProgress&&)>;
     using ErrorCodeCallback = std::function<void(std::string_view)>;
 
     // Asynchronous request-response API of the admin sessions. Must be called from a worker thread:
     // the request is processed in the update worker thread and |callback| is invoked in the calling
     // thread, unless |context| is destroyed first.
     void requestUpdateState(QObject* context, UpdateStateCallback callback);
-    void requestUpdatingHostList(QObject* context, UpdatingHostListCallback callback);
+    void requestUpdateProgress(QObject* context, UpdateProgressCallback callback);
     void approveVersion(const QString& version, const QString& channel, QObject* context, ErrorCodeCallback callback);
     void revokeVersion(const QString& version, const QString& channel, QObject* context, ErrorCodeCallback callback);
     void checkUpdates(QObject* context, ErrorCodeCallback callback);
@@ -87,7 +87,7 @@ private:
     };
 
     proto::router::UpdateState doRequestUpdateState();
-    proto::router::UpdatingHostList doRequestUpdatingHostList() const;
+    proto::router::UpdateProgress doRequestUpdateProgress() const;
     std::string_view doApproveVersion(const QString& version, const QString& channel);
     std::string_view doRevokeVersion(const QString& version, const QString& channel);
     std::string_view doCheckUpdates();

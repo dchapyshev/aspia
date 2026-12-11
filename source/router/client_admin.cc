@@ -98,8 +98,8 @@ void ClientAdmin::onSessionMessage(quint8 channel_id, const QByteArray& buffer)
         doAccessLogListRequest(message.access_log_list_request());
     else if (message.has_update_state_request())
         doUpdateStateRequest(message.update_state_request());
-    else if (message.has_updating_host_list_request())
-        doUpdatingHostListRequest(message.updating_host_list_request());
+    else if (message.has_update_progress_request())
+        doUpdateProgressRequest(message.update_progress_request());
     else if (message.has_update_request())
         doUpdateRequest(message.update_request());
     else
@@ -452,19 +452,19 @@ void ClientAdmin::doUpdateStateRequest(const proto::router::UpdateStateRequest& 
 }
 
 //--------------------------------------------------------------------------------------------------
-void ClientAdmin::doUpdatingHostListRequest(const proto::router::UpdatingHostListRequest& request)
+void ClientAdmin::doUpdateProgressRequest(const proto::router::UpdateProgressRequest& request)
 {
     UpdateWorker* update_worker = CoreApplication::findWorker<UpdateWorker>();
     CHECK(update_worker);
 
     const auto request_id = request.request_id();
 
-    update_worker->requestUpdatingHostList(this, [this, request_id](proto::router::UpdatingHostList&& list)
+    update_worker->requestUpdateProgress(this, [this, request_id](proto::router::UpdateProgress&& progress)
     {
         proto::router::RouterToAdmin message;
-        proto::router::UpdatingHostList* updating_host_list = message.mutable_updating_host_list();
-        updating_host_list->Swap(&list);
-        updating_host_list->set_request_id(request_id);
+        proto::router::UpdateProgress* update_progress = message.mutable_update_progress();
+        update_progress->Swap(&progress);
+        update_progress->set_request_id(request_id);
         sendMessage(proto::router::CHANNEL_ID_ADMIN, serialize(message));
     });
 }

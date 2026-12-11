@@ -270,6 +270,7 @@ protected:
             loop.exec();
 
         EXPECT_FALSE(update_mirror.isDownloading());
+        download_state_ = update_mirror.downloadState();
         return versionNames(update_mirror.readyVersions(channel));
     }
 
@@ -303,6 +304,7 @@ protected:
     FileServer server_;
     QString channel_ = kStableUpdateChannel;
     bool download_succeeded_ = false;
+    proto::router::UpdateDownload download_state_;
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -786,6 +788,40 @@ TEST_F(UpdateMirrorTest, DownloadTellsWhetherItWentThrough)
 
     EXPECT_EQ(downloadedVersions(kStableUpdateChannel), (std::vector<std::string>{ "3.6.0" }));
     EXPECT_TRUE(download_succeeded_);
+}
+
+//--------------------------------------------------------------------------------------------------
+// A download starts with the rules of the channel and their signatures.
+TEST_F(UpdateMirrorTest, DownloadStateTellsFileBeingDownloaded)
+{
+    serveSigned("stable.json", rulesJson("3.6.0"));
+
+    UpdateMirror update_mirror = mirror();
+    EXPECT_EQ(update_mirror.downloadState().state(), proto::router::UpdateDownload::STATE_UNKNOWN);
+
+    update_mirror.download();
+    EXPECT_EQ(update_mirror.downloadState().state(), proto::router::UpdateDownload::STATE_CHECKING);
+    EXPECT_EQ(update_mirror.downloadState().file_name(), "stable.json");
+    EXPECT_EQ(update_mirror.downloadState().file_number(), 1);
+    EXPECT_EQ(update_mirror.downloadState().file_count(), 2);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(UpdateMirrorTest, DownloadStateTellsHowDownloadEnded)
+{
+    const qint64 start_time = secondsSinceEpoch();
+
+    serveSigned("stable.json", rulesJson("3.6.0"));
+    downloadedVersions(kStableUpdateChannel);
+    EXPECT_EQ(download_state_.state(), proto::router::UpdateDownload::STATE_FAILED);
+    EXPECT_GE(download_state_.finish_time(), start_time);
+
+    serveRelease("3.6.0");
+    downloadedVersions(kStableUpdateChannel);
+    EXPECT_EQ(download_state_.state(), proto::router::UpdateDownload::STATE_FINISHED);
+    EXPECT_GE(download_state_.finish_time(), start_time);
+    EXPECT_EQ(download_state_.file_number(), 2);
+    EXPECT_EQ(download_state_.file_count(), 2);
 }
 
 //--------------------------------------------------------------------------------------------------

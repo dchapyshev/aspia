@@ -336,16 +336,36 @@ message UpdatingHost
     int32 progress        = 7; // Percent of the installer sent to the host.
 }
 
-message UpdatingHostListRequest
+message UpdateDownload
+{
+    enum State
+    {
+        STATE_UNKNOWN     = 0;
+        STATE_CHECKING    = 1;
+        STATE_DOWNLOADING = 2;
+        STATE_FINISHED    = 3;
+        STATE_FAILED      = 4;
+    }
+
+    State state       = 1;
+    int64 finish_time = 2; // Unix timestamp of the end of the last download.
+    string file_name  = 3;
+    int32 file_number = 4; // Counted from 1.
+    int32 file_count  = 5;
+    int32 progress    = 6; // Downloaded part of the file in percent.
+}
+
+message UpdateProgressRequest
 {
     int64 request_id = 1;
 }
 
-message UpdatingHostList
+message UpdateProgress
 {
     int64 request_id           = 1;
     string error_code          = 2; // "ok"
     repeated UpdatingHost host = 3;
+    UpdateDownload download    = 4;
 }
 
 message UpdateRequest
@@ -386,7 +406,7 @@ message RouterToAdmin
     HostTelemetryResult host_telemetry_result = 12;
     AccessLogList access_log_list             = 13;
     UpdateState update_state                  = 14;
-    UpdatingHostList updating_host_list       = 15;
+    UpdateProgress update_progress            = 15;
     UpdateResult update_result                = 16;
 }
 
@@ -406,6 +426,6 @@ message AdminToRouter
     HostTelemetryRequest host_telemetry_request        = 12;
     AccessLogListRequest access_log_list_request       = 13;
     UpdateStateRequest update_state_request            = 14;
-    UpdatingHostListRequest updating_host_list_request = 15;
+    UpdateProgressRequest update_progress_request      = 15;
     UpdateRequest update_request                       = 16;
 }

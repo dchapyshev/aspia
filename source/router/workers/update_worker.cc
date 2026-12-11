@@ -78,9 +78,9 @@ void UpdateWorker::requestUpdateState(QObject* context, UpdateStateCallback call
 }
 
 //--------------------------------------------------------------------------------------------------
-void UpdateWorker::requestUpdatingHostList(QObject* context, UpdatingHostListCallback callback)
+void UpdateWorker::requestUpdateProgress(QObject* context, UpdateProgressCallback callback)
 {
-    request(context, [this]() { return doRequestUpdatingHostList(); }, std::move(callback));
+    request(context, [this]() { return doRequestUpdateProgress(); }, std::move(callback));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -359,16 +359,18 @@ proto::router::UpdateState UpdateWorker::doRequestUpdateState()
 }
 
 //--------------------------------------------------------------------------------------------------
-proto::router::UpdatingHostList UpdateWorker::doRequestUpdatingHostList() const
+proto::router::UpdateProgress UpdateWorker::doRequestUpdateProgress() const
 {
-    proto::router::UpdatingHostList list;
+    CHECK(mirror_);
+
+    proto::router::UpdateProgress progress;
 
     const qint64 wall_now = secondsSinceEpoch();
     const TimePoint monotonic_now = Clock::now();
 
     for (auto it = updating_hosts_.cbegin(); it != updating_hosts_.cend(); ++it)
     {
-        proto::router::UpdatingHost* updating_host = list.add_host();
+        proto::router::UpdatingHost* updating_host = progress.add_host();
         updating_host->set_host_id(it.key());
         updating_host->set_computer_name(it->computer_name);
         updating_host->set_host_version(it->host_version.toString().toStdString());
@@ -379,8 +381,9 @@ proto::router::UpdatingHostList UpdateWorker::doRequestUpdatingHostList() const
         updating_host->set_progress(it->progress);
     }
 
-    list.set_error_code(proto::router::kErrorOk);
-    return list;
+    *progress.mutable_download() = mirror_->downloadState();
+    progress.set_error_code(proto::router::kErrorOk);
+    return progress;
 }
 
 //--------------------------------------------------------------------------------------------------

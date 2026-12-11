@@ -164,10 +164,10 @@ RouterUpdatesWidget::RouterUpdatesWidget(QWidget* parent)
     header->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header, &QHeaderView::customContextMenuRequested, this, &RouterUpdatesWidget::onHeaderContextMenu);
 
-    hosts_timer_ = new QTimer(this);
-    hosts_timer_->setSingleShot(true);
-    hosts_timer_->setInterval(Seconds(5));
-    connect(hosts_timer_, &QTimer::timeout, this, &RouterUpdatesWidget::fetchHosts);
+    progress_timer_ = new QTimer(this);
+    progress_timer_->setSingleShot(true);
+    progress_timer_->setInterval(Seconds(5));
+    connect(progress_timer_, &QTimer::timeout, this, &RouterUpdatesWidget::fetchProgress);
 
     connect(&RouterController::instance(), &RouterController::sig_updatesChanged, this, [this]()
     {
@@ -188,6 +188,7 @@ void RouterUpdatesWidget::showRouter()
     shown_ = true;
     ui->tree_versions->clear();
     ui->tree_hosts->clear();
+    ui->label_status->clear();
     fetchState();
 }
 
@@ -228,7 +229,7 @@ void RouterUpdatesWidget::restoreState(const QVariantMap& state)
 void RouterUpdatesWidget::reload()
 {
     fetchState();
-    fetchHosts();
+    fetchProgress();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -351,13 +352,13 @@ void RouterUpdatesWidget::onCheckUpdates()
 void RouterUpdatesWidget::showEvent(QShowEvent* event)
 {
     ContentWidget::showEvent(event);
-    fetchHosts();
+    fetchProgress();
 }
 
 //--------------------------------------------------------------------------------------------------
 void RouterUpdatesWidget::hideEvent(QHideEvent* event)
 {
-    hosts_timer_->stop();
+    progress_timer_->stop();
     ContentWidget::hideEvent(event);
 }
 
@@ -413,23 +414,25 @@ void RouterUpdatesWidget::onUpdateStateReceived(const proto::router::UpdateState
 }
 
 //--------------------------------------------------------------------------------------------------
-void RouterUpdatesWidget::onUpdatingHostListReceived(const proto::router::UpdatingHostList& list)
+void RouterUpdatesWidget::onUpdateProgressReceived(const proto::router::UpdateProgress& progress)
 {
     if (isVisible())
-        hosts_timer_->start();
+        progress_timer_->start();
 
-    if (list.error_code() != proto::router::kErrorOk)
+    if (progress.error_code() != proto::router::kErrorOk)
     {
-        LOG(ERROR) << "Unable to get the list of the hosts being updated:" << list.error_code();
+        LOG(ERROR) << "Unable to get the progress of the updates:" << progress.error_code();
         return;
     }
+
+    ui->label_status->setText(downloadStatus(progress.download()));
 
     const QTreeWidgetItem* current = ui->tree_hosts->currentItem();
     const QString current_host_id = current ? current->text(HOST_COLUMN_HOST_ID) : QString();
 
     ui->tree_hosts->clear();
 
-    for (const proto::router::UpdatingHost& host : list.host())
+    for (const proto::router::UpdatingHost& host : progress.host())
     {
         const QString host_id = QString::number(host.host_id());
 
@@ -457,7 +460,7 @@ void RouterUpdatesWidget::onUpdateResultReceived(const proto::router::UpdateResu
         MsgBox::warning(this, routerErrorText(result.error_code()));
     }
 
-    fetchState();
+    reload();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -503,15 +506,15 @@ void RouterUpdatesWidget::fetchState()
 }
 
 //--------------------------------------------------------------------------------------------------
-void RouterUpdatesWidget::fetchHosts()
+void RouterUpdatesWidget::fetchProgress()
 {
-    hosts_timer_->stop();
+    progress_timer_->stop();
 
     RouterSession* session = RouterController::session();
     if (!session || session->config().sessionType() != proto::router::SESSION_TYPE_ADMIN)
         return;
 
-    session->listUpdatingHosts({ this, &RouterUpdatesWidget::onUpdatingHostListReceived });
+    session->requestUpdateProgress({ this, &RouterUpdatesWidget::onUpdateProgressReceived });
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -570,6 +573,33 @@ QString RouterUpdatesWidget::hostStatus(const proto::router::UpdatingHost& host)
 
         case proto::router::UpdatingHost::STATE_INSTALLING:
             return tr("Installing");
+
+        default:
+            return QString();
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+QString RouterUpdatesWidget::downloadStatus(const proto::router::UpdateDownload& download) const
+{
+    const QString finish_time = QLocale::system().toString(
+        QDateTime::fromSecsSinceEpoch(download.finish_time()), QLocale::ShortFormat);
+
+    switch (download.state())
+    {
+        case proto::router::UpdateDownload::STATE_CHECKING:
+            return tr("Checking for updates...");
+
+        case proto::router::UpdateDownload::STATE_DOWNLOADING:
+            return tr("Downloading %1 (%2 of %3, %4%)")
+                .arg(QString::fromStdString(download.file_name()))
+                .arg(download.file_number()).arg(download.file_count()).arg(download.progress());
+
+        case proto::router::UpdateDownload::STATE_FINISHED:
+            return tr("Last check: %1").arg(finish_time);
+
+        case proto::router::UpdateDownload::STATE_FAILED:
+            return tr("Last check failed: %1").arg(finish_time);
 
         default:
             return QString();
