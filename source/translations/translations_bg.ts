@@ -8018,65 +8018,120 @@ Replace the saved key and connect?</source>
         <translation>Начален час</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="252"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="115"/>
+        <source>Status</source>
+        <translation>Състояние</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="192"/>
+        <source>Waiting for data from the router...</source>
+        <translation>Изчакване на данни от рутера...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="256"/>
         <source>Select Channels</source>
         <translation>Избор на канали</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="253"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="257"/>
         <source>Install version %1 on the hosts of the channels:</source>
         <translation>Инсталиране на версия %1 на хостовете от каналите:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="295"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="299"/>
         <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
         <translation>Версия %1 и по-новите версии повече няма да се инсталират на хостовете от каналите: %2. Хостовете, които вече са актуализирани или се актуализират до тези версии, остават с тях. Да се продължи ли?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="323"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="327"/>
         <source>Version %1 will be installed on the hosts of the channels: %2. Continue?</source>
         <translation>Версия %1 ще бъде инсталирана на хостовете от каналите: %2. Да се продължи ли?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="373"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="377"/>
         <source>Failed to get list of updates.</source>
         <translation>Неуспешно получаване на списъка с актуализации.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="403"/>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="551"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="407"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="558"/>
         <source>No channels</source>
         <translation>Няма канали</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="518"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="525"/>
         <source>Stable</source>
         <translation>Стабилен</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="521"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="528"/>
         <source>Beta</source>
         <translation>Бета</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="524"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="531"/>
         <source>Alpha</source>
         <translation>Алфа</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="543"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="550"/>
         <source>All channels</source>
         <translation>Всички канали</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="546"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="553"/>
         <source>Beta and Alpha</source>
         <translation>Бета и Алфа</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="549"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="556"/>
         <source>Alpha only</source>
         <translation>Само Алфа</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="567"/>
+        <source>Command sent</source>
+        <translation>Командата е изпратена</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="570"/>
+        <source>Downloading (%1%)</source>
+        <translation>Изтегляне (%1%)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="573"/>
+        <source>Update failed</source>
+        <translation>Неуспешна актуализация</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="576"/>
+        <source>Installing</source>
+        <translation>Инсталиране</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="592"/>
+        <source>Checking for updates...</source>
+        <translation>Проверка за актуализации...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="596"/>
+        <source>Downloading %1 (%2 of %3, %4%)</source>
+        <translation>Изтегляне на %1 (%2 от %3, %4%)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="602"/>
+        <source>Last check: %1</source>
+        <translation>Последна проверка: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="606"/>
+        <source>Last check failed: %1</source>
+        <translation>Последната проверка е неуспешна: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="610"/>
+        <source>Updates have not been checked yet</source>
+        <translation>Все още не е проверявано за актуализации</translation>
     </message>
 </context>
 <context>

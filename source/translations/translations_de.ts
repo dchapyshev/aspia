@@ -8018,65 +8018,120 @@ Gespeicherten Schlüssel ersetzen und verbinden?</translation>
         <translation>Startzeit</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="252"/>
+        <location filename="../client/desktop/management/router_updates_widget.ui" line="115"/>
+        <source>Status</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="192"/>
+        <source>Waiting for data from the router...</source>
+        <translation>Warten auf Daten vom Router...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="256"/>
         <source>Select Channels</source>
         <translation>Kanäle auswählen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="253"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="257"/>
         <source>Install version %1 on the hosts of the channels:</source>
         <translation>Version %1 auf den Hosts folgender Kanäle installieren:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="295"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="299"/>
         <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
         <translation>Version %1 und neuere Versionen werden nicht mehr auf den Hosts folgender Kanäle installiert: %2. Hosts, die bereits auf diese Versionen aktualisiert wurden oder gerade aktualisiert werden, behalten sie. Fortfahren?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="323"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="327"/>
         <source>Version %1 will be installed on the hosts of the channels: %2. Continue?</source>
         <translation>Version %1 wird auf den Hosts folgender Kanäle installiert: %2. Fortfahren?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="373"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="377"/>
         <source>Failed to get list of updates.</source>
         <translation>Die Updateliste konnte nicht abgerufen werden.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="403"/>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="551"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="407"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="558"/>
         <source>No channels</source>
         <translation>Keine Kanäle</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="518"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="525"/>
         <source>Stable</source>
         <translation>Stabil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="521"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="528"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="524"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="531"/>
         <source>Alpha</source>
         <translation>Alpha</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="543"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="550"/>
         <source>All channels</source>
         <translation>Alle Kanäle</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="546"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="553"/>
         <source>Beta and Alpha</source>
         <translation>Beta und Alpha</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="549"/>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="556"/>
         <source>Alpha only</source>
         <translation>Nur Alpha</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="567"/>
+        <source>Command sent</source>
+        <translation>Befehl gesendet</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="570"/>
+        <source>Downloading (%1%)</source>
+        <translation>Wird heruntergeladen (%1%)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="573"/>
+        <source>Update failed</source>
+        <translation>Update fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="576"/>
+        <source>Installing</source>
+        <translation>Wird installiert</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="592"/>
+        <source>Checking for updates...</source>
+        <translation>Suche nach Updates...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="596"/>
+        <source>Downloading %1 (%2 of %3, %4%)</source>
+        <translation>%1 wird heruntergeladen (%2 von %3, %4%)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="602"/>
+        <source>Last check: %1</source>
+        <translation>Letzte Prüfung: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="606"/>
+        <source>Last check failed: %1</source>
+        <translation>Letzte Prüfung fehlgeschlagen: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="610"/>
+        <source>Updates have not been checked yet</source>
+        <translation>Es wurde noch nicht nach Updates gesucht</translation>
     </message>
 </context>
 <context>
