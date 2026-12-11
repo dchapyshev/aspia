@@ -952,10 +952,12 @@ TEST_F(RouterManagerTest, TelemetryCountsServiceStarts)
 
     QStringList starts;
     starts.append(QString::number(current_time - kServiceStartPeriod - 60));
-    starts.append(QString::number(current_time - kServiceStartPeriod + 2));
+    starts.append(QString::number(current_time - kServiceStartPeriod + 60 * 60));
     starts.append(QString::number(current_time - 60));
-    QSettings(QSettings::IniFormat, QSettings::SystemScope, "aspia", "host_storage")
-        .setValue("service_starts", starts);
+
+    QSettings settings(QSettings::IniFormat, QSettings::SystemScope, "aspia", "host_storage");
+    settings.setValue("service_starts", starts);
+    settings.sync();
 
     startManager();
 
@@ -968,8 +970,10 @@ TEST_F(RouterManagerTest, TelemetryCountsServiceStarts)
     EXPECT_EQ(general.value("start_time").toInteger(), current_time - 60);
     EXPECT_EQ(general.value("start_count").toInt(), 2);
 
-    // The days are counted by the wall clock, so the test waits until the start really leaves them.
-    std::this_thread::sleep_for(Seconds(3));
+    // The test does not wait for the second start to leave the days, it moves the start out of them.
+    starts[1] = starts[0];
+    settings.setValue("service_starts", starts);
+    settings.sync();
 
     RouterManagerTestPeer timer(host_worker_, manager_);
     timer.fireTimer(Clock::now() + Minutes(31));
