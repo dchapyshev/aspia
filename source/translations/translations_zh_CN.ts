@@ -3894,17 +3894,17 @@ Credentials replaced: %2</source>
 <context>
     <name>GuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="811"/>
+        <location filename="../base/gui_application.cc" line="820"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="813"/>
+        <location filename="../base/gui_application.cc" line="822"/>
         <source>Light</source>
         <translation>浅色</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="814"/>
+        <location filename="../base/gui_application.cc" line="823"/>
         <source>Auto</source>
         <translation>自动</translation>
     </message>
@@ -6691,6 +6691,19 @@ Replace the saved key and connect?</source>
     </message>
 </context>
 <context>
+    <name>QGnomeTheme</name>
+    <message>
+        <location filename="../base/gui_application.cc" line="115"/>
+        <source>&amp;OK</source>
+        <translation>确定(&amp;O)</translation>
+    </message>
+    <message>
+        <location filename="../base/gui_application.cc" line="116"/>
+        <source>&amp;Cancel</source>
+        <translation>取消(&amp;C)</translation>
+    </message>
+</context>
+<context>
     <name>QGuiApplication</name>
     <message>
         <location filename="../base/gui_application.cc" line="84"/>
@@ -6748,6 +6761,19 @@ Replace the saved key and connect?</source>
         <location filename="../common/android/message_dialog.cc" line="94"/>
         <source>OK</source>
         <translation>确定</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <location filename="../base/gui_application.cc" line="113"/>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <location filename="../base/gui_application.cc" line="114"/>
+        <source>Cancel</source>
+        <translation>取消</translation>
     </message>
 </context>
 <context>
