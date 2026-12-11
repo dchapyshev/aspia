@@ -254,7 +254,7 @@ void RouterUpdatesWidget::onChangeApproval()
 
     AutoQPointer<QInputDialog> dialog(new QInputDialog(this));
     dialog->setWindowTitle(tr("Select Channels"));
-    dialog->setLabelText(tr("Install version %1 on the hosts of the channels:").arg(version));
+    dialog->setLabelText(tr("Install version %1 on the hosts of the channels:").arg(version.toHtmlEscaped()));
     dialog->setComboBoxItems(approval_names);
     dialog->setComboBoxEditable(false);
     dialog->setTextValue(approvalName(current_choice));
