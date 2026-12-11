@@ -27,6 +27,7 @@
 
 #include "base/auto_qpointer.h"
 #include "base/build_config.h"
+#include "base/gui_application.h"
 #include "base/update/update_channel.h"
 #include "client/desktop/management/ui_router_updates_widget.h"
 #include "client/router/router_controller.h"
@@ -188,7 +189,7 @@ void RouterUpdatesWidget::showRouter()
     shown_ = true;
     ui->tree_versions->clear();
     ui->tree_hosts->clear();
-    ui->label_status->clear();
+    showStatus(":/img/reload.svg", tr("Waiting for data from the router..."));
     fetchState();
 }
 
@@ -425,7 +426,7 @@ void RouterUpdatesWidget::onUpdateProgressReceived(const proto::router::UpdatePr
         return;
     }
 
-    ui->label_status->setText(downloadStatus(progress.download()));
+    showDownloadStatus(progress.download());
 
     const QTreeWidgetItem* current = ui->tree_hosts->currentItem();
     const QString current_host_id = current ? current->text(HOST_COLUMN_HOST_ID) : QString();
@@ -580,7 +581,7 @@ QString RouterUpdatesWidget::hostStatus(const proto::router::UpdatingHost& host)
 }
 
 //--------------------------------------------------------------------------------------------------
-QString RouterUpdatesWidget::downloadStatus(const proto::router::UpdateDownload& download) const
+void RouterUpdatesWidget::showDownloadStatus(const proto::router::UpdateDownload& download)
 {
     const QString finish_time = QLocale::system().toString(
         QDateTime::fromSecsSinceEpoch(download.finish_time()), QLocale::ShortFormat);
@@ -588,20 +589,32 @@ QString RouterUpdatesWidget::downloadStatus(const proto::router::UpdateDownload&
     switch (download.state())
     {
         case proto::router::UpdateDownload::STATE_CHECKING:
-            return tr("Checking for updates...");
+            showStatus(":/img/reload.svg", tr("Checking for updates..."));
+            break;
 
         case proto::router::UpdateDownload::STATE_DOWNLOADING:
-            return tr("Downloading %1 (%2 of %3, %4%)")
+            showStatus(":/img/reload.svg", tr("Downloading %1 (%2 of %3, %4%)")
                 .arg(QString::fromStdString(download.file_name()))
-                .arg(download.file_number()).arg(download.file_count()).arg(download.progress());
+                .arg(download.file_number()).arg(download.file_count()).arg(download.progress()));
+            break;
 
         case proto::router::UpdateDownload::STATE_FINISHED:
-            return tr("Last check: %1").arg(finish_time);
+            showStatus(":/img/done.svg", tr("Last check: %1").arg(finish_time));
+            break;
 
         case proto::router::UpdateDownload::STATE_FAILED:
-            return tr("Last check failed: %1").arg(finish_time);
+            showStatus(":/img/close.svg", tr("Last check failed: %1").arg(finish_time));
+            break;
 
         default:
-            return QString();
+            showStatus(":/img/info.svg", tr("Updates have not been checked yet"));
+            break;
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void RouterUpdatesWidget::showStatus(const QString& icon_path, const QString& text)
+{
+    ui->label_status_icon->setPixmap(GuiApplication::svgPixmap(icon_path, QSize(24, 24)));
+    ui->label_status->setText(text);
 }

@@ -81,7 +81,8 @@ private:
     QString channelNames(const QStringList& channels) const;
     QString approvalName(const QString& channel) const;
     QString hostStatus(const proto::router::UpdatingHost& host) const;
-    QString downloadStatus(const proto::router::UpdateDownload& download) const;
+    void showDownloadStatus(const proto::router::UpdateDownload& download);
+    void showStatus(const QString& icon_path, const QString& text);
 
     std::unique_ptr<Ui::RouterUpdatesWidget> ui;
     QTimer* progress_timer_ = nullptr;
