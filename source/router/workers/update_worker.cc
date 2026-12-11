@@ -20,12 +20,14 @@
 
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QUuid>
 
 #include "base/build_config.h"
 #include "base/version_constants.h"
 #include "base/net/net_utils.h"
 #include "base/net/tcp_server.h"
 #include "proto/router_constants.h"
+#include "proto/router_update.h"
 #include "router/settings.h"
 #include "router/update_instance.h"
 #include "router/storage/host_store.h"
@@ -256,9 +258,34 @@ void UpdateWorker::onNewConnection()
 
         UpdateInstance* instance = new UpdateInstance(*mirror_, channel.release(), this);
         instances_.emplaceBack(instance);
+        connect(instance, &UpdateInstance::sig_manifestRequest, this, &UpdateWorker::onManifestRequest);
         connect(instance, &UpdateInstance::sig_finished, this, &UpdateWorker::onInstanceFinished);
         instance->start();
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateWorker::onManifestRequest(const proto::router::UpdateManifestRequest& request)
+{
+    UpdateInstance* instance = dynamic_cast<UpdateInstance*>(sender());
+    CHECK(instance);
+
+    const QString update_guid = QString::fromStdString(request.update_guid());
+
+    for (auto it = updating_hosts_.begin(); it != updating_hosts_.end(); ++it)
+    {
+        if (it->update_guid != update_guid || it->is_update_guid_used)
+            continue;
+
+        LOG(INFO) << "Host" << it.key() << "has come for its update";
+
+        it->is_update_guid_used = true;
+        instance->sendManifest(request);
+        return;
+    }
+
+    LOG(ERROR) << "Unknown or used guid of update:" << update_guid;
+    removeInstance(instance);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -268,10 +295,7 @@ void UpdateWorker::onInstanceFinished()
     CHECK(instance);
 
     LOG(INFO) << "Connection to the update server is closed";
-
-    instances_.removeOne(instance);
-    instance->disconnect();
-    instance->deleteLater();
+    removeInstance(instance);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -514,6 +538,14 @@ void UpdateWorker::removeUnusedReleases()
 }
 
 //--------------------------------------------------------------------------------------------------
+void UpdateWorker::removeInstance(UpdateInstance* instance)
+{
+    instances_.removeOne(instance);
+    instance->disconnect();
+    instance->deleteLater();
+}
+
+//--------------------------------------------------------------------------------------------------
 void UpdateWorker::updateHosts(TimePoint now)
 {
     if (!server_)
@@ -624,13 +656,17 @@ void UpdateWorker::updateHosts(TimePoint now)
 void UpdateWorker::sendUpdateCommand(
     HostId host_id, const SharedHosts::Host& host, const QVersionNumber& target_version, TimePoint now)
 {
+    const QString update_guid = QUuid::createUuid().toString(QUuid::WithoutBraces);
+
     QJsonObject params;
+    params.insert("guid", update_guid);
     params.insert("version", target_version.toString());
     params.insert("port", Settings::instance().updateMirrorPort());
     params.insert("key", QString::fromLatin1(public_key_.toBase64()));
 
     LOG(INFO) << "Host" << host_id << "of version" << host.version << "is updated to" << target_version;
 
-    updating_hosts_.insert(host_id, UpdatingHost{ host.computer_name, host.version, target_version, now });
+    updating_hosts_.insert(
+        host_id, UpdatingHost{ host.computer_name, host.version, target_version, now, update_guid });
     emit sig_updateHost(host_id, QJsonDocument(params).toJson(QJsonDocument::Compact));
 }

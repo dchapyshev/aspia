@@ -24,8 +24,9 @@ package proto.router;
 
 message UpdateManifestRequest
 {
-    int64 request_id = 1;
-    string version   = 2;
+    int64 request_id   = 1;
+    string version     = 2;
+    string update_guid = 3;
 }
 
 message UpdateManifest

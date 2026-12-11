@@ -69,7 +69,7 @@ void UpdateClient::setProxy(const ProxySettings& proxy)
 
 //--------------------------------------------------------------------------------------------------
 void UpdateClient::start(const QString& address, quint16 port, const QByteArray& public_key,
-                         const QVersionNumber& version)
+                         const QVersionNumber& version, const QString& update_guid)
 {
     CHECK(state_ == State::IDLE);
 
@@ -77,6 +77,7 @@ void UpdateClient::start(const QString& address, quint16 port, const QByteArray&
     arch_ = UpdatePlatform::arch();
     format_ = UpdatePlatform::format();
     version_ = version;
+    update_guid_ = update_guid;
     state_ = State::CHECKING;
 
     ClientAuthenticator* authenticator = new ClientAuthenticator();
@@ -122,6 +123,7 @@ void UpdateClient::onTcpReady()
     proto::router::UpdateManifestRequest* request = message.mutable_update_manifest_request();
     request->set_request_id(++request_id_);
     request->set_version(version_.toString().toStdString());
+    request->set_update_guid(update_guid_.toStdString());
 
     reply_deadline_ = Clock::now() + kReplyTimeout;
     tcp_channel_->send(0, serialize(message));

@@ -38,10 +38,13 @@ public:
     ~UpdateInstance() final;
 
     void start();
+    void sendManifest(const proto::router::UpdateManifestRequest& request);
 
     const std::string& peerAddress() const;
+    const QString& updateGuid() const { return update_guid_; }
 
 signals:
+    void sig_manifestRequest(const proto::router::UpdateManifestRequest& request);
     void sig_finished();
 
 private slots:
@@ -50,7 +53,6 @@ private slots:
     void onTimer(TimePoint now);
 
 private:
-    void readManifestRequest(const proto::router::UpdateManifestRequest& request);
     void readFileRequest(const proto::router::UpdateFileRequest& request);
 
     UpdateMirror& mirror_;
@@ -58,6 +60,7 @@ private:
     TimePoint idle_deadline_ = TimePoint::max();
     TimePoint session_deadline_ = TimePoint::max();
     bool refused_ = false;
+    QString update_guid_;
 
     Q_DISABLE_COPY_MOVE(UpdateInstance)
 };

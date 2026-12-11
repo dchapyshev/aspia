@@ -113,7 +113,7 @@ void UpdateWorker::onCheckUpdates()
 
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onUpdateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
-                                      const QVersionNumber& version)
+    const QVersionNumber& version, const QString& update_guid)
 {
     if (update_client_)
     {
@@ -154,7 +154,7 @@ void UpdateWorker::onUpdateFromRouter(const QString& address, quint16 port, cons
             this, &UpdateWorker::onUpdateClientDownloadFailed);
 
     LOG(INFO) << "Start updating to version" << version << "from the router";
-    update_client_->start(address, port, public_key, version);
+    update_client_->start(address, port, public_key, version, update_guid);
 }
 
 //--------------------------------------------------------------------------------------------------

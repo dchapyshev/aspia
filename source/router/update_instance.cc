@@ -65,6 +65,45 @@ void UpdateInstance::start()
 }
 
 //--------------------------------------------------------------------------------------------------
+void UpdateInstance::sendManifest(const proto::router::UpdateManifestRequest& request)
+{
+    update_guid_ = QString::fromStdString(request.update_guid());
+
+    proto::router::UpdateServerToPeer message;
+    proto::router::UpdateManifest* manifest = message.mutable_update_manifest();
+    manifest->set_request_id(request.request_id());
+    manifest->set_version(request.version());
+
+    const QVersionNumber version = UpdateMirror::versionFromName(QString::fromStdString(request.version()));
+    if (version.isNull())
+    {
+        LOG(ERROR) << "Invalid version in manifest request:" << request.version();
+        manifest->set_error_code(proto::router::kErrorInvalidRequest);
+    }
+    else
+    {
+        QByteArray manifest_data;
+        QByteArray signatures;
+
+        if (mirror_.readManifest(version, &manifest_data, &signatures))
+        {
+            LOG(INFO) << "Sending manifest of version" << version;
+            manifest->set_error_code(proto::router::kErrorOk);
+            manifest->set_manifest(manifest_data.toStdString());
+            manifest->set_signatures(signatures.toStdString());
+        }
+        else
+        {
+            LOG(ERROR) << "No manifest of version" << version << "to send";
+            manifest->set_error_code(proto::router::kErrorNotFound);
+        }
+    }
+
+    refused_ = manifest->error_code() != proto::router::kErrorOk;
+    tcp_channel_->send(0, serialize(message));
+}
+
+//--------------------------------------------------------------------------------------------------
 const std::string& UpdateInstance::peerAddress() const
 {
     return tcp_channel_->peerAddress();
@@ -120,7 +159,7 @@ void UpdateInstance::onTcpMessageReceived(quint8 /* channel_id */, const QByteAr
 
     if (message.has_update_manifest_request())
     {
-        readManifestRequest(message.update_manifest_request());
+        emit sig_manifestRequest(message.update_manifest_request());
     }
     else if (message.has_update_file_request())
     {
@@ -159,45 +198,15 @@ void UpdateInstance::onTimer(TimePoint now)
 }
 
 //--------------------------------------------------------------------------------------------------
-void UpdateInstance::readManifestRequest(const proto::router::UpdateManifestRequest& request)
-{
-    proto::router::UpdateServerToPeer message;
-    proto::router::UpdateManifest* manifest = message.mutable_update_manifest();
-    manifest->set_request_id(request.request_id());
-    manifest->set_version(request.version());
-
-    const QVersionNumber version = UpdateMirror::versionFromName(QString::fromStdString(request.version()));
-    if (version.isNull())
-    {
-        LOG(ERROR) << "Invalid version in manifest request:" << request.version();
-        manifest->set_error_code(proto::router::kErrorInvalidRequest);
-    }
-    else
-    {
-        QByteArray manifest_data;
-        QByteArray signatures;
-
-        if (mirror_.readManifest(version, &manifest_data, &signatures))
-        {
-            LOG(INFO) << "Sending manifest of version" << version;
-            manifest->set_error_code(proto::router::kErrorOk);
-            manifest->set_manifest(manifest_data.toStdString());
-            manifest->set_signatures(signatures.toStdString());
-        }
-        else
-        {
-            LOG(ERROR) << "No manifest of version" << version << "to send";
-            manifest->set_error_code(proto::router::kErrorNotFound);
-        }
-    }
-
-    refused_ = manifest->error_code() != proto::router::kErrorOk;
-    tcp_channel_->send(0, serialize(message));
-}
-
-//--------------------------------------------------------------------------------------------------
 void UpdateInstance::readFileRequest(const proto::router::UpdateFileRequest& request)
 {
+    if (update_guid_.isEmpty())
+    {
+        LOG(ERROR) << "File is requested before the manifest is sent";
+        emit sig_finished();
+        return;
+    }
+
     proto::router::UpdateServerToPeer message;
     proto::router::UpdateFilePart* part = message.mutable_update_file_part();
     part->set_request_id(request.request_id());

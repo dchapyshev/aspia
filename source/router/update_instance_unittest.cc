@@ -40,6 +40,11 @@ const qint64 kFilePartSize = 256 * 1024;
 // The wait exists to fail a broken test instead of hanging forever, not to measure anything.
 const Seconds kWaitTimeout{ 30 };
 
+// A release that is ready in the mirror of every test.
+const char kReadyVersion[] = "1.0.0";
+
+const char kUpdateGuid[] = "2f6c0b1e-5d0a-4a55-9a0c-7f1f0d3c8e21";
+
 //--------------------------------------------------------------------------------------------------
 // The seed of ML-DSA-87 and test vector 1 of RFC 8032, section 7.1.
 SecureByteArray privateKey()
@@ -106,6 +111,7 @@ QByteArray manifestRequest(qint64 request_id, const std::string& version)
     proto::router::UpdateManifestRequest* request = message.mutable_update_manifest_request();
     request->set_request_id(request_id);
     request->set_version(version);
+    request->set_update_guid(kUpdateGuid);
     return serialize(message);
 }
 
@@ -174,6 +180,9 @@ protected:
         mirror_directory_ = temp_dir_.path() + "/updates";
         msi_ = QByteArray(kFilePartSize + kFilePartSize / 2, 'x');
 
+        writeSigned(QString("versions/") + kReadyVersion + ".json", manifestJson(kReadyVersion, msi_));
+        writeFile(QString("files/") + kReadyVersion + "/host.msi", msi_);
+
         std::unique_ptr<RouterTestWorker> worker = std::make_unique<RouterTestWorker>(file_path_);
         worker_ = worker.get();
 
@@ -207,7 +216,14 @@ protected:
         return file.readAll();
     }
 
-    std::optional<proto::router::UpdateServerToPeer> replyTo(const QByteArray& request)
+    // Lets the peer of |instance| take any update it asks for.
+    static void allowUpdate(UpdateInstance* instance)
+    {
+        QObject::connect(instance, &UpdateInstance::sig_manifestRequest, instance, &UpdateInstance::sendManifest);
+    }
+
+    // The reply to the last one of |requests|.
+    std::optional<proto::router::UpdateServerToPeer> replyToLast(const QList<QByteArray>& requests)
     {
         std::optional<proto::router::UpdateServerToPeer> result;
 
@@ -220,9 +236,14 @@ protected:
             ASSERT_NE(channel.routerEnd(), nullptr);
 
             UpdateInstance instance(mirror, channel.routerEnd(), nullptr);
+            allowUpdate(&instance);
             instance.start();
 
-            channel.receive(0, request);
+            for (const QByteArray& request : requests)
+            {
+                channel.clearSent();
+                channel.receive(0, request);
+            }
             ASSERT_FALSE(channel.sent().isEmpty());
 
             proto::router::UpdateServerToPeer message;
@@ -231,6 +252,17 @@ protected:
         });
 
         return result;
+    }
+
+    std::optional<proto::router::UpdateServerToPeer> replyTo(const QByteArray& request)
+    {
+        return replyToLast({ request });
+    }
+
+    // The reply to a request for a file, which the peer makes after it has got the manifest.
+    std::optional<proto::router::UpdateServerToPeer> replyToFileRequest(const QByteArray& request)
+    {
+        return replyToLast({ manifestRequest(1, kReadyVersion), request });
     }
 
     // What came of taking the update of |version| from the update server on the loopback interface,
@@ -264,7 +296,11 @@ protected:
             QObject::connect(&server, &TcpServer::sig_newConnection, &server, [&]()
             {
                 while (server.hasReadyConnections())
-                    (new UpdateInstance(mirror, server.nextReadyConnection(), &server))->start();
+                {
+                    UpdateInstance* instance = new UpdateInstance(mirror, server.nextReadyConnection(), &server);
+                    allowUpdate(instance);
+                    instance->start();
+                }
             });
 
             const quint16 port = freePort();
@@ -337,7 +373,7 @@ protected:
         QObject::connect(&client, &UpdateClient::sig_downloadCompleted, &client, [&]() { result->downloaded = true; });
         QObject::connect(&client, &UpdateClient::sig_downloadFailed, &client, [&]() { result->failed = true; });
 
-        client.start("127.0.0.1", port, server_key, QVersionNumber::fromString(version));
+        client.start("127.0.0.1", port, server_key, QVersionNumber::fromString(version), kUpdateGuid);
 
         const TimePoint deadline = Clock::now() + kWaitTimeout;
         while (!result->downloaded && !result->failed && Clock::now() < deadline)
@@ -410,7 +446,7 @@ TEST_F(UpdateInstanceTest, InstallerIsSentInParts)
         ++request_id;
 
         std::optional<proto::router::UpdateServerToPeer> message =
-            replyTo(fileRequest(request_id, "3.8.0", "host", "windows", received.size()));
+            replyToFileRequest(fileRequest(request_id, "3.8.0", "host", "windows", received.size()));
         ASSERT_TRUE(message.has_value());
         ASSERT_TRUE(message->has_update_file_part());
 
@@ -428,10 +464,62 @@ TEST_F(UpdateInstanceTest, InstallerIsSentInParts)
     EXPECT_EQ(received, msi_);
 
     std::optional<proto::router::UpdateServerToPeer> message =
-        replyTo(fileRequest(9, "3.8.0", "host", "windows", msi_.size()));
+        replyToFileRequest(fileRequest(9, "3.8.0", "host", "windows", msi_.size()));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorOk);
     EXPECT_TRUE(message->update_file_part().data().empty());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(UpdateInstanceTest, ManifestRequestTellsGuidOfUpdate)
+{
+    writeSigned("versions/3.8.0.json", manifestJson("3.8.0", msi_));
+    writeFile("files/3.8.0/host.msi", msi_);
+
+    worker_->invoke([&]()
+    {
+        UpdateMirror mirror(mirror_directory_, QString(), { UpdateSignatures::publicKey(privateKey()) }, kStableUpdateChannel);
+        mirror.findReadyReleases();
+
+        LoopbackChannel channel(proto::router::SESSION_TYPE_UPDATE);
+        ASSERT_NE(channel.routerEnd(), nullptr);
+
+        UpdateInstance instance(mirror, channel.routerEnd(), nullptr);
+        allowUpdate(&instance);
+        instance.start();
+        EXPECT_TRUE(instance.updateGuid().isEmpty());
+
+        channel.receive(0, manifestRequest(1, "3.8.0"));
+        EXPECT_EQ(instance.updateGuid(), kUpdateGuid);
+    });
+}
+
+//--------------------------------------------------------------------------------------------------
+// Nothing is sent to a peer whose update is not allowed, and it can not get the file without the manifest.
+TEST_F(UpdateInstanceTest, FileIsNotSentBeforeManifest)
+{
+    worker_->invoke([&]()
+    {
+        UpdateMirror mirror(mirror_directory_, QString(), { UpdateSignatures::publicKey(privateKey()) }, kStableUpdateChannel);
+        mirror.findReadyReleases();
+
+        LoopbackChannel channel(proto::router::SESSION_TYPE_UPDATE);
+        ASSERT_NE(channel.routerEnd(), nullptr);
+
+        UpdateInstance instance(mirror, channel.routerEnd(), nullptr);
+
+        bool dropped = false;
+        QObject::connect(&instance, &UpdateInstance::sig_finished, &instance, [&]() { dropped = true; });
+        instance.start();
+
+        channel.receive(0, manifestRequest(1, kReadyVersion));
+        EXPECT_FALSE(dropped);
+        EXPECT_TRUE(channel.sent().isEmpty());
+
+        channel.receive(0, fileRequest(2, kReadyVersion, "host", "windows", 0));
+        EXPECT_TRUE(dropped);
+        EXPECT_TRUE(channel.sent().isEmpty());
+    });
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -440,28 +528,28 @@ TEST_F(UpdateInstanceTest, OnlyInstallersOfReadyReleaseAreSent)
     writeSigned("versions/3.8.0.json", manifestJson("3.8.0", msi_));
     writeFile("files/3.8.0/host.msi", msi_);
 
-    std::optional<proto::router::UpdateServerToPeer> message = replyTo(fileRequest(1, "3.8.0", "client", "windows", 0));
+    std::optional<proto::router::UpdateServerToPeer> message = replyToFileRequest(fileRequest(1, "3.8.0", "client", "windows", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorNotFound);
 
-    message = replyTo(fileRequest(2, "3.8.0", "host", "linux", 0));
+    message = replyToFileRequest(fileRequest(2, "3.8.0", "host", "linux", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorNotFound);
 
-    message = replyTo(fileRequest(3, "3.9.0", "host", "windows", 0));
+    message = replyToFileRequest(fileRequest(3, "3.9.0", "host", "windows", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorNotFound);
 
-    message = replyTo(fileRequest(4, "3.8.0", "host", "windows", msi_.size() + 1));
+    message = replyToFileRequest(fileRequest(4, "3.8.0", "host", "windows", msi_.size() + 1));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorNotFound);
 
-    message = replyTo(fileRequest(5, "3.8.0", "host", "windows", -1));
+    message = replyToFileRequest(fileRequest(5, "3.8.0", "host", "windows", -1));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().request_id(), 5);
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorInvalidRequest);
 
-    message = replyTo(fileRequest(6, "3.8.0", "", "windows", 0));
+    message = replyToFileRequest(fileRequest(6, "3.8.0", "", "windows", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorInvalidRequest);
 }
@@ -485,13 +573,13 @@ TEST_F(UpdateInstanceTest, InstallerOfIncompleteReleaseIsNotSent)
     writeSigned("versions/3.8.0.json", manifest);
     writeFile("files/3.8.0/host.msi", msi_);
 
-    std::optional<proto::router::UpdateServerToPeer> message = replyTo(fileRequest(1, "3.8.0", "host", "windows", 0));
+    std::optional<proto::router::UpdateServerToPeer> message = replyToFileRequest(fileRequest(1, "3.8.0", "host", "windows", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorNotFound);
 
     writeFile("files/3.8.0/host.deb", msi_);
 
-    message = replyTo(fileRequest(2, "3.8.0", "host", "windows", 0));
+    message = replyToFileRequest(fileRequest(2, "3.8.0", "host", "windows", 0));
     ASSERT_TRUE(message.has_value());
     EXPECT_EQ(message->update_file_part().error_code(), proto::router::kErrorOk);
 }
@@ -523,6 +611,7 @@ TEST_F(UpdateInstanceTest, PeerThatDoesNotReadIsDropped)
             while (server.hasReadyConnections())
             {
                 UpdateInstance* instance = new UpdateInstance(mirror, server.nextReadyConnection(), &server);
+                allowUpdate(instance);
                 QObject::connect(instance, &UpdateInstance::sig_finished, &server, [&]() { dropped = true; });
                 instance->start();
             }
@@ -540,7 +629,9 @@ TEST_F(UpdateInstanceTest, PeerThatDoesNotReadIsDropped)
         TcpChannelNative peer(TcpChannel::Type::DIRECT, authenticator);
         QObject::connect(&peer, &TcpChannel::sig_authenticated, &peer, [&]()
         {
-            for (qint64 request_id = 1; request_id <= 100; ++request_id)
+            peer.send(0, manifestRequest(1, "3.8.0"));
+
+            for (qint64 request_id = 2; request_id <= 101; ++request_id)
                 peer.send(0, fileRequest(request_id, "3.8.0", "host", "windows", 0));
         });
 
@@ -612,6 +703,7 @@ TEST_F(UpdateInstanceTest, PeerThatStopsReadingIsDroppedWhenItsTimeIsOut)
                 router_end = server.nextReadyConnection();
 
                 UpdateInstance* instance = new UpdateInstance(mirror, router_end, &server);
+                allowUpdate(instance);
                 QObject::connect(instance, &UpdateInstance::sig_finished, &server, [&]() { dropped = true; });
                 instance->start();
             }
@@ -629,11 +721,15 @@ TEST_F(UpdateInstanceTest, PeerThatStopsReadingIsDroppedWhenItsTimeIsOut)
 
         // The channel stays paused after the handshake, so the peer never reads the replies.
         TcpChannelNative peer(TcpChannel::Type::DIRECT, authenticator);
-        QObject::connect(&peer, &TcpChannel::sig_authenticated, &peer, [&]() { authenticated = true; });
+        QObject::connect(&peer, &TcpChannel::sig_authenticated, &peer, [&]()
+        {
+            authenticated = true;
+            peer.send(0, manifestRequest(1, "3.8.0"));
+        });
 
         peer.connectTo("127.0.0.1", port, kWaitTimeout);
 
-        qint64 request_id = 0;
+        qint64 request_id = 1;
 
         // The socket buffers of the system take in an unknown number of replies, up to 10 MB on Linux. The
         // parts are asked for one by one until the replies pile up, and never as many as the server refuses.
@@ -707,6 +803,7 @@ TEST_F(UpdateInstanceTest, TooLargeRequestDropsPeer)
 
             bool dropped = false;
             QObject::connect(&instance, &UpdateInstance::sig_finished, &instance, [&]() { dropped = true; });
+            allowUpdate(&instance);
             instance.start();
 
             channel.receive(0, manifestRequest(1, std::string(test_case.version_size, '1')));
@@ -732,6 +829,7 @@ TEST_F(UpdateInstanceTest, PeerThatGoesOnAfterRefusalIsDropped)
 
         bool dropped = false;
         QObject::connect(&instance, &UpdateInstance::sig_finished, &instance, [&]() { dropped = true; });
+        allowUpdate(&instance);
         instance.start();
 
         channel.receive(0, manifestRequest(1, "3.8.0"));
@@ -825,6 +923,23 @@ TEST_F(UpdateInstanceTest, ClientRefusesManifestOfAnotherVersion)
 
     EXPECT_FALSE(update.checked);
     EXPECT_TRUE(update.failed);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The manifest of another version ends the update with the first request, the one that carries the guid.
+TEST_F(UpdateInstanceTest, ClientReportsGuidOfUpdate)
+{
+    const QString version = versionAfterCurrent().toString();
+    const QByteArray manifest = manifestJson("1.0.0", msi_);
+    std::string update_guid;
+
+    takeFromServer(version, [&](const proto::router::PeerToUpdateServer& request)
+    {
+        update_guid = request.update_manifest_request().update_guid();
+        return manifestReply(request.update_manifest_request().request_id(), version, manifest);
+    });
+
+    EXPECT_EQ(update_guid, kUpdateGuid);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -928,7 +1043,7 @@ TEST_F(UpdateInstanceTest, ClientGivesUpOnServerThatDoesNotReply)
 
         UpdateClient client(kHostUpdatePackage);
         QObject::connect(&client, &UpdateClient::sig_checkFailed, &client, [&]() { failed = true; });
-        client.start("127.0.0.1", port, key_pair.publicKey(), versionAfterCurrent());
+        client.start("127.0.0.1", port, key_pair.publicKey(), versionAfterCurrent(), kUpdateGuid);
 
         const TimePoint deadline = Clock::now() + kWaitTimeout;
         while (!request_received && !failed && Clock::now() < deadline)

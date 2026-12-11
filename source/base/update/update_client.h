@@ -49,9 +49,9 @@ public:
 
     // Connects to the update server at |address| and |port| with its |public_key| and asks for the
     // manifest of |version|. The manifest has to be signed and of a version newer than this
-    // application.
+    // application. |update_guid| is the guid the router gave the update, the server is told it.
     void start(const QString& address, quint16 port, const QByteArray& public_key,
-               const QVersionNumber& version);
+               const QVersionNumber& version, const QString& update_guid);
 
     // Downloads the installer the manifest names into |file_path|. Called after sig_checkFinished.
     void download(const QString& file_path);
@@ -85,6 +85,7 @@ private:
     QString arch_;
     QString format_;
     QVersionNumber version_;
+    QString update_guid_;
 
     ScopedQPointer<TcpChannel> tcp_channel_;
     State state_ = State::IDLE;

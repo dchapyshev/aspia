@@ -107,7 +107,7 @@ signals:
     void sig_removeHost();
     void sig_checkUpdates();
     void sig_updateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
-                              const QVersionNumber& version);
+        const QVersionNumber& version, const QString& update_guid);
 
 private slots:
     void onTcpReady();

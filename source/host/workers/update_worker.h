@@ -41,7 +41,7 @@ public slots:
     void onCheckUpdates();
 
     void onUpdateFromRouter(const QString& address, quint16 port, const QByteArray& public_key,
-                            const QVersionNumber& version);
+        const QVersionNumber& version, const QString& update_guid);
 
 signals:
     void sig_updateCheckFinished();

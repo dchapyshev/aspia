@@ -30,6 +30,10 @@
 class TcpServer;
 class UpdateInstance;
 
+namespace proto::router {
+class UpdateManifestRequest;
+} // namespace proto::router
+
 class UpdateWorker final : public Worker
 {
     Q_OBJECT
@@ -65,6 +69,7 @@ protected:
 private slots:
     void onDownloadFinished(bool succeeded);
     void onNewConnection();
+    void onManifestRequest(const proto::router::UpdateManifestRequest& request);
     void onInstanceFinished();
     void onUpdateMirror();
 
@@ -78,6 +83,7 @@ private:
     std::optional<proto::router::HostList> readUpdatableHosts() const;
     void removeUnusedApprovals();
     void removeUnusedReleases();
+    void removeInstance(UpdateInstance* instance);
     void updateHosts(TimePoint now);
     void sendUpdateCommand(HostId host_id, const SharedHosts::Host& host, const QVersionNumber& target_version,
                            TimePoint now);
@@ -97,6 +103,8 @@ private:
         QVersionNumber host_version;
         QVersionNumber target_version;
         TimePoint start_time;
+        QString update_guid;
+        bool is_update_guid_used = false;
     };
 
     // The hosts sent the update command, with the version they are updated to. A host keeps its place

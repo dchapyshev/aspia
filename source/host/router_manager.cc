@@ -648,6 +648,7 @@ void RouterManager::readUpdateCommand(const std::string& params)
     const QVersionNumber version = QVersionNumber::fromString(object.value("version").toString());
     const quint32 port = static_cast<quint32>(object.value("port").toInt());
     const QByteArray public_key = QByteArray::fromBase64(object.value("key").toString().toLatin1());
+    const QString update_guid = object.value("guid").toString();
 
     if (version.isNull() || !NetUtils::isValidPort(port) || public_key.isEmpty())
     {
@@ -656,7 +657,7 @@ void RouterManager::readUpdateCommand(const std::string& params)
     }
 
     LOG(INFO) << "Update command received for version" << version;
-    emit sig_updateFromRouter(router_address_.host(), static_cast<quint16>(port), public_key, version);
+    emit sig_updateFromRouter(router_address_.host(), static_cast<quint16>(port), public_key, version, update_guid);
 }
 
 //--------------------------------------------------------------------------------------------------

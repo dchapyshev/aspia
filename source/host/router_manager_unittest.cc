@@ -573,13 +573,14 @@ protected:
         });
     }
 
-    // Sends the host command |name| the way the router does.
-    void sendCommand(const char* name)
+    // Sends the host command |name| with |params| the way the router does.
+    void sendCommand(const char* name, const std::string& params)
     {
         stand_worker_->invoke([&]()
         {
             proto::router::RouterToHost message;
             message.mutable_host_command()->set_command_name(name);
+            message.mutable_host_command()->set_params(params);
             host_channel_->send(0, serialize(message));
         });
     }
@@ -735,7 +736,7 @@ TEST_F(RouterManagerTest, PortableHostSendsNoTelemetryAndKeepsNoStorage)
     sendIdResponse(proto::router::kErrorOk, kHostId, std::string_view());
     ASSERT_TRUE(waitFor([this]() { return credentials_host_id_.load() == kHostId; }));
 
-    sendCommand(proto::router::kCommandHostTelemetry);
+    sendCommand(proto::router::kCommandHostTelemetry, std::string());
 
     // The host answers the next message with a new ID request. The connection keeps the order, so a
     // report sent for the command would have come before it.
@@ -1045,8 +1046,41 @@ TEST_F(RouterManagerTest, TelemetryIsSentOnRouterCommand)
     sendIdResponse(proto::router::kErrorOk, kHostId, kHostKey);
     ASSERT_TRUE(waitFor([this]() { return telemetry_received_.load() >= 1; }));
 
-    sendCommand(proto::router::kCommandHostTelemetry);
+    sendCommand(proto::router::kCommandHostTelemetry, std::string());
     ASSERT_TRUE(waitFor([this]() { return telemetry_received_.load() >= 2; }));
+}
+
+//--------------------------------------------------------------------------------------------------
+// The host passes the guid of the update on as the router gave it. A router that gives none is served too.
+TEST_F(RouterManagerTest, UpdateCommandCarriesGuidOfUpdate)
+{
+    startManager();
+
+    ASSERT_TRUE(waitFor([this]() { return requests_received_.load() >= 1; }));
+    sendIdResponse(proto::router::kErrorOk, kHostId, kHostKey);
+    ASSERT_TRUE(waitFor([this]() { return credentials_host_id_.load() == kHostId; }));
+
+    std::atomic_int commands_received = 0;
+    QString last_update_guid;
+
+    host_worker_->invoke([&]()
+    {
+        QObject::connect(manager_, &RouterManager::sig_updateFromRouter, manager_,
+            [&](const QString& /* address */, quint16 /* port */, const QByteArray& /* public_key */,
+                const QVersionNumber& /* version */, const QString& update_guid)
+        {
+            last_update_guid = update_guid;
+            ++commands_received;
+        });
+    });
+
+    sendCommand(proto::router::kCommandHostUpdate, R"({ "guid": "update-1", "version": "9.9.9", "port": 8064, "key": "a2V5" })");
+    ASSERT_TRUE(waitFor([&]() { return commands_received.load() >= 1; }));
+    EXPECT_EQ(last_update_guid, QString("update-1"));
+
+    sendCommand(proto::router::kCommandHostUpdate, R"({ "version": "9.9.9", "port": 8064, "key": "a2V5" })");
+    ASSERT_TRUE(waitFor([&]() { return commands_received.load() >= 2; }));
+    EXPECT_TRUE(last_update_guid.isEmpty());
 }
 
 //--------------------------------------------------------------------------------------------------
