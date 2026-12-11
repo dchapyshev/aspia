@@ -107,6 +107,15 @@ const QString kTranslationsDir = ":/tr/";
     QT_TRANSLATE_NOOP("QAbstractSpinBox", "Step &down")
 };
 
+// Qt translates the buttons of its own dialogs with these strings.
+[[maybe_unused]] const char* const kDialogButtonStrings[] =
+{
+    QT_TRANSLATE_NOOP("QPlatformTheme", "OK"),
+    QT_TRANSLATE_NOOP("QPlatformTheme", "Cancel"),
+    QT_TRANSLATE_NOOP("QGnomeTheme", "&OK"),
+    QT_TRANSLATE_NOOP("QGnomeTheme", "&Cancel")
+};
+
 class CustomStyle final : public QProxyStyle
 {
 public:
