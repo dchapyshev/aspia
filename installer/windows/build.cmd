@@ -18,6 +18,7 @@ set EN_US_POSTFIX=%ASPIA_VERSION%-%ASPIA_ARCH%
 if "%ASPIA_ARCH%" == "x86_64" ( set CANDLE_ARCH=x64 )
 if "%ASPIA_ARCH%" == "x64" ( set CANDLE_ARCH=x64 )
 if "%ASPIA_ARCH%" == "x86" ( set CANDLE_ARCH=x86 )
+if "%ASPIA_ARCH%" == "arm64" ( set CANDLE_ARCH=arm64 )
 
 echo "##################################################"
 echo "Aspia Src Dir: %ASPIA_SRC_DIR%"

@@ -704,8 +704,8 @@ void readLicensesInformation(proto::system_info::Licenses* licenses)
         addVisualStudio(licenses, KEY_WOW64_64KEY);
         addVMWareProducts(licenses, KEY_WOW64_64KEY);
     }
-#elif defined(Q_PROCESSOR_X86_64)
-    // If the x64 application is running in a x64 system we always read 32-bit keys.
+#elif defined(Q_PROCESSOR_X86_64) || defined(Q_PROCESSOR_ARM_64)
+    // If the 64-bit application is running in a 64-bit system we always read 32-bit keys.
     addMsProducts(licenses, KEY_WOW64_32KEY);
     addVisualStudio(licenses, KEY_WOW64_32KEY);
     addVMWareProducts(licenses, KEY_WOW64_32KEY);

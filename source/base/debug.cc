@@ -56,7 +56,13 @@ void debugBreak()
 #endif // Q_CC_*
 
 #elif defined(Q_PROCESSOR_ARM_64)
+
+#if defined(Q_CC_MSVC)
+    __debugbreak();
+#else // Q_CC_*
     asm("brk 0");
+#endif // Q_CC_*
+
 #elif defined(Q_PROCESSOR_ARM_32)
     asm("break 2");
 #else // Q_PROCESSOR_*

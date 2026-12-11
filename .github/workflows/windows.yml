@@ -26,8 +26,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [win11]
-        arch: [x86, x64]
+        arch: [x86, x64, arm64]
         build_type: [release, debug]
         include:
           - os: win11
@@ -38,6 +37,10 @@ jobs:
             arch: x64
             triplet: x64-windows-static
             msvc_arch: amd64
+          - os: win11_arm64
+            arch: arm64
+            triplet: arm64-windows-static
+            msvc_arch: arm64
 
     steps:
       # Step 1
