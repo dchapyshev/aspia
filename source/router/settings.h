@@ -130,6 +130,12 @@ public:
     void setSmtpFrom(const QString& address);
     QString smtpFrom() const;
 
+    void setUpdateAddress(const QString& address);
+    QString updateAddress() const;
+
+    void setUpdateChannel(const QString& channel);
+    QString updateChannel() const;
+
     void setUpdateMirrorOffline(bool offline);
     bool isUpdateMirrorOffline() const;
 

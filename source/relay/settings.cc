@@ -24,6 +24,7 @@
 #include "base/logging.h"
 #include "base/files/base_paths.h"
 #include "base/files/file_util.h"
+#include "base/update/update_channel.h"
 
 namespace {
 
@@ -32,6 +33,7 @@ using namespace Qt::StringLiterals;
 // The literals hold their bytes statically, so naming a section costs no allocation.
 const QByteArray kPeerSection = "peer"_ba;
 const QByteArray kRouterSection = "router"_ba;
+const QByteArray kUpdateSection = "update"_ba;
 
 const char kRouterPublicKeyFile[] = "relay_mlkem.pub";
 const qint64 kMaxRouterPublicKeyFileSize = 4096;
@@ -105,6 +107,8 @@ void Settings::reset()
     setPeerPort(kDefaultRelayPeerTcpPort);
     setPeerIdleTimeout(Minutes(5));
     setMaxPeerCount(100);
+    setUpdateAddress(QString());
+    setUpdateChannel(kStableUpdateChannel);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -225,4 +229,35 @@ quint32 Settings::maxPeerCount() const
     }
 
     return count;
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setUpdateAddress(const QString& address)
+{
+    ini_.setStringValue(kUpdateSection, "address", address);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString Settings::updateAddress() const
+{
+    return ini_.stringValue(kUpdateSection, "address");
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setUpdateChannel(const QString& channel)
+{
+    ini_.setStringValue(kUpdateSection, "channel", channel);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString Settings::updateChannel() const
+{
+    const QString channel = ini_.stringValue(kUpdateSection, "channel", kStableUpdateChannel);
+    if (!UpdateChannel::isValid(channel))
+    {
+        LOG(WARNING) << "Unknown update channel" << channel << ", using" << kStableUpdateChannel;
+        return kStableUpdateChannel;
+    }
+
+    return channel;
 }

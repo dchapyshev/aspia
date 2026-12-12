@@ -22,10 +22,9 @@
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
-#include <QUrl>
 
-#include "base/build_config.h"
 #include "base/logging.h"
+#include "base/update/update_server.h"
 
 namespace {
 
@@ -154,19 +153,8 @@ std::optional<UpdateInfo> UpdateInfo::fromManifest(const QByteArray& buffer, con
     const QVersionNumber version = QVersionNumber::fromString(root.value("version").toString());
 
     // The files of a release lie in one directory, so the manifest names it once and an entry
-    // names nothing but the file. That path leads to the official source, and a mirror of it keeps
-    // the directory as files/<version> of its own. The official source is told by its host and path,
-    // however the scheme and the port are written.
-    const QUrl official_url(kUpdateServer);
-    const QUrl server_url(server);
-
-    const bool is_mirror = !server.isEmpty() &&
-        (server_url.host() != official_url.host() ||
-         server_url.adjusted(QUrl::StripTrailingSlash).path() != official_url.path());
-
-    QString path = is_mirror ? server + "/files/" + version.toString() : root.value("path").toString();
-    while (path.endsWith('/'))
-        path.chop(1);
+    // names nothing but the file.
+    const QString path = UpdateServer::filesPath(server, root.value("path").toString(), version);
 
     QString file_name = file.value("file").toString();
 

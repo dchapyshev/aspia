@@ -31,6 +31,8 @@ collect_sources(SOURCE_BASE_UPDATE
     update_installer.h
     update_platform.cc
     update_platform.h
+    update_server.cc
+    update_server.h
     update_signatures.cc
     update_signatures.h)
 

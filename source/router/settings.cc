@@ -38,6 +38,7 @@ const QByteArray kRelaySection = "relay"_ba;
 const QByteArray kRouterSection = "router"_ba;
 const QByteArray kSmtpSection = "smtp"_ba;
 const QByteArray kStunSection = "stun"_ba;
+const QByteArray kUpdateSection = "update"_ba;
 const QByteArray kUpdateMirrorSection = "update_mirror"_ba;
 
 const QByteArray kListenInterfaceKey = "listen_interface"_ba;
@@ -164,6 +165,8 @@ void Settings::reset()
     setSmtpUser(QString());
     setSmtpPassword(SecureString());
     setSmtpFrom(QString());
+    setUpdateAddress(QString());
+    setUpdateChannel(kStableUpdateChannel);
     setUpdateMirrorOffline(false);
     setUpdateMirrorCheckIntervalHours(kDefaultCheckIntervalHours);
     setUpdateMirrorLeastStableChannel(kStableUpdateChannel);
@@ -533,6 +536,41 @@ void Settings::setSmtpFrom(const QString& address)
 QString Settings::smtpFrom() const
 {
     return ini_.stringValue(kSmtpSection, "from");
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setUpdateAddress(const QString& address)
+{
+    ini_.setStringValue(kUpdateSection, "address", address);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString Settings::updateAddress() const
+{
+    QString address = ini_.stringValue(kUpdateSection, "address");
+    while (address.endsWith('/'))
+        address.chop(1);
+
+    return address.isEmpty() ? QString(kUpdateServer) : address;
+}
+
+//--------------------------------------------------------------------------------------------------
+void Settings::setUpdateChannel(const QString& channel)
+{
+    ini_.setStringValue(kUpdateSection, "channel", channel);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString Settings::updateChannel() const
+{
+    const QString channel = ini_.stringValue(kUpdateSection, "channel", kStableUpdateChannel);
+    if (!UpdateChannel::isValid(channel))
+    {
+        LOG(WARNING) << "Unknown update channel" << channel << ", using" << kStableUpdateChannel;
+        return kStableUpdateChannel;
+    }
+
+    return channel;
 }
 
 //--------------------------------------------------------------------------------------------------

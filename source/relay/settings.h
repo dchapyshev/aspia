@@ -67,6 +67,12 @@ public:
     void setMaxPeerCount(quint32 count);
     quint32 maxPeerCount() const;
 
+    void setUpdateAddress(const QString& address);
+    QString updateAddress() const;
+
+    void setUpdateChannel(const QString& channel);
+    QString updateChannel() const;
+
 private:
     IniFile ini_;
 };

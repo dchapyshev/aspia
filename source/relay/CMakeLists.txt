@@ -40,6 +40,7 @@ list(APPEND SOURCE_RELAY_TESTS
     relay_test_worker.h
     session_key_unittest.cc
     session_unittest.cc
+    settings_unittest.cc
     shared_key_pool_unittest.cc
     tests_main.cc)
 

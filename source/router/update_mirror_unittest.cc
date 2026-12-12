@@ -233,9 +233,9 @@ protected:
     void serveRelease(const QString& version, const QString& channel = "stable")
     {
         serveSigned("versions/" + version + ".json",
-                    manifestJson(version, server_.url() + '/' + version, channel));
-        server_.addFile('/' + version + "/host.msi", kMsi);
-        server_.addFile('/' + version + "/host.deb", kDeb);
+                    manifestJson(version, "https://aspia.org/download", channel));
+        server_.addFile("/files/" + version + "/host.msi", kMsi);
+        server_.addFile("/files/" + version + "/host.deb", kDeb);
     }
 
     void writeRelease(const QString& version, const QString& channel = "stable")
@@ -725,8 +725,8 @@ TEST_F(UpdateMirrorTest, ManifestOfAnotherVersionIsNotDownloaded)
 {
     serveSigned("stable.json", rulesJson("3.6.0"));
     serveSigned("versions/3.6.0.json", manifestJson("3.6.1", server_.url() + "/3.6.0"));
-    server_.addFile("/3.6.0/host.msi", kMsi);
-    server_.addFile("/3.6.0/host.deb", kDeb);
+    server_.addFile("/files/3.6.0/host.msi", kMsi);
+    server_.addFile("/files/3.6.0/host.deb", kDeb);
 
     EXPECT_TRUE(downloadedVersions(kStableUpdateChannel).empty());
     EXPECT_FALSE(exists("versions/3.6.0.json"));
@@ -739,7 +739,7 @@ TEST_F(UpdateMirrorTest, DamagedInstallerIsNotDownloaded)
 {
     serveSigned("stable.json", rulesJson("3.6.0"));
     serveRelease("3.6.0");
-    server_.addFile("/3.6.0/host.msi", "another package");
+    server_.addFile("/files/3.6.0/host.msi", "another package");
 
     EXPECT_TRUE(downloadedVersions(kStableUpdateChannel).empty());
     EXPECT_FALSE(exists("files/3.6.0/host.msi"));
@@ -829,7 +829,7 @@ TEST_F(UpdateMirrorTest, DownloadOfDamagedInstallerDoesNotGoThrough)
 {
     serveSigned("stable.json", rulesJson("3.6.0"));
     serveRelease("3.6.0");
-    server_.addFile("/3.6.0/host.msi", "another package");
+    server_.addFile("/files/3.6.0/host.msi", "another package");
 
     EXPECT_TRUE(downloadedVersions(kStableUpdateChannel).empty());
     EXPECT_FALSE(download_succeeded_);

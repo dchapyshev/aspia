@@ -154,7 +154,7 @@ void UpdateWorker::onStart()
 {
     const Settings& settings = Settings::instance();
 
-    mirror_ = new UpdateMirror(UpdateMirror::directoryPath(), kUpdateServer, updatePublicKeys(),
+    mirror_ = new UpdateMirror(UpdateMirror::directoryPath(), settings.updateAddress(), updatePublicKeys(),
                                settings.updateMirrorLeastStableChannel(), this);
     connect(mirror_, &UpdateMirror::sig_downloadFinished, this, &UpdateWorker::onDownloadFinished);
 

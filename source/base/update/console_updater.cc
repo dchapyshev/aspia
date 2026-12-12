@@ -44,8 +44,9 @@ bool isKnownChannel(const QString& channel)
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-ConsoleUpdater::ConsoleUpdater(const QString& package, QTextStream& out)
-    : package_(package),
+ConsoleUpdater::ConsoleUpdater(const QString& server, const QString& package, QTextStream& out)
+    : server_(server),
+      package_(package),
       out_(out)
 {
     // Nothing
@@ -127,6 +128,7 @@ std::optional<UpdateInfo> ConsoleUpdater::checkForUpdates(const QString& channel
     out_ << "Checking for updates..." << Qt::endl;
 
     UpdateChecker checker(channel, package_);
+    checker.setServer(server_);
     std::optional<UpdateInfo> result;
     QEventLoop loop;
 

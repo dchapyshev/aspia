@@ -32,8 +32,9 @@ class QTextStream;
 class ConsoleUpdater
 {
 public:
-    // |package| is the name the application goes by in the manifest of a release.
-    ConsoleUpdater(const QString& package, QTextStream& out);
+    // An empty |server| means the official one. |package| is the name the application goes by in
+    // the manifest of a release.
+    ConsoleUpdater(const QString& server, const QString& package, QTextStream& out);
     ~ConsoleUpdater();
 
     // Reports what |channel| offers. Returns what the process is to exit with.
@@ -56,6 +57,7 @@ private:
     // means there is nothing to install, and |exit_code| is what the process is to exit with then.
     std::optional<UpdateInfo> offeredUpdate(const QString& channel, int* exit_code);
 
+    const QString server_;
     const QString package_;
     QTextStream& out_;
 

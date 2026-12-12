@@ -183,6 +183,23 @@ int createConfig(QTextStream& out)
     return 0;
 }
 
+//--------------------------------------------------------------------------------------------------
+int runUpdate(QTextStream& out, bool install, const QString& channel)
+{
+    const Settings settings;
+    if (settings.hasError())
+    {
+        out << "Configuration exists but cannot be read (corrupt or access denied). "
+               "Fix it before updating." << Qt::endl;
+        return 1;
+    }
+
+    ConsoleUpdater updater(settings.updateAddress(), kRelayUpdatePackage, out);
+
+    const QString update_channel = channel.isEmpty() ? settings.updateChannel() : channel;
+    return install ? updater.install(update_channel) : updater.check(update_channel);
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -210,7 +227,7 @@ int main(int argc, char* argv[])
     QCommandLineOption check_update_option("check-update", "Checks for updates.");
     QCommandLineOption install_update_option("install-update", "Installs the available update.");
     QCommandLineOption channel_option("update-channel",
-        "Channel the update is taken from: stable, beta or alpha.", "channel", kStableUpdateChannel);
+        "Channel the update is taken from instead of the configured one: stable, beta or alpha.", "channel");
 
     QCommandLineParser parser;
     parser.addOption(create_config_option);
@@ -225,6 +242,12 @@ int main(int argc, char* argv[])
     parser.addVersionOption();
 
     parser.process(application);
+
+    if (parser.isSet(check_update_option) && parser.isSet(install_update_option))
+    {
+        QCommandLineParser::showMessageAndExit(QCommandLineParser::MessageType::Error,
+            "Options --check-update and --install-update cannot be used together.\n", 1);
+    }
 
     LOG(INFO) << "Version:" << ASPIA_VERSION_STRING << "(arch:" << QSysInfo::buildCpuArchitecture() << ")";
     LOG(INFO) << "Command line:" << CoreApplication::arguments();
@@ -241,10 +264,8 @@ int main(int argc, char* argv[])
         return startService(out);
     else if (parser.isSet(stop_option))
         return stopService(out);
-    else if (parser.isSet(check_update_option))
-        return ConsoleUpdater(kRelayUpdatePackage, out).check(parser.value(channel_option));
-    else if (parser.isSet(install_update_option))
-        return ConsoleUpdater(kRelayUpdatePackage, out).install(parser.value(channel_option));
+    else if (parser.isSet(check_update_option) || parser.isSet(install_update_option))
+        return runUpdate(out, parser.isSet(install_update_option), parser.value(channel_option));
 
     // The workers read the configuration as soon as they start, so any pending migration must
     // complete before them.

@@ -444,3 +444,47 @@ TEST_F(RouterSettingsTest, DamagedHostPrivateKeyIsNotMissing)
     ASSERT_TRUE(private_key.has_value());
     EXPECT_TRUE(private_key->isEmpty());
 }
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, EmptyUpdateAddressIsTheOfficialServer)
+{
+    EXPECT_EQ(Settings().updateAddress(), "https://aspia.org/updates");
+
+    writeConfig("[update]\naddress=\n");
+    EXPECT_EQ(Settings().updateAddress(), "https://aspia.org/updates");
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, UpdateAddressLosesTrailingSlashes)
+{
+    writeConfig("[update]\naddress=https://example.org/mirror//\n");
+    EXPECT_EQ(Settings().updateAddress(), "https://example.org/mirror");
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, UpdateChannelDefaultsToStable)
+{
+    EXPECT_EQ(Settings().updateChannel(), "stable");
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, UpdateChannelReadBack)
+{
+    writeConfig("[update]\nchannel=beta\n");
+    EXPECT_EQ(Settings().updateChannel(), "beta");
+}
+
+//--------------------------------------------------------------------------------------------------
+// An empty channel means the default one, as on the client and the host.
+TEST_F(RouterSettingsTest, EmptyUpdateChannelIsStable)
+{
+    writeConfig("[update]\nchannel=\n");
+    EXPECT_EQ(Settings().updateChannel(), "stable");
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(RouterSettingsTest, UnknownUpdateChannelIsStable)
+{
+    writeConfig("[update]\nchannel=betta\n");
+    EXPECT_EQ(Settings().updateChannel(), "stable");
+}

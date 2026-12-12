@@ -31,6 +31,7 @@
 #include "base/net/http_file_downloader.h"
 #include "base/update/update_channel.h"
 #include "base/update/update_info.h"
+#include "base/update/update_server.h"
 #include "base/update/update_signatures.h"
 
 namespace {
@@ -934,7 +935,7 @@ QList<UpdateMirror::FileToDownload> UpdateMirror::missingInstallers() const
                 continue;
 
             downloads.emplaceBack(
-                release.path + '/' + installer.name,
+                UpdateServer::filesPath(server_, release.path, release.version) + '/' + installer.name,
                 directory_ + '/' + installerFileName(release.version.toString(), installer.name) + kPartialSuffix,
                 kMaxInstallerSize);
         }
