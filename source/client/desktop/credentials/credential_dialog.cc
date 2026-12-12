@@ -67,7 +67,7 @@ CredentialDialog::CredentialDialog(qint64 credential_id, QWidget* parent)
 
     onTypeChanged();
 
-    connect(&RouterController::instance(), &RouterController::sig_credentialsChanged,
+    connect(RouterController::instance(), &RouterController::sig_credentialsChanged,
             this, &CredentialDialog::onCredentialsChanged);
     connect(ui->combo_type, &QComboBox::currentIndexChanged, this, &CredentialDialog::onTypeChanged);
     connect(ui->button_box, &QDialogButtonBox::clicked, this, &CredentialDialog::onButtonBoxClicked);

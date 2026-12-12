@@ -122,14 +122,14 @@ RouterWidget::RouterWidget(QWidget* parent)
     connect(button_overflow_, &IconButton::clicked, this, &RouterWidget::onShowMenu);
     connect(editor_, &RouterEditor::sig_accepted, this, &RouterWidget::returnFromEditor);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (card_)
             card_->setStatus(status);
     });
-    connect(&controller, &RouterController::sig_event, this, &RouterWidget::onRouterEvent);
+    connect(controller, &RouterController::sig_event, this, &RouterWidget::onRouterEvent);
 
     placeholder_->setText(tr("No router is set"));
     reload();
@@ -166,7 +166,7 @@ void RouterWidget::reload()
         return;
     }
 
-    RouterController::instance().reload();
+    RouterController::instance()->reload();
 
     RouterConfig config;
     const Database::FindResult found = RouterStore().find(&config);
@@ -179,7 +179,7 @@ void RouterWidget::reload()
 
         card_ = new RouterCard(config.isEnabled() ? label : tr("%1 (disabled)").arg(label), container_);
         card_->setStatus(RouterController::status());
-        card_->setEvents(RouterController::instance().events());
+        card_->setEvents(RouterController::instance()->events());
 
         connect(card_, &RouterCard::sig_twoFactorClicked, this, &RouterWidget::sig_twoFactorClicked);
 
@@ -226,9 +226,9 @@ void RouterWidget::onClearEvents()
     if (!card_)
         return;
 
-    RouterController& controller = RouterController::instance();
-    controller.clearEvents();
-    card_->setEvents(controller.events());
+    RouterController* controller = RouterController::instance();
+    controller->clearEvents();
+    card_->setEvents(controller->events());
 }
 
 //--------------------------------------------------------------------------------------------------

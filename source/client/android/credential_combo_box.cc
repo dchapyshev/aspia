@@ -27,7 +27,7 @@
 CredentialComboBox::CredentialComboBox(QWidget* parent)
     : ComboBox(parent)
 {
-    connect(&RouterController::instance(), &RouterController::sig_credentialsChanged,
+    connect(RouterController::instance(), &RouterController::sig_credentialsChanged,
             this, &CredentialComboBox::onReload);
 }
 

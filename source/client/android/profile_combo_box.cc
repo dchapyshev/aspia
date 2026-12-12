@@ -27,7 +27,7 @@
 ProfileComboBox::ProfileComboBox(QWidget* parent)
     : ComboBox(parent)
 {
-    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
+    connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &ProfileComboBox::onReload);
 }
 

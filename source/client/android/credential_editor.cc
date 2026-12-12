@@ -98,7 +98,7 @@ CredentialEditor::CredentialEditor(QWidget* parent)
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(scroll);
 
-    connect(&RouterController::instance(), &RouterController::sig_credentialsChanged,
+    connect(RouterController::instance(), &RouterController::sig_credentialsChanged,
             this, &CredentialEditor::onCredentialsChanged);
     connect(save, &Button::clicked, this, &CredentialEditor::onSaveClicked);
     connect(button_delete_, &Button::clicked, this, &CredentialEditor::onDeleteClicked);

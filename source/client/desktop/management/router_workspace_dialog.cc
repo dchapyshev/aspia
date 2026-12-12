@@ -135,8 +135,8 @@ RouterWorkspaceDialog::RouterWorkspaceDialog(qint64 workspace_id, QWidget* paren
         fetchHosts();
     });
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)
@@ -145,7 +145,7 @@ RouterWorkspaceDialog::RouterWorkspaceDialog(qint64 workspace_id, QWidget* paren
 
     // The dialog can stay open for a long time, so the snapshots it edits on top of track the
     // changes made from other consoles.
-    connect(&controller, &RouterController::sig_usersChanged, this, [this]()
+    connect(controller, &RouterController::sig_usersChanged, this, [this]()
     {
         fetchUsers();
         fetchMemberNames();
@@ -153,7 +153,7 @@ RouterWorkspaceDialog::RouterWorkspaceDialog(qint64 workspace_id, QWidget* paren
 
     // The save is built on top of the server snapshot (the membership and the revision inside the
     // model), so the snapshot must follow concurrent changes.
-    connect(&controller, &RouterController::sig_workspacesChanged, this, [this]()
+    connect(controller, &RouterController::sig_workspacesChanged, this, [this]()
     {
         RouterSession* session = RouterController::session();
         if (session)
@@ -163,7 +163,7 @@ RouterWorkspaceDialog::RouterWorkspaceDialog(qint64 workspace_id, QWidget* paren
         }
     });
 
-    connect(&controller, &RouterController::sig_hostsChanged, this, [this]()
+    connect(controller, &RouterController::sig_hostsChanged, this, [this]()
     {
         fetchHosts();
     });

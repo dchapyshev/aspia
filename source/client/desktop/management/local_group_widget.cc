@@ -103,7 +103,7 @@ LocalGroupWidget::LocalGroupWidget(QWidget* parent)
     connect(online_checker_, &OnlineChecker::sig_checkerFinished,
             this, &LocalGroupWidget::onOnlineCheckerFinished);
 
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged, this,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)
@@ -125,7 +125,7 @@ LocalGroupWidget::LocalGroupWidget(QWidget* parent)
             startOnlineChecker();
     });
 
-    connect(&RouterController::instance(), &RouterController::sig_localHostsChanged,
+    connect(RouterController::instance(), &RouterController::sig_localHostsChanged,
             this, &LocalGroupWidget::onLocalHostsChanged);
 }
 

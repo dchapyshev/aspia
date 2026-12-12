@@ -111,7 +111,7 @@ ProfilesTab::ProfilesTab(QWidget* parent)
 
     reloadProfiles(0);
 
-    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
+    connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &ProfilesTab::onProfilesChanged);
 
     connect(ui->combo_profile, QOverload<int>::of(&QComboBox::currentIndexChanged),

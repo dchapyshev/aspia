@@ -97,7 +97,7 @@ RouterEditor::RouterEditor(QWidget* parent)
     connect(save, &Button::clicked, this, &RouterEditor::onSaveClicked);
     connect(button_reset_sync_, &Button::clicked, this, &RouterEditor::onResetSyncClicked);
     connect(switch_enabled_, &Switch::toggled, this, &RouterEditor::onEnabledChanged);
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged,
             this, &RouterEditor::onRouterStatusChanged);
 }
 

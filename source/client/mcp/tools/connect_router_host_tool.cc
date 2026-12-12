@@ -51,7 +51,7 @@ void findHost(HostId host_id, qint64 offset, LookupCallback callback)
     }
 
     session->searchHosts(QString::number(host_id), offset, proto::router::kMaxHostPageSize,
-        { &RouterController::instance(), [host_id, offset, callback](const RouterHostList& list)
+        { RouterController::instance(), [host_id, offset, callback](const RouterHostList& list)
     {
         if (list.error_code != proto::router::kErrorOk)
         {
@@ -87,7 +87,7 @@ void findQuickSupportHost(HostId host_id, qint64 offset, LookupCallback callback
     }
 
     session->listTempHosts(true, offset, proto::router::kMaxTempHostPageSize,
-        { &RouterController::instance(), [host_id, offset, callback](const RouterTempHostList& list)
+        { RouterController::instance(), [host_id, offset, callback](const RouterTempHostList& list)
     {
         if (list.error_code != proto::router::kErrorOk)
         {

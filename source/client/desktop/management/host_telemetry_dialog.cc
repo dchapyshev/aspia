@@ -49,7 +49,7 @@ HostTelemetryDialog::HostTelemetryDialog(const RouterHost& host, QWidget* parent
     connect(ui->button_refresh, &QPushButton::clicked, this, &HostTelemetryDialog::onRefresh);
     connect(ui->button_box, &QDialogButtonBox::rejected, this, &HostTelemetryDialog::reject);
 
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged, this,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

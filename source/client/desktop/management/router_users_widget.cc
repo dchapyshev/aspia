@@ -89,13 +89,13 @@ RouterUsersWidget::RouterUsersWidget(QWidget* parent)
 
     ui->tree_users->installEventFilter(this);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_usersChanged, this, [this]()
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_usersChanged, this, [this]()
     {
         if (shown_)
             fetchUsers();
     });
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

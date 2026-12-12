@@ -158,9 +158,9 @@ LocalWidget::LocalWidget(QWidget* parent)
     connect(online_checker_, &OnlineChecker::sig_checkerResult,
             this, &LocalWidget::onOnlineCheckerResult);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_localGroupsChanged, this, &LocalWidget::onLocalRecordsChanged);
-    connect(&controller, &RouterController::sig_localHostsChanged, this, &LocalWidget::onLocalRecordsChanged);
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_localGroupsChanged, this, &LocalWidget::onLocalRecordsChanged);
+    connect(controller, &RouterController::sig_localHostsChanged, this, &LocalWidget::onLocalRecordsChanged);
 
     reload();
 }
@@ -411,7 +411,7 @@ void LocalWidget::onImport()
 
     // The router is reloaded before the message, whose event loop lets a session of the replaced
     // router write its old record over the imported one.
-    RouterController::instance().reload();
+    RouterController::instance()->reload();
 
     MessageDialog::info(this, tr("Restore from Backup"), lines.join('\n'));
 

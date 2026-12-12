@@ -151,7 +151,7 @@ bool RouterSession::storeCredentials(const QString& user_name, const SecureStrin
     if (!RouterStore().save(*config_))
     {
         LOG(WARNING) << "Failed to persist new credentials";
-        RouterController::instance().addEvent(RouterEvent::Severity::WARNING,
+        RouterController::instance()->addEvent(RouterEvent::Severity::WARNING,
             tr("The router accepted the new password, but the record was not updated."));
         return false;
     }

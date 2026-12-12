@@ -69,7 +69,7 @@ void FindRouterHostsTool::call(const QJsonObject& arguments, Reply reply)
     }
 
     session->searchHosts(query_value.toString(), 0, proto::router::kMaxHostPageSize,
-        { &RouterController::instance(), [reply](const RouterHostList& list)
+        { RouterController::instance(), [reply](const RouterHostList& list)
     {
         if (list.error_code != proto::router::kErrorOk)
         {

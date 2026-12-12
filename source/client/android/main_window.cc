@@ -736,7 +736,7 @@ void AndroidMainWindow::showRouterKeyPrompt(const QString& address)
 
     LOG(INFO) << "[ACTION] Replacing the router key";
 
-    if (!RouterController::instance().replaceKey())
+    if (!RouterController::instance()->replaceKey())
         MessageDialog::info(this, tr("Error"), tr("Failed to save the router."));
 }
 

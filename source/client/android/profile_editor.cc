@@ -128,7 +128,7 @@ ProfileEditor::ProfileEditor(QWidget* parent)
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(scroll);
 
-    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
+    connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &ProfileEditor::onProfilesChanged);
     connect(save, &Button::clicked, this, &ProfileEditor::onSaveClicked);
     connect(button_delete_, &Button::clicked, this, &ProfileEditor::onDeleteClicked);

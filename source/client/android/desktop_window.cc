@@ -573,7 +573,7 @@ void DesktopWindow::fetchConnectionOffer()
         return;
     }
 
-    RouterController& controller = RouterController::instance();
+    RouterController* controller = RouterController::instance();
     const RouterStatus router_status = RouterController::status();
     if (router_status == RouterStatus::OFFLINE || router_status == RouterStatus::UNREADABLE)
     {
@@ -588,14 +588,14 @@ void DesktopWindow::fetchConnectionOffer()
     setStatusText(tr("Connecting to router..."));
 
     // Drop any previous pending wait, then subscribe again.
-    disconnect(&controller, nullptr, this, nullptr);
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    disconnect(controller, nullptr, this, nullptr);
+    connect(controller, &RouterController::sig_statusChanged, this,
         [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)
             return;
 
-        disconnect(&RouterController::instance(), nullptr, this, nullptr);
+        disconnect(RouterController::instance(), nullptr, this, nullptr);
 
         if (RouterSession* session = RouterController::session())
             requestConnectionOffer(session);

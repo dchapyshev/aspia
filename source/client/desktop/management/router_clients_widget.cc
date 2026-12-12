@@ -101,13 +101,13 @@ RouterClientsWidget::RouterClientsWidget(QWidget* parent)
 
     updatePagination();
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_clientsChanged, this, [this]()
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_clientsChanged, this, [this]()
     {
         if (shown_)
             fetchClients();
     });
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

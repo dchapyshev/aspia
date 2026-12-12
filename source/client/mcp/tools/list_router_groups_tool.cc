@@ -111,7 +111,7 @@ void ListRouterGroupsTool::call(const QJsonObject& /* arguments */, Reply reply)
             finish();
     };
 
-    session->listWorkspaces(RouterSession::CachePolicy::USE_CACHE, 0, { &RouterController::instance(),
+    session->listWorkspaces(RouterSession::CachePolicy::USE_CACHE, 0, { RouterController::instance(),
         [listing, done, reply](const RouterWorkspaceList& list)
     {
         if (list.error_code != proto::router::kErrorOk)
@@ -137,7 +137,7 @@ void ListRouterGroupsTool::call(const QJsonObject& /* arguments */, Reply reply)
             ++listing->pending;
 
             current_session->listGroups(RouterSession::CachePolicy::USE_CACHE, workspace.entry_id,
-                { &RouterController::instance(), [listing, done, index](const RouterGroupList& group_list)
+                { RouterController::instance(), [listing, done, index](const RouterGroupList& group_list)
             {
                 if (group_list.error_code != proto::router::kErrorOk)
                 {

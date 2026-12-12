@@ -91,7 +91,7 @@ CredentialsWidget::CredentialsWidget(QWidget* parent)
     connect(editor_, &CredentialEditor::sig_accepted, this, &CredentialsWidget::onReturnFromEditor);
     connect(export_, &CredentialExportWidget::sig_finished, this, &CredentialsWidget::onShowList);
     connect(import_, &CredentialImportWidget::sig_finished, this, &CredentialsWidget::onReturnFromEditor);
-    connect(&RouterController::instance(), &RouterController::sig_credentialsChanged,
+    connect(RouterController::instance(), &RouterController::sig_credentialsChanged,
             this, &CredentialsWidget::onReload);
 }
 

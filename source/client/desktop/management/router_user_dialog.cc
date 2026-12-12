@@ -142,15 +142,15 @@ RouterUserDialog::RouterUserDialog(qint64 user_id, QWidget* parent)
     updateTokenTree();
     updateLoadingState();
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)
             reject();
     });
 
-    connect(&controller, &RouterController::sig_usersChanged, this, [this]()
+    connect(controller, &RouterController::sig_usersChanged, this, [this]()
     {
         fetchUser();
     });

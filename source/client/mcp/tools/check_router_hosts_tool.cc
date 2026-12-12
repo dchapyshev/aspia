@@ -98,7 +98,7 @@ void CheckRouterHostsTool::call(const QJsonObject& arguments, Reply reply)
 
     for (qsizetype i = 0; i < host_ids.size(); ++i)
     {
-        session->checkHostStatus(host_ids[i], { &RouterController::instance(),
+        session->checkHostStatus(host_ids[i], { RouterController::instance(),
             [check, reply, i, host_id = host_ids[i]](const proto::router::HostStatus& host_status)
         {
             QJsonObject host{ { "host_id", static_cast<qint64>(host_id) } };

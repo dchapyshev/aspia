@@ -57,7 +57,7 @@ void ListQuickSupportHostsTool::call(const QJsonObject& /* arguments */, Reply r
     }
 
     session->listTempHosts(true, 0, proto::router::kMaxTempHostPageSize,
-        { &RouterController::instance(), [reply](const RouterTempHostList& list)
+        { RouterController::instance(), [reply](const RouterTempHostList& list)
     {
         if (list.error_code != proto::router::kErrorOk)
         {

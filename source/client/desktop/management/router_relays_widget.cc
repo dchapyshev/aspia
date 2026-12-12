@@ -92,13 +92,13 @@ RouterRelaysWidget::RouterRelaysWidget(QWidget* parent)
     connect(ui->tree_peers, &QWidget::customContextMenuRequested,
             this, &RouterRelaysWidget::onPeerContextMenu);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_relaysChanged, this, [this]()
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_relaysChanged, this, [this]()
     {
         if (shown_)
             fetchRelays();
     });
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

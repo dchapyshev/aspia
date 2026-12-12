@@ -106,7 +106,7 @@ RouterHostDialog::RouterHostDialog(const RouterHost& host, QWidget* parent)
 
     ui->edit_display_name->setFocus();
 
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged, this,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

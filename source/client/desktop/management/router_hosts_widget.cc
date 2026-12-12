@@ -167,18 +167,18 @@ RouterHostsWidget::RouterHostsWidget(QWidget* parent)
             this, &RouterHostsWidget::onFilterChanged);
     connect(ui->button_filter_reset, &QToolButton::clicked, this, &RouterHostsWidget::onFilterReset);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_hostsChanged, this, [this]()
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_hostsChanged, this, [this]()
     {
         if (shown_)
             fetchHosts();
     });
-    connect(&controller, &RouterController::sig_workspacesChanged, this, [this]()
+    connect(controller, &RouterController::sig_workspacesChanged, this, [this]()
     {
         if (shown_)
             fetchWorkspaces();
     });
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

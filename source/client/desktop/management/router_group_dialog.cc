@@ -56,8 +56,8 @@ RouterGroupDialog::RouterGroupDialog(qint64 workspace_id, const QString& workspa
     // (in modify mode) both depend on it.
     setEnabled(false);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

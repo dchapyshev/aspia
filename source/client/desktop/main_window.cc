@@ -245,7 +245,7 @@ MainWindow::MainWindow(QWidget* parent)
     // Create default tabs.
     addTab(new ManagementTab(this), tr("Management"), QIcon(":/img/cms.svg"));
 
-    connect(&RouterController::instance(), &RouterController::sig_profilesChanged,
+    connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &MainWindow::onDesktopConfigChanged);
 
     app_lock_ = new AppLock(this);

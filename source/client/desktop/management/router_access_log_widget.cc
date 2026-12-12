@@ -154,7 +154,7 @@ RouterAccessLogWidget::RouterAccessLogWidget(QWidget* parent)
     updatePagination();
     updateCountLabel();
 
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged, this,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

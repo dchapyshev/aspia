@@ -258,8 +258,8 @@ RemoteWidget::RemoteWidget(QWidget* parent)
         showSessionMenu(HostConfig::forRouterHost(host.host_id, name), /* portable */ false);
     });
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this,
             [this](RouterStatus status)
     {
         if (QTreeWidgetItem* item = routerItem())
@@ -280,16 +280,16 @@ RemoteWidget::RemoteWidget(QWidget* parent)
             showTree();
         }
     });
-    connect(&controller, &RouterController::sig_workspacesChanged, this,
+    connect(controller, &RouterController::sig_workspacesChanged, this,
             [this]() { fetchRouter(RouterSession::CachePolicy::RELOAD); });
-    connect(&controller, &RouterController::sig_groupsChanged, this,
+    connect(controller, &RouterController::sig_groupsChanged, this,
             [this]() { fetchRouter(RouterSession::CachePolicy::RELOAD); });
-    connect(&controller, &RouterController::sig_tempHostsChanged, this, [this]()
+    connect(controller, &RouterController::sig_tempHostsChanged, this, [this]()
     {
         if (stack_->currentIndex() == kPageTempHosts)
             fetchTempHosts();
     });
-    connect(&controller, &RouterController::sig_hostsChanged, this, [this]()
+    connect(controller, &RouterController::sig_hostsChanged, this, [this]()
     {
         if (stack_->currentIndex() == kPageHosts)
             fetchHosts(RouterSession::CachePolicy::RELOAD);

@@ -67,7 +67,7 @@ LocalHostDialog::LocalHostDialog(qint64 entry_id, qint64 group_id, QWidget* pare
     ui->edit_username->setMaxLength(static_cast<int>(User::kMaxUserNameLength));
     ui->edit_password->setShowPasswordButtonVisible(true);
     ui->edit_comment->setMaxLength(LocalHostConfig::kMaxCommentLength);
-    connect(&RouterController::instance(), &RouterController::sig_localHostsChanged,
+    connect(RouterController::instance(), &RouterController::sig_localHostsChanged,
             this, &LocalHostDialog::onLocalHostsChanged);
     connect(ui->checkbox_saved_credentials, &QCheckBox::toggled, this, &LocalHostDialog::onSavedCredentialsToggled);
     connect(ui->edit_address, &QLineEdit::textEdited, this, [this](const QString& text)

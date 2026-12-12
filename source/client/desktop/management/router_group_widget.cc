@@ -138,7 +138,7 @@ RouterGroupWidget::RouterGroupWidget(QWidget* parent)
     ui->tree_host->viewport()->installEventFilter(this);
     ui->tree_host->installEventFilter(this);
 
-    connect(&RouterController::instance(), &RouterController::sig_hostsChanged, this, [this]()
+    connect(RouterController::instance(), &RouterController::sig_hostsChanged, this, [this]()
     {
         fetchHosts(RouterSession::CachePolicy::RELOAD);
     });

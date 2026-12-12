@@ -37,7 +37,7 @@ public:
     explicit RouterController(QObject* parent = nullptr);
     ~RouterController() final;
 
-    static RouterController& instance();
+    static RouterController* instance();
     static RouterStatus status();
 
     // The working session of the router, nullptr unless the router is ONLINE. The object dies

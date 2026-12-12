@@ -82,7 +82,7 @@ LocalGroupEditor::LocalGroupEditor(QWidget* parent)
     layout->setContentsMargins(0, 0, 0, 0);
     layout->addWidget(scroll);
 
-    connect(&RouterController::instance(), &RouterController::sig_localGroupsChanged,
+    connect(RouterController::instance(), &RouterController::sig_localGroupsChanged,
             this, &LocalGroupEditor::onLocalGroupsChanged);
     connect(save, &Button::clicked, this, &LocalGroupEditor::onSaveClicked);
     connect(button_delete_, &Button::clicked, this, &LocalGroupEditor::onDeleteClicked);

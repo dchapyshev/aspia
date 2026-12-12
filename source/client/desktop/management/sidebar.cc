@@ -137,11 +137,11 @@ Sidebar::Sidebar(QWidget* parent)
     pending_timer_->setSingleShot(true);
     pending_timer_->setInterval(kPendingItemTimeout);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_statusChanged, this, &Sidebar::onRouterStatusChanged);
-    connect(&controller, &RouterController::sig_workspacesChanged, this, &Sidebar::onRefreshWorkspaces);
-    connect(&controller, &RouterController::sig_groupsChanged, this, &Sidebar::onRefreshHostGroups);
-    connect(&controller, &RouterController::sig_localGroupsChanged, this, &Sidebar::onLocalGroupsChanged);
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_statusChanged, this, &Sidebar::onRouterStatusChanged);
+    connect(controller, &RouterController::sig_workspacesChanged, this, &Sidebar::onRefreshWorkspaces);
+    connect(controller, &RouterController::sig_groupsChanged, this, &Sidebar::onRefreshHostGroups);
+    connect(controller, &RouterController::sig_localGroupsChanged, this, &Sidebar::onLocalGroupsChanged);
 
     const Database::ReadResult router_result = loadRouter();
 
@@ -277,7 +277,7 @@ Database::ReadResult Sidebar::loadRouter()
         router->setExpanded(true);
     }
 
-    RouterController::instance().reload();
+    RouterController::instance()->reload();
     return result;
 }
 
@@ -314,7 +314,7 @@ void Sidebar::reloadRouter()
         tree_widget_->insertTopLevelItem(tree_widget_->indexOfTopLevelItem(local_root_), router);
     }
 
-    RouterController::instance().reload();
+    RouterController::instance()->reload();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -603,7 +603,7 @@ void Sidebar::changeRouterPassword()
     // sessions, this one included, so a reply arrives only when it refuses. The client reconnects
     // with the new password, and the user is asked for a code again on the fresh session (handled
     // by the existing two-factor plumbing).
-    RouterController::instance().addEvent(RouterEvent::Severity::INFO,
+    RouterController::instance()->addEvent(RouterEvent::Severity::INFO,
         tr("Changing the password. Waiting for the session to sign in again..."));
 
     session->changePassword(dialog->password(), { this,

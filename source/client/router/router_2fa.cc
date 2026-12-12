@@ -283,7 +283,7 @@ void Router2FA::readLoginResult(const proto::router::LoginResult& result)
     if (!response_sent_)
     {
         LOG(ERROR) << "Login result without a two-factor response";
-        RouterController::instance().addEvent(RouterEvent::Severity::CRITICAL,
+        RouterController::instance()->addEvent(RouterEvent::Severity::CRITICAL,
             tr("Router %1 did not perform two-factor authentication. Signing in is not possible.")
                 .arg(config_->address()));
         return;
@@ -303,7 +303,7 @@ void Router2FA::readLoginResult(const proto::router::LoginResult& result)
             LOG(INFO) << "Another user has signed in, the synchronization is turned off";
 
             config_->setSyncEnabled(false);
-            RouterController::instance().addEvent(RouterEvent::Severity::WARNING,
+            RouterController::instance()->addEvent(RouterEvent::Severity::WARNING,
                 tr("Signed in as another user. Data synchronization has been turned off."));
         }
 

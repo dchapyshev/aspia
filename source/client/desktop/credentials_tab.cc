@@ -76,7 +76,7 @@ CredentialsTab::CredentialsTab(QWidget* parent)
     connect(ui->action_edit, &QAction::triggered, this, &CredentialsTab::onEditAction);
     connect(ui->action_delete, &QAction::triggered, this, &CredentialsTab::onDeleteAction);
 
-    connect(&RouterController::instance(), &RouterController::sig_credentialsChanged, this, [this]()
+    connect(RouterController::instance(), &RouterController::sig_credentialsChanged, this, [this]()
     {
         if (!isVisibleTo(window()))
             return;

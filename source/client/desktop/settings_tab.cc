@@ -279,7 +279,7 @@ SettingsTab::SettingsTab(QWidget* parent)
     connect(ui->checkbox_router_enabled, &QCheckBox::toggled, this, &SettingsTab::onRouterEnabledChanged);
     connect(ui->checkbox_router_sync, &QCheckBox::toggled, this, &SettingsTab::onRouterChanged);
     connect(ui->button_router_sync_reset, &QPushButton::clicked, this, &SettingsTab::onResetSyncClicked);
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged,
+    connect(RouterController::instance(), &RouterController::sig_statusChanged,
             this, &SettingsTab::onRouterStatusChanged);
 
     connect(ui->spinbox_proxy_port, QOverload<int>::of(&QSpinBox::valueChanged),

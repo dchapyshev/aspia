@@ -170,7 +170,7 @@ RouterUpdatesWidget::RouterUpdatesWidget(QWidget* parent)
     progress_timer_->setInterval(Seconds(5));
     connect(progress_timer_, &QTimer::timeout, this, &RouterUpdatesWidget::fetchProgress);
 
-    connect(&RouterController::instance(), &RouterController::sig_updatesChanged, this, [this]()
+    connect(RouterController::instance(), &RouterController::sig_updatesChanged, this, [this]()
     {
         if (shown_)
             fetchState();
@@ -259,7 +259,7 @@ void RouterUpdatesWidget::onChangeApproval()
     dialog->setComboBoxEditable(false);
     dialog->setTextValue(approvalName(current_choice));
 
-    connect(&RouterController::instance(), &RouterController::sig_statusChanged, dialog.get(),
+    connect(RouterController::instance(), &RouterController::sig_statusChanged, dialog.get(),
             [dialog = dialog.get()](RouterStatus status)
     {
         if (status != RouterStatus::ONLINE)

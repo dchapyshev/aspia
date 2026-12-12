@@ -178,16 +178,16 @@ ManagementTab::ManagementTab(QWidget* parent)
     ui->content_stack->addWidget(router_status_widget_);
     ui->content_stack->addWidget(search_widget_);
 
-    RouterController& controller = RouterController::instance();
-    connect(&controller, &RouterController::sig_event,
+    RouterController* controller = RouterController::instance();
+    connect(controller, &RouterController::sig_event,
             router_status_widget_, &RouterStatusWidget::onEvent);
-    connect(&controller, &RouterController::sig_statusChanged,
+    connect(controller, &RouterController::sig_statusChanged,
             router_status_widget_, &RouterStatusWidget::onStatusChanged);
-    connect(&controller, &RouterController::sig_twoFactorRequired,
+    connect(controller, &RouterController::sig_twoFactorRequired,
             this, &ManagementTab::onTwoFactorRequired);
-    connect(&controller, &RouterController::sig_keyChanged,
+    connect(controller, &RouterController::sig_keyChanged,
             this, &ManagementTab::onRouterKeyChanged);
-    connect(&controller, &RouterController::sig_statusChanged,
+    connect(controller, &RouterController::sig_statusChanged,
             this, &ManagementTab::updateActionsState);
 
     // The button of the status widget asks the question of the router again.
@@ -512,7 +512,7 @@ void ManagementTab::onSwitchContent(SidebarItem::Type type)
                 break;
 
             switchContent(router_status_widget_);
-            router_status_widget_->showRouter(RouterController::instance().events());
+            router_status_widget_->showRouter(RouterController::instance()->events());
         }
         break;
 
@@ -1673,9 +1673,9 @@ void ManagementTab::onClearRouterEvents()
     if (!sidebar_item || sidebar_item->itemType() != SidebarItem::ROUTER)
         return;
 
-    RouterController& controller = RouterController::instance();
-    controller.clearEvents();
-    router_status_widget_->showRouter(controller.events());
+    RouterController* controller = RouterController::instance();
+    controller->clearEvents();
+    router_status_widget_->showRouter(controller->events());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2114,7 +2114,7 @@ void ManagementTab::onRouterKeyChanged(const QString& address)
 
     LOG(INFO) << "[ACTION] Replacing the router key";
 
-    if (!RouterController::instance().replaceKey())
+    if (!RouterController::instance()->replaceKey())
         MsgBox::warning(this, tr("Failed to save the router."));
 }
 

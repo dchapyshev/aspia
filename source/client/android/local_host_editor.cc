@@ -121,7 +121,7 @@ LocalHostEditor::LocalHostEditor(QWidget* parent)
         switch_saved_credentials_->setEnabled(combo_credential_->count() > 0);
     });
 
-    connect(&RouterController::instance(), &RouterController::sig_localHostsChanged,
+    connect(RouterController::instance(), &RouterController::sig_localHostsChanged,
             this, &LocalHostEditor::onLocalHostsChanged);
     connect(switch_saved_credentials_, &Switch::toggled, this, &LocalHostEditor::onSavedCredentialsToggled);
     connect(save, &Button::clicked, this, &LocalHostEditor::onSaveClicked);
