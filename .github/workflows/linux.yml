@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: true
       matrix:
-        os: [ubuntu22.04, rpios12, alma8.10]
+        os: [ubuntu22.04, rpios12, alma8.10, alma8.10_arm64]
         build_type: [release, debug]
         include:
           - os: ubuntu22.04
@@ -38,6 +38,9 @@ jobs:
           - os: alma8.10
             arch: x64
             triplet: x64-linux
+          - os: alma8.10_arm64
+            arch: arm64
+            triplet: arm64-linux
 
     steps:
       # Step 1
