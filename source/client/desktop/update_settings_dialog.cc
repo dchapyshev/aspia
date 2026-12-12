@@ -19,12 +19,12 @@
 #include "client/desktop/update_settings_dialog.h"
 
 #include <QAbstractButton>
-#include <QTimer>
+#include <QLayout>
+#include <QResizeEvent>
 #include <QUrl>
 
 #include "base/build_config.h"
 #include "base/logging.h"
-#include "base/time_types.h"
 #include "client/desktop/ui_update_settings_dialog.h"
 #include "client/storage/system_settings.h"
 #include "common/desktop/msg_box.h"
@@ -52,14 +52,27 @@ UpdateSettingsDialog::UpdateSettingsDialog(QWidget* parent)
     ui->combobox_channel->setCurrentIndex(channel_index >= 0 ? channel_index : 0);
 
     connect(ui->buttonbox, &QDialogButtonBox::clicked, this, &UpdateSettingsDialog::onButtonBoxClicked);
-
-    QTimer::singleShot(MilliSeconds(0), this, [this]() { setFixedHeight(sizeHint().height()); });
 }
 
 //--------------------------------------------------------------------------------------------------
 UpdateSettingsDialog::~UpdateSettingsDialog()
 {
     LOG(INFO) << "Dtor";
+}
+
+//--------------------------------------------------------------------------------------------------
+bool UpdateSettingsDialog::hasHeightForWidth() const
+{
+    return false;
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateSettingsDialog::resizeEvent(QResizeEvent* event)
+{
+    QDialog::resizeEvent(event);
+
+    if (event->size().width() != event->oldSize().width())
+        fitHeight();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -104,4 +117,12 @@ void UpdateSettingsDialog::onButtonBoxClicked(QAbstractButton* button)
     }
 
     accept();
+}
+
+//--------------------------------------------------------------------------------------------------
+void UpdateSettingsDialog::fitHeight()
+{
+    QLayout* dialog_layout = layout();
+    setFixedHeight(dialog_layout->hasHeightForWidth() ?
+        dialog_layout->totalHeightForWidth(width()) : sizeHint().height());
 }

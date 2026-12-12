@@ -419,121 +419,106 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="150"/>
-        <location filename="../client/android/main_window.cc" line="344"/>
-        <location filename="../client/android/main_window.cc" line="408"/>
+        <location filename="../client/android/main_window.cc" line="149"/>
+        <location filename="../client/android/main_window.cc" line="329"/>
+        <location filename="../client/android/main_window.cc" line="393"/>
         <source>Remote</source>
         <translation>راه دور</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="151"/>
-        <location filename="../client/android/main_window.cc" line="348"/>
-        <location filename="../client/android/main_window.cc" line="398"/>
+        <location filename="../client/android/main_window.cc" line="150"/>
+        <location filename="../client/android/main_window.cc" line="333"/>
+        <location filename="../client/android/main_window.cc" line="383"/>
         <source>Router</source>
         <translation>روتر</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="152"/>
-        <location filename="../client/android/main_window.cc" line="352"/>
-        <location filename="../client/android/main_window.cc" line="418"/>
+        <location filename="../client/android/main_window.cc" line="151"/>
+        <location filename="../client/android/main_window.cc" line="337"/>
+        <location filename="../client/android/main_window.cc" line="403"/>
         <location filename="../host/android/main_window.cc" line="84"/>
         <location filename="../host/android/main_window.cc" line="100"/>
-        <location filename="../host/android/main_window.cc" line="390"/>
+        <location filename="../host/android/main_window.cc" line="388"/>
         <source>Settings</source>
         <translation>تنظیمات</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="515"/>
+        <location filename="../client/android/main_window.cc" line="500"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>دریافت اطلاعات میزبان از پایگاه داده محلی ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="751"/>
+        <location filename="../client/android/main_window.cc" line="728"/>
         <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
         <translation>روتر %1 کلید متفاوتی ارائه کرد. اگر دوباره نصب نشده باشد، ممکن است کسی اتصال را رهگیری کند.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="754"/>
+        <location filename="../client/android/main_window.cc" line="731"/>
         <source>Router key changed</source>
         <translation>کلید روتر تغییر کرد</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="754"/>
+        <location filename="../client/android/main_window.cc" line="731"/>
         <source>Replace</source>
         <translation>جایگزینی</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="763"/>
+        <location filename="../client/android/main_window.cc" line="740"/>
         <source>Error</source>
         <translation>خطا</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="763"/>
+        <location filename="../client/android/main_window.cc" line="740"/>
         <source>Failed to save the router.</source>
         <translation>ذخیره روتر ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="769"/>
-        <source>Update</source>
-        <translation>به‌روزرسانی</translation>
-    </message>
-    <message>
-        <location filename="../client/android/main_window.cc" line="770"/>
-        <source>Version %1 is available.</source>
-        <translation>نسخه %1 موجود است.</translation>
-    </message>
-    <message>
-        <location filename="../client/android/main_window.cc" line="828"/>
+        <location filename="../client/android/main_window.cc" line="789"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>اتصال به میزبان از طریق روتر انجام می‌شود، اما هیچ روتری تنظیم نشده است. یک روتر اضافه کنید یا به‌جای ID میزبان، آدرس آن را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="831"/>
+        <location filename="../client/android/main_window.cc" line="792"/>
         <source>Failed to read the router.</source>
         <translation>خواندن روتر ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="840"/>
+        <location filename="../client/android/main_window.cc" line="801"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>روتر غیرفعال است. برای اتصال به این میزبان، آن را در تنظیمات روتر فعال کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="510"/>
+        <location filename="../client/android/main_window.cc" line="495"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>داده‌های میزبان آسیب دیده است. میزبان را ویرایش کنید و دوباره آن را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="149"/>
-        <location filename="../client/android/main_window.cc" line="340"/>
-        <location filename="../client/android/main_window.cc" line="388"/>
+        <location filename="../client/android/main_window.cc" line="148"/>
+        <location filename="../client/android/main_window.cc" line="325"/>
+        <location filename="../client/android/main_window.cc" line="373"/>
         <source>Personal</source>
         <translation>شخصی</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="826"/>
+        <location filename="../client/android/main_window.cc" line="787"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>داده‌های روتر آسیب دیده است. روتر را ویرایش کنید و دوباره آن را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="509"/>
-        <location filename="../client/android/main_window.cc" line="514"/>
-        <location filename="../client/android/main_window.cc" line="833"/>
-        <location filename="../client/android/main_window.cc" line="839"/>
+        <location filename="../client/android/main_window.cc" line="494"/>
+        <location filename="../client/android/main_window.cc" line="499"/>
+        <location filename="../client/android/main_window.cc" line="794"/>
+        <location filename="../client/android/main_window.cc" line="800"/>
         <location filename="../host/android/main_window.cc" line="83"/>
         <location filename="../host/android/main_window.cc" line="99"/>
-        <location filename="../host/android/main_window.cc" line="388"/>
+        <location filename="../host/android/main_window.cc" line="386"/>
         <source>Connection</source>
         <translation>اتصال</translation>
     </message>
     <message>
-        <location filename="../host/android/main_window.cc" line="357"/>
+        <location filename="../host/android/main_window.cc" line="355"/>
         <source>Permissions</source>
         <translation>مجوزهای دسترسی</translation>
-    </message>
-    <message>
-        <location filename="../client/android/main_window.cc" line="770"/>
-        <source>Open</source>
-        <translation>باز کردن</translation>
     </message>
 </context>
 <context>
@@ -8801,216 +8786,216 @@ Replace the saved key and connect?</source>
 <context>
     <name>SettingsTab</name>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="150"/>
+        <location filename="../client/desktop/settings_tab.ui" line="149"/>
         <source>Language:</source>
         <translation>زبان:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="164"/>
+        <location filename="../client/desktop/settings_tab.ui" line="163"/>
         <source>Theme:</source>
         <translation>تم:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="178"/>
+        <location filename="../client/desktop/settings_tab.ui" line="177"/>
         <source>Display name when connected:</source>
         <translation>نام نمایشی هنگام اتصال:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="188"/>
+        <location filename="../client/desktop/settings_tab.ui" line="187"/>
         <source>Enter a name or leave the field empty</source>
         <translation>نامی وارد کنید یا این فیلد را خالی بگذارید</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="195"/>
+        <location filename="../client/desktop/settings_tab.ui" line="194"/>
         <source>Ask for confirmation when closing the application</source>
         <translation>درخواست تأیید هنگام بستن برنامه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="380"/>
+        <location filename="../client/desktop/settings_tab.ui" line="379"/>
         <source>Backup</source>
         <translation>نسخه پشتیبان</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="386"/>
+        <location filename="../client/desktop/settings_tab.ui" line="385"/>
         <source>Create backups on application startup</source>
         <translation>ایجاد نسخه‌های پشتیبان هنگام راه‌اندازی برنامه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="393"/>
+        <location filename="../client/desktop/settings_tab.ui" line="392"/>
         <source>Directory:</source>
         <translation>پوشه:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="416"/>
+        <location filename="../client/desktop/settings_tab.ui" line="415"/>
         <source>Keep backups for:</source>
         <translation>نگهداری نسخه‌های پشتیبان به مدت:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="307"/>
+        <location filename="../client/desktop/settings_tab.ui" line="306"/>
         <source>Proxy</source>
         <translation>سرور پروکسی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="313"/>
+        <location filename="../client/desktop/settings_tab.ui" line="312"/>
         <source>Type:</source>
         <translation>نوع:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="221"/>
-        <location filename="../client/desktop/settings_tab.ui" line="327"/>
+        <location filename="../client/desktop/settings_tab.ui" line="220"/>
+        <location filename="../client/desktop/settings_tab.ui" line="326"/>
         <source>Address:</source>
         <translation>آدرس:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="337"/>
+        <location filename="../client/desktop/settings_tab.ui" line="336"/>
         <source>Port:</source>
         <translation>پورت:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="252"/>
-        <location filename="../client/desktop/settings_tab.ui" line="357"/>
+        <location filename="../client/desktop/settings_tab.ui" line="251"/>
+        <location filename="../client/desktop/settings_tab.ui" line="356"/>
         <source>User Name:</source>
         <translation>نام کاربری:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="205"/>
+        <location filename="../client/desktop/settings_tab.ui" line="204"/>
         <source>Router</source>
         <translation>روتر</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="211"/>
+        <location filename="../client/desktop/settings_tab.ui" line="210"/>
         <source>The data of the router is damaged. Enter it again.</source>
         <translation>داده‌های روتر آسیب دیده است. دوباره آن را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="231"/>
+        <location filename="../client/desktop/settings_tab.ui" line="230"/>
         <source>Host name or IP address</source>
         <translation>نام میزبان یا آدرس IP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="238"/>
+        <location filename="../client/desktop/settings_tab.ui" line="237"/>
         <source>Access Level:</source>
         <translation>سطح دسترسی:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="266"/>
-        <location filename="../client/desktop/settings_tab.ui" line="367"/>
+        <location filename="../client/desktop/settings_tab.ui" line="265"/>
+        <location filename="../client/desktop/settings_tab.ui" line="366"/>
         <source>Password:</source>
         <translation>گذرواژه:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="280"/>
+        <location filename="../client/desktop/settings_tab.ui" line="279"/>
         <source>Enabled</source>
         <translation>فعال</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="543"/>
+        <location filename="../client/desktop/settings_tab.ui" line="691"/>
+        <source>Check for updates on startup:</source>
+        <translation>بررسی به‌روزرسانی‌ها هنگام راه‌اندازی:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/settings_tab.ui" line="775"/>
+        <source>Update Settings...</source>
+        <translation>تنظیمات به‌روزرسانی...</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/settings_tab.ui" line="871"/>
         <source>Save Settings</source>
         <translation>ذخیره تنظیمات</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="433"/>
+        <location filename="../client/desktop/settings_tab.ui" line="432"/>
         <source>Security</source>
         <translation>امنیت</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="290"/>
+        <location filename="../client/desktop/settings_tab.ui" line="289"/>
         <source>Synchronize data</source>
         <translation>همگام‌سازی داده‌ها</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="297"/>
+        <location filename="../client/desktop/settings_tab.ui" line="296"/>
         <source>Reset Synchronization...</source>
         <translation>بازنشانی همگام‌سازی...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="439"/>
+        <location filename="../client/desktop/settings_tab.ui" line="438"/>
         <source>Lock after inactivity:</source>
         <translation>قفل کردن پس از عدم فعالیت:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="453"/>
+        <location filename="../client/desktop/settings_tab.ui" line="452"/>
         <source>Unlock automatically on startup</source>
         <translation>باز کردن خودکار قفل هنگام راه‌اندازی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="460"/>
+        <location filename="../client/desktop/settings_tab.ui" line="459"/>
         <source>Change Master Password...</source>
         <translation>تغییر گذرواژه اصلی...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="600"/>
+        <location filename="../client/desktop/settings_tab.ui" line="530"/>
         <source>MCP Connector</source>
         <translation>کانکتور MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="606"/>
+        <location filename="../client/desktop/settings_tab.ui" line="536"/>
         <source>Allow the use of MCP</source>
         <translation>اجازه به استفاده از MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="613"/>
+        <location filename="../client/desktop/settings_tab.ui" line="543"/>
         <source>Add this command to the MCP servers of the AI application:</source>
         <translation>این دستور را به سرورهای MCP برنامه هوش مصنوعی اضافه کنید:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="636"/>
+        <location filename="../client/desktop/settings_tab.ui" line="566"/>
         <source>Copy</source>
         <translation>کپی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="652"/>
+        <location filename="../client/desktop/settings_tab.ui" line="582"/>
         <source>Allowed Session Types</source>
         <translation>انواع نشست مجاز</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="666"/>
+        <location filename="../client/desktop/settings_tab.ui" line="596"/>
         <source>Actions</source>
         <translation>عملیات</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="672"/>
+        <location filename="../client/desktop/settings_tab.ui" line="602"/>
         <source>Confirm actions automatically</source>
         <translation>تأیید خودکار عملیات</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="679"/>
+        <location filename="../client/desktop/settings_tab.ui" line="609"/>
         <source>Allow signing in with saved credentials</source>
         <translation>اجازه به ورود با اطلاعات ورود ذخیره‌شده</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="750"/>
+        <location filename="../client/desktop/settings_tab.ui" line="680"/>
         <location filename="../client/desktop/settings_tab.cc" line="108"/>
         <source>Update</source>
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="756"/>
-        <source>Check for updates on startup</source>
-        <translation>بررسی به‌روزرسانی‌ها هنگام راه‌اندازی</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="765"/>
+        <location filename="../client/desktop/settings_tab.ui" line="715"/>
         <source>Update channel:</source>
         <translation>کانال به‌روزرسانی:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="779"/>
+        <location filename="../client/desktop/settings_tab.ui" line="701"/>
         <source>Update server:</source>
         <translation>سرور به‌روزرسانی:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="797"/>
-        <source>Change Update Server...</source>
-        <translation>تغییر سرور به‌روزرسانی...</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/settings_tab.ui" line="817"/>
+        <location filename="../client/desktop/settings_tab.ui" line="758"/>
         <source>Check for updates</source>
         <translation>بررسی به‌روزرسانی‌ها</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.ui" line="144"/>
+        <location filename="../client/desktop/settings_tab.ui" line="143"/>
         <location filename="../client/desktop/settings_tab.cc" line="106"/>
         <source>General</source>
         <translation>کلی</translation>
@@ -9041,203 +9026,213 @@ Replace the saved key and connect?</source>
         <translation>1 سال</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="180"/>
+        <location filename="../client/desktop/settings_tab.cc" line="177"/>
         <source>Do not lock</source>
         <translation>قفل نکردن</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="181"/>
+        <location filename="../client/desktop/settings_tab.cc" line="178"/>
         <source>1 minute</source>
         <translation>1 دقیقه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="182"/>
+        <location filename="../client/desktop/settings_tab.cc" line="179"/>
         <source>5 minutes</source>
         <translation>5 دقیقه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="183"/>
+        <location filename="../client/desktop/settings_tab.cc" line="180"/>
         <source>10 minutes</source>
         <translation>10 دقیقه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="184"/>
+        <location filename="../client/desktop/settings_tab.cc" line="181"/>
         <source>30 minutes</source>
         <translation>30 دقیقه</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="185"/>
+        <location filename="../client/desktop/settings_tab.cc" line="182"/>
         <source>1 hour</source>
         <translation>1 ساعت</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="200"/>
+        <location filename="../client/desktop/settings_tab.cc" line="197"/>
         <source>No proxy</source>
         <translation>بدون سرور پروکسی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="253"/>
+        <location filename="../client/desktop/settings_tab.cc" line="745"/>
         <source>Stable</source>
         <translation>پایدار</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="254"/>
+        <location filename="../client/desktop/settings_tab.cc" line="747"/>
         <source>Beta</source>
         <translation>بتا</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="255"/>
+        <location filename="../client/desktop/settings_tab.cc" line="749"/>
         <source>Alpha</source>
         <translation>آلفا</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="566"/>
+        <location filename="../client/desktop/settings_tab.cc" line="568"/>
         <source>Failed to save the settings.</source>
         <translation>ذخیره تنظیمات ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="583"/>
+        <location filename="../client/desktop/settings_tab.cc" line="585"/>
         <source>The new language will be applied after the application is restarted.</source>
         <translation>زبان جدید پس از راه‌اندازی مجدد برنامه اعمال خواهد شد.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="456"/>
+        <location filename="../client/desktop/settings_tab.cc" line="439"/>
         <source>Choose path</source>
         <translation>انتخاب مسیر</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="368"/>
+        <location filename="../client/desktop/settings_tab.cc" line="351"/>
         <source>The settings have unsaved changes. Close the tab without saving?</source>
         <translation>تنظیمات تغییرات ذخیره‌نشده دارد. زبانه بدون ذخیره بسته شود؟</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="437"/>
+        <location filename="../client/desktop/settings_tab.cc" line="420"/>
         <source>The synchronized data on the router and on the other devices of the account will be replaced with the data of this device. Reset the synchronization?</source>
         <translation>داده‌های همگام‌سازی‌شده در روتر و در دیگر دستگاه‌های حساب کاربری با داده‌های این دستگاه جایگزین خواهد شد. همگام‌سازی بازنشانی شود؟</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="447"/>
+        <location filename="../client/desktop/settings_tab.cc" line="430"/>
         <source>Failed to reset the synchronization.</source>
         <translation>بازنشانی همگام‌سازی ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="600"/>
+        <location filename="../client/desktop/settings_tab.cc" line="588"/>
         <source>The settings will be applied after the application is restarted.</source>
         <translation>تنظیمات پس از راه‌اندازی مجدد برنامه اعمال خواهند شد.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="647"/>
+        <location filename="../client/desktop/settings_tab.cc" line="618"/>
         <source>Change Master Password</source>
         <translation>تغییر گذرواژه اصلی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="649"/>
+        <location filename="../client/desktop/settings_tab.cc" line="620"/>
         <source>Enter your current password and choose a new one.</source>
         <translation>گذرواژه فعلی خود را وارد کرده و گذرواژه جدیدی انتخاب کنید.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="657"/>
+        <location filename="../client/desktop/settings_tab.cc" line="628"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>گذرواژه نباید کوتاه‌تر از %n نویسه باشد.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="664"/>
+        <location filename="../client/desktop/settings_tab.cc" line="635"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>گذرواژه واردشده الزامات امنیتی را برآورده نمی‌کند!</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/settings_tab.cc" line="665"/>
+        <location filename="../client/desktop/settings_tab.cc" line="636"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>گذرواژه باید شامل حروف کوچک و بزرگ و اعداد باشد و نباید کوتاه‌تر از %n نویسه باشد.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="668"/>
+        <location filename="../client/desktop/settings_tab.cc" line="639"/>
         <source>Do you want to enter a different password?</source>
         <translation>آیا می‌خواهید گذرواژه دیگری وارد کنید؟</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="681"/>
+        <location filename="../client/desktop/settings_tab.cc" line="652"/>
         <source>Invalid current password.</source>
         <translation>گذرواژه فعلی نامعتبر است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="685"/>
+        <location filename="../client/desktop/settings_tab.cc" line="656"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>برخی رکوردهای پایگاه داده آسیب دیده‌اند. آنها را اصلاح یا حذف کنید و دوباره تلاش کنید.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="689"/>
+        <location filename="../client/desktop/settings_tab.cc" line="660"/>
         <source>Unable to change the password.</source>
         <translation>تغییر گذرواژه ممکن نیست.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="722"/>
+        <location filename="../client/desktop/settings_tab.cc" line="678"/>
         <source>Unable to read the proxy settings.</source>
         <translation>خواندن تنظیمات سرور پروکسی ممکن نیست.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="832"/>
+        <location filename="../client/desktop/settings_tab.cc" line="751"/>
+        <source>Yes</source>
+        <translation>بله</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/settings_tab.cc" line="751"/>
+        <source>No</source>
+        <translation>خیر</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/settings_tab.cc" line="800"/>
         <source>The key of the database will be stored on this computer. Any program running under your account will be able to read it, even when the application is not running.</source>
         <translation>کلید پایگاه داده در این رایانه ذخیره خواهد شد. هر برنامه‌ای که با حساب کاربری شما اجرا شود می‌تواند آن را بخواند، حتی زمانی که برنامه اجرا نمی‌شود.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="835"/>
+        <location filename="../client/desktop/settings_tab.cc" line="803"/>
         <source>Do you want to continue?</source>
         <translation>آیا می‌خواهید ادامه دهید؟</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="846"/>
+        <location filename="../client/desktop/settings_tab.cc" line="814"/>
         <source>Unlock Automatically</source>
         <translation>باز کردن خودکار قفل</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="848"/>
+        <location filename="../client/desktop/settings_tab.cc" line="816"/>
         <source>Enter the master password to unlock the application automatically on startup.</source>
         <translation>برای باز کردن خودکار قفل برنامه هنگام راه‌اندازی، گذرواژه اصلی را وارد کنید.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="858"/>
+        <location filename="../client/desktop/settings_tab.cc" line="826"/>
         <source>Invalid master password.</source>
         <translation>گذرواژه اصلی نامعتبر است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="862"/>
+        <location filename="../client/desktop/settings_tab.cc" line="830"/>
         <source>Unable to unlock the database.</source>
         <translation>باز کردن قفل پایگاه داده ممکن نیست.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="876"/>
+        <location filename="../client/desktop/settings_tab.cc" line="844"/>
         <source>Unable to turn on the automatic unlock.</source>
         <translation>فعال‌سازی باز کردن خودکار قفل ممکن نیست.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="892"/>
-        <location filename="../client/desktop/settings_tab.cc" line="935"/>
+        <location filename="../client/desktop/settings_tab.cc" line="860"/>
+        <location filename="../client/desktop/settings_tab.cc" line="903"/>
         <source>Failed to read the router.</source>
         <translation>خواندن روتر ناموفق بود.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="944"/>
+        <location filename="../client/desktop/settings_tab.cc" line="912"/>
         <source>An invalid router address was entered.</source>
         <translation>آدرس روتر واردشده نامعتبر است.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="952"/>
+        <location filename="../client/desktop/settings_tab.cc" line="920"/>
         <source>The user name can not be empty and can contain only alphabet characters, numbers and _, -, . characters.</source>
         <translation>نام کاربری نمی‌تواند خالی باشد و فقط می‌تواند شامل حروف الفبا، اعداد و نویسه‌های _، -، . باشد.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="960"/>
+        <location filename="../client/desktop/settings_tab.cc" line="928"/>
         <source>Password cannot be empty.</source>
         <translation>گذرواژه نمی‌تواند خالی باشد.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="987"/>
-        <location filename="../client/desktop/settings_tab.cc" line="1017"/>
+        <location filename="../client/desktop/settings_tab.cc" line="955"/>
+        <location filename="../client/desktop/settings_tab.cc" line="985"/>
         <source>Failed to save the router.</source>
         <translation>ذخیره روتر ناموفق بود.</translation>
     </message>
@@ -9257,7 +9252,7 @@ Replace the saved key and connect?</source>
         <translation>اپراتور</translation>
     </message>
     <message>
-        <location filename="../client/desktop/settings_tab.cc" line="1006"/>
+        <location filename="../client/desktop/settings_tab.cc" line="974"/>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>داده‌های همگام‌سازی‌شده این دستگاه به محل ذخیره حساب کاربری &quot;%1&quot; ارسال خواهد شد. ادامه می‌دهید؟</translation>
     </message>
@@ -9344,195 +9339,181 @@ Replace the saved key and connect?</source>
 <context>
     <name>SettingsWidget</name>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="205"/>
-        <location filename="../host/android/settings_widget.cc" line="217"/>
-        <source>Update</source>
-        <translation>به‌روزرسانی</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="248"/>
+        <location filename="../client/android/settings_widget.cc" line="212"/>
         <source>Credentials</source>
         <translation>اطلاعات ورود</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="257"/>
+        <location filename="../client/android/settings_widget.cc" line="221"/>
         <source>Profiles</source>
         <translation>پروفایل‌ها</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="265"/>
-        <location filename="../client/android/settings_widget.cc" line="284"/>
-        <location filename="../host/android/settings_widget.cc" line="179"/>
-        <location filename="../host/android/settings_widget.cc" line="245"/>
+        <location filename="../client/android/settings_widget.cc" line="229"/>
+        <location filename="../client/android/settings_widget.cc" line="239"/>
+        <location filename="../host/android/settings_widget.cc" line="153"/>
+        <location filename="../host/android/settings_widget.cc" line="190"/>
         <source>About</source>
         <translation>درباره</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="406"/>
-        <location filename="../host/android/settings_widget.cc" line="419"/>
+        <location filename="../client/android/settings_widget.cc" line="345"/>
+        <location filename="../host/android/settings_widget.cc" line="347"/>
         <source>Interface</source>
         <translation>رابط کاربری</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="409"/>
-        <location filename="../host/android/settings_widget.cc" line="424"/>
+        <location filename="../client/android/settings_widget.cc" line="348"/>
+        <location filename="../host/android/settings_widget.cc" line="352"/>
         <source>Theme</source>
         <translation>تم</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="361"/>
         <source>Display name when connected</source>
         <translation>نام نمایشی هنگام اتصال</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="435"/>
-        <location filename="../host/android/settings_widget.cc" line="446"/>
+        <location filename="../client/android/settings_widget.cc" line="374"/>
+        <location filename="../host/android/settings_widget.cc" line="374"/>
         <source>Security</source>
         <translation>امنیت</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="326"/>
-        <location filename="../client/android/settings_widget.cc" line="437"/>
+        <location filename="../client/android/settings_widget.cc" line="277"/>
+        <location filename="../client/android/settings_widget.cc" line="376"/>
         <source>Change Master Password</source>
         <translation>تغییر گذرواژه اصلی</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="285"/>
+        <location filename="../client/android/settings_widget.cc" line="240"/>
         <source>Change Database</source>
         <translation>تعویض پایگاه داده</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="307"/>
-        <location filename="../client/android/settings_widget.cc" line="503"/>
-        <location filename="../host/android/settings_widget.cc" line="339"/>
-        <location filename="../host/android/settings_widget.cc" line="499"/>
+        <location filename="../client/android/settings_widget.cc" line="258"/>
+        <location filename="../client/android/settings_widget.cc" line="442"/>
+        <location filename="../host/android/settings_widget.cc" line="279"/>
+        <location filename="../host/android/settings_widget.cc" line="427"/>
         <source>Add folder</source>
         <translation>افزودن پوشه</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="313"/>
-        <location filename="../client/android/settings_widget.cc" line="483"/>
-        <location filename="../client/android/settings_widget.cc" line="545"/>
-        <location filename="../host/android/settings_widget.cc" line="345"/>
-        <location filename="../host/android/settings_widget.cc" line="479"/>
-        <location filename="../host/android/settings_widget.cc" line="512"/>
+        <location filename="../client/android/settings_widget.cc" line="264"/>
+        <location filename="../client/android/settings_widget.cc" line="422"/>
+        <location filename="../client/android/settings_widget.cc" line="484"/>
+        <location filename="../host/android/settings_widget.cc" line="285"/>
+        <location filename="../host/android/settings_widget.cc" line="407"/>
+        <location filename="../host/android/settings_widget.cc" line="440"/>
         <source>File Transfer</source>
         <translation>انتقال فایل</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="314"/>
-        <location filename="../host/android/settings_widget.cc" line="346"/>
+        <location filename="../client/android/settings_widget.cc" line="265"/>
+        <location filename="../host/android/settings_widget.cc" line="286"/>
         <source>This folder cannot be added. Choose a folder in the internal storage or on the SD card.</source>
         <translation>این پوشه را نمی‌توان افزود. پوشه‌ای در حافظه داخلی یا کارت SD انتخاب کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="445"/>
+        <location filename="../client/android/settings_widget.cc" line="384"/>
         <source>Unlock with biometrics</source>
         <translation>باز کردن قفل با بیومتریک</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="470"/>
+        <location filename="../client/android/settings_widget.cc" line="409"/>
         <source>Set up a fingerprint in the system settings to use this.</source>
         <translation>برای استفاده از این قابلیت، در تنظیمات سیستم اثر انگشت ثبت کنید.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="472"/>
+        <location filename="../client/android/settings_widget.cc" line="411"/>
         <source>Biometrics are not available on this device.</source>
         <translation>بیومتریک در این دستگاه در دسترس نیست.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="507"/>
-        <location filename="../host/android/settings_widget.cc" line="503"/>
+        <location filename="../client/android/settings_widget.cc" line="446"/>
+        <location filename="../host/android/settings_widget.cc" line="431"/>
         <source>Files can be transferred only in the folders added here.</source>
         <translation>انتقال فایل فقط در پوشه‌هایی که اینجا افزوده شده‌اند امکان‌پذیر است.</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="274"/>
-        <location filename="../client/android/settings_widget.cc" line="287"/>
-        <location filename="../host/android/settings_widget.cc" line="226"/>
-        <location filename="../host/android/settings_widget.cc" line="255"/>
-        <source>Updates</source>
-        <translation>به‌روزرسانی‌ها</translation>
-    </message>
-    <message>
-        <location filename="../client/android/settings_widget.cc" line="531"/>
+        <location filename="../client/android/settings_widget.cc" line="470"/>
         <source>Enable biometric unlock</source>
         <translation>فعال‌سازی باز کردن قفل با بیومتریک</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="532"/>
+        <location filename="../client/android/settings_widget.cc" line="471"/>
         <source>Cancel</source>
         <translation>لغو</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="546"/>
-        <location filename="../host/android/settings_widget.cc" line="513"/>
+        <location filename="../client/android/settings_widget.cc" line="485"/>
+        <location filename="../host/android/settings_widget.cc" line="441"/>
         <source>Remove the folder %1 from file transfer?</source>
         <translation>پوشه %1 از انتقال فایل حذف شود؟</translation>
     </message>
     <message>
-        <location filename="../client/android/settings_widget.cc" line="546"/>
-        <location filename="../host/android/settings_widget.cc" line="513"/>
+        <location filename="../client/android/settings_widget.cc" line="485"/>
+        <location filename="../host/android/settings_widget.cc" line="441"/>
         <source>Remove</source>
         <translation>حذف</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="188"/>
-        <location filename="../host/android/settings_widget.cc" line="251"/>
+        <location filename="../host/android/settings_widget.cc" line="162"/>
+        <location filename="../host/android/settings_widget.cc" line="196"/>
         <source>Users</source>
         <translation>کاربران</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="197"/>
+        <location filename="../host/android/settings_widget.cc" line="171"/>
         <source>Edit User</source>
         <translation>ویرایش کاربر</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="197"/>
+        <location filename="../host/android/settings_widget.cc" line="171"/>
         <source>Add User</source>
         <translation>افزودن کاربر</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="452"/>
+        <location filename="../host/android/settings_widget.cc" line="380"/>
         <source>Change password</source>
         <translation>تغییر گذرواژه</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="456"/>
+        <location filename="../host/android/settings_widget.cc" line="384"/>
         <source>Disable password protection</source>
         <translation>غیرفعال کردن محافظت با گذرواژه</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="465"/>
+        <location filename="../host/android/settings_widget.cc" line="393"/>
         <source>Enable password protection</source>
         <translation>فعال‌سازی محافظت با گذرواژه</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="235"/>
-        <location filename="../host/android/settings_widget.cc" line="248"/>
+        <location filename="../host/android/settings_widget.cc" line="180"/>
+        <location filename="../host/android/settings_widget.cc" line="193"/>
         <source>Router</source>
         <translation>روتر</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="280"/>
-        <location filename="../host/android/settings_widget.cc" line="301"/>
+        <location filename="../host/android/settings_widget.cc" line="220"/>
+        <location filename="../host/android/settings_widget.cc" line="241"/>
         <source>Error</source>
         <translation>خطا</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="280"/>
-        <location filename="../host/android/settings_widget.cc" line="301"/>
+        <location filename="../host/android/settings_widget.cc" line="220"/>
+        <location filename="../host/android/settings_widget.cc" line="241"/>
         <source>An error occurred while processing the password.</source>
         <translation>هنگام پردازش گذرواژه خطایی رخ داد.</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="259"/>
-        <location filename="../host/android/settings_widget.cc" line="323"/>
+        <location filename="../host/android/settings_widget.cc" line="199"/>
+        <location filename="../host/android/settings_widget.cc" line="263"/>
         <source>Import</source>
         <translation>وارد کردن</translation>
     </message>
     <message>
-        <location filename="../host/android/settings_widget.cc" line="323"/>
+        <location filename="../host/android/settings_widget.cc" line="263"/>
         <source>JSON files (*.json)</source>
         <translation>فایل‌های JSON (*.json)</translation>
     </message>
@@ -14461,7 +14442,7 @@ Delete the database?</source>
         <translation>به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="373"/>
+        <location filename="../common/desktop/update_dialog.cc" line="372"/>
         <source>Checking for updates</source>
         <translation>در حال بررسی به‌روزرسانی‌ها</translation>
     </message>
@@ -14496,271 +14477,140 @@ Delete the database?</source>
         <translation>اکنون به‌روزرسانی کنید!</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="378"/>
+        <location filename="../common/desktop/update_dialog.cc" line="377"/>
         <source>Close</source>
         <translation>بستن</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="72"/>
+        <location filename="../common/desktop/update_dialog.cc" line="71"/>
         <source>Receiving information...</source>
         <translation>در حال دریافت اطلاعات...</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="157"/>
+        <location filename="../common/desktop/update_dialog.cc" line="156"/>
         <source>Install the update yourself: %1</source>
         <translation>به‌روزرسانی را خودتان نصب کنید: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="163"/>
+        <location filename="../common/desktop/update_dialog.cc" line="162"/>
         <source>An update will be downloaded. After the download is complete, the application will automatically close.</source>
         <translation>یک به‌روزرسانی دانلود خواهد شد. پس از پایان دانلود، برنامه به‌طور خودکار بسته می‌شود.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="165"/>
+        <location filename="../common/desktop/update_dialog.cc" line="164"/>
         <source>All connected sessions will be terminated. You cannot establish a connection until the update is complete.</source>
         <translation>همه نشست‌های متصل قطع خواهند شد. تا پایان به‌روزرسانی نمی‌توانید اتصالی برقرار کنید.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="167"/>
+        <location filename="../common/desktop/update_dialog.cc" line="166"/>
         <source>All unsaved data will be lost.</source>
         <translation>همه داده‌های ذخیره‌نشده از بین خواهند رفت.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="168"/>
+        <location filename="../common/desktop/update_dialog.cc" line="167"/>
         <source>Continue?</source>
         <translation>ادامه می‌دهید؟</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="198"/>
-        <location filename="../common/desktop/update_dialog.cc" line="219"/>
-        <location filename="../common/desktop/update_dialog.cc" line="244"/>
-        <location filename="../common/desktop/update_dialog.cc" line="340"/>
+        <location filename="../common/desktop/update_dialog.cc" line="197"/>
+        <location filename="../common/desktop/update_dialog.cc" line="218"/>
+        <location filename="../common/desktop/update_dialog.cc" line="243"/>
+        <location filename="../common/desktop/update_dialog.cc" line="339"/>
         <source>An error occurred while installing the update.</source>
         <translation>هنگام نصب به‌روزرسانی خطایی رخ داد.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="313"/>
+        <location filename="../common/desktop/update_dialog.cc" line="312"/>
         <source>An error occurred while downloading the update: %1</source>
         <translation>هنگام دانلود به‌روزرسانی خطایی رخ داد: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="338"/>
+        <location filename="../common/desktop/update_dialog.cc" line="337"/>
         <source>The downloaded file is damaged.</source>
         <translation>فایل دانلودشده آسیب دیده است.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="373"/>
+        <location filename="../common/desktop/update_dialog.cc" line="372"/>
         <source>Downloading the update</source>
         <translation>در حال دانلود به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="378"/>
+        <location filename="../common/desktop/update_dialog.cc" line="377"/>
         <source>Cancel</source>
         <translation>لغو</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="290"/>
+        <location filename="../common/desktop/update_dialog.cc" line="289"/>
         <source>Unknown</source>
         <translation>ناشناخته</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="291"/>
+        <location filename="../common/desktop/update_dialog.cc" line="290"/>
         <source>Error retrieving update information.</source>
         <translation>خطا در دریافت اطلاعات به‌روزرسانی.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="348"/>
+        <location filename="../common/desktop/update_dialog.cc" line="347"/>
         <source>Installing the update. Please wait.</source>
         <translation>در حال نصب به‌روزرسانی. لطفاً صبر کنید.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/update_dialog.cc" line="266"/>
+        <location filename="../common/desktop/update_dialog.cc" line="265"/>
         <source>No updates available.</source>
         <translation>به‌روزرسانی جدیدی موجود نیست.</translation>
     </message>
 </context>
 <context>
-    <name>UpdateServerDialog</name>
+    <name>UpdateSettingsDialog</name>
     <message>
-        <location filename="../client/desktop/update_server_dialog.ui" line="14"/>
-        <source>Update Server</source>
-        <translation>سرور به‌روزرسانی</translation>
+        <location filename="../client/desktop/update_settings_dialog.ui" line="14"/>
+        <source>Update Settings</source>
+        <translation>تنظیمات به‌روزرسانی</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_server_dialog.ui" line="25"/>
-        <source>Update server:</source>
-        <translation>سرور به‌روزرسانی:</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/update_server_dialog.ui" line="37"/>
-        <source>If the update server is not specified, the official one is used. Any other server must be a mirror of the official updates.</source>
-        <translation>اگر سرور به‌روزرسانی مشخص نشود، سرور رسمی استفاده می‌شود. هر سرور دیگری باید آینه‌ای از به‌روزرسانی‌های رسمی باشد.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="73"/>
-        <source>An invalid update server address was entered.</source>
-        <translation>آدرس سرور به‌روزرسانی واردشده نامعتبر است.</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/update_server_dialog.cc" line="87"/>
-        <source>Failed to save the update server.</source>
-        <translation>ذخیره سرور به‌روزرسانی ناموفق بود.</translation>
-    </message>
-</context>
-<context>
-    <name>UpdateSettingsWidget</name>
-    <message>
-        <location filename="../client/android/update_settings_widget.cc" line="56"/>
+        <location filename="../client/desktop/update_settings_dialog.ui" line="23"/>
         <source>Check for updates on startup</source>
         <translation>بررسی به‌روزرسانی‌ها هنگام راه‌اندازی</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="66"/>
-        <location filename="../host/android/update_settings_widget.cc" line="63"/>
-        <source>Update channel</source>
-        <translation>کانال به‌روزرسانی</translation>
+        <location filename="../client/desktop/update_settings_dialog.ui" line="32"/>
+        <source>Server:</source>
+        <translation>سرور:</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="67"/>
-        <location filename="../host/android/update_settings_widget.cc" line="64"/>
-        <source>Stable</source>
-        <translation>پایدار</translation>
+        <location filename="../client/desktop/update_settings_dialog.ui" line="42"/>
+        <source>Channel:</source>
+        <translation>کانال:</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="68"/>
-        <location filename="../host/android/update_settings_widget.cc" line="65"/>
-        <source>Beta</source>
-        <translation>بتا</translation>
-    </message>
-    <message>
-        <location filename="../client/android/update_settings_widget.cc" line="69"/>
-        <location filename="../host/android/update_settings_widget.cc" line="66"/>
-        <source>Alpha</source>
-        <translation>آلفا</translation>
-    </message>
-    <message>
-        <location filename="../client/android/update_settings_widget.cc" line="71"/>
-        <location filename="../host/android/update_settings_widget.cc" line="68"/>
-        <source>Update server</source>
-        <translation>سرور به‌روزرسانی</translation>
-    </message>
-    <message>
-        <location filename="../client/android/update_settings_widget.cc" line="73"/>
-        <location filename="../host/android/update_settings_widget.cc" line="70"/>
+        <location filename="../client/desktop/update_settings_dialog.ui" line="54"/>
         <source>If the update server is not specified, the official one is used. Any other server must be a mirror of the official updates.</source>
         <translation>اگر سرور به‌روزرسانی مشخص نشود، سرور رسمی استفاده می‌شود. هر سرور دیگری باید آینه‌ای از به‌روزرسانی‌های رسمی باشد.</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="78"/>
-        <location filename="../host/android/update_settings_widget.cc" line="75"/>
-        <source>Check for updates</source>
-        <translation>بررسی به‌روزرسانی‌ها</translation>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="47"/>
+        <source>Stable</source>
+        <translation>پایدار</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="126"/>
-        <location filename="../client/android/update_settings_widget.cc" line="136"/>
-        <location filename="../host/android/update_settings_widget.cc" line="118"/>
-        <source>Error</source>
-        <translation>خطا</translation>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="48"/>
+        <source>Beta</source>
+        <translation>بتا</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="126"/>
-        <location filename="../host/android/update_settings_widget.cc" line="118"/>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="49"/>
+        <source>Alpha</source>
+        <translation>آلفا</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="82"/>
         <source>An invalid update server address was entered.</source>
         <translation>آدرس سرور به‌روزرسانی واردشده نامعتبر است.</translation>
     </message>
     <message>
-        <location filename="../client/android/update_settings_widget.cc" line="136"/>
-        <source>Failed to save the update server.</source>
-        <translation>ذخیره سرور به‌روزرسانی ناموفق بود.</translation>
-    </message>
-</context>
-<context>
-    <name>UpdateWidget</name>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="76"/>
-        <location filename="../common/android/update_widget.cc" line="270"/>
-        <location filename="../common/android/update_widget.cc" line="279"/>
-        <location filename="../common/android/update_widget.cc" line="289"/>
-        <source>Update</source>
-        <translation>به‌روزرسانی</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="82"/>
-        <source>Check again</source>
-        <translation>بررسی مجدد</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="85"/>
-        <source>What&apos;s new</source>
-        <translation>تازه‌های این نسخه</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="207"/>
-        <location filename="../common/android/update_widget.cc" line="356"/>
-        <source>Installed version: %1</source>
-        <translation>نسخه نصب‌شده: %1</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="165"/>
-        <source>Receiving information...</source>
-        <translation>در حال دریافت اطلاعات...</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="189"/>
-        <source>No updates available.</source>
-        <translation>به‌روزرسانی جدیدی موجود نیست.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="208"/>
-        <source>Error retrieving update information.</source>
-        <translation>خطا در دریافت اطلاعات به‌روزرسانی.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="237"/>
-        <source>An error occurred while downloading the update: %1</source>
-        <translation>هنگام دانلود به‌روزرسانی خطایی رخ داد: %1</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="258"/>
-        <source>The downloaded file is damaged.</source>
-        <translation>فایل دانلودشده آسیب دیده است.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="260"/>
-        <location filename="../common/android/update_widget.cc" line="316"/>
-        <source>An error occurred while installing the update.</source>
-        <translation>هنگام نصب به‌روزرسانی خطایی رخ داد.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="271"/>
-        <source>Install the update yourself: %1</source>
-        <translation>به‌روزرسانی را خودتان نصب کنید: %1</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="280"/>
-        <source>To install the update, allow this application to install unknown apps on the next screen.</source>
-        <translation>برای نصب به‌روزرسانی، در صفحه بعد نصب برنامه‌های ناشناس را برای این برنامه مجاز کنید.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="281"/>
-        <source>Allow</source>
-        <translation>اجازه دادن</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="290"/>
-        <source>An update will be downloaded. All connected sessions will be terminated and all unsaved data will be lost.</source>
-        <translation>یک به‌روزرسانی دانلود خواهد شد. همه نشست‌های متصل قطع خواهند شد و همه داده‌های ذخیره‌نشده از بین خواهند رفت.</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="291"/>
-        <source>Continue</source>
-        <translation>ادامه</translation>
-    </message>
-    <message>
-        <location filename="../common/android/update_widget.cc" line="330"/>
-        <source>Downloading the update. Please wait.</source>
-        <translation>در حال دانلود به‌روزرسانی. لطفاً صبر کنید.</translation>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="102"/>
+        <source>Failed to save the update settings.</source>
+        <translation>ذخیره تنظیمات به‌روزرسانی ناموفق بود.</translation>
     </message>
 </context>
 <context>

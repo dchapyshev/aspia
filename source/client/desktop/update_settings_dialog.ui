@@ -29,7 +29,7 @@
      <item row="0" column="0">
       <widget class="QLabel" name="label_server">
        <property name="text">
-        <string>Update server:</string>
+        <string>Server:</string>
        </property>
       </widget>
      </item>
@@ -39,7 +39,7 @@
      <item row="1" column="0">
       <widget class="QLabel" name="label_channel">
        <property name="text">
-        <string>Update channel:</string>
+        <string>Channel:</string>
        </property>
       </widget>
      </item>

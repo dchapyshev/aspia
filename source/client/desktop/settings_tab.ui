@@ -772,7 +772,7 @@
                   <item>
                    <widget class="QPushButton" name="button_update_settings">
                     <property name="text">
-                     <string>Change Update Settings...</string>
+                     <string>Update Settings...</string>
                     </property>
                     <property name="icon">
                      <iconset resource="../../common/resources/common.qrc">

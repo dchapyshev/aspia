@@ -38,10 +38,19 @@ public:
     explicit UpdateSettingsDialog(QWidget* parent = nullptr);
     ~UpdateSettingsDialog() final;
 
+    // QWidget implementation.
+    bool hasHeightForWidth() const final;
+
+protected:
+    // QWidget implementation.
+    void resizeEvent(QResizeEvent* event) final;
+
 private slots:
     void onButtonBoxClicked(QAbstractButton* button);
 
 private:
+    void fitHeight();
+
     std::unique_ptr<Ui::UpdateSettingsDialog> ui;
 
     Q_DISABLE_COPY_MOVE(UpdateSettingsDialog)
