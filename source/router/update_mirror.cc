@@ -46,12 +46,7 @@ const char kPartialSuffix[] = ".part";
 const char kManifestDirectory[] = "versions";
 const char kInstallerDirectory[] = "files";
 
-const QLatin1StringView kPackages[] =
-{
-    kClientUpdatePackage,
-    kHostUpdatePackage,
-    kRelayUpdatePackage
-};
+const QLatin1StringView kPackages[] = { kHostUpdatePackage };
 
 struct PackageFile
 {
