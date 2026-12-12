@@ -80,427 +80,40 @@
     </widget>
    </item>
    <item>
-    <widget class="QStackedWidget" name="page_stack">
-     <property name="currentIndex">
+    <layout class="QVBoxLayout" name="layout_pages">
+     <property name="spacing">
       <number>0</number>
      </property>
-     <widget class="QWidget" name="page_general">
-      <layout class="QVBoxLayout" name="layout_general_page">
-       <property name="spacing">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QStackedWidget" name="page_stack">
+       <property name="currentIndex">
         <number>0</number>
        </property>
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QScrollArea" name="scroll_general">
-         <property name="frameShape">
-          <enum>QFrame::Shape::NoFrame</enum>
-         </property>
-         <property name="widgetResizable">
-          <bool>true</bool>
-         </property>
-         <widget class="QWidget" name="page_general_body">
-          <layout class="QHBoxLayout" name="layout_general_outer">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QWidget" name="page_general_content" native="true">
-             <layout class="QVBoxLayout" name="layout_general">
-              <property name="leftMargin">
-               <number>0</number>
-              </property>
-              <property name="topMargin">
-               <number>0</number>
-              </property>
-              <property name="rightMargin">
-               <number>0</number>
-              </property>
-              <property name="bottomMargin">
-               <number>0</number>
-              </property>
-              <item>
-               <widget class="QGroupBox" name="groupbox_general">
-                <property name="title">
-                 <string>General</string>
-                </property>
-                <layout class="QGridLayout" name="gridLayout">
-                 <item row="0" column="0">
-                  <widget class="QLabel" name="label_language">
-                   <property name="text">
-                    <string>Language:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="0" column="1">
-                  <widget class="QComboBox" name="combo_language">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0">
-                  <widget class="QLabel" name="label_theme">
-                   <property name="text">
-                    <string>Theme:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="1">
-                  <widget class="QComboBox" name="combo_theme">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="0">
-                  <widget class="QLabel" name="label_display_name">
-                   <property name="text">
-                    <string>Display name when connected:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="1">
-                  <widget class="QLineEdit" name="edit_display_name">
-                   <property name="maxLength">
-                    <number>16</number>
-                   </property>
-                   <property name="placeholderText">
-                    <string>Enter a name or leave the field empty</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="3" column="0" colspan="2">
-                  <widget class="QCheckBox" name="checkbox_confirm_close">
-                   <property name="text">
-                    <string>Ask for confirmation when closing the application</string>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </widget>
-              </item>
-              <item>
-               <widget class="QGroupBox" name="groupbox_router">
-                <property name="title">
-                 <string>Router</string>
-                </property>
-                <layout class="QGridLayout" name="layout_router">
-                 <item row="0" column="0" colspan="2">
-                  <widget class="QLabel" name="label_router_damaged">
-                   <property name="text">
-                    <string>The data of the router is damaged. Enter it again.</string>
-                   </property>
-                   <property name="wordWrap">
-                    <bool>true</bool>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0">
-                  <widget class="QLabel" name="label_router_address">
-                   <property name="text">
-                    <string>Address:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="1">
-                  <widget class="QLineEdit" name="edit_router_address">
-                   <property name="maxLength">
-                    <number>64</number>
-                   </property>
-                   <property name="placeholderText">
-                    <string>Host name or IP address</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="0">
-                  <widget class="QLabel" name="label_router_session_type">
-                   <property name="text">
-                    <string>Access Level:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="1">
-                  <widget class="QComboBox" name="combo_router_session_type">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="3" column="0">
-                  <widget class="QLabel" name="label_router_username">
-                   <property name="text">
-                    <string>User Name:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="3" column="1">
-                  <widget class="QLineEdit" name="edit_router_username">
-                   <property name="maxLength">
-                    <number>64</number>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="4" column="0">
-                  <widget class="QLabel" name="label_router_password">
-                   <property name="text">
-                    <string>Password:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="4" column="1">
-                  <widget class="PasswordEdit" name="edit_router_password">
-                   <property name="maxLength">
-                    <number>64</number>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="5" column="0" colspan="2">
-                  <widget class="QCheckBox" name="checkbox_router_enabled">
-                   <property name="text">
-                    <string>Enabled</string>
-                   </property>
-                   <property name="checked">
-                    <bool>true</bool>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="6" column="0" colspan="2">
-                  <widget class="QCheckBox" name="checkbox_router_sync">
-                   <property name="text">
-                    <string>Synchronize data</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="7" column="0" colspan="2" alignment="Qt::AlignmentFlag::AlignRight">
-                  <widget class="QPushButton" name="button_router_sync_reset">
-                   <property name="text">
-                    <string>Reset Synchronization...</string>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </widget>
-              </item>
-              <item>
-               <widget class="QGroupBox" name="groupbox_proxy">
-                <property name="title">
-                 <string>Proxy</string>
-                </property>
-                <layout class="QGridLayout" name="layout_proxy">
-                 <item row="0" column="0">
-                  <widget class="QLabel" name="label_proxy_type">
-                   <property name="text">
-                    <string>Type:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="0" column="1" colspan="3">
-                  <widget class="QComboBox" name="combo_proxy_type">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0">
-                  <widget class="QLabel" name="label_proxy_address">
-                   <property name="text">
-                    <string>Address:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="1">
-                  <widget class="QLineEdit" name="edit_proxy_address"/>
-                 </item>
-                 <item row="1" column="2">
-                  <widget class="QLabel" name="label_proxy_port">
-                   <property name="text">
-                    <string>Port:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="3">
-                  <widget class="QSpinBox" name="spinbox_proxy_port">
-                   <property name="minimum">
-                    <number>1</number>
-                   </property>
-                   <property name="maximum">
-                    <number>65535</number>
-                   </property>
-                   <property name="value">
-                    <number>8080</number>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="0">
-                  <widget class="QLabel" name="label_proxy_username">
-                   <property name="text">
-                    <string>User Name:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="1" colspan="3">
-                  <widget class="QLineEdit" name="edit_proxy_username"/>
-                 </item>
-                 <item row="3" column="0">
-                  <widget class="QLabel" name="label_proxy_password">
-                   <property name="text">
-                    <string>Password:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="3" column="1" colspan="3">
-                  <widget class="PasswordEdit" name="edit_proxy_password"/>
-                 </item>
-                </layout>
-               </widget>
-              </item>
-              <item>
-               <widget class="QGroupBox" name="groupbox_backup">
-                <property name="title">
-                 <string>Backup</string>
-                </property>
-                <layout class="QGridLayout" name="layout_backup">
-                 <item row="0" column="0" colspan="3">
-                  <widget class="QCheckBox" name="checkbox_backup_on_startup">
-                   <property name="text">
-                    <string>Create backups on application startup</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0">
-                  <widget class="QLabel" name="label_backup_dir">
-                   <property name="text">
-                    <string>Directory:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="1">
-                  <widget class="QLineEdit" name="edit_backup_dir"/>
-                 </item>
-                 <item row="1" column="2">
-                  <widget class="IconTextButton" name="button_select_backup_dir">
-                   <property name="sizePolicy">
-                    <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-                     <horstretch>0</horstretch>
-                     <verstretch>0</verstretch>
-                    </sizepolicy>
-                   </property>
-                   <property name="text">
-                    <string notr="true">...</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="0">
-                  <widget class="QLabel" name="label_backup_retention">
-                   <property name="text">
-                    <string>Keep backups for:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="1" colspan="2">
-                  <widget class="QComboBox" name="combo_backup_retention">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </widget>
-              </item>
-              <item>
-               <widget class="QGroupBox" name="groupbox_security">
-                <property name="title">
-                 <string>Security</string>
-                </property>
-                <layout class="QGridLayout" name="layout_security">
-                 <item row="0" column="0">
-                  <widget class="QLabel" name="label_lock_timeout">
-                   <property name="text">
-                    <string>Lock after inactivity:</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="0" column="1">
-                  <widget class="QComboBox" name="combo_lock_timeout">
-                   <property name="sizeAdjustPolicy">
-                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="1" column="0" colspan="2">
-                  <widget class="QCheckBox" name="checkbox_auto_unlock">
-                   <property name="text">
-                    <string>Unlock automatically on startup</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item row="2" column="0" colspan="2" alignment="Qt::AlignmentFlag::AlignRight">
-                  <widget class="QPushButton" name="button_change_master_password">
-                   <property name="text">
-                    <string>Change Master Password...</string>
-                   </property>
-                  </widget>
-                 </item>
-                </layout>
-               </widget>
-              </item>
-              <item>
-               <spacer name="verticalSpacer_general">
-                <property name="orientation">
-                 <enum>Qt::Orientation::Vertical</enum>
-                </property>
-                <property name="sizeHint" stdset="0">
-                 <size>
-                  <width>20</width>
-                  <height>148</height>
-                 </size>
-                </property>
-               </spacer>
-              </item>
-             </layout>
-            </widget>
-           </item>
-          </layout>
-         </widget>
-        </widget>
-       </item>
-       <item>
-        <widget class="QFrame" name="line_general_footer">
-         <property name="frameShape">
-          <enum>QFrame::Shape::HLine</enum>
-         </property>
-         <property name="frameShadow">
-          <enum>QFrame::Shadow::Sunken</enum>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QWidget" name="page_general_footer" native="true">
-         <property name="autoFillBackground">
-          <bool>true</bool>
-         </property>
-         <layout class="QHBoxLayout" name="layout_general_footer_outer">
+       <widget class="QScrollArea" name="page_general">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="page_general_body">
+         <layout class="QHBoxLayout" name="layout_general_outer">
           <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
            <number>0</number>
           </property>
           <property name="rightMargin">
@@ -510,8 +123,8 @@
            <number>0</number>
           </property>
           <item>
-           <widget class="QWidget" name="page_general_footer_content" native="true">
-            <layout class="QHBoxLayout" name="layout_save_general">
+           <widget class="QWidget" name="page_general_content" native="true">
+            <layout class="QVBoxLayout" name="layout_general">
              <property name="leftMargin">
               <number>0</number>
              </property>
@@ -525,324 +138,757 @@
               <number>0</number>
              </property>
              <item>
-              <spacer name="horizontalSpacer_save_general">
-               <property name="orientation">
-                <enum>Qt::Orientation::Horizontal</enum>
+              <widget class="QGroupBox" name="groupbox_general">
+               <property name="title">
+                <string>General</string>
                </property>
-               <property name="sizeHint" stdset="0">
-                <size>
-                 <width>40</width>
-                 <height>20</height>
-                </size>
-               </property>
-              </spacer>
-             </item>
-             <item>
-              <widget class="QPushButton" name="button_save_general">
-               <property name="text">
-                <string>Save Settings</string>
-               </property>
-              </widget>
-             </item>
-            </layout>
-           </widget>
-          </item>
-         </layout>
-        </widget>
-       </item>
-      </layout>
-     </widget>
-     <widget class="QScrollArea" name="page_mcp">
-      <property name="frameShape">
-       <enum>QFrame::Shape::NoFrame</enum>
-      </property>
-      <property name="widgetResizable">
-       <bool>true</bool>
-      </property>
-      <widget class="QWidget" name="page_mcp_body">
-       <layout class="QHBoxLayout" name="layout_mcp_outer">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="QWidget" name="page_mcp_content" native="true">
-          <layout class="QVBoxLayout" name="layout_mcp">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QGroupBox" name="groupbox_mcp">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="title">
-              <string>MCP Connector</string>
-             </property>
-             <layout class="QGridLayout" name="layout_mcp_group">
-              <item row="0" column="0" colspan="2">
-               <widget class="QCheckBox" name="checkbox_mcp_enabled">
-                <property name="text">
-                 <string>Allow the use of MCP</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0" colspan="2">
-               <widget class="QLabel" name="label_mcp_command">
-                <property name="text">
-                 <string>Add this command to the MCP servers of the AI application:</string>
-                </property>
-                <property name="wordWrap">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="0">
-               <widget class="QLineEdit" name="edit_mcp_command">
-                <property name="readOnly">
-                 <bool>true</bool>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1">
-               <widget class="IconTextButton" name="button_copy_mcp_command">
-                <property name="sizePolicy">
-                 <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
-                  <horstretch>0</horstretch>
-                  <verstretch>0</verstretch>
-                 </sizepolicy>
-                </property>
-                <property name="text">
-                 <string>Copy</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <widget class="QGroupBox" name="groupbox_mcp_session_types">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="title">
-              <string>Allowed Session Types</string>
-             </property>
-             <layout class="QVBoxLayout" name="layout_mcp_session_types"/>
-            </widget>
-           </item>
-           <item>
-            <widget class="QGroupBox" name="groupbox_mcp_actions">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="title">
-              <string>Actions</string>
-             </property>
-             <layout class="QVBoxLayout" name="layout_mcp_actions">
-              <item>
-               <widget class="QCheckBox" name="checkbox_mcp_auto_confirm">
-                <property name="text">
-                 <string>Confirm actions automatically</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QCheckBox" name="checkbox_mcp_sign_in">
-                <property name="text">
-                 <string>Allow signing in with saved credentials</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </widget>
-           </item>
-           <item>
-            <spacer name="verticalSpacer_mcp">
-             <property name="orientation">
-              <enum>Qt::Orientation::Vertical</enum>
-             </property>
-             <property name="sizeHint" stdset="0">
-              <size>
-               <width>20</width>
-               <height>0</height>
-              </size>
-             </property>
-            </spacer>
-           </item>
-          </layout>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </widget>
-     <widget class="QScrollArea" name="page_update">
-      <property name="frameShape">
-       <enum>QFrame::Shape::NoFrame</enum>
-      </property>
-      <property name="widgetResizable">
-       <bool>true</bool>
-      </property>
-      <widget class="QWidget" name="page_update_body">
-       <layout class="QHBoxLayout" name="layout_update_outer">
-        <property name="leftMargin">
-         <number>0</number>
-        </property>
-        <property name="topMargin">
-         <number>0</number>
-        </property>
-        <property name="rightMargin">
-         <number>0</number>
-        </property>
-        <property name="bottomMargin">
-         <number>0</number>
-        </property>
-        <item>
-         <widget class="QWidget" name="page_update_content" native="true">
-          <layout class="QVBoxLayout" name="layout_update">
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QGroupBox" name="groupbox_update">
-             <property name="sizePolicy">
-              <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-               <horstretch>0</horstretch>
-               <verstretch>0</verstretch>
-              </sizepolicy>
-             </property>
-             <property name="title">
-              <string>Update</string>
-             </property>
-             <layout class="QVBoxLayout" name="layout_update_group">
-              <item>
-               <widget class="QCheckBox" name="checkbox_check_updates">
-                <property name="text">
-                 <string>Check for updates on startup</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <layout class="QGridLayout" name="layout_update_source">
+               <layout class="QGridLayout" name="gridLayout">
                 <item row="0" column="0">
-                 <widget class="QLabel" name="label_update_channel">
+                 <widget class="QLabel" name="label_language">
                   <property name="text">
-                   <string>Update channel:</string>
+                   <string>Language:</string>
                   </property>
                  </widget>
                 </item>
                 <item row="0" column="1">
-                 <widget class="QComboBox" name="combobox_update_channel">
+                 <widget class="QComboBox" name="combo_language">
                   <property name="sizeAdjustPolicy">
                    <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
                   </property>
                  </widget>
                 </item>
                 <item row="1" column="0">
-                 <widget class="QLabel" name="label_update_server">
+                 <widget class="QLabel" name="label_theme">
                   <property name="text">
-                   <string>Update server:</string>
+                   <string>Theme:</string>
                   </property>
                  </widget>
                 </item>
                 <item row="1" column="1">
-                 <widget class="QLabel" name="label_update_server_value">
-                  <property name="textInteractionFlags">
-                   <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+                 <widget class="QComboBox" name="combo_theme">
+                  <property name="sizeAdjustPolicy">
+                   <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_display_name">
+                  <property name="text">
+                   <string>Display name when connected:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QLineEdit" name="edit_display_name">
+                  <property name="maxLength">
+                   <number>16</number>
+                  </property>
+                  <property name="placeholderText">
+                   <string>Enter a name or leave the field empty</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkbox_confirm_close">
+                  <property name="text">
+                   <string>Ask for confirmation when closing the application</string>
                   </property>
                  </widget>
                 </item>
                </layout>
-              </item>
-              <item>
-               <layout class="QHBoxLayout" name="horizontalLayout_check_updates">
-                <item>
-                 <widget class="QPushButton" name="button_update_server">
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_router">
+               <property name="title">
+                <string>Router</string>
+               </property>
+               <layout class="QGridLayout" name="layout_router">
+                <item row="0" column="0" colspan="2">
+                 <widget class="QLabel" name="label_router_damaged">
                   <property name="text">
-                   <string>Change Update Server...</string>
+                   <string>The data of the router is damaged. Enter it again.</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_router_address">
+                  <property name="text">
+                   <string>Address:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLineEdit" name="edit_router_address">
+                  <property name="maxLength">
+                   <number>64</number>
+                  </property>
+                  <property name="placeholderText">
+                   <string>Host name or IP address</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_router_session_type">
+                  <property name="text">
+                   <string>Access Level:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="QComboBox" name="combo_router_session_type">
+                  <property name="sizeAdjustPolicy">
+                   <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QLabel" name="label_router_username">
+                  <property name="text">
+                   <string>User Name:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1">
+                 <widget class="QLineEdit" name="edit_router_username">
+                  <property name="maxLength">
+                   <number>64</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="0">
+                 <widget class="QLabel" name="label_router_password">
+                  <property name="text">
+                   <string>Password:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="4" column="1">
+                 <widget class="PasswordEdit" name="edit_router_password">
+                  <property name="maxLength">
+                   <number>64</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="5" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkbox_router_enabled">
+                  <property name="text">
+                   <string>Enabled</string>
+                  </property>
+                  <property name="checked">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="6" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkbox_router_sync">
+                  <property name="text">
+                   <string>Synchronize data</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="7" column="0" colspan="2" alignment="Qt::AlignmentFlag::AlignRight">
+                 <widget class="QPushButton" name="button_router_sync_reset">
+                  <property name="text">
+                   <string>Reset Synchronization...</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_proxy">
+               <property name="title">
+                <string>Proxy</string>
+               </property>
+               <layout class="QGridLayout" name="layout_proxy">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="label_proxy_type">
+                  <property name="text">
+                   <string>Type:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1" colspan="3">
+                 <widget class="QComboBox" name="combo_proxy_type">
+                  <property name="sizeAdjustPolicy">
+                   <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_proxy_address">
+                  <property name="text">
+                   <string>Address:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLineEdit" name="edit_proxy_address"/>
+                </item>
+                <item row="1" column="2">
+                 <widget class="QLabel" name="label_proxy_port">
+                  <property name="text">
+                   <string>Port:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="3">
+                 <widget class="QSpinBox" name="spinbox_proxy_port">
+                  <property name="minimum">
+                   <number>1</number>
+                  </property>
+                  <property name="maximum">
+                   <number>65535</number>
+                  </property>
+                  <property name="value">
+                   <number>8080</number>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_proxy_username">
+                  <property name="text">
+                   <string>User Name:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1" colspan="3">
+                 <widget class="QLineEdit" name="edit_proxy_username"/>
+                </item>
+                <item row="3" column="0">
+                 <widget class="QLabel" name="label_proxy_password">
+                  <property name="text">
+                   <string>Password:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="3" column="1" colspan="3">
+                 <widget class="PasswordEdit" name="edit_proxy_password"/>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_backup">
+               <property name="title">
+                <string>Backup</string>
+               </property>
+               <layout class="QGridLayout" name="layout_backup">
+                <item row="0" column="0" colspan="3">
+                 <widget class="QCheckBox" name="checkbox_backup_on_startup">
+                  <property name="text">
+                   <string>Create backups on application startup</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0">
+                 <widget class="QLabel" name="label_backup_dir">
+                  <property name="text">
+                   <string>Directory:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="1">
+                 <widget class="QLineEdit" name="edit_backup_dir"/>
+                </item>
+                <item row="1" column="2">
+                 <widget class="IconTextButton" name="button_select_backup_dir">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string notr="true">...</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLabel" name="label_backup_retention">
+                  <property name="text">
+                   <string>Keep backups for:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1" colspan="2">
+                 <widget class="QComboBox" name="combo_backup_retention">
+                  <property name="sizeAdjustPolicy">
+                   <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_security">
+               <property name="title">
+                <string>Security</string>
+               </property>
+               <layout class="QGridLayout" name="layout_security">
+                <item row="0" column="0">
+                 <widget class="QLabel" name="label_lock_timeout">
+                  <property name="text">
+                   <string>Lock after inactivity:</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="0" column="1">
+                 <widget class="QComboBox" name="combo_lock_timeout">
+                  <property name="sizeAdjustPolicy">
+                   <enum>QComboBox::SizeAdjustPolicy::AdjustToContents</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkbox_auto_unlock">
+                  <property name="text">
+                   <string>Unlock automatically on startup</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0" colspan="2" alignment="Qt::AlignmentFlag::AlignRight">
+                 <widget class="QPushButton" name="button_change_master_password">
+                  <property name="text">
+                   <string>Change Master Password...</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_general">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>148</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QScrollArea" name="page_mcp">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="page_mcp_body">
+         <layout class="QHBoxLayout" name="layout_mcp_outer">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="page_mcp_content" native="true">
+            <layout class="QVBoxLayout" name="layout_mcp">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QGroupBox" name="groupbox_mcp">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="title">
+                <string>MCP Connector</string>
+               </property>
+               <layout class="QGridLayout" name="layout_mcp_group">
+                <item row="0" column="0" colspan="2">
+                 <widget class="QCheckBox" name="checkbox_mcp_enabled">
+                  <property name="text">
+                   <string>Allow the use of MCP</string>
+                  </property>
+                 </widget>
+                </item>
+                <item row="1" column="0" colspan="2">
+                 <widget class="QLabel" name="label_mcp_command">
+                  <property name="text">
+                   <string>Add this command to the MCP servers of the AI application:</string>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="0">
+                 <widget class="QLineEdit" name="edit_mcp_command">
+                  <property name="readOnly">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+                <item row="2" column="1">
+                 <widget class="IconTextButton" name="button_copy_mcp_command">
+                  <property name="sizePolicy">
+                   <sizepolicy hsizetype="Minimum" vsizetype="Minimum">
+                    <horstretch>0</horstretch>
+                    <verstretch>0</verstretch>
+                   </sizepolicy>
+                  </property>
+                  <property name="text">
+                   <string>Copy</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_mcp_session_types">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="title">
+                <string>Allowed Session Types</string>
+               </property>
+               <layout class="QVBoxLayout" name="layout_mcp_session_types"/>
+              </widget>
+             </item>
+             <item>
+              <widget class="QGroupBox" name="groupbox_mcp_actions">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="title">
+                <string>Actions</string>
+               </property>
+               <layout class="QVBoxLayout" name="layout_mcp_actions">
+                <item>
+                 <widget class="QCheckBox" name="checkbox_mcp_auto_confirm">
+                  <property name="text">
+                   <string>Confirm actions automatically</string>
                   </property>
                  </widget>
                 </item>
                 <item>
-                 <spacer name="horizontalSpacer_check_updates">
+                 <widget class="QCheckBox" name="checkbox_mcp_sign_in">
+                  <property name="text">
+                   <string>Allow signing in with saved credentials</string>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_mcp">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+       <widget class="QScrollArea" name="page_update">
+        <property name="frameShape">
+         <enum>QFrame::Shape::NoFrame</enum>
+        </property>
+        <property name="widgetResizable">
+         <bool>true</bool>
+        </property>
+        <widget class="QWidget" name="page_update_body">
+         <layout class="QHBoxLayout" name="layout_update_outer">
+          <property name="leftMargin">
+           <number>0</number>
+          </property>
+          <property name="topMargin">
+           <number>0</number>
+          </property>
+          <property name="rightMargin">
+           <number>0</number>
+          </property>
+          <property name="bottomMargin">
+           <number>0</number>
+          </property>
+          <item>
+           <widget class="QWidget" name="page_update_content" native="true">
+            <layout class="QVBoxLayout" name="layout_update">
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QGroupBox" name="groupbox_update">
+               <property name="sizePolicy">
+                <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                 <horstretch>0</horstretch>
+                 <verstretch>0</verstretch>
+                </sizepolicy>
+               </property>
+               <property name="title">
+                <string>Update</string>
+               </property>
+               <layout class="QVBoxLayout" name="layout_update_group">
+                <item>
+                 <layout class="QGridLayout" name="layout_update_source" columnstretch="0,1">
+                  <property name="verticalSpacing">
+                   <number>16</number>
+                  </property>
+                  <item row="0" column="0">
+                   <widget class="QLabel" name="label_check_updates">
+                    <property name="text">
+                     <string>Check for updates on startup:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="0" column="1">
+                   <widget class="QLabel" name="label_check_updates_value"/>
+                  </item>
+                  <item row="1" column="0">
+                   <widget class="QLabel" name="label_update_server">
+                    <property name="text">
+                     <string>Update server:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="1" column="1">
+                   <widget class="QLabel" name="label_update_server_value">
+                    <property name="textInteractionFlags">
+                     <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="0">
+                   <widget class="QLabel" name="label_update_channel">
+                    <property name="text">
+                     <string>Update channel:</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item row="2" column="1">
+                   <widget class="QLabel" name="label_update_channel_value"/>
+                  </item>
+                 </layout>
+                </item>
+                <item>
+                 <spacer name="verticalSpacer_update_buttons">
                   <property name="orientation">
-                   <enum>Qt::Orientation::Horizontal</enum>
+                   <enum>Qt::Orientation::Vertical</enum>
+                  </property>
+                  <property name="sizeType">
+                   <enum>QSizePolicy::Policy::Fixed</enum>
                   </property>
                   <property name="sizeHint" stdset="0">
                    <size>
-                    <width>40</width>
-                    <height>20</height>
+                    <width>20</width>
+                    <height>12</height>
                    </size>
                   </property>
                  </spacer>
                 </item>
                 <item>
-                 <widget class="QPushButton" name="button_check_for_updates">
-                  <property name="text">
-                   <string>Check for updates</string>
-                  </property>
-                 </widget>
+                 <layout class="QHBoxLayout" name="horizontalLayout_check_updates">
+                  <item>
+                   <spacer name="horizontalSpacer_check_updates">
+                    <property name="orientation">
+                     <enum>Qt::Orientation::Horizontal</enum>
+                    </property>
+                    <property name="sizeHint" stdset="0">
+                     <size>
+                      <width>40</width>
+                      <height>20</height>
+                     </size>
+                    </property>
+                   </spacer>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="button_check_for_updates">
+                    <property name="text">
+                     <string>Check for updates</string>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="../../common/resources/common.qrc">
+                      <normaloff>:/img/reload.svg</normaloff>:/img/reload.svg</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>24</width>
+                      <height>24</height>
+                     </size>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QPushButton" name="button_update_settings">
+                    <property name="text">
+                     <string>Change Update Settings...</string>
+                    </property>
+                    <property name="icon">
+                     <iconset resource="../../common/resources/common.qrc">
+                      <normaloff>:/img/tools.svg</normaloff>:/img/tools.svg</iconset>
+                    </property>
+                    <property name="iconSize">
+                     <size>
+                      <width>24</width>
+                      <height>24</height>
+                     </size>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
                 </item>
                </layout>
-              </item>
-             </layout>
-            </widget>
-           </item>
+              </widget>
+             </item>
+             <item>
+              <spacer name="verticalSpacer_3">
+               <property name="orientation">
+                <enum>Qt::Orientation::Vertical</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>20</width>
+                 <height>0</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </widget>
+     </item>
+     <item>
+      <widget class="QFrame" name="line_footer">
+       <property name="frameShape">
+        <enum>QFrame::Shape::HLine</enum>
+       </property>
+       <property name="frameShadow">
+        <enum>QFrame::Shadow::Sunken</enum>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QWidget" name="page_footer" native="true">
+       <property name="autoFillBackground">
+        <bool>true</bool>
+       </property>
+       <layout class="QHBoxLayout" name="layout_footer_outer">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QWidget" name="page_footer_content" native="true">
+          <layout class="QHBoxLayout" name="layout_save">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
            <item>
-            <spacer name="verticalSpacer_3">
+            <spacer name="horizontalSpacer_save">
              <property name="orientation">
-              <enum>Qt::Orientation::Vertical</enum>
+              <enum>Qt::Orientation::Horizontal</enum>
              </property>
              <property name="sizeHint" stdset="0">
               <size>
-               <width>20</width>
-               <height>0</height>
+               <width>40</width>
+               <height>20</height>
               </size>
              </property>
             </spacer>
+           </item>
+           <item>
+            <widget class="QPushButton" name="button_save">
+             <property name="text">
+              <string>Save Settings</string>
+             </property>
+             <property name="icon">
+              <iconset resource="../../common/resources/common.qrc">
+               <normaloff>:/img/done.svg</normaloff>:/img/done.svg</iconset>
+             </property>
+             <property name="iconSize">
+              <size>
+               <width>24</width>
+               <height>24</height>
+              </size>
+             </property>
+            </widget>
            </item>
           </layout>
          </widget>
         </item>
        </layout>
       </widget>
-     </widget>
-    </widget>
+     </item>
+    </layout>
    </item>
   </layout>
  </widget>
@@ -858,6 +904,8 @@
    <header>common/desktop/password_edit.h</header>
   </customwidget>
  </customwidgets>
- <resources/>
+ <resources>
+  <include location="../../common/resources/common.qrc"/>
+ </resources>
  <connections/>
 </ui>

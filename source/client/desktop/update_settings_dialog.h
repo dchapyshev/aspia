@@ -16,35 +16,35 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#ifndef CLIENT_DESKTOP_UPDATE_SERVER_DIALOG_H
-#define CLIENT_DESKTOP_UPDATE_SERVER_DIALOG_H
+#ifndef CLIENT_DESKTOP_UPDATE_SETTINGS_DIALOG_H
+#define CLIENT_DESKTOP_UPDATE_SETTINGS_DIALOG_H
 
 #include <QDialog>
 
 #include <memory>
 
 namespace Ui {
-class UpdateServerDialog;
+class UpdateSettingsDialog;
 } // namespace Ui
 
 class QAbstractButton;
 
-// Edits the update server of SystemSettings. Saving takes the privileges of an administrator.
-class UpdateServerDialog final : public QDialog
+// Edits the update settings of SystemSettings. Saving takes the privileges of an administrator.
+class UpdateSettingsDialog final : public QDialog
 {
     Q_OBJECT
 
 public:
-    explicit UpdateServerDialog(QWidget* parent = nullptr);
-    ~UpdateServerDialog() final;
+    explicit UpdateSettingsDialog(QWidget* parent = nullptr);
+    ~UpdateSettingsDialog() final;
 
 private slots:
     void onButtonBoxClicked(QAbstractButton* button);
 
 private:
-    std::unique_ptr<Ui::UpdateServerDialog> ui;
+    std::unique_ptr<Ui::UpdateSettingsDialog> ui;
 
-    Q_DISABLE_COPY_MOVE(UpdateServerDialog)
+    Q_DISABLE_COPY_MOVE(UpdateSettingsDialog)
 };
 
-#endif // CLIENT_DESKTOP_UPDATE_SERVER_DIALOG_H
+#endif // CLIENT_DESKTOP_UPDATE_SETTINGS_DIALOG_H

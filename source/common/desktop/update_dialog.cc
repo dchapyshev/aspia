@@ -48,7 +48,6 @@ UpdateDialog::UpdateDialog(const QString& server, const QString& channel, const 
                            QWidget* parent)
     : QDialog(parent),
       ui(std::make_unique<Ui::UpdateDialog>()),
-      channel_(channel),
       proxy_(proxy),
       action_(action)
 {
@@ -221,7 +220,7 @@ void UpdateDialog::startPrivilegedInstance()
     }
 
     QStringList arguments;
-    arguments << "--channel=" + channel_;
+    arguments << "--update";
     arguments << "--locale=" + GuiApplication::instance()->locale();
 
     if (proxy_.enabled)

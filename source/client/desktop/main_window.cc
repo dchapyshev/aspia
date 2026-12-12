@@ -207,7 +207,7 @@ MainWindow::MainWindow(QWidget* parent)
 
         SystemSettings settings;
         AutoQPointer<UpdateDialog> dialog(new UpdateDialog(
-            settings.updateServer(), UserSettings().updateChannel(), "client",
+            settings.updateServer(), settings.updateChannel(), "client",
             proxy.settings(), QVersionNumber(), UpdateDialog::Action::ASK, this));
         dialog->exec();
     }, Qt::QueuedConnection);

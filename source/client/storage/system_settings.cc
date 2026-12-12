@@ -22,12 +22,15 @@
 #include <QDir>
 #include <QFileInfo>
 
+#include "base/build_config.h"
 #include "base/logging.h"
 #include "base/files/base_paths.h"
 
 namespace {
 
+const QString kCheckUpdatesParam = "update/check_updates";
 const QString kUpdateServerParam = "update/address";
+const QString kUpdateChannelParam = "update/channel";
 
 //--------------------------------------------------------------------------------------------------
 QString filePath()
@@ -74,6 +77,18 @@ bool SystemSettings::sync()
 }
 
 //--------------------------------------------------------------------------------------------------
+bool SystemSettings::isCheckUpdatesEnabled() const
+{
+    return settings_.value(kCheckUpdatesParam, true).toBool();
+}
+
+//--------------------------------------------------------------------------------------------------
+void SystemSettings::setCheckUpdatesEnabled(bool enable)
+{
+    settings_.setValue(kCheckUpdatesParam, enable);
+}
+
+//--------------------------------------------------------------------------------------------------
 QString SystemSettings::updateServer() const
 {
     return settings_.value(kUpdateServerParam).toString();
@@ -83,4 +98,19 @@ QString SystemSettings::updateServer() const
 void SystemSettings::setUpdateServer(const QString& server)
 {
     settings_.setValue(kUpdateServerParam, server);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString SystemSettings::updateChannel() const
+{
+    QString channel = settings_.value(kUpdateChannelParam).toString();
+    if (channel.isEmpty())
+        channel = kStableUpdateChannel;
+    return channel;
+}
+
+//--------------------------------------------------------------------------------------------------
+void SystemSettings::setUpdateChannel(const QString& channel)
+{
+    settings_.setValue(kUpdateChannelParam, channel);
 }

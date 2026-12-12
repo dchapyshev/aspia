@@ -250,14 +250,6 @@ void copyUserSettings(SqlDatabase& db)
         {
             settings.setConfirmCloseEnabled(value == "1");
         }
-        else if (name == "check_updates")
-        {
-            settings.setCheckUpdatesEnabled(value.empty() || value == "1");
-        }
-        else if (name == "update_channel")
-        {
-            settings.setUpdateChannel(query.columnText(1));
-        }
         else if (name == "mcp_enabled")
         {
             settings.setMcpEnabled(value == "1");
@@ -270,7 +262,7 @@ void copyUserSettings(SqlDatabase& db)
         {
             settings.setMcpSignInEnabled(value != "0");
         }
-        else
+        else if (name == "mcp_session_types")
         {
             bool ok = false;
             const quint32 session_types = query.columnText(1).toUInt(&ok);

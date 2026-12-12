@@ -83,12 +83,6 @@ public:
     bool isConfirmCloseEnabled() const;
     void setConfirmCloseEnabled(bool enable);
 
-    bool isCheckUpdatesEnabled() const;
-    void setCheckUpdatesEnabled(bool enable);
-
-    QString updateChannel() const;
-    void setUpdateChannel(const QString& channel);
-
     bool isMcpEnabled() const;
     void setMcpEnabled(bool enable);
 

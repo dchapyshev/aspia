@@ -22,7 +22,6 @@
 
 #include <gtest/gtest.h>
 
-#include "base/build_config.h"
 #include "proto/peer.h"
 
 namespace {
@@ -139,27 +138,6 @@ TEST_F(UserSettingsTest, CloseConfirmationIsOffUntilChosen)
 
     UserSettings().setConfirmCloseEnabled(false);
     EXPECT_FALSE(UserSettings().isConfirmCloseEnabled());
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST_F(UserSettingsTest, UpdatesAreCheckedUntilChosen)
-{
-    EXPECT_TRUE(UserSettings().isCheckUpdatesEnabled());
-
-    UserSettings().setCheckUpdatesEnabled(false);
-    EXPECT_FALSE(UserSettings().isCheckUpdatesEnabled());
-
-    UserSettings().setCheckUpdatesEnabled(true);
-    EXPECT_TRUE(UserSettings().isCheckUpdatesEnabled());
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST_F(UserSettingsTest, UpdateChannelIsStableUntilChosen)
-{
-    EXPECT_EQ(UserSettings().updateChannel(), QString(kStableUpdateChannel));
-
-    UserSettings().setUpdateChannel(kBetaUpdateChannel);
-    EXPECT_EQ(UserSettings().updateChannel(), QString(kBetaUpdateChannel));
 }
 
 //--------------------------------------------------------------------------------------------------

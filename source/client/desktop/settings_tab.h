@@ -57,7 +57,7 @@ protected:
 
 private slots:
     void onCategoryChanged(int id);
-    void onGeneralChanged();
+    void onSettingsChanged();
     void onRouterChanged();
     void onRouterEnabledChanged();
     void onRouterStatusChanged();
@@ -65,26 +65,22 @@ private slots:
     void onSelectBackupPath();
     void onProxyTypeChanged();
     void onAutoUnlockToggled();
-    void onSaveGeneral();
+    void onSaveSettings();
     void onMcpEnabledChanged();
-    void onMcpAutoConfirmChanged();
-    void onMcpSignInChanged();
-    void onMcpSessionTypesChanged();
     void onCopyMcpCommand();
     void onChangeMasterPassword();
-    void onCheckUpdatesChanged();
-    void onUpdateChannelChanged();
     void onCheckForUpdatesClicked();
-    void onUpdateServerClicked();
+    void onUpdateSettingsClicked();
 
 private:
-    void loadUpdateServer();
+    void loadUpdateSettings();
     void updateProxyFields();
     void applyCategoryStyle();
     bool enableAutoUnlock();
     void loadRouter();
     bool routerFromUi(std::optional<RouterConfig>* router);
     bool saveRouter(RouterConfig router);
+    void selectPage(QWidget* page);
     void showRouterError(QLineEdit* edit, const QString& message);
     void updateRouterFields();
 

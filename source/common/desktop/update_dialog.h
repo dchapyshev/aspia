@@ -83,7 +83,6 @@ private:
     void destroyChecker();
 
     std::unique_ptr<Ui::UpdateDialog> ui;
-    const QString channel_;
     const ProxySettings proxy_;
     const Action action_;
     UpdateInfo update_info_;

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <ui version="4.0">
- <class>UpdateServerDialog</class>
- <widget class="QDialog" name="UpdateServerDialog">
+ <class>UpdateSettingsDialog</class>
+ <widget class="QDialog" name="UpdateSettingsDialog">
   <property name="geometry">
    <rect>
     <x>0</x>
@@ -11,12 +11,19 @@
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Update Server</string>
+   <string>Update Settings</string>
   </property>
   <property name="modal">
    <bool>true</bool>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QCheckBox" name="checkbox_check_updates">
+     <property name="text">
+      <string>Check for updates on startup</string>
+     </property>
+    </widget>
+   </item>
    <item>
     <layout class="QFormLayout" name="formLayout">
      <item row="0" column="0">
@@ -28,6 +35,16 @@
      </item>
      <item row="0" column="1">
       <widget class="QLineEdit" name="edit_server"/>
+     </item>
+     <item row="1" column="0">
+      <widget class="QLabel" name="label_channel">
+       <property name="text">
+        <string>Update channel:</string>
+       </property>
+      </widget>
+     </item>
+     <item row="1" column="1">
+      <widget class="QComboBox" name="combobox_channel"/>
      </item>
     </layout>
    </item>

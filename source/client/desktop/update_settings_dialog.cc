@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "client/desktop/update_server_dialog.h"
+#include "client/desktop/update_settings_dialog.h"
 
 #include <QAbstractButton>
 #include <QTimer>
@@ -25,36 +25,45 @@
 #include "base/build_config.h"
 #include "base/logging.h"
 #include "base/time_types.h"
-#include "client/desktop/ui_update_server_dialog.h"
+#include "client/desktop/ui_update_settings_dialog.h"
 #include "client/storage/system_settings.h"
 #include "common/desktop/msg_box.h"
 
 //--------------------------------------------------------------------------------------------------
-UpdateServerDialog::UpdateServerDialog(QWidget* parent)
+UpdateSettingsDialog::UpdateSettingsDialog(QWidget* parent)
     : QDialog(parent),
-      ui(std::make_unique<Ui::UpdateServerDialog>())
+      ui(std::make_unique<Ui::UpdateSettingsDialog>())
 {
     LOG(INFO) << "Ctor";
     ui->setupUi(this);
 
     SystemSettings settings;
 
+    ui->checkbox_check_updates->setChecked(settings.isCheckUpdatesEnabled());
+
     ui->edit_server->setPlaceholderText(kUpdateServer);
     ui->edit_server->setText(settings.updateServer());
 
-    connect(ui->buttonbox, &QDialogButtonBox::clicked, this, &UpdateServerDialog::onButtonBoxClicked);
+    ui->combobox_channel->addItem(tr("Stable"), kStableUpdateChannel);
+    ui->combobox_channel->addItem(tr("Beta"), kBetaUpdateChannel);
+    ui->combobox_channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
+
+    int channel_index = ui->combobox_channel->findData(settings.updateChannel());
+    ui->combobox_channel->setCurrentIndex(channel_index >= 0 ? channel_index : 0);
+
+    connect(ui->buttonbox, &QDialogButtonBox::clicked, this, &UpdateSettingsDialog::onButtonBoxClicked);
 
     QTimer::singleShot(MilliSeconds(0), this, [this]() { setFixedHeight(sizeHint().height()); });
 }
 
 //--------------------------------------------------------------------------------------------------
-UpdateServerDialog::~UpdateServerDialog()
+UpdateSettingsDialog::~UpdateSettingsDialog()
 {
     LOG(INFO) << "Dtor";
 }
 
 //--------------------------------------------------------------------------------------------------
-void UpdateServerDialog::onButtonBoxClicked(QAbstractButton* button)
+void UpdateSettingsDialog::onButtonBoxClicked(QAbstractButton* button)
 {
     if (ui->buttonbox->standardButton(button) != QDialogButtonBox::Ok)
     {
@@ -77,14 +86,20 @@ void UpdateServerDialog::onButtonBoxClicked(QAbstractButton* button)
         }
     }
 
-    LOG(INFO) << "[ACTION] Update server changed";
+    const bool check_updates = ui->checkbox_check_updates->isChecked();
+    const QString channel = ui->combobox_channel->currentData().toString();
+
+    LOG(INFO) << "[ACTION] Update settings changed (check:" << check_updates << "server:" << server
+              << "channel:" << channel << ")";
 
     SystemSettings settings;
+    settings.setCheckUpdatesEnabled(check_updates);
     settings.setUpdateServer(server);
+    settings.setUpdateChannel(channel);
 
     if (!settings.sync())
     {
-        MsgBox::warning(this, tr("Failed to save the update server."));
+        MsgBox::warning(this, tr("Failed to save the update settings."));
         return;
     }
 

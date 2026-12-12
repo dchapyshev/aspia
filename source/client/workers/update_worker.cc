@@ -23,7 +23,6 @@
 #include "base/update/update_checker.h"
 #include "client/storage/settings_store.h"
 #include "client/storage/system_settings.h"
-#include "client/storage/user_settings.h"
 
 //--------------------------------------------------------------------------------------------------
 UpdateWorker::UpdateWorker()
@@ -41,9 +40,9 @@ UpdateWorker::~UpdateWorker()
 //--------------------------------------------------------------------------------------------------
 void UpdateWorker::onPrepare()
 {
-    UserSettings user_settings;
+    SystemSettings settings;
 
-    if (!user_settings.isCheckUpdatesEnabled())
+    if (!settings.isCheckUpdatesEnabled())
     {
         LOG(INFO) << "Update check is disabled";
         return;
@@ -56,9 +55,7 @@ void UpdateWorker::onPrepare()
         return;
     }
 
-    SystemSettings settings;
-
-    update_checker_ = new UpdateChecker(user_settings.updateChannel(), kClientUpdatePackage, this);
+    update_checker_ = new UpdateChecker(settings.updateChannel(), kClientUpdatePackage, this);
     update_checker_->setServer(settings.updateServer());
     update_checker_->setProxy(proxy.settings());
 

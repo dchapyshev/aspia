@@ -43,7 +43,7 @@
 
 #include "client/desktop/app_lock.h"
 #include "client/desktop/main_window.h"
-#include "client/desktop/update_server_dialog.h"
+#include "client/desktop/update_settings_dialog.h"
 #include "client/mcp/mcp_worker.h"
 #include "client/storage/database_migration.h"
 #include "client/storage/master_password.h"
@@ -181,11 +181,11 @@ int main(int argc, char* argv[])
             return QString::fromLocal8Bit(argument + length);
         };
 
-        QString channel = option_value(argv[1], "--channel=");
         QString locale = option_value(argv[2], "--locale=");
-        bool update_server = qstrcmp(argv[1], "--update-server") == 0;
+        bool update = qstrcmp(argv[1], "--update") == 0;
+        bool update_settings = qstrcmp(argv[1], "--update-settings") == 0;
 
-        if ((!channel.isEmpty() || update_server) && !locale.isEmpty())
+        if ((update || update_settings) && !locale.isEmpty())
         {
 #if defined(Q_OS_LINUX)
             qputenv("QT_QPA_PLATFORM", "xcb");
@@ -194,9 +194,9 @@ int main(int argc, char* argv[])
             GuiApplication application(argc, argv);
             application.setLocale(locale);
 
-            if (update_server)
+            if (update_settings)
             {
-                UpdateServerDialog dialog;
+                UpdateSettingsDialog dialog;
                 return dialog.exec() == QDialog::Accepted ? 0 : 1;
             }
 
@@ -215,7 +215,7 @@ int main(int argc, char* argv[])
             }
 
             SystemSettings settings;
-            UpdateDialog dialog(settings.updateServer(), channel, "client", proxy, QVersionNumber(),
+            UpdateDialog dialog(settings.updateServer(), settings.updateChannel(), "client", proxy, QVersionNumber(),
                                 UpdateDialog::Action::INSTALL);
 
             return dialog.exec() == QDialog::Accepted ?

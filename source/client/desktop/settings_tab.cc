@@ -48,7 +48,7 @@
 #include "client/application.h"
 #include "client/mcp/mcp_worker.h"
 #include "client/desktop/ui_settings_tab.h"
-#include "client/desktop/update_server_dialog.h"
+#include "client/desktop/update_settings_dialog.h"
 #include "client/router/router_controller.h"
 #include "client/storage/master_password.h"
 #include "client/storage/router_store.h"
@@ -123,12 +123,12 @@ SettingsTab::SettingsTab(QWidget* parent)
         outer->addStretch(1);
     };
     center(ui->layout_general_outer, ui->page_general_content, kMaxContentWidth);
-    center(ui->layout_general_footer_outer, ui->page_general_footer_content, kMaxContentWidth);
+    center(ui->layout_footer_outer, ui->page_footer_content, kMaxContentWidth);
     center(ui->layout_mcp_outer, ui->page_mcp_content, kMaxContentWidth);
     center(ui->layout_update_outer, ui->page_update_content, kMaxContentWidth);
 
     // A scroll area fills the page with the window color, the pane of the tab has the base one.
-    for (QScrollArea* page : { ui->scroll_general, ui->page_mcp, ui->page_update })
+    for (QScrollArea* page : { ui->page_general, ui->page_mcp, ui->page_update })
     {
         page->viewport()->setAutoFillBackground(false);
         page->widget()->setAutoFillBackground(false);
@@ -173,9 +173,6 @@ SettingsTab::SettingsTab(QWidget* parent)
     ui->edit_router_password->setShowPasswordButtonVisible(true);
 
     loadRouter();
-
-    ui->button_save_general->setIcon(QIcon(":/img/done.svg"));
-    ui->button_save_general->setIconSize(QSize(24, 24));
 
     ui->combo_lock_timeout->addItem(tr("Do not lock"), 0);
     ui->combo_lock_timeout->addItem(tr("1 minute"), 1);
@@ -248,36 +245,27 @@ SettingsTab::SettingsTab(QWidget* parent)
     ui->groupbox_mcp_actions->setEnabled(ui->checkbox_mcp_enabled->isChecked());
 
     // Update page.
-    ui->checkbox_check_updates->setChecked(settings.isCheckUpdatesEnabled());
-
-    ui->combobox_update_channel->addItem(tr("Stable"), kStableUpdateChannel);
-    ui->combobox_update_channel->addItem(tr("Beta"), kBetaUpdateChannel);
-    ui->combobox_update_channel->addItem(tr("Alpha"), kAlphaUpdateChannel);
-
-    int channel_index = ui->combobox_update_channel->findData(settings.updateChannel());
-    ui->combobox_update_channel->setCurrentIndex(channel_index >= 0 ? channel_index : 0);
-
-    loadUpdateServer();
+    loadUpdateSettings();
 
     // Wire signals after initial values are loaded to avoid spurious saves.
     connect(category_group_, &QButtonGroup::idClicked, this, &SettingsTab::onCategoryChanged);
 
-    // Every field of the general page waits for the save button.
+    // Every field waits for the save button.
     for (QComboBox* combo : { ui->combo_language, ui->combo_theme, ui->combo_backup_retention,
                               ui->combo_lock_timeout })
     {
-        connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SettingsTab::onGeneralChanged);
+        connect(combo, QOverload<int>::of(&QComboBox::currentIndexChanged), this, &SettingsTab::onSettingsChanged);
     }
 
     for (QLineEdit* edit : { ui->edit_display_name, ui->edit_backup_dir, ui->edit_proxy_address,
                              ui->edit_proxy_username, static_cast<QLineEdit*>(ui->edit_proxy_password) })
     {
-        connect(edit, &QLineEdit::textChanged, this, &SettingsTab::onGeneralChanged);
+        connect(edit, &QLineEdit::textChanged, this, &SettingsTab::onSettingsChanged);
     }
 
     for (QCheckBox* checkbox : { ui->checkbox_confirm_close, ui->checkbox_backup_on_startup })
     {
-        connect(checkbox, &QCheckBox::toggled, this, &SettingsTab::onGeneralChanged);
+        connect(checkbox, &QCheckBox::toggled, this, &SettingsTab::onSettingsChanged);
     }
 
     for (QLineEdit* edit : { ui->edit_router_address, ui->edit_router_username,
@@ -295,32 +283,27 @@ SettingsTab::SettingsTab(QWidget* parent)
             this, &SettingsTab::onRouterStatusChanged);
 
     connect(ui->spinbox_proxy_port, QOverload<int>::of(&QSpinBox::valueChanged),
-            this, &SettingsTab::onGeneralChanged);
+            this, &SettingsTab::onSettingsChanged);
     connect(ui->combo_proxy_type, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &SettingsTab::onProxyTypeChanged);
     connect(ui->checkbox_auto_unlock, &QCheckBox::toggled, this, &SettingsTab::onAutoUnlockToggled);
     connect(ui->button_select_backup_dir, &QToolButton::clicked, this, &SettingsTab::onSelectBackupPath);
-    connect(ui->button_save_general, &QPushButton::clicked, this, &SettingsTab::onSaveGeneral);
     connect(ui->button_change_master_password, &QPushButton::clicked,
             this, &SettingsTab::onChangeMasterPassword);
 
-    ui->button_save_general->setEnabled(false);
-
     connect(ui->checkbox_mcp_enabled, &QCheckBox::toggled, this, &SettingsTab::onMcpEnabledChanged);
-    connect(ui->checkbox_mcp_auto_confirm, &QCheckBox::toggled, this, &SettingsTab::onMcpAutoConfirmChanged);
-    connect(ui->checkbox_mcp_sign_in, &QCheckBox::toggled, this, &SettingsTab::onMcpSignInChanged);
-    connect(mcp_session_types_, &QButtonGroup::idToggled, this, &SettingsTab::onMcpSessionTypesChanged);
+    connect(ui->checkbox_mcp_auto_confirm, &QCheckBox::toggled, this, &SettingsTab::onSettingsChanged);
+    connect(ui->checkbox_mcp_sign_in, &QCheckBox::toggled, this, &SettingsTab::onSettingsChanged);
+    connect(mcp_session_types_, &QButtonGroup::idToggled, this, &SettingsTab::onSettingsChanged);
     connect(ui->button_copy_mcp_command, &QToolButton::clicked, this, &SettingsTab::onCopyMcpCommand);
 
-    connect(ui->checkbox_check_updates, &QCheckBox::toggled, this, &SettingsTab::onCheckUpdatesChanged);
-    connect(ui->combobox_update_channel, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &SettingsTab::onUpdateChannelChanged);
     connect(ui->button_check_for_updates, &QPushButton::clicked, this, &SettingsTab::onCheckForUpdatesClicked);
-    connect(ui->button_update_server, &QPushButton::clicked, this, &SettingsTab::onUpdateServerClicked);
+    connect(ui->button_update_settings, &QPushButton::clicked, this, &SettingsTab::onUpdateSettingsClicked);
 
-    if (QAbstractButton* first = category_group_->button(0))
-        first->setChecked(true);
-    onCategoryChanged(0);
+    connect(ui->button_save, &QPushButton::clicked, this, &SettingsTab::onSaveSettings);
+    ui->button_save->setEnabled(false);
+
+    selectPage(ui->page_general);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -347,9 +330,9 @@ void SettingsTab::activate()
     if (router_changed_)
         return;
 
-    const bool unsaved = ui->button_save_general->isEnabled();
+    const bool unsaved = ui->button_save->isEnabled();
     loadRouter();
-    ui->button_save_general->setEnabled(unsaved);
+    ui->button_save->setEnabled(unsaved);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -361,7 +344,7 @@ void SettingsTab::deactivate()
 //--------------------------------------------------------------------------------------------------
 bool SettingsTab::confirmClose()
 {
-    if (!ui->button_save_general->isEnabled())
+    if (!ui->button_save->isEnabled())
         return true;
 
     if (MsgBox::question(this,
@@ -393,16 +376,16 @@ void SettingsTab::onCategoryChanged(int id)
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsTab::onGeneralChanged()
+void SettingsTab::onSettingsChanged()
 {
-    ui->button_save_general->setEnabled(true);
+    ui->button_save->setEnabled(true);
 }
 
 //--------------------------------------------------------------------------------------------------
 void SettingsTab::onRouterChanged()
 {
     router_changed_ = true;
-    onGeneralChanged();
+    onSettingsChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -470,20 +453,20 @@ void SettingsTab::onSelectBackupPath()
 void SettingsTab::onProxyTypeChanged()
 {
     updateProxyFields();
-    onGeneralChanged();
+    onSettingsChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
 void SettingsTab::onAutoUnlockToggled()
 {
     ui->combo_lock_timeout->setEnabled(!ui->checkbox_auto_unlock->isChecked());
-    onGeneralChanged();
+    onSettingsChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsTab::onSaveGeneral()
+void SettingsTab::onSaveSettings()
 {
-    LOG(INFO) << "[ACTION] Save general settings";
+    LOG(INFO) << "[ACTION] Save settings";
 
     std::optional<RouterConfig> router;
     if (router_changed_ && !routerFromUi(&router))
@@ -562,6 +545,25 @@ void SettingsTab::onSaveGeneral()
         emit sig_lockTimeoutChanged();
     }
 
+    const bool mcp_enabled = ui->checkbox_mcp_enabled->isChecked();
+    const bool mcp_enabled_changed = mcp_enabled != settings.isMcpEnabled();
+
+    quint32 mcp_session_types = 0;
+    const QList<QAbstractButton*> buttons = mcp_session_types_->buttons();
+    for (QAbstractButton* button : buttons)
+    {
+        if (button->isChecked())
+            mcp_session_types |= static_cast<quint32>(mcp_session_types_->id(button));
+    }
+
+    if (mcp_enabled_changed)
+        LOG(INFO) << "MCP enabled changed:" << mcp_enabled;
+
+    settings.setMcpEnabled(mcp_enabled);
+    settings.setMcpAutoConfirmEnabled(ui->checkbox_mcp_auto_confirm->isChecked());
+    settings.setMcpSignInEnabled(ui->checkbox_mcp_sign_in->isChecked());
+    settings.setMcpSessionTypes(mcp_session_types);
+
     if (!written)
         MsgBox::warning(this, tr("Failed to save the settings."));
 
@@ -577,58 +579,27 @@ void SettingsTab::onSaveGeneral()
         loadRouter();
 
     // What was not written stays in the fields, so the save can be tried again.
-    ui->button_save_general->setEnabled(!written || !router_saved);
+    ui->button_save->setEnabled(!written || !router_saved);
 
     if (locale_changed)
         MsgBox::information(this, tr("The new language will be applied after the application is restarted."));
+
+    if (mcp_enabled_changed && mcp_enabled != (GuiApplication::findWorker<McpWorker>() != nullptr))
+        MsgBox::information(this, tr("The settings will be applied after the application is restarted."));
 }
 
 //--------------------------------------------------------------------------------------------------
 void SettingsTab::onMcpEnabledChanged()
 {
     const bool enable = ui->checkbox_mcp_enabled->isChecked();
-    LOG(INFO) << "[ACTION] MCP enabled changed:" << enable;
 
-    UserSettings().setMcpEnabled(enable);
     ui->label_mcp_command->setEnabled(enable);
     ui->edit_mcp_command->setEnabled(enable);
     ui->button_copy_mcp_command->setEnabled(enable);
     ui->groupbox_mcp_session_types->setEnabled(enable);
     ui->groupbox_mcp_actions->setEnabled(enable);
 
-    if (enable != (GuiApplication::findWorker<McpWorker>() != nullptr))
-        MsgBox::information(this, tr("The settings will be applied after the application is restarted."));
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onMcpAutoConfirmChanged()
-{
-    LOG(INFO) << "[ACTION] MCP auto confirm changed";
-    UserSettings().setMcpAutoConfirmEnabled(ui->checkbox_mcp_auto_confirm->isChecked());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onMcpSignInChanged()
-{
-    LOG(INFO) << "[ACTION] MCP sign in changed";
-    UserSettings().setMcpSignInEnabled(ui->checkbox_mcp_sign_in->isChecked());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onMcpSessionTypesChanged()
-{
-    LOG(INFO) << "[ACTION] MCP session types changed";
-
-    quint32 session_types = 0;
-
-    const QList<QAbstractButton*> buttons = mcp_session_types_->buttons();
-    for (QAbstractButton* button : buttons)
-    {
-        if (button->isChecked())
-            session_types |= static_cast<quint32>(mcp_session_types_->id(button));
-    }
-
-    UserSettings().setMcpSessionTypes(session_types);
+    onSettingsChanged();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -696,21 +667,6 @@ void SettingsTab::onChangeMasterPassword()
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsTab::onCheckUpdatesChanged()
-{
-    LOG(INFO) << "[ACTION] Check updates changed";
-    UserSettings().setCheckUpdatesEnabled(ui->checkbox_check_updates->isChecked());
-}
-
-//--------------------------------------------------------------------------------------------------
-void SettingsTab::onUpdateChannelChanged()
-{
-    QString channel = ui->combobox_update_channel->currentData().toString();
-    LOG(INFO) << "[ACTION] Update channel changed:" << channel;
-    UserSettings().setUpdateChannel(channel);
-}
-
-//--------------------------------------------------------------------------------------------------
 void SettingsTab::onCheckForUpdatesClicked()
 {
     LOG(INFO) << "[ACTION] Check for updates";
@@ -725,21 +681,21 @@ void SettingsTab::onCheckForUpdatesClicked()
 
     SystemSettings settings;
     AutoQPointer<UpdateDialog> dialog(new UpdateDialog(
-        settings.updateServer(), ui->combobox_update_channel->currentData().toString(), "client", proxy.settings(),
-        QVersionNumber(), UpdateDialog::Action::ASK, this));
+        settings.updateServer(), settings.updateChannel(), "client", proxy.settings(), QVersionNumber(),
+        UpdateDialog::Action::ASK, this));
     dialog->exec();
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsTab::onUpdateServerClicked()
+void SettingsTab::onUpdateSettingsClicked()
 {
-    LOG(INFO) << "[ACTION] Update server";
+    LOG(INFO) << "[ACTION] Update settings";
 
     if (ProcessUtil::isPrivileged())
     {
-        AutoQPointer<UpdateServerDialog> dialog(new UpdateServerDialog(this));
+        AutoQPointer<UpdateSettingsDialog> dialog(new UpdateSettingsDialog(this));
         dialog->exec();
-        loadUpdateServer();
+        loadUpdateSettings();
         return;
     }
 
@@ -748,10 +704,10 @@ void SettingsTab::onUpdateServerClicked()
     if (!elevate_util)
         return;
 
-    ui->button_update_server->setEnabled(false);
+    ui->button_update_settings->setEnabled(false);
 
     QStringList arguments;
-    arguments << "--update-server";
+    arguments << "--update-settings";
     arguments << "--locale=" + GuiApplication::instance()->locale();
 
     QPointer<SettingsTab> self(this);
@@ -762,27 +718,39 @@ void SettingsTab::onUpdateServerClicked()
         if (!self)
             return;
 
-        self->ui->button_update_server->setEnabled(true);
-        self->loadUpdateServer();
+        self->ui->button_update_settings->setEnabled(true);
+        self->loadUpdateSettings();
     });
 
     if (!started)
     {
         elevate_util->deleteLater();
-        ui->button_update_server->setEnabled(true);
+        ui->button_update_settings->setEnabled(true);
     }
 }
 
 //--------------------------------------------------------------------------------------------------
-void SettingsTab::loadUpdateServer()
+void SettingsTab::loadUpdateSettings()
 {
     SystemSettings settings;
+
     QString server = settings.updateServer();
+    if (server.isEmpty())
+        server = kUpdateServer;
 
+    const QString channel = settings.updateChannel();
+
+    QString channel_name = channel;
+    if (channel == kStableUpdateChannel)
+        channel_name = tr("Stable");
+    else if (channel == kBetaUpdateChannel)
+        channel_name = tr("Beta");
+    else if (channel == kAlphaUpdateChannel)
+        channel_name = tr("Alpha");
+
+    ui->label_check_updates_value->setText(settings.isCheckUpdatesEnabled() ? tr("Yes") : tr("No"));
     ui->label_update_server_value->setText(server);
-
-    ui->label_update_server->setVisible(!server.isEmpty());
-    ui->label_update_server_value->setVisible(!server.isEmpty());
+    ui->label_update_channel_value->setText(channel_name);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1022,8 +990,20 @@ bool SettingsTab::saveRouter(RouterConfig router)
 }
 
 //--------------------------------------------------------------------------------------------------
+void SettingsTab::selectPage(QWidget* page)
+{
+    const int id = ui->page_stack->indexOf(page);
+
+    if (QAbstractButton* button = category_group_->button(id))
+        button->setChecked(true);
+
+    onCategoryChanged(id);
+}
+
+//--------------------------------------------------------------------------------------------------
 void SettingsTab::showRouterError(QLineEdit* edit, const QString& message)
 {
+    selectPage(ui->page_general);
     MsgBox::warning(this, message);
     edit->setFocus();
     edit->selectAll();

@@ -24,7 +24,6 @@
 #include <mutex>
 
 #include "version.h"
-#include "base/build_config.h"
 #include "proto/peer.h"
 
 namespace {
@@ -47,8 +46,6 @@ const QString kOpenSessionsInTabsParam = "open_sessions_in_tabs";
 const QString kOnlineCheckParam = "online_check";
 const QString kLastDirectoryParam = "last_directory";
 const QString kConfirmCloseParam = "confirm_close";
-const QString kCheckUpdatesParam = "check_updates";
-const QString kUpdateChannelParam = "update_channel";
 const QString kMcpEnabledParam = "mcp_enabled";
 const QString kMcpAutoConfirmParam = "mcp_auto_confirm";
 const QString kMcpSignInParam = "mcp_sign_in";
@@ -275,33 +272,6 @@ bool UserSettings::isConfirmCloseEnabled() const
 void UserSettings::setConfirmCloseEnabled(bool enable)
 {
     settings_.setValue(kConfirmCloseParam, enable);
-}
-
-//--------------------------------------------------------------------------------------------------
-bool UserSettings::isCheckUpdatesEnabled() const
-{
-    return settings_.value(kCheckUpdatesParam, true).toBool();
-}
-
-//--------------------------------------------------------------------------------------------------
-void UserSettings::setCheckUpdatesEnabled(bool enable)
-{
-    settings_.setValue(kCheckUpdatesParam, enable);
-}
-
-//--------------------------------------------------------------------------------------------------
-QString UserSettings::updateChannel() const
-{
-    QString channel = settings_.value(kUpdateChannelParam).toString();
-    if (channel.isEmpty())
-        channel = kStableUpdateChannel;
-    return channel;
-}
-
-//--------------------------------------------------------------------------------------------------
-void UserSettings::setUpdateChannel(const QString& channel)
-{
-    settings_.setValue(kUpdateChannelParam, channel);
 }
 
 //--------------------------------------------------------------------------------------------------

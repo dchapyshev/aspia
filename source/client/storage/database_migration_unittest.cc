@@ -429,8 +429,6 @@ TEST_F(DatabaseMigrationTest, SettingsOfTheUserAreMovedToTheUser)
 
     UserSettings settings;
     EXPECT_TRUE(settings.isConfirmCloseEnabled());
-    EXPECT_FALSE(settings.isCheckUpdatesEnabled());
-    EXPECT_EQ(settings.updateChannel(), QString("beta"));
     EXPECT_TRUE(settings.isMcpEnabled());
     EXPECT_TRUE(settings.isMcpAutoConfirmEnabled());
     EXPECT_FALSE(settings.isMcpSignInEnabled());
