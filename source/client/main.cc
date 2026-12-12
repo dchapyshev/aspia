@@ -58,13 +58,12 @@
 namespace {
 
 //--------------------------------------------------------------------------------------------------
-bool openOnlyDatabase()
+bool openOnlyDatabase(const QList<Database::Info>& databases)
 {
-    const QList<Database::Info> list = Database::list();
-    if (list.size() != 1 || !list.first().auto_unlock)
+    if (databases.size() != 1 || !databases.first().auto_unlock)
         return false;
 
-    Database::select(list.first().id);
+    Database::select(databases.first().id);
     return MasterPassword::autoUnlock();
 }
 
@@ -269,7 +268,10 @@ int main(int argc, char* argv[])
     parser.addOption(select_database_option);
     parser.process(application);
 
-    if (parser.isSet(select_database_option) || !openOnlyDatabase())
+    const QList<Database::Info> databases = Database::list();
+    Database::ensureDefaultId(databases);
+
+    if (parser.isSet(select_database_option) || !openOnlyDatabase(databases))
     {
         if (AppLock::unlock(true) != AppLock::Result::UNLOCKED)
             return 0;

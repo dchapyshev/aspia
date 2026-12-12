@@ -32,6 +32,7 @@ const QString kVersionParam = "version";
 const QString kLocaleParam = "locale";
 const QString kThemeParam = "theme";
 const QString kLastDatabaseParam = "last_database";
+const QString kDefaultDatabaseParam = "default_database";
 const QString kSessionTypeParam = "session_type";
 const QString kOneTimePasswordCheckedParam = "one_time_password_checked";
 const QString kWindowGeometryParam = "window_geometry";
@@ -103,6 +104,18 @@ QString UserSettings::lastDatabase() const
 void UserSettings::setLastDatabase(const QString& id)
 {
     settings_.setValue(kLastDatabaseParam, id);
+}
+
+//--------------------------------------------------------------------------------------------------
+QString UserSettings::defaultDatabase() const
+{
+    return settings_.value(kDefaultDatabaseParam).toString();
+}
+
+//--------------------------------------------------------------------------------------------------
+void UserSettings::setDefaultDatabase(const QString& id)
+{
+    settings_.setValue(kDefaultDatabaseParam, id);
 }
 
 //--------------------------------------------------------------------------------------------------

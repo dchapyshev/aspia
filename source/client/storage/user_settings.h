@@ -41,6 +41,9 @@ public:
     QString lastDatabase() const;
     void setLastDatabase(const QString& id);
 
+    QString defaultDatabase() const;
+    void setDefaultDatabase(const QString& id);
+
     proto::peer::SessionType sessionType() const;
     void setSessionType(proto::peer::SessionType session_type);
 

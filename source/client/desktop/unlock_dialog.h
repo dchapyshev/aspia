@@ -56,6 +56,7 @@ private slots:
     void onCreate();
     void onRename();
     void onDelete();
+    void onDefaultClicked();
 
 private:
     void reload();
@@ -65,6 +66,7 @@ private:
     bool isNameAccepted(const QString& name, const QString& own_id);
     bool isCreating() const;
     bool isRenaming() const;
+    QString itemText(const Database::Info& info) const;
     void setCreating(bool creating);
     void requestNewPassword(const Database::Info& info);
     void setPasswordVisible(bool visible);
@@ -73,6 +75,7 @@ private:
     const Mode mode_;
     QList<Database::Info> databases_;
     QSet<QString> open_ids_;
+    QString default_id_;
     QString no_password_id_;
 
     Q_DISABLE_COPY_MOVE(UnlockDialog)

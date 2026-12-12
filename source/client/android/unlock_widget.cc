@@ -662,6 +662,13 @@ void UnlockWidget::create()
     const QString open_id = selectedDatabaseId();
     const QString id = QUuid::createUuid().toString(QUuid::WithoutBraces);
 
+    if (!Database::create(id))
+    {
+        LOG(ERROR) << "Unable to create the database";
+        showError(tr("Unable to create the database."));
+        return;
+    }
+
     Database::select(id);
 
     if (MasterPassword::setNewLocked(SecureString(edit_password_->text())) != MasterPassword::Result::SUCCESS ||

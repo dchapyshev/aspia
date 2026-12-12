@@ -161,6 +161,13 @@
         </widget>
        </item>
        <item row="3" column="0" colspan="2">
+        <widget class="QCheckBox" name="checkbox_default">
+         <property name="text">
+          <string>Default database</string>
+         </property>
+        </widget>
+       </item>
+       <item row="4" column="0" colspan="2">
         <widget class="PasswordEdit" name="edit_confirm">
          <property name="placeholderText">
           <string>Confirm password</string>

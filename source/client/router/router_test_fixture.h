@@ -37,6 +37,10 @@ public:
         const QFileInfo file_info(file_path);
 
         Database::setDirectoryPathForTesting(file_info.absolutePath());
+
+        if (!file_info.exists())
+            Database::create(file_info.completeBaseName());
+
         Database::select(file_info.completeBaseName());
     }
 };

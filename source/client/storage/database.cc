@@ -37,6 +37,7 @@
 #include "client/storage/settings_store.h"
 #include "client/storage/sync_store.h"
 #include "client/storage/unlock_store.h"
+#include "client/storage/user_settings.h"
 
 namespace {
 
@@ -242,6 +243,90 @@ QList<Database::Info> Database::list()
 
 //--------------------------------------------------------------------------------------------------
 // static
+QString Database::defaultId()
+{
+    return UserSettings().defaultDatabase();
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+bool Database::setDefaultId(const QString& id)
+{
+    if (!QFileInfo::exists(filePathOf(id)))
+    {
+        LOG(ERROR) << "Database" << id << "does not exist";
+        return false;
+    }
+
+    UserSettings().setDefaultDatabase(id);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+void Database::ensureDefaultId(const QList<Info>& databases)
+{
+    UserSettings settings;
+
+    const QString default_id = settings.defaultDatabase();
+    auto is_default = [&default_id](const Info& info) { return info.id == default_id; };
+    if (std::any_of(databases.cbegin(), databases.cend(), is_default))
+        return;
+
+    const QString new_default_id = databases.isEmpty() ? QString() : databases.first().id;
+    if (new_default_id == default_id)
+        return;
+
+    LOG(INFO) << "Default database" << default_id << "is not listed, the default is now" << new_default_id;
+    settings.setDefaultDatabase(new_default_id);
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+bool Database::create(const QString& id)
+{
+    const QString file_path = filePathOf(id);
+    if (file_path.isEmpty())
+    {
+        LOG(ERROR) << "Invalid file path";
+        return false;
+    }
+
+    if (QFileInfo::exists(file_path))
+    {
+        LOG(ERROR) << "Database already exists:" << file_path;
+        return false;
+    }
+
+    if (!QDir().mkpath(directoryPath()))
+    {
+        LOG(ERROR) << "Unable to create directory for database:" << directoryPath();
+        return false;
+    }
+
+    bool created = false;
+
+    {
+        Database database;
+        created = database.open(file_path);
+    }
+
+    if (!created)
+    {
+        LOG(ERROR) << "Unable to create database:" << file_path;
+
+        if (QFileInfo::exists(file_path) && !QFile::remove(file_path))
+            LOG(ERROR) << "Unable to remove the incomplete database:" << file_path;
+
+        return false;
+    }
+
+    ensureDefaultId(list());
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
 void Database::select(const QString& id)
 {
     g_selected_id = id;
@@ -255,7 +340,11 @@ bool Database::moveToTrash(const QString& id)
     if (id == g_selected_id)
         select(QString());
 
-    return QFile::moveToTrash(filePathOf(id));
+    if (!QFile::moveToTrash(filePathOf(id)))
+        return false;
+
+    ensureDefaultId(list());
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -265,7 +354,11 @@ bool Database::remove(const QString& id)
     if (id == g_selected_id)
         select(QString());
 
-    return QFile::remove(filePathOf(id));
+    if (!QFile::remove(filePathOf(id)))
+        return false;
+
+    ensureDefaultId(list());
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -747,25 +840,10 @@ bool Database::openDatabase()
         return false;
     }
 
-    QString dir_path = QFileInfo(file_path).path();
-
-    // Ensure directory exists.
-    QFileInfo dir_info(dir_path);
-    if (dir_info.exists())
+    if (!QFileInfo::exists(file_path))
     {
-        if (!dir_info.isDir())
-        {
-            LOG(ERROR) << "Unable to create directory for database. Need to delete file:" << dir_path;
-            return false;
-        }
-    }
-    else
-    {
-        if (!QDir().mkpath(dir_path))
-        {
-            LOG(ERROR) << "Unable to create directory for database";
-            return false;
-        }
+        LOG(ERROR) << "Database does not exist:" << file_path;
+        return false;
     }
 
     return open(file_path);

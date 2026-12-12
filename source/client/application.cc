@@ -106,7 +106,15 @@ Application::Application(int& argc, char* argv[])
     QString id = settings.lastDatabase();
     auto is_last = [&id](const Database::Info& info) { return info.id == id; };
     if (std::none_of(list.cbegin(), list.cend(), is_last))
-        id = list.isEmpty() ? QUuid::createUuid().toString(QUuid::WithoutBraces) : list.first().id;
+        id = list.isEmpty() ? QString() : list.first().id;
+
+    if (id.isEmpty())
+    {
+        id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+
+        if (!Database::create(id))
+            LOG(ERROR) << "Unable to create the database";
+    }
 
     LOG(INFO) << "Selected database:" << id;
     Database::select(id);

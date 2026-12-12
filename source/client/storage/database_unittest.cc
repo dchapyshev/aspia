@@ -28,6 +28,7 @@
 #include "client/router/router_test_fixture.h"
 #include "client/storage/database_test_base.h"
 #include "client/storage/master_password.h"
+#include "client/storage/user_settings.h"
 #include "proto/desktop_control.h"
 #include "proto/storage.h"
 
@@ -216,11 +217,97 @@ TEST_F(DatabaseTest, RemovedDatabaseIsNoLongerListed)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, DefaultDatabaseStaysWhileItIsListed)
+{
+    const QList<Database::Info> databases = { { "alpha", "Alpha" }, { "beta", "Beta" } };
+
+    UserSettings().setDefaultDatabase("beta");
+    Database::ensureDefaultId(databases);
+
+    EXPECT_EQ(Database::defaultId(), QString("beta"));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, DefaultDatabaseMovesToTheFirstListedOne)
+{
+    const QList<Database::Info> databases = { { "alpha", "Alpha" }, { "beta", "Beta" } };
+
+    UserSettings().setDefaultDatabase("removed");
+    Database::ensureDefaultId(databases);
+
+    EXPECT_EQ(Database::defaultId(), QString("alpha"));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, DefaultDatabaseIsClearedWithoutDatabases)
+{
+    UserSettings().setDefaultDatabase("removed");
+    Database::ensureDefaultId({});
+
+    EXPECT_TRUE(Database::defaultId().isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, DefaultDatabaseMovesAwayFromTheRemovedOne)
+{
+    const QDir dir = QFileInfo(file_path_).dir();
+
+    const QString first_id = "11111111-1111-4111-8111-111111111111";
+    const QString second_id = "22222222-2222-4222-8222-222222222222";
+
+    for (const QString& id : { first_id, second_id })
+    {
+        Database database;
+        ASSERT_TRUE(database.open(dir.filePath(id + ".db3")));
+    }
+
+    DatabaseTestPeer::setFilePath(file_path_);
+
+    ASSERT_TRUE(Database::setDefaultId(first_id));
+    ASSERT_TRUE(Database::remove(first_id));
+
+    EXPECT_EQ(Database::defaultId(), second_id);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, MissingDatabaseIsNotMadeTheDefault)
+{
+    UserSettings().setDefaultDatabase("alpha");
+
+    EXPECT_FALSE(Database::setDefaultId("11111111-1111-4111-8111-111111111111"));
+    EXPECT_EQ(Database::defaultId(), QString("alpha"));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, FirstCreatedDatabaseIsTheDefault)
+{
+    const QString id = "11111111-1111-4111-8111-111111111111";
+
+    UserSettings().setDefaultDatabase("removed");
+    DatabaseTestPeer::setFilePath(file_path_);
+
+    ASSERT_TRUE(Database::create(id));
+    EXPECT_EQ(Database::defaultId(), id);
+    EXPECT_FALSE(Database::create(id));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(DatabaseTest, SelectedDatabaseThatDoesNotExistIsNotCreated)
+{
+    DatabaseTestPeer::setFilePath(file_path_);
+    Database::select("missing");
+
+    EXPECT_FALSE(Database::instance().isValid());
+    EXPECT_FALSE(QFileInfo::exists(QFileInfo(file_path_).dir().filePath("missing.db3")));
+}
+
+//--------------------------------------------------------------------------------------------------
 TEST_F(DatabaseTest, ConnectionFollowsTheSelectedDatabase)
 {
     DatabaseTestPeer::setFilePath(file_path_);
     ASSERT_TRUE(SettingsStore().setName("First"));
 
+    ASSERT_TRUE(Database::create("other"));
     Database::select("other");
     EXPECT_EQ(Database::filePath(), QFileInfo(file_path_).dir().filePath("other.db3"));
     EXPECT_TRUE(SettingsStore().name().isEmpty());

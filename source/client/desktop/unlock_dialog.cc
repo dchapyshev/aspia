@@ -73,6 +73,7 @@ UnlockDialog::UnlockDialog(Mode mode, QWidget* parent)
     connect(ui->button_create, &QToolButton::clicked, this, &UnlockDialog::onCreate);
     connect(ui->button_rename, &QToolButton::clicked, this, &UnlockDialog::onRename);
     connect(ui->button_delete, &QToolButton::clicked, this, &UnlockDialog::onDelete);
+    connect(ui->checkbox_default, &QCheckBox::clicked, this, &UnlockDialog::onDefaultClicked);
     connect(ui->button_box, &QDialogButtonBox::clicked, this, [this](QAbstractButton* button)
     {
         if (ui->button_box->standardButton(button) == QDialogButtonBox::Ok)
@@ -149,9 +150,12 @@ void UnlockDialog::onDatabaseChanged()
 
     const Database::Info& info = databases_.at(index);
     const bool is_open = open_ids_.contains(info.id);
+    const bool is_default = info.id == default_id_;
 
     ui->button_rename->setEnabled(!is_open);
     ui->button_delete->setEnabled(!is_open);
+    ui->checkbox_default->setChecked(is_default);
+    ui->checkbox_default->setEnabled(!is_default);
     setPasswordVisible(!is_open && info.has_password && (mode_ == Mode::LOCK || !info.auto_unlock));
 
     if (is_open)
@@ -187,6 +191,7 @@ void UnlockDialog::onRename()
     }
 
     ui->formLayout->setRowVisible(ui->layout_database, false);
+    ui->formLayout->setRowVisible(ui->checkbox_default, false);
     ui->formLayout->setRowVisible(ui->edit_name, true);
 
     setPasswordVisible(false);
@@ -243,10 +248,37 @@ void UnlockDialog::onDelete()
 }
 
 //--------------------------------------------------------------------------------------------------
+void UnlockDialog::onDefaultClicked()
+{
+    const int index = ui->combo_database->currentIndex();
+    if (index < 0 || index >= databases_.size())
+        return;
+
+    const QString id = databases_.at(index).id;
+
+    if (!Database::setDefaultId(id))
+    {
+        reload();
+        return;
+    }
+
+    LOG(INFO) << "Default database changed by user";
+    default_id_ = id;
+
+    for (int i = 0; i < databases_.size(); ++i)
+        ui->combo_database->setItemText(i, itemText(databases_.at(i)));
+
+    ui->checkbox_default->setEnabled(false);
+}
+
+//--------------------------------------------------------------------------------------------------
 void UnlockDialog::reload()
 {
     databases_ = Database::list();
     open_ids_.clear();
+
+    Database::ensureDefaultId(databases_);
+    default_id_ = Database::defaultId();
 
     QString selected_id = QFileInfo(Database::filePath()).completeBaseName();
     if (selected_id.isEmpty())
@@ -263,17 +295,11 @@ void UnlockDialog::reload()
         for (int i = 0; i < databases_.size(); ++i)
         {
             const Database::Info& info = databases_.at(i);
-            const QString name = info.name.isEmpty() ? tr("Unnamed database") : info.name;
 
             if (mode_ == Mode::STARTUP && Application::instance()->hasInstance(info.id))
-            {
                 open_ids_.insert(info.id);
-                ui->combo_database->addItem(icon, tr("%1 (open)").arg(name));
-            }
-            else
-            {
-                ui->combo_database->addItem(icon, name);
-            }
+
+            ui->combo_database->addItem(icon, itemText(info));
 
             if (info.id == selected_id)
                 selected_index = i;
@@ -329,6 +355,13 @@ void UnlockDialog::unlock()
 
     if (!Database::instance().isValid())
     {
+        if (mode_ == Mode::STARTUP && !QFileInfo::exists(Database::filePath()))
+        {
+            LOG(INFO) << "The database no longer exists";
+            reload();
+            return;
+        }
+
         LOG(ERROR) << "Unable to open the database";
         MsgBox::warning(this, tr("Unable to open the database."));
         return;
@@ -397,7 +430,16 @@ void UnlockDialog::create()
 
     QString id = no_password_id_;
     if (id.isEmpty())
+    {
         id = QUuid::createUuid().toString(QUuid::WithoutBraces);
+
+        if (!Database::create(id))
+        {
+            LOG(ERROR) << "Unable to create the database";
+            MsgBox::warning(this, tr("Unable to create the database."));
+            return;
+        }
+    }
 
     Database::select(id);
 
@@ -487,9 +529,22 @@ bool UnlockDialog::isRenaming() const
 }
 
 //--------------------------------------------------------------------------------------------------
+QString UnlockDialog::itemText(const Database::Info& info) const
+{
+    const QString name = info.name.isEmpty() ? tr("Unnamed database") : info.name;
+    const bool is_default = info.id == default_id_;
+
+    if (open_ids_.contains(info.id))
+        return is_default ? tr("%1 (default, open)").arg(name) : tr("%1 (open)").arg(name);
+
+    return is_default ? tr("%1 (default)").arg(name) : name;
+}
+
+//--------------------------------------------------------------------------------------------------
 void UnlockDialog::setCreating(bool creating)
 {
     ui->formLayout->setRowVisible(ui->layout_database, !creating);
+    ui->formLayout->setRowVisible(ui->checkbox_default, !creating && mode_ == Mode::STARTUP);
     ui->formLayout->setRowVisible(ui->edit_name, creating);
     ui->formLayout->setRowVisible(ui->edit_confirm, creating);
     ui->button_create->setVisible(!creating && mode_ == Mode::STARTUP);

@@ -611,7 +611,11 @@ bool DatabaseMigration::build(const QString& old_file_path, const QString& dir_p
     if (routers.isEmpty())
     {
         const QString id = QUuid::createUuid().toString(QUuid::WithoutBraces);
-        return buildDatabase(old_db, dir_path + '/' + id + ".db3", 0, QString("Database #1"));
+        if (!buildDatabase(old_db, dir_path + '/' + id + ".db3", 0, QString("Database #1")))
+            return false;
+
+        UserSettings().setDefaultDatabase(id);
+        return true;
     }
 
     for (qsizetype i = 0; i < routers.size(); ++i)
@@ -629,7 +633,11 @@ bool DatabaseMigration::build(const QString& old_file_path, const QString& dir_p
             return false;
 
         if (i == 0)
-            UserSettings().setLastDatabase(id);
+        {
+            UserSettings settings;
+            settings.setLastDatabase(id);
+            settings.setDefaultDatabase(id);
+        }
     }
 
     return true;
