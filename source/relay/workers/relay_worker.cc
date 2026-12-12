@@ -20,6 +20,8 @@
 
 #include <QTimer>
 
+#include <asio/ip/v6_only.hpp>
+
 #include "base/logging.h"
 #include "base/crypto/stream_decryptor.h"
 #include "base/net/flood_guard.h"
@@ -216,11 +218,28 @@ void RelayWorker::onPrepare()
 
     std::error_code error_code;
     acceptor_->open(endpoint.protocol(), error_code);
+    if (error_code == asio::error::address_family_not_supported && iface.isEmpty())
+    {
+        // IPv6 is turned off in the kernel (ipv6.disable=1 on Linux).
+        LOG(INFO) << "IPv6 is not supported, listening on IPv4 only";
+        endpoint.address(asio::ip::address_v4::any());
+        acceptor_->open(endpoint.protocol(), error_code);
+    }
+
     if (error_code)
     {
         LOG(ERROR) << "open failed:" << error_code;
         acceptor_.reset();
         return;
+    }
+
+    // Asio clears IPV6_V6ONLY by itself on Windows only. On Linux the default comes from
+    // net.ipv6.bindv6only, and with 1 there the IPv6 wildcard would not accept IPv4 peers.
+    if (endpoint.protocol() == asio::ip::tcp::v6())
+    {
+        acceptor_->set_option(asio::ip::v6_only(false), error_code);
+        if (error_code)
+            LOG(WARNING) << "Unable to enable dual-stack mode:" << error_code;
     }
 
     acceptor_->set_option(asio::ip::tcp::acceptor::reuse_address(true), error_code);

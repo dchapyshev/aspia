@@ -21,6 +21,7 @@
 #include <QTimer>
 
 #include <asio/ip/address.hpp>
+#include <asio/ip/v6_only.hpp>
 
 #include "base/logging.h"
 #include "base/scoped_qpointer.h"
@@ -154,10 +155,27 @@ bool TcpServer::start(quint16 port, const QString& iface)
     asio::ip::tcp::endpoint endpoint(listen_address, port);
 
     acceptor_.open(endpoint.protocol(), error_code);
+    if (error_code == asio::error::address_family_not_supported && iface.isEmpty())
+    {
+        // IPv6 is turned off in the kernel (ipv6.disable=1 on Linux).
+        LOG(INFO) << "IPv6 is not supported, listening on IPv4 only";
+        endpoint.address(asio::ip::address_v4::any());
+        acceptor_.open(endpoint.protocol(), error_code);
+    }
+
     if (error_code)
     {
         LOG(ERROR) << "acceptor::open failed:" << error_code;
         return false;
+    }
+
+    // Asio clears IPV6_V6ONLY by itself on Windows only. On Linux the default comes from
+    // net.ipv6.bindv6only, and with 1 there the IPv6 wildcard would not accept IPv4 peers.
+    if (endpoint.protocol() == asio::ip::tcp::v6())
+    {
+        acceptor_.set_option(asio::ip::v6_only(false), error_code);
+        if (error_code)
+            LOG(WARNING) << "Unable to enable dual-stack mode:" << error_code;
     }
 
     // SO_REUSEADDR means different things on the two platforms, hence the split. On Unix it lets a
