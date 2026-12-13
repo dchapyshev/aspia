@@ -79,11 +79,13 @@ version_part() { sed -n "s/^set(ASPIA_VERSION_$1 \([0-9][0-9]*\))/\1/p" "$SOURCE
 VERSION="$(version_part MAJOR).$(version_part MINOR).$(version_part PATCH)"
 [ "$VERSION" != ".." ] || die "no version in $SOURCE_ROOT/CMakeLists.txt"
 
+# FILE_ARCH goes into the file names and matches the names of the other platforms (arm64 like the
+# Windows and Android packages); inside an RPM the architecture stays the name rpm knows ($MACHINE).
 MACHINE="$(uname -m)"
 case "$MACHINE" in
-    x86_64)  DEB_ARCH="amd64" ;;
-    aarch64) DEB_ARCH="arm64" ;;
-    armv7l)  DEB_ARCH="armhf" ;;
+    x86_64)  DEB_ARCH="amd64"; FILE_ARCH="x86_64" ;;
+    aarch64) DEB_ARCH="arm64"; FILE_ARCH="arm64" ;;
+    armv7l)  DEB_ARCH="armhf"; FILE_ARCH="armv7l" ;;
     *) die "unknown architecture: $MACHINE" ;;
 esac
 
@@ -196,7 +198,7 @@ build_deb()
     local component="$1"
     local name="aspia-$component"
     local root="$WORK_DIR/deb/$component"
-    local output="$OUTPUT_DIR/$name-$VERSION-$MACHINE.deb"
+    local output="$OUTPUT_DIR/$name-$VERSION-$FILE_ARCH.deb"
     local script
 
     stage_payload "$component" "$root"
@@ -252,7 +254,7 @@ build_rpm()
     local spec="$WORK_DIR/$name.spec"
     local top="$WORK_DIR/rpmbuild"
     local log="$WORK_DIR/$name-rpmbuild.log"
-    local output="$OUTPUT_DIR/$name-$VERSION-$MACHINE.rpm"
+    local output="$OUTPUT_DIR/$name-$VERSION-$FILE_ARCH.rpm"
     local dir
 
     stage_payload "$component" "$root"
