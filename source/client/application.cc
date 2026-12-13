@@ -93,13 +93,6 @@ Application::Application(int& argc, char* argv[])
         return;
     }
 
-    addWorker(std::make_unique<RouterWorker>());
-    addWorker(std::make_unique<SyncWorker>());
-
-#if !defined(Q_OS_ANDROID)
-    addWorker(std::make_unique<UpdateWorker>());
-#endif // !defined(Q_OS_ANDROID)
-
 #if defined(Q_OS_ANDROID)
     const QList<Database::Info> list = Database::list();
 
@@ -118,7 +111,7 @@ Application::Application(int& argc, char* argv[])
 
     LOG(INFO) << "Selected database:" << id;
     Database::select(id);
-    loadSettings();
+    loadSettings(Mode::FULL);
 #endif // defined(Q_OS_ANDROID)
 }
 
@@ -159,13 +152,21 @@ void Application::restart()
 #endif // defined(Q_OS_ANDROID)
 
 //--------------------------------------------------------------------------------------------------
-void Application::loadSettings()
+void Application::loadSettings(Mode mode)
 {
     Database& db = Database::instance();
 
     InstanceSettings::select(db.guid());
 
+    addWorker(std::make_unique<RouterWorker>());
+    if (mode == Mode::STANDALONE)
+        return;
+
+    addWorker(std::make_unique<SyncWorker>());
+
 #if !defined(Q_OS_ANDROID)
+    addWorker(std::make_unique<UpdateWorker>());
+
     if (UserSettings().isMcpEnabled())
         addWorker(std::make_unique<McpWorker>());
 #endif // !defined(Q_OS_ANDROID)

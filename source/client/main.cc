@@ -43,8 +43,10 @@
 
 #include "client/desktop/app_lock.h"
 #include "client/desktop/main_window.h"
+#include "client/desktop/standalone_client.h"
 #include "client/desktop/update_settings_dialog.h"
 #include "client/mcp/mcp_worker.h"
+#include "client/mcp/tools/mcp_utils.h"
 #include "client/storage/database_migration.h"
 #include "client/storage/master_password.h"
 #include "client/storage/settings_store.h"
@@ -65,6 +67,53 @@ bool openOnlyDatabase(const QList<Database::Info>& databases)
 
     Database::select(databases.first().id);
     return MasterPassword::autoUnlock();
+}
+
+//--------------------------------------------------------------------------------------------------
+int connectToHost(Application& application, const QString& host_id, const QString& session_type_name,
+                  const QString& window_title)
+{
+    if (!isHostId(host_id))
+    {
+        LOG(ERROR) << "Invalid host ID:" << host_id;
+        MsgBox::warning(nullptr, QApplication::translate("Client", "Invalid host ID: %1.").arg(host_id));
+        return 1;
+    }
+
+    proto::peer::SessionType session_type = UserSettings().sessionType();
+    if (!session_type_name.isEmpty())
+    {
+        const std::optional<proto::peer::SessionType> type = sessionTypeFromArgument(QJsonValue(session_type_name));
+        if (!type)
+        {
+            LOG(ERROR) << "Invalid session type:" << session_type_name;
+            MsgBox::warning(nullptr,
+                QApplication::translate("Client", "Invalid session type: %1.").arg(session_type_name));
+            return 1;
+        }
+
+        session_type = *type;
+    }
+
+    const QString database_id = Database::defaultId();
+    if (database_id.isEmpty())
+    {
+        LOG(ERROR) << "No database to connect from";
+        MsgBox::warning(nullptr, QApplication::translate("Client", "No database to connect from."));
+        return 1;
+    }
+
+    Database::select(database_id);
+    if (!MasterPassword::autoUnlock() && AppLock::unlock(false) != AppLock::Result::UNLOCKED)
+        return 0;
+
+    application.loadSettings(Application::Mode::STANDALONE);
+
+    StandaloneClient client;
+    if (!client.start(stringToHostId(host_id), window_title, session_type))
+        return 0;
+
+    return application.exec();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -260,16 +309,51 @@ int main(int argc, char* argv[])
 #else
     QCommandLineOption select_database_option("select-database",
         QApplication::translate("Client", "Show the database selection dialog."));
+    QCommandLineOption connect_option("connect",
+        QApplication::translate("Client", "Connect to the host of the router with the specified ID."), "id");
+    QCommandLineOption session_type_option("session-type",
+        QApplication::translate("Client", "Session type: desktop, file_transfer, system_info, chat or terminal."),
+        "type");
+    QCommandLineOption window_title_option("window-title",
+        QApplication::translate("Client", "Host name shown in the titles of the session windows."), "title");
 
     QCommandLineParser parser;
     parser.setApplicationDescription(QApplication::translate("Client", "Aspia Client"));
     parser.addHelpOption();
     parser.addVersionOption();
     parser.addOption(select_database_option);
+    parser.addOption(connect_option);
+    parser.addOption(session_type_option);
+    parser.addOption(window_title_option);
     parser.process(application);
+
+    if (parser.isSet(session_type_option) && !parser.isSet(connect_option))
+    {
+        QCommandLineParser::showMessageAndExit(QCommandLineParser::MessageType::Error,
+            QApplication::translate("Client", "Option --session-type can be used only with --connect.") + '\n', 1);
+    }
+
+    if (parser.isSet(window_title_option) && !parser.isSet(connect_option))
+    {
+        QCommandLineParser::showMessageAndExit(QCommandLineParser::MessageType::Error,
+            QApplication::translate("Client", "Option --window-title can be used only with --connect.") + '\n', 1);
+    }
+
+    if (parser.isSet(select_database_option) && parser.isSet(connect_option))
+    {
+        QCommandLineParser::showMessageAndExit(QCommandLineParser::MessageType::Error,
+            QApplication::translate("Client", "Options --select-database and --connect cannot be used together.") +
+            '\n', 1);
+    }
 
     const QList<Database::Info> databases = Database::list();
     Database::ensureDefaultId(databases);
+
+    if (parser.isSet(connect_option))
+    {
+        return connectToHost(application, parser.value(connect_option), parser.value(session_type_option),
+                             parser.value(window_title_option));
+    }
 
     if (parser.isSet(select_database_option) || !openOnlyDatabase(databases))
     {
@@ -288,7 +372,7 @@ int main(int argc, char* argv[])
         return 0;
     }
 
-    application.loadSettings();
+    application.loadSettings(Application::Mode::FULL);
 
     UserSettings().setLastDatabase(db.guid());
 

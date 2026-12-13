@@ -120,6 +120,7 @@ private:
     MsgBox* shownMessageBox() const;
 
     std::unique_ptr<Ui::FileTransferWindow> ui;
+    QByteArray window_geometry_;
     QPointer<FileWorker> file_worker_;
     bool replace_existing_ = false;
     bool session_started_ = false;

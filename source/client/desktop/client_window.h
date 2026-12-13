@@ -50,6 +50,8 @@ public:
     // the host refuses credentials that are not stored for it.
     bool connectToHost(HostConfig host, const ProfileConfig& profile, const QString& display_name);
 
+    void fetchConnectionOffer();
+
     qint64 clientId() const { return client_id_; }
     std::shared_ptr<SessionState> sessionState() { return session_state_; }
     proto::peer::SessionType sessionType() const { return session_type_; }
@@ -110,6 +112,10 @@ signals:
     // a file transfer or system info session).
     void sig_connectRequested(const HostConfig& host, proto::peer::SessionType session_type);
 
+    // Asks the owner to keep the router, bringing it up if needed, for the connection offer or, with |required|
+    // false, to release it.
+    void sig_routerRequired(bool required);
+
 protected:
     virtual void onInternalReset() = 0;
 
@@ -164,7 +170,6 @@ private:
     void askCredentialsAgain();
     void askHostKeyReplacement();
     void startConnection(HostConfig host, const ProfileConfig& profile, const QString& display_name);
-    void fetchConnectionOffer();
     void startNewSession();
 
     // Builds session_connect_actions_ for every session type except session_type_.
@@ -176,6 +181,7 @@ private:
     StatusOverlay* status_overlay_ = nullptr;
     QTimer* drag_poll_timer_ = nullptr;
     QTimer* reconnect_timeout_timer_ = nullptr;
+    QTimer* reconnect_retry_timer_ = nullptr;
     QList<QAction*> session_connect_actions_;
 
     std::unique_ptr<WorkerManager> worker_manager_;

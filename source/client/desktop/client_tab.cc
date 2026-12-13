@@ -25,6 +25,7 @@
 #include <QVBoxLayout>
 
 #include "client/desktop/client_window.h"
+#include "client/storage/instance_settings.h"
 #include "client/storage/user_settings.h"
 
 namespace {
@@ -86,6 +87,23 @@ ClientTab::~ClientTab()
 ClientWindow* ClientTab::clientWindow() const
 {
     return client_window_;
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+void ClientTab::restoreWindowState(ClientWindow* client_window)
+{
+    const QVariantMap state = InstanceSettings().tabState(tabObjectName(client_window));
+    client_window->restoreState(state.value(kWindowKey).toMap());
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+void ClientTab::saveWindowState(ClientWindow* client_window)
+{
+    QVariantMap state;
+    state.insert(kWindowKey, client_window->saveState());
+    InstanceSettings().setTabState(tabObjectName(client_window), state);
 }
 
 //--------------------------------------------------------------------------------------------------

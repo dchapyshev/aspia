@@ -60,10 +60,7 @@ RouterController::RouterController(QObject* parent)
 
     sync_worker_ = GuiApplication::findWorker<SyncWorker>();
     if (!sync_worker_)
-    {
-        LOG(ERROR) << "Sync worker not found";
         return;
-    }
 
     connect(sync_worker_, &SyncWorker::sig_recordsChanged,
             this, &RouterController::onSyncRecordsChanged, Qt::QueuedConnection);
@@ -416,6 +413,9 @@ void RouterController::onTwoFactorFinished(qint64 user_id, const QVersionNumber&
     addEvent(RouterEvent::Severity::INFO,
              tr("Connection to router %1 established.").arg(context.config->address()));
     updateStatus();
+
+    if (!sync_worker_)
+        return;
 
     // The saved credentials of hosts this router no longer knows are of no use to anyone.
     RouterHostsCleaner* cleaner = new RouterHostsCleaner(this);

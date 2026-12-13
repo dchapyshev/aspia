@@ -22,6 +22,7 @@
 #include <QCursor>
 #include <QEvent>
 #include <QGuiApplication>
+#include <QMetaMethod>
 #include <QMoveEvent>
 #include <QTimer>
 
@@ -77,7 +78,8 @@ ClientWindow::ClientWindow(proto::peer::SessionType session_type, QWidget* paren
       client_id_(nextClientId()),
       session_type_(session_type),
       drag_poll_timer_(new QTimer(this)),
-      reconnect_timeout_timer_(new QTimer(this))
+      reconnect_timeout_timer_(new QTimer(this)),
+      reconnect_retry_timer_(new QTimer(this))
 {
     LOG(INFO) << "Ctor";
 
@@ -94,9 +96,20 @@ ClientWindow::ClientWindow(proto::peer::SessionType session_type, QWidget* paren
     reconnect_timeout_timer_->setSingleShot(true);
     connect(reconnect_timeout_timer_, &QTimer::timeout, this, [this]()
     {
+        reconnect_retry_timer_->stop();
         session_state_->setReconnecting(false);
         session_state_->setAutoReconnect(false);
         onErrorOccurred(tr("Timeout waiting for reconnection to host."), true);
+    });
+
+    reconnect_retry_timer_->setSingleShot(true);
+    reconnect_retry_timer_->setInterval(kReconnectRetryDelay);
+    connect(reconnect_retry_timer_, &QTimer::timeout, this, [this]()
+    {
+        if (session_state_->isConnectionByHostId())
+            fetchConnectionOffer();
+        else
+            startNewSession();
     });
 
     createSessionConnectActions();
@@ -138,6 +151,76 @@ bool ClientWindow::connectToHost(HostConfig host, const ProfileConfig& profile, 
 }
 
 //--------------------------------------------------------------------------------------------------
+void ClientWindow::fetchConnectionOffer()
+{
+    reconnect_retry_timer_->stop();
+
+    // If auto-reconnect was disabled (e.g. Client's reconnect timeout elapsed), stop trying.
+    if (session_state_->isReconnecting() && !session_state_->isAutoReconnect())
+        return;
+
+    RouterSession* session = RouterController::session();
+    if (!session)
+    {
+        const RouterStatus router_status = RouterController::status();
+        const bool logging_in =
+            router_status == RouterStatus::CONNECTING || router_status == RouterStatus::TWO_FACTOR;
+
+        if (!RouterController::instance() ||
+            (logging_in && isSignalConnected(QMetaMethod::fromSignal(&ClientWindow::sig_routerRequired))))
+        {
+            if (!session_state_->isReconnecting())
+                status_overlay_->setProgress(tr("Requesting connection to the host..."));
+
+            emit sig_routerRequired(true);
+            return;
+        }
+
+        // No context at all means the database holds no router; one that is logging in is just
+        // not online yet.
+        if (router_status == RouterStatus::OFFLINE)
+            onErrorOccurred(tr("The specified router is unavailable."), true);
+        else if (router_status == RouterStatus::UNREADABLE)
+            onErrorOccurred(tr("The data of the router is damaged. Edit the router and enter it again."), false);
+        else
+            onErrorOccurred(tr("The specified router is offline."), true);
+        return;
+    }
+
+    session_state_->setRouterVersion(session->version());
+
+    if (!session_state_->isReconnecting())
+        status_overlay_->setProgress(tr("Requesting connection to the host..."));
+
+    emit sig_routerRequired(true);
+
+    session->requestConnection(session_state_->hostId(), session_state_->sessionType(), { this,
+        [this](const proto::router::ConnectionOffer& offer)
+    {
+        if (offer.error_code() == proto::router::kErrorOk)
+        {
+            if (!session_state_->isReconnecting())
+                status_overlay_->setProgress(tr("Connection offer received."));
+
+            session_state_->setConnectionOffer(offer);
+            emit sig_routerRequired(false);
+            startNewSession();
+            return;
+        }
+
+        if (offer.error_code() == proto::router::kErrorHostOffline &&
+            session_state_->isReconnecting())
+        {
+            reconnect_retry_timer_->start();
+            return;
+        }
+
+        onErrorOccurred(tr("Error requesting connection via router.") + ' ' +
+                        routerErrorText(offer.error_code()), true);
+    } });
+}
+
+//--------------------------------------------------------------------------------------------------
 void ClientWindow::setTabbedMode(bool /* tabbed */)
 {
     // Nothing
@@ -172,6 +255,7 @@ void ClientWindow::onErrorOccurred(const QString& message, bool can_reconnect)
 {
     onInternalReset();
     status_overlay_->setError(message, can_reconnect);
+    emit sig_routerRequired(false);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -334,12 +418,7 @@ void ClientWindow::onStatusChanged(NetworkWorker::Status status, const QVariant&
             // WAIT_FOR_HOST signals during the same cycle keep the deadline rolling.
             if (!reconnect_timeout_timer_->isActive())
                 reconnect_timeout_timer_->start(kReconnectBudget);
-            // Relay path fetches a fresh ConnectionOffer (which then starts the session).
-            // Direct path doesn't need an offer - just rebuild the session after the same delay.
-            if (session_state_->isConnectionByHostId())
-                QTimer::singleShot(kReconnectRetryDelay, this, &ClientWindow::fetchConnectionOffer);
-            else
-                QTimer::singleShot(kReconnectRetryDelay, this, &ClientWindow::startNewSession);
+            reconnect_retry_timer_->start();
             break;
 
         case NetworkWorker::Status::VERSION_MISMATCH:
@@ -536,7 +615,8 @@ bool ClientWindow::askCredentials(HostConfig* host)
 {
     const bool can_save_credentials = host->hasPermanentId();
 
-    AutoQPointer<AuthorizationDialog> auth_dialog(new AuthorizationDialog(this));
+    AutoQPointer<AuthorizationDialog> auth_dialog(
+        new AuthorizationDialog(window()->isVisible() ? this : nullptr));
 
     auth_dialog->setOneTimePasswordEnabled(isHostId(host->address()));
     auth_dialog->setOneTimePasswordOnly(host->isPortable());
@@ -631,60 +711,10 @@ void ClientWindow::startConnection(HostConfig host, const ProfileConfig& profile
 }
 
 //--------------------------------------------------------------------------------------------------
-void ClientWindow::fetchConnectionOffer()
-{
-    // If auto-reconnect was disabled (e.g. Client's reconnect timeout elapsed), stop trying.
-    if (session_state_->isReconnecting() && !session_state_->isAutoReconnect())
-        return;
-
-    RouterSession* session = RouterController::session();
-    if (!session)
-    {
-        // No context at all means the database holds no router; one that is logging in is just
-        // not online yet.
-        const RouterStatus router_status = RouterController::status();
-        if (router_status == RouterStatus::OFFLINE)
-            onErrorOccurred(tr("The specified router is unavailable."), true);
-        else if (router_status == RouterStatus::UNREADABLE)
-            onErrorOccurred(tr("The data of the router is damaged. Edit the router and enter it again."), false);
-        else
-            onErrorOccurred(tr("The specified router is offline."), true);
-        return;
-    }
-
-    session_state_->setRouterVersion(session->version());
-
-    if (!session_state_->isReconnecting())
-        status_overlay_->setProgress(tr("Requesting connection to the host..."));
-
-    session->requestConnection(session_state_->hostId(), session_state_->sessionType(), { this,
-        [this](const proto::router::ConnectionOffer& offer)
-    {
-        if (offer.error_code() == proto::router::kErrorOk)
-        {
-            if (!session_state_->isReconnecting())
-                status_overlay_->setProgress(tr("Connection offer received."));
-
-            session_state_->setConnectionOffer(offer);
-            startNewSession();
-            return;
-        }
-
-        if (offer.error_code() == proto::router::kErrorHostOffline &&
-            session_state_->isReconnecting())
-        {
-            QTimer::singleShot(kReconnectRetryDelay, this, &ClientWindow::fetchConnectionOffer);
-            return;
-        }
-
-        onErrorOccurred(tr("Error requesting connection via router.") + ' ' +
-                        routerErrorText(offer.error_code()), true);
-    } });
-}
-
-//--------------------------------------------------------------------------------------------------
 void ClientWindow::startNewSession()
 {
+    reconnect_retry_timer_->stop();
+
     if (!session_keeper_)
         session_keeper_ = SessionKeeper::create(this);
 

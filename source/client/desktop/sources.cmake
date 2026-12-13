@@ -52,6 +52,8 @@ collect_sources(SOURCE_CLIENT_CORE_DESKTOP
     quick_connect_dialog.cc
     quick_connect_dialog.h
     quick_connect_dialog.ui
+    standalone_client.cc
+    standalone_client.h
     status_overlay.cc
     status_overlay.h
     settings_tab.cc

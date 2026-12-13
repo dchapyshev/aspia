@@ -26,6 +26,9 @@ class Application final : public GuiApplication
     Q_OBJECT
 
 public:
+    enum class Mode { FULL, STANDALONE };
+    Q_ENUM(Mode)
+
     Application(int& argc, char* argv[]);
     virtual ~Application() final;
 
@@ -36,7 +39,7 @@ public:
 #endif // defined(Q_OS_ANDROID)
 
     bool isMigrationFailed() const { return migration_failed_; }
-    void loadSettings();
+    void loadSettings(Mode mode);
 
 public slots:
     void activateWindow();

@@ -34,6 +34,9 @@ public:
 
     ClientWindow* clientWindow() const;
 
+    static void restoreWindowState(ClientWindow* client_window);
+    static void saveWindowState(ClientWindow* client_window);
+
     // Tab implementation.
     bool isDetachable() const final;
     bool isDetached() const final;

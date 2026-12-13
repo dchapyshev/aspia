@@ -81,7 +81,7 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> SystemInfoWindow::tabActionGroups
 QVariantMap SystemInfoWindow::saveState() const
 {
     QVariantMap state;
-    state.insert(kGeometryKey, saveGeometry());
+    state.insert(kGeometryKey, isWindow() ? saveGeometry() : window_geometry_);
     state.insert(kViewKey, view_->saveState());
     return state;
 }
@@ -89,9 +89,9 @@ QVariantMap SystemInfoWindow::saveState() const
 //--------------------------------------------------------------------------------------------------
 void SystemInfoWindow::restoreState(const QVariantMap& state)
 {
-    const QByteArray geometry = state.value(kGeometryKey).toByteArray();
-    if (!geometry.isEmpty())
-        restoreGeometry(geometry);
+    window_geometry_ = state.value(kGeometryKey).toByteArray();
+    if (!window_geometry_.isEmpty())
+        restoreGeometry(window_geometry_);
 
     const QVariantMap view_state = state.value(kViewKey).toMap();
     if (!view_state.isEmpty())
