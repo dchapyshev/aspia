@@ -130,6 +130,16 @@ std::string strFromLatin1(std::string_view str)
 }
 
 //--------------------------------------------------------------------------------------------------
+bool strIsDigits(QStringView str)
+{
+    if (str.isEmpty())
+        return false;
+
+    return std::all_of(str.cbegin(), str.cend(),
+                       [](QChar character) { return character >= u'0' && character <= u'9'; });
+}
+
+//--------------------------------------------------------------------------------------------------
 std::string strHex(uint64_t value, int digits, HexCase hex_case)
 {
     const char* alphabet = hex_case == HexCase::UPPER ? "0123456789ABCDEF" : "0123456789abcdef";

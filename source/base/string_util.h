@@ -25,6 +25,8 @@
 #include <string>
 #include <string_view>
 
+class QStringView;
+
 // Concatenates all |parts| into one string with a single allocation: sums the total length,
 // reserves it once, then appends each part. Cheaper than chained operator+ / append(), which
 // reallocate repeatedly as the string grows.
@@ -49,6 +51,10 @@ size_t strLength(std::string_view str);
 // 0x80, so a string of ASCII is copied as it is. Firmware fields declared as ASCII but holding a
 // byte above it are what this is for: what comes out is always valid UTF-8.
 std::string strFromLatin1(std::string_view str);
+
+// Returns true when |str| is not empty and holds the ASCII digits 0-9 only. The digits of other
+// scripts, which QChar::isDigit() accepts too, do not count.
+bool strIsDigits(QStringView str);
 
 // Case of the letters in a hexadecimal number.
 enum class HexCase { UPPER, LOWER };

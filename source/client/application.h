@@ -26,13 +26,14 @@ class Application final : public GuiApplication
     Q_OBJECT
 
 public:
-    enum class Mode { FULL, STANDALONE };
+    enum class Mode { STATIONARY, STANDALONE_ROUTER, STANDALONE_DIRECT };
     Q_ENUM(Mode)
 
     Application(int& argc, char* argv[]);
     virtual ~Application() final;
 
     static Application* instance();
+    static Mode mode();
 
 #if defined(Q_OS_ANDROID)
     static void restart();

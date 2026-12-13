@@ -379,35 +379,43 @@ Database::FindResult ProfileStore::findGuidByRowId(qint64 profile_id, QString* g
 }
 
 //--------------------------------------------------------------------------------------------------
-ProfileConfig ProfileStore::defaultProfile() const
+// static
+ProfileConfig ProfileStore::builtInProfile()
 {
     ProfileConfig profile;
     profile.setId(0);
     profile.setGuid(ProfileConfig::kDefaultGuid);
+    profile.setDesktopConfig(defaultDesktopConfig());
+    profile.setUdpMethods(UDP_METHOD_ALL);
+    return profile;
+}
+
+//--------------------------------------------------------------------------------------------------
+ProfileConfig ProfileStore::defaultProfile() const
+{
+    ProfileConfig profile = builtInProfile();
 
     if (!isValid())
     {
         LOG(ERROR) << "Database is not valid";
+        return profile;
     }
-    else
+
+    SqlQuery query(db(), "SELECT id, name, data, guid, modify_time FROM profiles WHERE guid=?");
+    query.addText(std::string_view(ProfileConfig::kDefaultGuid));
+
+    if (query.next() != SqlQuery::StepResult::ROW)
     {
-        SqlQuery query(db(), "SELECT id, name, data, guid, modify_time FROM profiles WHERE guid=?");
-        query.addText(std::string_view(ProfileConfig::kDefaultGuid));
-
-        if (query.next() == SqlQuery::StepResult::ROW)
-        {
-            if (readProfile(query, &profile) == Database::ReadResult::OK)
-                return profile;
-        }
-        else
-        {
-            LOG(ERROR) << "Default profile is missing:" << db().lastError();
-        }
+        LOG(ERROR) << "Default profile is missing:" << db().lastError();
+        return profile;
     }
 
-    profile.setName(QString());
-    profile.setDesktopConfig(defaultDesktopConfig());
-    profile.setUdpMethods(UDP_METHOD_ALL);
+    ProfileConfig stored;
+    if (readProfile(query, &stored) == Database::ReadResult::OK)
+        return stored;
+
+    profile.setId(stored.id());
+    profile.setModifyTime(stored.modifyTime());
     return profile;
 }
 

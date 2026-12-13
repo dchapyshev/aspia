@@ -25,6 +25,7 @@
 
 #include "base/build_config.h"
 #include "base/logging.h"
+#include "base/string_util.h"
 #include "base/time_types.h"
 #include "base/net/address.h"
 #include "base/peer/host_id.h"
@@ -113,7 +114,7 @@ void QuickConnectDialog::onButtonBoxClicked(QAbstractButton* button)
     const QString address = ui->combo_address->currentText().trimmed();
 
     // Digits alone are the ID of a host reached through the router.
-    if (!isHostId(address) && !Address::fromString(address, kDefaultHostTcpPort).isValid())
+    if (!isHostId(address) && (strIsDigits(address) || !Address::fromString(address, kDefaultHostTcpPort).isValid()))
     {
         MsgBox::warning(this, tr("An invalid host address was entered."));
         ui->combo_address->setFocus();

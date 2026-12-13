@@ -18,6 +18,8 @@
 
 #include "base/string_util.h"
 
+#include <QStringView>
+
 #include <gtest/gtest.h>
 
 #include <span>
@@ -145,4 +147,19 @@ TEST(StringUtilTest, FromLatin1)
     EXPECT_EQ(strFromLatin1("\x80"), std::string("\xC2\x80"));
     EXPECT_EQ(strFromLatin1("\xFF"), std::string("\xC3\xBF"));
     EXPECT_EQ(strFromLatin1("\xE9\xE9").size(), 4u);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(StringUtilTest, IsDigits)
+{
+    EXPECT_TRUE(strIsDigits(u"0"));
+    EXPECT_TRUE(strIsDigits(u"1234567890"));
+
+    EXPECT_FALSE(strIsDigits(u""));
+    EXPECT_FALSE(strIsDigits(u"12a"));
+    EXPECT_FALSE(strIsDigits(u"1.2"));
+    EXPECT_FALSE(strIsDigits(u" 12"));
+
+    // An Arabic-Indic digit is a digit for QChar::isDigit(), not for this check.
+    EXPECT_FALSE(strIsDigits(u"\u0661"));
 }

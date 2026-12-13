@@ -28,6 +28,8 @@ class ProfileStore final : public DatabaseStore
 public:
     explicit ProfileStore(Database& db = Database::instance());
 
+    static ProfileConfig builtInProfile();
+
     struct Unsynced
     {
         ProfileConfig profile;

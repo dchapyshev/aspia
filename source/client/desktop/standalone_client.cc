@@ -23,6 +23,7 @@
 #include <QVBoxLayout>
 
 #include "base/logging.h"
+#include "client/application.h"
 #include "client/desktop/client_tab.h"
 #include "client/desktop/chat/chat_window.h"
 #include "client/desktop/desktop/desktop_window.h"
@@ -32,7 +33,6 @@
 #include "client/desktop/terminal/terminal_window.h"
 #include "client/router/router_controller.h"
 #include "client/storage/profile_store.h"
-#include "client/storage/settings_store.h"
 #include "client/storage/user_settings.h"
 #include "common/desktop/dialog_button_box.h"
 #include "common/desktop/msg_box.h"
@@ -79,10 +79,12 @@ StandaloneClient::~StandaloneClient()
 }
 
 //--------------------------------------------------------------------------------------------------
-bool StandaloneClient::start(HostId host_id, const QString& name, proto::peer::SessionType session_type)
+bool StandaloneClient::start(const HostConfig& host, const QString& display_name,
+                             proto::peer::SessionType session_type)
 {
-    LOG(INFO) << "Connecting to host" << host_id;
-    return openSession(HostConfig::forRouterHost(host_id, name), session_type);
+    LOG(INFO) << "Connecting to host" << host.address();
+    display_name_ = display_name;
+    return openSession(host, session_type);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -245,7 +247,8 @@ void StandaloneClient::onReleaseRouter()
 //--------------------------------------------------------------------------------------------------
 bool StandaloneClient::openSession(const HostConfig& host, proto::peer::SessionType session_type)
 {
-    const ProfileConfig profile = ProfileStore().hostProfile(host);
+    const ProfileConfig profile = Application::mode() == Application::Mode::STANDALONE_DIRECT ?
+        ProfileStore::builtInProfile() : ProfileStore().hostProfile(host);
     ClientWindow* client_window = nullptr;
 
     switch (session_type)
@@ -304,7 +307,7 @@ bool StandaloneClient::openSession(const HostConfig& host, proto::peer::SessionT
         QMetaObject::invokeMethod(this, &StandaloneClient::onReleaseRouter, Qt::QueuedConnection);
     });
 
-    if (!client_window->connectToHost(host, profile, SettingsStore().displayName()))
+    if (!client_window->connectToHost(host, profile, display_name_))
     {
         client_window->deleteLater();
         return false;

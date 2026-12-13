@@ -35,8 +35,13 @@ public:
     enum class Type { HTTP, HTTPS, SOCKS4, SOCKS4A, SOCKS5, SOCKS5H };
     Q_ENUM(Type)
 
+    static constexpr char kEnvironmentVariable[] = "ASPIA_PROXY";
+
     // The proxy the current user set up in the system.
     static ProxySettings systemSettings();
+
+    // The proxy from |kEnvironmentVariable| as a URL such as "socks5://user:password@host:port", read once.
+    static const std::optional<ProxySettings>& environmentSettings();
 
     // The proxy as the value of a command line argument of another process, and back.
     static QString proxyArgument(const ProxySettings& proxy);

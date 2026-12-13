@@ -25,6 +25,7 @@
 #include "base/net/udp_channel.h"
 #include "base/peer/client_authenticator.h"
 #include "base/peer/relay_peer.h"
+#include "client/application.h"
 #include "client/udp_attempt.h"
 #include "client/storage/host_key_store.h"
 #include "client/storage/settings_store.h"
@@ -436,7 +437,9 @@ void NetworkWorker::startConnection()
         auth->setSessionType(static_cast<quint32>(session_state_->sessionType()));
         auth->setDisplayName(session_state_->displayName());
         auth->setMinimumHandshakeVersion(proto::key_exchange::HANDSHAKE_VERSION_0);
-        auth->setPeerPublicKey(HostKeyStore().find(session_state_->host()));
+
+        if (Application::mode() != Application::Mode::STANDALONE_DIRECT)
+            auth->setPeerPublicKey(HostKeyStore().find(session_state_->host()));
     };
 
     if (session_state_->isConnectionByHostId())
@@ -486,7 +489,11 @@ void NetworkWorker::startConnection()
         }
 
         ProxyConfig proxy;
-        if (SettingsStore().proxyConfig(&proxy) != Database::ReadResult::OK)
+        if (Application::mode() == Application::Mode::STANDALONE_DIRECT)
+        {
+            proxy.setSettings(ProxySettings::environmentSettings().value_or(ProxySettings()));
+        }
+        else if (SettingsStore().proxyConfig(&proxy) != Database::ReadResult::OK)
         {
             LOG(ERROR) << "No readable proxy config";
             onTcpErrorOccurred(TcpChannel::ErrorCode::UNKNOWN);
@@ -537,7 +544,7 @@ void NetworkWorker::tcpChannelReady()
     session_state_->setReconnecting(false);
 
     const QByteArray mlkem_public_key = QByteArray::fromStdString(tcp_channel_->peerMlkemPublicKey());
-    if (!mlkem_public_key.isEmpty())
+    if (!mlkem_public_key.isEmpty() && Application::mode() != Application::Mode::STANDALONE_DIRECT)
     {
         HostKeyStore host_keys;
         if (host_keys.find(session_state_->host()) != mlkem_public_key &&

@@ -19,6 +19,7 @@
 #include "client/desktop/credentials/credential_combo_box.h"
 
 #include "base/logging.h"
+#include "client/application.h"
 #include "client/router/router_controller.h"
 #include "client/storage/credential_store.h"
 
@@ -83,7 +84,8 @@ void CredentialComboBox::clearCredentials()
 bool CredentialComboBox::onReload()
 {
     QList<CredentialConfig> credentials;
-    if (CredentialStore().list(&credentials, type_) == Database::ReadResult::FAILED)
+    if (Application::mode() != Application::Mode::STANDALONE_DIRECT &&
+        CredentialStore().list(&credentials, type_) == Database::ReadResult::FAILED)
     {
         LOG(ERROR) << "Unable to read the list of credentials";
         return false;

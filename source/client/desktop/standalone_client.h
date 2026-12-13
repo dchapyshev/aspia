@@ -43,7 +43,7 @@ public:
     explicit StandaloneClient(QWidget* parent = nullptr);
     ~StandaloneClient() final;
 
-    bool start(HostId host_id, const QString& name, proto::peer::SessionType session_type);
+    bool start(const HostConfig& host, const QString& display_name, proto::peer::SessionType session_type);
 
 protected:
     // QWidget implementation.
@@ -65,6 +65,7 @@ private:
     void closeWaitingWindows();
     void fetchConnectionOffers();
 
+    QString display_name_;
     RouterStatusWidget* status_widget_ = nullptr;
     QPointer<RouterController> router_controller_;
     QSet<ClientWindow*> waiting_windows_;

@@ -40,6 +40,9 @@
 namespace {
 
 const char kActivateWindow[] = "activate_window";
+const char kDirectInstanceId[] = "direct";
+
+Application::Mode g_mode = Application::Mode::STATIONARY;
 
 } // namespace
 
@@ -111,7 +114,7 @@ Application::Application(int& argc, char* argv[])
 
     LOG(INFO) << "Selected database:" << id;
     Database::select(id);
-    loadSettings(Mode::FULL);
+    loadSettings(Mode::STATIONARY);
 #endif // defined(Q_OS_ANDROID)
 }
 
@@ -126,6 +129,13 @@ Application::~Application()
 Application* Application::instance()
 {
     return static_cast<Application*>(QApplication::instance());
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+Application::Mode Application::mode()
+{
+    return g_mode;
 }
 
 #if defined(Q_OS_ANDROID)
@@ -154,12 +164,18 @@ void Application::restart()
 //--------------------------------------------------------------------------------------------------
 void Application::loadSettings(Mode mode)
 {
-    Database& db = Database::instance();
+    g_mode = mode;
 
-    InstanceSettings::select(db.guid());
+    if (mode == Mode::STANDALONE_DIRECT)
+    {
+        InstanceSettings::select(kDirectInstanceId);
+        return;
+    }
+
+    InstanceSettings::select(Database::instance().guid());
 
     addWorker(std::make_unique<RouterWorker>());
-    if (mode == Mode::STANDALONE)
+    if (mode == Mode::STANDALONE_ROUTER)
         return;
 
     addWorker(std::make_unique<SyncWorker>());

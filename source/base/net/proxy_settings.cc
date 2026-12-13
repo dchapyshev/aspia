@@ -20,6 +20,7 @@
 
 #include <QDataStream>
 #include <QIODevice>
+#include <QMetaEnum>
 #include <QUrl>
 
 #if defined(Q_OS_WINDOWS)
@@ -158,6 +159,42 @@ ProxySettings ProxySettings::systemSettings()
 #endif // defined(Q_OS_WINDOWS)
 
     return ProxySettings();
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+const std::optional<ProxySettings>& ProxySettings::environmentSettings()
+{
+    static const std::optional<ProxySettings> proxy = []() -> std::optional<ProxySettings>
+    {
+        const QString value = qEnvironmentVariable(kEnvironmentVariable);
+        qunsetenv(kEnvironmentVariable);
+
+        if (value.isEmpty())
+            return ProxySettings();
+
+        const QUrl url(value, QUrl::StrictMode);
+        const int type = QMetaEnum::fromType<Type>().keyToValue(url.scheme().toUpper().toLatin1().constData());
+
+        if (!url.isValid() || type == -1 || url.host().isEmpty() || url.port() <= 0)
+        {
+            LOG(ERROR) << "Invalid value of" << kEnvironmentVariable;
+            return std::nullopt;
+        }
+
+        ProxySettings settings;
+        settings.enabled = true;
+        settings.type = static_cast<Type>(type);
+        settings.address = url.host();
+        settings.port = static_cast<quint16>(url.port());
+        settings.user = url.userName();
+        settings.password = SecureString(url.password());
+
+        LOG(INFO) << "Proxy:" << url.toString(QUrl::RemovePassword);
+        return settings;
+    }();
+
+    return proxy;
 }
 
 //--------------------------------------------------------------------------------------------------
