@@ -1010,7 +1010,7 @@
 <context>
     <name>Client</name>
     <message>
-        <location filename="../client/main.cc" line="94"/>
+        <location filename="../client/main.cc" line="188"/>
         <source>Unable to create a backup. Some records of the database are damaged. Fix or delete them.</source>
         <translation>Det gick inte att skapa en säkerhetskopia. Vissa poster i databasen är skadade. Åtgärda eller ta bort dem.</translation>
     </message>
@@ -1041,30 +1041,100 @@
         <translation>Vill du ange ett annat lösenord?</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="88"/>
+        <location filename="../client/main.cc" line="83"/>
+        <source>Invalid session type: %1.</source>
+        <translation>Ogiltig sessionstyp: %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="129"/>
+        <source>No database to connect from.</source>
+        <translation>Det finns ingen databas att ansluta från.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="150"/>
+        <source>Invalid host address: %1.</source>
+        <translation>Ogiltig värdadress: %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="156"/>
+        <source>Invalid value of the environment variable %1.</source>
+        <translation>Ogiltigt värde för miljövariabeln %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="182"/>
         <source>Unable to create a backup in the directory &quot;%1&quot;.</source>
         <translation>Det gick inte att skapa en säkerhetskopia i katalogen &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="100"/>
+        <location filename="../client/main.cc" line="194"/>
         <source>Unable to create a backup.</source>
         <translation>Det gick inte att skapa en säkerhetskopia.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="242"/>
+        <location filename="../client/main.cc" line="336"/>
         <source>Unable to move the address book into the new format. The old address book is not changed, and the next start tries again. The details are in the log.</source>
         <translation>Det går inte att konvertera adressboken till det nya formatet. Den gamla adressboken har inte ändrats, och ett nytt försök görs vid nästa start. Mer information finns i loggen.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="249"/>
-        <location filename="../client/main.cc" line="266"/>
+        <location filename="../client/main.cc" line="343"/>
+        <location filename="../client/main.cc" line="374"/>
         <source>Aspia Client</source>
         <translation>Aspia Client</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="263"/>
+        <location filename="../client/main.cc" line="357"/>
         <source>Show the database selection dialog.</source>
         <translation>Visa dialogrutan för val av databas.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="359"/>
+        <source>Connect to the host with the specified router ID or address.</source>
+        <translation>Anslut till värden med angivet router-ID eller angiven adress.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="361"/>
+        <source>Session type: desktop, file_transfer, system_info, chat or terminal.</source>
+        <translation>Sessionstyp: desktop, file_transfer, system_info, chat eller terminal.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="364"/>
+        <source>Host name shown in the titles of the session windows.</source>
+        <translation>Värdnamn som visas i sessionsfönstrens titlar.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="366"/>
+        <source>User name for the connection to the host by address.</source>
+        <translation>Användarnamn för anslutning till värden via adress.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="368"/>
+        <source>Read the password for the connection to the host by address from the standard input.</source>
+        <translation>Läs lösenordet för anslutning till värden via adress från standardindata.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="371"/>
+        <source>Name shown to the host when connecting to it.</source>
+        <translation>Namn som visas för värden vid anslutning till den.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="392"/>
+        <source>Option --%1 can be used only with --connect.</source>
+        <translation>Alternativet --%1 kan endast användas med --connect.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="404"/>
+        <source>Option --%1 cannot be used with a host ID.</source>
+        <translation>Alternativet --%1 kan inte användas med ett värd-ID.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="413"/>
+        <source>Options --select-database and --connect cannot be used together.</source>
+        <translation>Alternativen --select-database och --connect kan inte användas samtidigt.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="435"/>
+        <source>Invalid host ID: %1.</source>
+        <translation>Ogiltigt värd-ID: %1.</translation>
     </message>
 </context>
 <context>
@@ -1108,52 +1178,52 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="273"/>
+        <location filename="../client/desktop/client_window.cc" line="357"/>
         <source>Session started.</source>
         <translation>Sessionen har startat.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="647"/>
+        <location filename="../client/desktop/client_window.cc" line="182"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angivna routern är inte tillgänglig.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="649"/>
+        <location filename="../client/desktop/client_window.cc" line="184"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Uppgifterna om routern är skadade. Redigera routern och ange dem igen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="651"/>
+        <location filename="../client/desktop/client_window.cc" line="186"/>
         <source>The specified router is offline.</source>
         <translation>Den angivna routern är offline.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="285"/>
+        <location filename="../client/desktop/client_window.cc" line="369"/>
         <source>Connecting to host %1...</source>
         <translation>Ansluter till värden %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="289"/>
+        <location filename="../client/desktop/client_window.cc" line="373"/>
         <source>Connecting to host %1:%2...</source>
         <translation>Ansluter till värden %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="330"/>
+        <location filename="../client/desktop/client_window.cc" line="414"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>Värden är inte tillgänglig ännu. Väntar på återanslutning...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="99"/>
+        <location filename="../client/desktop/client_window.cc" line="102"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>Tidsgränsen för återanslutning till värden överskreds.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="350"/>
+        <location filename="../client/desktop/client_window.cc" line="429"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>Värdversionen är nyare än klientversionen (%1 &gt; %2). Uppdatera programmet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="592"/>
+        <location filename="../client/desktop/client_window.cc" line="672"/>
         <source>The key of host %1 does not match the key saved at the first connection.
 
 This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
@@ -1166,22 +1236,23 @@ Detta händer när värden installeras om eller dess nycklar skapas på nytt. An
 Ersätta den sparade nyckeln och ansluta?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="607"/>
+        <location filename="../client/desktop/client_window.cc" line="687"/>
         <source>Failed to replace the key of the host.</source>
         <translation>Det gick inte att ersätta värdens nyckel.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="658"/>
+        <location filename="../client/desktop/client_window.cc" line="173"/>
+        <location filename="../client/desktop/client_window.cc" line="193"/>
         <source>Requesting connection to the host...</source>
         <translation>Begär anslutning till värden...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="666"/>
+        <location filename="../client/desktop/client_window.cc" line="203"/>
         <source>Connection offer received.</source>
         <translation>Anslutningserbjudande mottaget.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="680"/>
+        <location filename="../client/desktop/client_window.cc" line="218"/>
         <source>Error requesting connection via router.</source>
         <translation>Fel vid begäran om anslutning via routern.</translation>
     </message>
@@ -3707,7 +3778,7 @@ Ersatta inloggningsuppgifter: %2</translation>
         <translation>Fjärrdator</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="358"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="359"/>
         <source>Session error: %1</source>
         <translation>Sessionsfel: %1</translation>
     </message>
@@ -5912,7 +5983,7 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>NetworkWorker</name>
     <message>
-        <location filename="../client/workers/network_worker.cc" line="401"/>
+        <location filename="../client/workers/network_worker.cc" line="402"/>
         <source>Failed to connect to the relay server</source>
         <translation>Det gick inte att ansluta till reläservern</translation>
     </message>
@@ -6846,17 +6917,17 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         <translation>Snabbanslutning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="66"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="67"/>
         <source>Host name, IP address or ID</source>
         <translation>Värdnamn, IP-adress eller ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="61"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="62"/>
         <source>Connect</source>
         <translation>Anslut</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="118"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="119"/>
         <source>An invalid host address was entered.</source>
         <translation>En ogiltig värdadress angavs.</translation>
     </message>
@@ -7157,85 +7228,85 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>RouterController</name>
     <message>
-        <location filename="../client/router/router_controller.cc" line="173"/>
+        <location filename="../client/router/router_controller.cc" line="172"/>
         <source>Data synchronization will be reset after connecting to router %1.</source>
         <translation>Datasynkroniseringen återställs efter anslutning till routern %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="209"/>
-        <location filename="../client/router/router_controller.cc" line="290"/>
-        <location filename="../client/router/router_controller.cc" line="315"/>
-        <location filename="../client/router/router_controller.cc" line="542"/>
+        <location filename="../client/router/router_controller.cc" line="208"/>
+        <location filename="../client/router/router_controller.cc" line="289"/>
+        <location filename="../client/router/router_controller.cc" line="314"/>
+        <location filename="../client/router/router_controller.cc" line="544"/>
         <source>Connecting to router %1...</source>
         <translation>Ansluter till routern %1...</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="334"/>
+        <location filename="../client/router/router_controller.cc" line="333"/>
         <source>Event history cleared.</source>
         <translation>Händelsehistoriken har rensats.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="377"/>
+        <location filename="../client/router/router_controller.cc" line="376"/>
         <source>Too many failed attempts. Router %1 accepts codes again in about %2 min.</source>
         <translation>För många misslyckade försök. Routern %1 accepterar koder igen om cirka %2 min.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="383"/>
+        <location filename="../client/router/router_controller.cc" line="382"/>
         <source>The code was not accepted by router %1.</source>
         <translation>Koden accepterades inte av routern %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="385"/>
+        <location filename="../client/router/router_controller.cc" line="384"/>
         <source>Router %1 is waiting for a two-factor code.</source>
         <translation>Routern %1 väntar på en tvåfaktorskod.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="415"/>
+        <location filename="../client/router/router_controller.cc" line="414"/>
         <source>Connection to router %1 established.</source>
         <translation>Anslutningen till routern %1 har upprättats.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="441"/>
+        <location filename="../client/router/router_controller.cc" line="443"/>
         <source>The version of router %1 is newer than the client version (%2 &gt; %3). Update the client.</source>
         <translation>Versionen av routern %1 är nyare än klientversionen (%2 &gt; %3). Uppdatera klienten.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="487"/>
+        <location filename="../client/router/router_controller.cc" line="489"/>
         <source>Network error: %1</source>
         <translation>Nätverksfel: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="516"/>
+        <location filename="../client/router/router_controller.cc" line="518"/>
         <source>Disconnected from router %1.</source>
         <translation>Frånkopplad från routern %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="632"/>
+        <location filename="../client/router/router_controller.cc" line="634"/>
         <source>Data synchronization is on.</source>
         <translation>Datasynkroniseringen är aktiverad.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="637"/>
+        <location filename="../client/router/router_controller.cc" line="639"/>
         <source>The synchronization key cannot be opened with the password of the account. Sign in with the current password on a device that is already synchronized.</source>
         <translation>Synkroniseringsnyckeln kan inte öppnas med kontots lösenord. Logga in med det aktuella lösenordet på en enhet som redan är synkroniserad.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="643"/>
+        <location filename="../client/router/router_controller.cc" line="645"/>
         <source>Synchronization error: %1</source>
         <translation>Synkroniseringsfel: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="648"/>
+        <location filename="../client/router/router_controller.cc" line="650"/>
         <source>The router returned an invalid answer to the synchronization.</source>
         <translation>Routern returnerade ett ogiltigt svar på synkroniseringen.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="653"/>
+        <location filename="../client/router/router_controller.cc" line="655"/>
         <source>Synchronization stopped because of an error on this device.</source>
         <translation>Synkroniseringen stoppades på grund av ett fel på den här enheten.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="713"/>
+        <location filename="../client/router/router_controller.cc" line="715"/>
         <source>Unable to save the user of router %1. Data synchronization does not work in this connection.</source>
         <translation>Det gick inte att spara användaren för routern %1. Datasynkroniseringen fungerar inte i den här anslutningen.</translation>
     </message>
@@ -9757,6 +9828,32 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         <location filename="../client/desktop/management/sidebar_items.cc" line="185"/>
         <source>Users</source>
         <translation>Användare</translation>
+    </message>
+</context>
+<context>
+    <name>StandaloneClient</name>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="56"/>
+        <source>Router</source>
+        <translation>Router</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="215"/>
+        <source>The key of router %1 does not match the key saved at the first connection.
+
+This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>Nyckeln för routern %1 matchar inte nyckeln som sparades vid den första anslutningen.
+
+Detta händer när routern installeras om eller dess nycklar skapas på nytt. Annars kan någon utge sig för att vara routern för att fånga upp anslutningen och ditt lösenord.
+
+Ersätta den sparade nyckeln och ansluta?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="233"/>
+        <source>Failed to save the router.</source>
+        <translation>Det gick inte att spara routern.</translation>
     </message>
 </context>
 <context>
@@ -14191,6 +14288,11 @@ Ersätta den sparade nyckeln och ansluta?</translation>
     </message>
     <message>
         <location filename="../client/desktop/unlock_dialog.ui" line="166"/>
+        <source>Default database</source>
+        <translation>Standarddatabas</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.ui" line="173"/>
         <source>Confirm password</source>
         <translation>Bekräfta lösenord</translation>
     </message>
@@ -14200,100 +14302,101 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         <translation>Öppna databas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="158"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The database is already open.</source>
         <translation>Databasen är redan öppen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
         <source>The master password of this database is not set.</source>
         <translation>Huvudlösenordet för den här databasen har inte angetts.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="185"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>Databasen är öppen i ett annat fönster. Stäng den för att byta namn på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="193"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
         <source>Enter the new name of the database.</source>
         <translation>Ange det nya namnet på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="211"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>Databasen är öppen i ett annat fönster. Stäng den för att ta bort databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>Databasen &quot;%1&quot; med alla dess poster och inställningar kommer att tas bort.
 Ta bort databasen?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="217"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="266"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
         <source>Unnamed database</source>
         <translation>Namnlös databas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="224"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>Det går inte att flytta databasen till papperskorgen. Ta bort den permanent?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="233"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
         <source>Unable to delete the database.</source>
         <translation>Det går inte att ta bort databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="271"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (open)</source>
         <translation>%1 (öppen)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="292"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
         <source>Database #1</source>
         <translation>Databas #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="333"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
         <source>Unable to open the database.</source>
         <translation>Det går inte att öppna databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="363"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
         <source>Invalid master password.</source>
         <translation>Ogiltigt huvudlösenord.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="370"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
         <source>Unable to unlock the database.</source>
         <translation>Det går inte att låsa upp databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="387"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
         <source>Passwords do not match.</source>
         <translation>Lösenorden stämmer inte överens.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="412"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
         <source>Unable to create the database.</source>
         <translation>Det går inte att skapa databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="441"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
         <source>Unable to rename the database.</source>
         <translation>Det går inte att byta namn på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
         <source>Name cannot be empty.</source>
         <translation>Namnet får inte vara tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="461"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>För långt namn. Namnets maximala längd är %n tecken.</numerusform>
@@ -14301,22 +14404,32 @@ Ta bort databasen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="469"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
         <source>A database with this name already exists.</source>
         <translation>En databas med detta namn finns redan.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="507"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <source>%1 (default, open)</source>
+        <translation>%1 (standard, öppen)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <source>%1 (default)</source>
+        <translation>%1 (standard)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.cc" line="562"/>
         <source>Enter the name and the master password of the new database.</source>
         <translation>Ange namnet och huvudlösenordet för den nya databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="533"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="588"/>
         <source>Enter the master password to unlock the database.</source>
         <translation>Ange huvudlösenordet för att låsa upp databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="535"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="590"/>
         <source>The master password of this database is remembered on this computer.</source>
         <translation>Huvudlösenordet för den här databasen sparas på den här datorn.</translation>
     </message>
@@ -14486,12 +14599,13 @@ Ta bort databasen?</translation>
         <translation>Det går inte att ange huvudlösenordet.</translation>
     </message>
     <message>
-        <location filename="../client/android/unlock_widget.cc" line="673"/>
+        <location filename="../client/android/unlock_widget.cc" line="668"/>
+        <location filename="../client/android/unlock_widget.cc" line="680"/>
         <source>Unable to create the database.</source>
         <translation>Det går inte att skapa databasen.</translation>
     </message>
     <message>
-        <location filename="../client/android/unlock_widget.cc" line="705"/>
+        <location filename="../client/android/unlock_widget.cc" line="712"/>
         <source>Unable to rename the database.</source>
         <translation>Det går inte att byta namn på databasen.</translation>
     </message>
@@ -14665,12 +14779,12 @@ Ta bort databasen?</translation>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_settings_dialog.cc" line="82"/>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="95"/>
         <source>An invalid update server address was entered.</source>
         <translation>En ogiltig adress till uppdateringsservern angavs.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_settings_dialog.cc" line="102"/>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="115"/>
         <source>Failed to save the update settings.</source>
         <translation>Det gick inte att spara uppdateringsinställningarna.</translation>
     </message>

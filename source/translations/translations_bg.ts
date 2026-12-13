@@ -1010,35 +1010,105 @@
 <context>
     <name>Client</name>
     <message>
-        <location filename="../client/main.cc" line="88"/>
+        <location filename="../client/main.cc" line="83"/>
+        <source>Invalid session type: %1.</source>
+        <translation>Невалиден тип на сесията: %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="129"/>
+        <source>No database to connect from.</source>
+        <translation>Няма база данни, от която да се осъществи свързване.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="150"/>
+        <source>Invalid host address: %1.</source>
+        <translation>Невалиден адрес на хоста: %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="156"/>
+        <source>Invalid value of the environment variable %1.</source>
+        <translation>Невалидна стойност на променливата на средата %1.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="182"/>
         <source>Unable to create a backup in the directory &quot;%1&quot;.</source>
         <translation>Неуспешно създаване на резервно копие в папката &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="94"/>
+        <location filename="../client/main.cc" line="188"/>
         <source>Unable to create a backup. Some records of the database are damaged. Fix or delete them.</source>
         <translation>Неуспешно създаване на резервно копие. Някои записи в базата данни са повредени. Поправете ги или ги изтрийте.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="100"/>
+        <location filename="../client/main.cc" line="194"/>
         <source>Unable to create a backup.</source>
         <translation>Неуспешно създаване на резервно копие.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="242"/>
+        <location filename="../client/main.cc" line="336"/>
         <source>Unable to move the address book into the new format. The old address book is not changed, and the next start tries again. The details are in the log.</source>
         <translation>Неуспешно преобразуване на адресната книга в новия формат. Старата адресна книга не е променена и при следващото стартиране ще бъде направен нов опит. Подробностите са в регистрационния файл.</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="249"/>
-        <location filename="../client/main.cc" line="266"/>
+        <location filename="../client/main.cc" line="343"/>
+        <location filename="../client/main.cc" line="374"/>
         <source>Aspia Client</source>
         <translation>Клиент Aspia</translation>
     </message>
     <message>
-        <location filename="../client/main.cc" line="263"/>
+        <location filename="../client/main.cc" line="357"/>
         <source>Show the database selection dialog.</source>
         <translation>Показване на диалоговия прозорец за избор на база данни.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="359"/>
+        <source>Connect to the host with the specified router ID or address.</source>
+        <translation>Свързване с хоста по посочения ID в рутера или адрес.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="361"/>
+        <source>Session type: desktop, file_transfer, system_info, chat or terminal.</source>
+        <translation>Тип на сесията: desktop, file_transfer, system_info, chat или terminal.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="364"/>
+        <source>Host name shown in the titles of the session windows.</source>
+        <translation>Име на хоста, показвано в заглавията на прозорците на сесиите.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="366"/>
+        <source>User name for the connection to the host by address.</source>
+        <translation>Потребителско име за свързване с хоста по адрес.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="368"/>
+        <source>Read the password for the connection to the host by address from the standard input.</source>
+        <translation>Четене на паролата за свързване с хоста по адрес от стандартния вход.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="371"/>
+        <source>Name shown to the host when connecting to it.</source>
+        <translation>Име, показвано на хоста при свързване с него.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="392"/>
+        <source>Option --%1 can be used only with --connect.</source>
+        <translation>Опцията --%1 може да се използва само с --connect.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="404"/>
+        <source>Option --%1 cannot be used with a host ID.</source>
+        <translation>Опцията --%1 не може да се използва с ID на хост.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="413"/>
+        <source>Options --select-database and --connect cannot be used together.</source>
+        <translation>Опциите --select-database и --connect не могат да се използват заедно.</translation>
+    </message>
+    <message>
+        <location filename="../client/main.cc" line="435"/>
+        <source>Invalid host ID: %1.</source>
+        <translation>Невалиден ID на хоста: %1.</translation>
     </message>
     <message numerus="yes">
         <location filename="../client/desktop/app_lock.cc" line="94"/>
@@ -1108,37 +1178,37 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="99"/>
+        <location filename="../client/desktop/client_window.cc" line="102"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>Изтече времето за изчакване на повторното свързване с хоста.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="273"/>
+        <location filename="../client/desktop/client_window.cc" line="357"/>
         <source>Session started.</source>
         <translation>Сесията е стартирана.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="285"/>
+        <location filename="../client/desktop/client_window.cc" line="369"/>
         <source>Connecting to host %1...</source>
         <translation>Свързване с хоста %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="289"/>
+        <location filename="../client/desktop/client_window.cc" line="373"/>
         <source>Connecting to host %1:%2...</source>
         <translation>Свързване с хоста %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="330"/>
+        <location filename="../client/desktop/client_window.cc" line="414"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>Хостът все още е недостъпен. Изчакване за повторно свързване...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="350"/>
+        <location filename="../client/desktop/client_window.cc" line="429"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>Версията на хоста е по-нова от версията на клиента (%1 &gt; %2). Актуализирайте приложението.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="592"/>
+        <location filename="../client/desktop/client_window.cc" line="672"/>
         <source>The key of host %1 does not match the key saved at the first connection.
 
 This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
@@ -1151,37 +1221,38 @@ Replace the saved key and connect?</source>
 Да се замени ли запазеният ключ и да се установи връзка?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="607"/>
+        <location filename="../client/desktop/client_window.cc" line="687"/>
         <source>Failed to replace the key of the host.</source>
         <translation>Неуспешна замяна на ключа на хоста.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="647"/>
+        <location filename="../client/desktop/client_window.cc" line="182"/>
         <source>The specified router is unavailable.</source>
         <translation>Посоченият рутер е недостъпен.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="649"/>
+        <location filename="../client/desktop/client_window.cc" line="184"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Данните на рутера са повредени. Редактирайте рутера и ги въведете отново.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="651"/>
+        <location filename="../client/desktop/client_window.cc" line="186"/>
         <source>The specified router is offline.</source>
         <translation>Посоченият рутер е офлайн.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="658"/>
+        <location filename="../client/desktop/client_window.cc" line="173"/>
+        <location filename="../client/desktop/client_window.cc" line="193"/>
         <source>Requesting connection to the host...</source>
         <translation>Заявяване на връзка с хоста...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="666"/>
+        <location filename="../client/desktop/client_window.cc" line="203"/>
         <source>Connection offer received.</source>
         <translation>Получено е предложение за свързване.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="680"/>
+        <location filename="../client/desktop/client_window.cc" line="218"/>
         <source>Error requesting connection via router.</source>
         <translation>Грешка при заявяване на връзка чрез рутера.</translation>
     </message>
@@ -3781,7 +3852,7 @@ Credentials replaced: %2</source>
         <translation>Отдалечен компютър</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="358"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="359"/>
         <source>Session error: %1</source>
         <translation>Грешка в сесията: %1</translation>
     </message>
@@ -5912,7 +5983,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>NetworkWorker</name>
     <message>
-        <location filename="../client/workers/network_worker.cc" line="401"/>
+        <location filename="../client/workers/network_worker.cc" line="402"/>
         <source>Failed to connect to the relay server</source>
         <translation>Неуспешно свързване с ретранслатора</translation>
     </message>
@@ -6846,17 +6917,17 @@ Replace the saved key and connect?</source>
         <translation>Бързо свързване</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="66"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="67"/>
         <source>Host name, IP address or ID</source>
         <translation>Име на хост, IP адрес или ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="61"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="62"/>
         <source>Connect</source>
         <translation>Свързване</translation>
     </message>
     <message>
-        <location filename="../client/desktop/quick_connect_dialog.cc" line="118"/>
+        <location filename="../client/desktop/quick_connect_dialog.cc" line="119"/>
         <source>An invalid host address was entered.</source>
         <translation>Въведен е невалиден адрес на хоста.</translation>
     </message>
@@ -7157,85 +7228,85 @@ Replace the saved key and connect?</source>
 <context>
     <name>RouterController</name>
     <message>
-        <location filename="../client/router/router_controller.cc" line="173"/>
+        <location filename="../client/router/router_controller.cc" line="172"/>
         <source>Data synchronization will be reset after connecting to router %1.</source>
         <translation>Синхронизацията на данни ще бъде нулирана след свързване с рутера %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="209"/>
-        <location filename="../client/router/router_controller.cc" line="290"/>
-        <location filename="../client/router/router_controller.cc" line="315"/>
-        <location filename="../client/router/router_controller.cc" line="542"/>
+        <location filename="../client/router/router_controller.cc" line="208"/>
+        <location filename="../client/router/router_controller.cc" line="289"/>
+        <location filename="../client/router/router_controller.cc" line="314"/>
+        <location filename="../client/router/router_controller.cc" line="544"/>
         <source>Connecting to router %1...</source>
         <translation>Свързване с рутера %1...</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="334"/>
+        <location filename="../client/router/router_controller.cc" line="333"/>
         <source>Event history cleared.</source>
         <translation>Историята на събитията е изчистена.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="377"/>
+        <location filename="../client/router/router_controller.cc" line="376"/>
         <source>Too many failed attempts. Router %1 accepts codes again in about %2 min.</source>
         <translation>Твърде много неуспешни опити. Рутерът %1 ще приема кодове отново след около %2 мин.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="383"/>
+        <location filename="../client/router/router_controller.cc" line="382"/>
         <source>The code was not accepted by router %1.</source>
         <translation>Кодът не е приет от рутера %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="385"/>
+        <location filename="../client/router/router_controller.cc" line="384"/>
         <source>Router %1 is waiting for a two-factor code.</source>
         <translation>Рутерът %1 очаква код за двуфакторно удостоверяване.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="415"/>
+        <location filename="../client/router/router_controller.cc" line="414"/>
         <source>Connection to router %1 established.</source>
         <translation>Установена е връзка с рутера %1.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="441"/>
+        <location filename="../client/router/router_controller.cc" line="443"/>
         <source>The version of router %1 is newer than the client version (%2 &gt; %3). Update the client.</source>
         <translation>Версията на рутера %1 е по-нова от версията на клиента (%2 &gt; %3). Актуализирайте клиента.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="487"/>
+        <location filename="../client/router/router_controller.cc" line="489"/>
         <source>Network error: %1</source>
         <translation>Мрежова грешка: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="516"/>
+        <location filename="../client/router/router_controller.cc" line="518"/>
         <source>Disconnected from router %1.</source>
         <translation>Връзката с рутера %1 е прекъсната.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="632"/>
+        <location filename="../client/router/router_controller.cc" line="634"/>
         <source>Data synchronization is on.</source>
         <translation>Синхронизацията на данни е включена.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="637"/>
+        <location filename="../client/router/router_controller.cc" line="639"/>
         <source>The synchronization key cannot be opened with the password of the account. Sign in with the current password on a device that is already synchronized.</source>
         <translation>Ключът за синхронизация не може да бъде отворен с паролата на акаунта. Влезте с текущата парола на устройство, което вече е синхронизирано.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="643"/>
+        <location filename="../client/router/router_controller.cc" line="645"/>
         <source>Synchronization error: %1</source>
         <translation>Грешка при синхронизация: %1</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="648"/>
+        <location filename="../client/router/router_controller.cc" line="650"/>
         <source>The router returned an invalid answer to the synchronization.</source>
         <translation>Рутерът върна невалиден отговор при синхронизация.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="653"/>
+        <location filename="../client/router/router_controller.cc" line="655"/>
         <source>Synchronization stopped because of an error on this device.</source>
         <translation>Синхронизацията е спряна поради грешка на това устройство.</translation>
     </message>
     <message>
-        <location filename="../client/router/router_controller.cc" line="713"/>
+        <location filename="../client/router/router_controller.cc" line="715"/>
         <source>Unable to save the user of router %1. Data synchronization does not work in this connection.</source>
         <translation>Неуспешно запазване на потребителя на рутера %1. Синхронизацията на данни не работи в тази връзка.</translation>
     </message>
@@ -9757,6 +9828,32 @@ Replace the saved key and connect?</source>
         <location filename="../client/desktop/management/sidebar_items.cc" line="185"/>
         <source>Users</source>
         <translation>Потребители</translation>
+    </message>
+</context>
+<context>
+    <name>StandaloneClient</name>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="56"/>
+        <source>Router</source>
+        <translation>Рутер</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="215"/>
+        <source>The key of router %1 does not match the key saved at the first connection.
+
+This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
+
+Replace the saved key and connect?</source>
+        <translation>Ключът на рутера %1 не съвпада с ключа, запазен при първото свързване.
+
+Това се случва, когато рутерът е преинсталиран или ключовете му са създадени наново. В противен случай някой може да се представя за рутера, за да прихване връзката и паролата ви.
+
+Да се замени ли запазеният ключ и да се установи връзка?</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/standalone_client.cc" line="233"/>
+        <source>Failed to save the router.</source>
+        <translation>Неуспешно запазване на рутера.</translation>
     </message>
 </context>
 <context>
@@ -14191,6 +14288,11 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/desktop/unlock_dialog.ui" line="166"/>
+        <source>Default database</source>
+        <translation>База данни по подразбиране</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.ui" line="173"/>
         <source>Confirm password</source>
         <translation>Потвърждаване на паролата</translation>
     </message>
@@ -14200,100 +14302,101 @@ Replace the saved key and connect?</source>
         <translation>Отваряне на база данни</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="158"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The database is already open.</source>
         <translation>Базата данни вече е отворена.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
         <source>The master password of this database is not set.</source>
         <translation>Главната парола на тази база данни не е зададена.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="185"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>Базата данни е отворена в друг прозорец. Затворете го, за да преименувате базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="193"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
         <source>Enter the new name of the database.</source>
         <translation>Въведете новото име на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="211"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>Базата данни е отворена в друг прозорец. Затворете го, за да изтриете базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>Базата данни &quot;%1&quot; с всички нейни записи и настройки ще бъде изтрита.
 Да се изтрие ли базата данни?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="217"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="266"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
         <source>Unnamed database</source>
         <translation>База данни без име</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="224"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>Неуспешно преместване на базата данни в кошчето. Да се изтрие ли окончателно?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="233"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
         <source>Unable to delete the database.</source>
         <translation>Неуспешно изтриване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="271"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (open)</source>
         <translation>%1 (отворена)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="292"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
         <source>Database #1</source>
         <translation>База данни #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="333"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
         <source>Unable to open the database.</source>
         <translation>Неуспешно отваряне на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="363"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
         <source>Invalid master password.</source>
         <translation>Невалидна главна парола.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="370"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
         <source>Unable to unlock the database.</source>
         <translation>Неуспешно отключване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="387"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
         <source>Passwords do not match.</source>
         <translation>Паролите не съвпадат.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="412"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
         <source>Unable to create the database.</source>
         <translation>Неуспешно създаване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="441"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
         <source>Unable to rename the database.</source>
         <translation>Неуспешно преименуване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
         <source>Name cannot be empty.</source>
         <translation>Името не може да бъде празно.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="461"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Името е твърде дълго. Максималната дължина на името е %n знак.</numerusform>
@@ -14301,22 +14404,32 @@ Delete the database?</source>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="469"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
         <source>A database with this name already exists.</source>
         <translation>База данни с това име вече съществува.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="507"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <source>%1 (default, open)</source>
+        <translation>%1 (по подразбиране, отворена)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <source>%1 (default)</source>
+        <translation>%1 (по подразбиране)</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/unlock_dialog.cc" line="562"/>
         <source>Enter the name and the master password of the new database.</source>
         <translation>Въведете името и главната парола на новата база данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="533"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="588"/>
         <source>Enter the master password to unlock the database.</source>
         <translation>Въведете главната парола, за да отключите базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="535"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="590"/>
         <source>The master password of this database is remembered on this computer.</source>
         <translation>Главната парола на тази база данни е запомнена на този компютър.</translation>
     </message>
@@ -14486,12 +14599,13 @@ Delete the database?</source>
         <translation>Неуспешно задаване на главната парола.</translation>
     </message>
     <message>
-        <location filename="../client/android/unlock_widget.cc" line="673"/>
+        <location filename="../client/android/unlock_widget.cc" line="668"/>
+        <location filename="../client/android/unlock_widget.cc" line="680"/>
         <source>Unable to create the database.</source>
         <translation>Неуспешно създаване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/android/unlock_widget.cc" line="705"/>
+        <location filename="../client/android/unlock_widget.cc" line="712"/>
         <source>Unable to rename the database.</source>
         <translation>Неуспешно преименуване на базата данни.</translation>
     </message>
@@ -14665,12 +14779,12 @@ Delete the database?</source>
         <translation>Алфа</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_settings_dialog.cc" line="82"/>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="95"/>
         <source>An invalid update server address was entered.</source>
         <translation>Въведен е невалиден адрес на сървъра за актуализации.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/update_settings_dialog.cc" line="102"/>
+        <location filename="../client/desktop/update_settings_dialog.cc" line="115"/>
         <source>Failed to save the update settings.</source>
         <translation>Неуспешно запазване на настройките за актуализации.</translation>
     </message>
