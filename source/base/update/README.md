@@ -274,7 +274,9 @@ What an application does
 First it works out what it is. The operating system and the architecture come from the build; the
 package format it prefers is `msi` on Windows, `pkg` on macOS, and on Linux `deb` when `apt-get` is
 on the machine or `rpm` when `dnf` is. The Android applications do not update themselves since
-3.9.0, and the `apk` files of a manifest are there for the older ones.
+3.9.0. The manifests up to 3.8.3 list `apk` files for the older ones; from 3.9.0 on a manifest has no
+`android` key, so once a channel offers 3.9.0 or later, an older Android application finds no
+update.
 
 1. Reads `<channel>.json` and its signature.
 2. Finds the entry for its own version and resolves the target, a label through `targets`. Nothing
