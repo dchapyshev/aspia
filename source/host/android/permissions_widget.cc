@@ -181,6 +181,7 @@ QWidget* PermissionsWidget::createConsentPage()
         tr("Aspia Host uses the AccessibilityService API of Android so that the user you allow to "
            "connect can control this device. During a session, the application performs the taps, "
            "gestures, key presses and text input sent by that user."),
+        tr("The service is also used to show the menu of Aspia Host over other applications."),
         tr("The service is not used to collect or store the contents of other applications. You can "
            "turn it off at any time in the settings of Android.")
     };
