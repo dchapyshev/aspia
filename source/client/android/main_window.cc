@@ -103,6 +103,21 @@ void setDrawIntoCutout(bool enable)
     });
 }
 
+//--------------------------------------------------------------------------------------------------
+void requestNotificationPermission()
+{
+    QNativeInterface::QAndroidApplication::runOnAndroidMainThread([]() -> QVariant
+    {
+        QJniObject activity = QNativeInterface::QAndroidApplication::context();
+        if (!activity.isValid())
+            return QVariant();
+
+        QJniObject::callStaticMethod<void>("org/aspia/client/ClientActivity",
+            "requestNotificationPermission", "(Landroid/app/Activity;)V", activity.object());
+        return QVariant();
+    });
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -698,6 +713,7 @@ void AndroidMainWindow::onUnlocked()
         if (RemoteWidget* remote = qobject_cast<RemoteWidget*>(stack_content_->widget(SECTION_REMOTE)))
             remote->reload();
 
+        requestNotificationPermission();
         unlocked_ = true;
     }
 

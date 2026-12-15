@@ -18,8 +18,10 @@
 
 package org.aspia.client;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.os.Bundle;
 import android.os.Process;
 import android.system.ErrnoException;
@@ -36,6 +38,8 @@ import org.qtproject.qt.android.bindings.QtActivity;
 // runs the Qt setup.
 public final class ClientActivity extends QtActivity
 {
+    private static final int REQUEST_CODE_NOTIFICATIONS = 0x4153;
+
     @Override
     public void onCreate(Bundle savedInstanceState)
     {
@@ -65,6 +69,30 @@ public final class ClientActivity extends QtActivity
         }
 
         return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults)
+    {
+        // Qt knows only the requests it has made itself.
+        if (requestCode == REQUEST_CODE_NOTIFICATIONS)
+            return;
+
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+    }
+
+    // Without the permission Android does not show the notification of an active session. After two
+    // refusals Android stops asking the user on its own.
+    public static void requestNotificationPermission(Activity activity)
+    {
+        if (activity.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) ==
+            PackageManager.PERMISSION_GRANTED)
+        {
+            return;
+        }
+
+        activity.requestPermissions(
+            new String[] { Manifest.permission.POST_NOTIFICATIONS }, REQUEST_CODE_NOTIFICATIONS);
     }
 
     public static void restart(Activity activity)
