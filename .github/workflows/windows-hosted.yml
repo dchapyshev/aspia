@@ -1,0 +1,171 @@
+name: windows-hosted
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  VCPKG_INSTALLED_DIR: ${{ github.workspace }}/builds/ci/vcpkg_installed
+  VCPKG_BINARY_SOURCES: 'default,readwrite'
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/builds/vcpkg-bincache
+  VCPKG_DOWNLOADS: ${{ github.workspace }}/builds/vcpkg-downloads
+  VCPKG_TRIPLET: x64-windows-static
+  VCPKG_DEFAULT_HOST_TRIPLET: x64-windows-static
+
+jobs:
+  build:
+    name: windows-2022-x64-release
+    # The windows-2025 image has no Windows Driver Kit, which the virtual display driver needs.
+    runs-on: windows-2022
+
+    steps:
+      # Step 1
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          submodules: true
+
+      # Step 2
+      - name: Check build tools
+        id: image
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10"
+          $required = @(
+            "$env:WIX\bin\candle.exe"
+            "$kits\bin\10.0.26100.0\x86\wisubstg.vbs"
+            "$kits\bin\10.0.26100.0\x86\wilangid.vbs"
+            "$kits\Include\10.0.26100.0\um\iddcx\1.4"
+            "$kits\Include\wdf\umdf\2.27"
+          )
+          $missing = @($required | Where-Object { !(Test-Path $_) })
+          if ($missing) { echo "Not found on the image:" $missing; exit 1 }
+
+          echo "version=$env:ImageVersion" >> $env:GITHUB_OUTPUT
+
+      # Step 3
+      - name: Restore vcpkg cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-
+            vcpkg-${{ env.VCPKG_TRIPLET }}-
+
+      # Step 4
+      - name: Prepare vcpkg directories
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DOWNLOADS | Out-Null
+
+          $restored = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $restored.BaseName | Out-File $env:RUNNER_TEMP/vcpkg-restored.txt
+          echo "Restored packages: $($restored.Count)"
+
+      # Step 5
+      - name: Set MSVC parameters
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: amd64
+          toolset: 14.44
+
+      # Step 6
+      # The step has its own timeout below the 6 hour limit of the job. The packages built before
+      # the timeout are still saved to the cache and the next run continues from them.
+      - name: Dependencies
+        id: dependencies
+        timeout-minutes: 300
+        run: cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
+
+      # Step 7
+      # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
+      # that the current build does not use are removed, otherwise the cache grows with every update.
+      - name: Clean up vcpkg cache
+        id: cache
+        if: ${{ !cancelled() && steps.dependencies.outcome != 'skipped' }}
+        run: |
+          if ('${{ steps.dependencies.outcome }}' -eq 'success') {
+            $used = @(Get-ChildItem "$env:VCPKG_INSTALLED_DIR/$env:VCPKG_TRIPLET/share/*/vcpkg_abi_info.txt" |
+              ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash })
+            Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip |
+              Where-Object { $_.BaseName -notin $used } | Remove-Item
+          }
+
+          $restored = @(Get-Content $env:RUNNER_TEMP/vcpkg-restored.txt)
+          $packages = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $added = @($packages | Where-Object { $_.BaseName -notin $restored })
+          echo "Packages: $($packages.Count), built in this run: $($added.Count)"
+          echo "changed=$($added.Count -gt 0)" >> $env:GITHUB_OUTPUT
+
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+
+      # Step 8
+      - name: Save vcpkg cache
+        if: ${{ !cancelled() && steps.cache.outputs.changed == 'True' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Step 9
+      - name: Build
+        id: build
+        run: cmake --build --preset ci-release
+
+      # Step 10
+      - name: Tests
+        timeout-minutes: 60
+        run: ctest --preset ci-release --output-on-failure
+
+      # Step 11
+      # The packages are built even if the tests fail.
+      - name: Build MSI packages
+        id: msi
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          $text = Get-Content CMakeLists.txt -Raw
+          $version = ('MAJOR', 'MINOR', 'PATCH' | ForEach-Object {
+            [regex]::Match($text, "set\(ASPIA_VERSION_$_\s+(\d+)\)").Groups[1].Value }) -join '.'
+
+          $output = "$env:GITHUB_WORKSPACE/builds/ci/release"
+          cmd /c "installer\windows\build.cmd $version x64 $env:GITHUB_WORKSPACE $output"
+
+          # build.cmd does not report errors.
+          $missing = @('host', 'client', 'router', 'relay' |
+            ForEach-Object { "$output/aspia-$_-$version-x64.msi" } |
+            Where-Object { !(Test-Path $_) })
+          if ($missing) { echo "Not built:" $missing; exit 1 }
+
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+          exit 0
+
+      # Step 12
+      - name: Upload Artifacts
+        if: ${{ !cancelled() && steps.msi.outcome == 'success' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-windows-2022-x64-release
+          path: ${{ github.workspace }}/builds/ci/release/*-x64.msi
+          if-no-files-found: error
+          retention-days: 7
+
+      # Step 13
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-windows-2022-x64-release
+          path: |
+            ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
+            ${{ github.workspace }}/builds/ci/vcpkg-manifest-install.log
+            ${{ github.workspace }}/builds/ci/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
+          retention-days: 7
