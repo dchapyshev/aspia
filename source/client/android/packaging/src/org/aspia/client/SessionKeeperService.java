@@ -53,9 +53,14 @@ public class SessionKeeperService extends Service
                 .build();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE)
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
+        {
+            startForeground(NOTIFICATION_ID, notification,
+                            ServiceInfo.FOREGROUND_SERVICE_TYPE_CONNECTED_DEVICE);
+        }
         else
+        {
             startForeground(NOTIFICATION_ID, notification);
+        }
 
         // Do not recreate the service if the system kills it; the client restarts it on reconnect.
         return START_NOT_STICKY;
