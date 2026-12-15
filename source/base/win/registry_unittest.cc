@@ -202,7 +202,7 @@ TEST_F(RegistryTest, TruncatedCharTest)
     int end = (iterator.valueSize() + sizeof(wchar_t) - 1) / sizeof(wchar_t);
     QString str = iterator.value();
     EXPECT_NE(L'\0', str[end - 1]);
-    EXPECT_EQ(L'\0', str[end]);
+    EXPECT_EQ(str.size(), end);
     ++iterator;
     EXPECT_FALSE(iterator.valid());
 }

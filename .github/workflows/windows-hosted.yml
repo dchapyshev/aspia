@@ -148,7 +148,7 @@ jobs:
       # Step 10
       - name: Tests
         timeout-minutes: 120
-        run: ctest --preset ci-${{ matrix.build_type }} --output-on-failure
+        run: ctest --preset ci-${{ matrix.build_type }} --output-on-failure --timeout 3600
 
       # Step 11
       # The packages are built even if the tests fail.
