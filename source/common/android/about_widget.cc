@@ -37,6 +37,7 @@ const char kDonateLink[] = "https://aspia.org/donate";
 const char kGplLink[] = "https://www.gnu.org/licenses/gpl.html";
 const char kHomeLink[] = "https://aspia.org";
 const char kGitHubLink[] = "https://github.com/dchapyshev/aspia";
+const char kPrivacyLink[] = "https://aspia.org/privacy";
 
 const char* kDevelopers[] = { "Dmitry Chapyshev (dmitry@aspia.ru)" };
 
@@ -156,8 +157,10 @@ void AboutWidget::buildContent()
         .arg(tr("Aspia is free software released under GNU General Public License 3."),
              tr("You can get a copy of license here:"), kGplLink);
 
-    QString links = QString("<p><b>%1</b><br>%2 <a href='%3'>%3</a><br>%4 <a href='%5'>%5</a></p>")
-        .arg(tr("Links"), tr("Home page:"), kHomeLink, tr("GitHub page:"), kGitHubLink);
+    QString links = QString("<p><b>%1</b><br>%2 <a href='%3'>%3</a><br>%4 <a href='%5'>%5</a><br>"
+                            "%6 <a href='%7'>%7</a></p>")
+        .arg(tr("Links"), tr("Home page:"), kHomeLink, tr("GitHub page:"), kGitHubLink,
+             tr("Privacy policy:"), kPrivacyLink);
 
     QString html;
     html += "<html><body>";
