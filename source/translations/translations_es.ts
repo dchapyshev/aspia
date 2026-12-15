@@ -424,23 +424,23 @@
 <context>
     <name>AndroidMainWindow</name>
     <message>
-        <location filename="../client/android/main_window.cc" line="149"/>
-        <location filename="../client/android/main_window.cc" line="329"/>
-        <location filename="../client/android/main_window.cc" line="393"/>
+        <location filename="../client/android/main_window.cc" line="164"/>
+        <location filename="../client/android/main_window.cc" line="344"/>
+        <location filename="../client/android/main_window.cc" line="408"/>
         <source>Remote</source>
         <translation>Remoto</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="150"/>
-        <location filename="../client/android/main_window.cc" line="333"/>
-        <location filename="../client/android/main_window.cc" line="383"/>
+        <location filename="../client/android/main_window.cc" line="165"/>
+        <location filename="../client/android/main_window.cc" line="348"/>
+        <location filename="../client/android/main_window.cc" line="398"/>
         <source>Router</source>
         <translation>Router</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="151"/>
-        <location filename="../client/android/main_window.cc" line="337"/>
-        <location filename="../client/android/main_window.cc" line="403"/>
+        <location filename="../client/android/main_window.cc" line="166"/>
+        <location filename="../client/android/main_window.cc" line="352"/>
+        <location filename="../client/android/main_window.cc" line="418"/>
         <location filename="../host/android/main_window.cc" line="86"/>
         <location filename="../host/android/main_window.cc" line="102"/>
         <location filename="../host/android/main_window.cc" line="402"/>
@@ -448,72 +448,72 @@
         <translation>Configuración</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="500"/>
+        <location filename="../client/android/main_window.cc" line="515"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>No se pudo obtener la información del host de la base de datos local.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="728"/>
+        <location filename="../client/android/main_window.cc" line="744"/>
         <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
         <translation>El router %1 presentó una clave diferente. Si no se reinstaló, es posible que alguien esté interceptando la conexión.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="731"/>
+        <location filename="../client/android/main_window.cc" line="747"/>
         <source>Router key changed</source>
         <translation>La clave del router ha cambiado</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="731"/>
+        <location filename="../client/android/main_window.cc" line="747"/>
         <source>Replace</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="740"/>
+        <location filename="../client/android/main_window.cc" line="756"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="740"/>
+        <location filename="../client/android/main_window.cc" line="756"/>
         <source>Failed to save the router.</source>
         <translation>No se pudo guardar el router.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="789"/>
+        <location filename="../client/android/main_window.cc" line="805"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>La conexión con el host se realiza a través de un router, pero no hay ningún router configurado. Añada un router o introduzca la dirección del host en lugar de su ID.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="792"/>
+        <location filename="../client/android/main_window.cc" line="808"/>
         <source>Failed to read the router.</source>
         <translation>No se pudo leer el router.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="801"/>
+        <location filename="../client/android/main_window.cc" line="817"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>El router está deshabilitado. Habilítelo en la configuración del router para conectarse a este host.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="495"/>
+        <location filename="../client/android/main_window.cc" line="510"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Los datos del host están dañados. Edite el host e introdúzcalos de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="148"/>
-        <location filename="../client/android/main_window.cc" line="325"/>
-        <location filename="../client/android/main_window.cc" line="373"/>
+        <location filename="../client/android/main_window.cc" line="163"/>
+        <location filename="../client/android/main_window.cc" line="340"/>
+        <location filename="../client/android/main_window.cc" line="388"/>
         <source>Personal</source>
         <translation>Personales</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="787"/>
+        <location filename="../client/android/main_window.cc" line="803"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Los datos del router están dañados. Edite el router e introdúzcalos de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="494"/>
-        <location filename="../client/android/main_window.cc" line="499"/>
-        <location filename="../client/android/main_window.cc" line="794"/>
-        <location filename="../client/android/main_window.cc" line="800"/>
+        <location filename="../client/android/main_window.cc" line="509"/>
+        <location filename="../client/android/main_window.cc" line="514"/>
+        <location filename="../client/android/main_window.cc" line="810"/>
+        <location filename="../client/android/main_window.cc" line="816"/>
         <location filename="../host/android/main_window.cc" line="85"/>
         <location filename="../host/android/main_window.cc" line="101"/>
         <location filename="../host/android/main_window.cc" line="400"/>
@@ -6250,7 +6250,7 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
     </message>
     <message>
         <location filename="../host/android/permissions_widget.cc" line="76"/>
-        <location filename="../host/android/permissions_widget.cc" line="240"/>
+        <location filename="../host/android/permissions_widget.cc" line="241"/>
         <source>Accessibility service</source>
         <translation>Servicio de accesibilidad</translation>
     </message>
@@ -6286,16 +6286,21 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
     </message>
     <message>
         <location filename="../host/android/permissions_widget.cc" line="184"/>
+        <source>The service is also used to show the menu of Aspia Host over other applications.</source>
+        <translation>El servicio también se utiliza para mostrar el menú de Aspia Host sobre otras aplicaciones.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/permissions_widget.cc" line="185"/>
         <source>The service is not used to collect or store the contents of other applications. You can turn it off at any time in the settings of Android.</source>
         <translation>El servicio no se utiliza para recopilar ni almacenar el contenido de otras aplicaciones. Puede desactivarlo en cualquier momento en los ajustes de Android.</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="198"/>
+        <location filename="../host/android/permissions_widget.cc" line="199"/>
         <source>Decline</source>
         <translation>Rechazar</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="199"/>
+        <location filename="../host/android/permissions_widget.cc" line="200"/>
         <source>Agree</source>
         <translation>Aceptar</translation>
     </message>
