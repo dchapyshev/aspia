@@ -157,69 +157,74 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="136"/>
-        <location filename="../common/android/about_widget.cc" line="140"/>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="137"/>
+        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="145"/>
         <source>Logs</source>
         <translation>Journaux</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="136"/>
+        <location filename="../common/android/about_widget.cc" line="137"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Les journaux sont enregistrés dans &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="140"/>
+        <location filename="../common/android/about_widget.cc" line="141"/>
         <source>There are no logs to save.</source>
         <translation>Il n&apos;y a aucun journal à enregistrer.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="145"/>
         <source>Unable to save the logs.</source>
         <translation>Impossible d&apos;enregistrer les journaux.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="153"/>
+        <location filename="../common/android/about_widget.cc" line="154"/>
         <source>Version: %1 (%2)</source>
         <translation>Version: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia est un logiciel libre publié sous la licence GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>You can get a copy of license here:</source>
         <translation>Vous pouvez obtenir une copie de la licence ici:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="160"/>
+        <location filename="../common/android/about_widget.cc" line="162"/>
         <source>Links</source>
         <translation>Liens</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="160"/>
+        <location filename="../common/android/about_widget.cc" line="162"/>
         <source>Home page:</source>
         <translation>Page d&apos;accueil:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="160"/>
+        <location filename="../common/android/about_widget.cc" line="162"/>
         <source>GitHub page:</source>
         <translation>Page GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="167"/>
+        <location filename="../common/android/about_widget.cc" line="163"/>
+        <source>Privacy policy:</source>
+        <translation>Politique de confidentialité:</translation>
+    </message>
+    <message>
+        <location filename="../common/android/about_widget.cc" line="170"/>
         <source>Developers</source>
         <translation>Développeurs</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="168"/>
+        <location filename="../common/android/about_widget.cc" line="171"/>
         <source>Translators</source>
         <translation>Traducteurs</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="169"/>
+        <location filename="../common/android/about_widget.cc" line="172"/>
         <source>Third-party components</source>
         <translation>Composants tiers</translation>
     </message>
@@ -436,9 +441,9 @@
         <location filename="../client/android/main_window.cc" line="151"/>
         <location filename="../client/android/main_window.cc" line="337"/>
         <location filename="../client/android/main_window.cc" line="403"/>
-        <location filename="../host/android/main_window.cc" line="84"/>
-        <location filename="../host/android/main_window.cc" line="100"/>
-        <location filename="../host/android/main_window.cc" line="388"/>
+        <location filename="../host/android/main_window.cc" line="86"/>
+        <location filename="../host/android/main_window.cc" line="102"/>
+        <location filename="../host/android/main_window.cc" line="402"/>
         <source>Settings</source>
         <translation>Paramètres</translation>
     </message>
@@ -509,14 +514,14 @@
         <location filename="../client/android/main_window.cc" line="499"/>
         <location filename="../client/android/main_window.cc" line="794"/>
         <location filename="../client/android/main_window.cc" line="800"/>
-        <location filename="../host/android/main_window.cc" line="83"/>
-        <location filename="../host/android/main_window.cc" line="99"/>
-        <location filename="../host/android/main_window.cc" line="386"/>
+        <location filename="../host/android/main_window.cc" line="85"/>
+        <location filename="../host/android/main_window.cc" line="101"/>
+        <location filename="../host/android/main_window.cc" line="400"/>
         <source>Connection</source>
         <translation>Connexion</translation>
     </message>
     <message>
-        <location filename="../host/android/main_window.cc" line="355"/>
+        <location filename="../host/android/main_window.cc" line="277"/>
         <source>Permissions</source>
         <translation>Autorisations</translation>
     </message>
@@ -6239,39 +6244,60 @@ Remplacer la clé enregistrée et se connecter?</translation>
 <context>
     <name>PermissionsWidget</name>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="59"/>
+        <location filename="../host/android/permissions_widget.cc" line="63"/>
         <source>The following permissions are required for the app to work. Grant them in the system settings.</source>
         <translation>Les autorisations suivantes sont requises pour le fonctionnement de l&apos;application. Accordez-les dans les paramètres du système.</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="72"/>
+        <location filename="../host/android/permissions_widget.cc" line="76"/>
+        <location filename="../host/android/permissions_widget.cc" line="240"/>
         <source>Accessibility service</source>
         <translation>Service d&apos;accessibilité</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="73"/>
+        <location filename="../host/android/permissions_widget.cc" line="77"/>
         <source>Display over other apps</source>
         <translation>Superposition sur d&apos;autres applis</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="74"/>
+        <location filename="../host/android/permissions_widget.cc" line="78"/>
         <source>Notifications</source>
         <translation>Notifications</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="86"/>
+        <location filename="../host/android/permissions_widget.cc" line="90"/>
         <source>Open</source>
         <translation>Ouvrir</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="87"/>
+        <location filename="../host/android/permissions_widget.cc" line="91"/>
         <source>Granted</source>
         <translation>Accordé</translation>
     </message>
     <message>
-        <location filename="../host/android/permissions_widget.cc" line="103"/>
+        <location filename="../host/android/permissions_widget.cc" line="110"/>
         <source>The service is turned on, but Android has stopped it. Turn it off and on again.</source>
         <translation>Le service est activé, mais Android l&apos;a arrêté. Désactivez-le puis réactivez-le.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/permissions_widget.cc" line="181"/>
+        <source>Aspia Host uses the AccessibilityService API of Android so that the user you allow to connect can control this device. During a session, the application performs the taps, gestures, key presses and text input sent by that user.</source>
+        <translation>L&apos;Hôte Aspia utilise l&apos;API AccessibilityService d&apos;Android afin que l&apos;utilisateur que vous autorisez à se connecter puisse contrôler cet appareil. Pendant une session, l&apos;application effectue les touchers, les gestes, les appuis sur les touches et la saisie de texte envoyés par cet utilisateur.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/permissions_widget.cc" line="184"/>
+        <source>The service is not used to collect or store the contents of other applications. You can turn it off at any time in the settings of Android.</source>
+        <translation>Le service n&apos;est pas utilisé pour collecter ou stocker le contenu d&apos;autres applications. Vous pouvez le désactiver à tout moment dans les paramètres d&apos;Android.</translation>
+    </message>
+    <message>
+        <location filename="../host/android/permissions_widget.cc" line="198"/>
+        <source>Decline</source>
+        <translation>Refuser</translation>
+    </message>
+    <message>
+        <location filename="../host/android/permissions_widget.cc" line="199"/>
+        <source>Agree</source>
+        <translation>Accepter</translation>
     </message>
 </context>
 <context>
