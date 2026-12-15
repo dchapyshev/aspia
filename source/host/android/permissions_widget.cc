@@ -22,6 +22,7 @@
 #include <QHBoxLayout>
 #include <QJniEnvironment>
 #include <QJniObject>
+#include <QStackedWidget>
 #include <QVariant>
 #include <QVBoxLayout>
 
@@ -35,6 +36,7 @@ namespace {
 
 constexpr int kContentMargin = 16;
 constexpr int kCardSpacing = 16;
+constexpr int kButtonSpacing = 8;
 
 const char kInputServiceClass[] = "org/aspia/host/InputService";
 const char kMenuClass[] = "org/aspia/host/FloatingMenu";
@@ -44,12 +46,14 @@ const char kActivityClass[] = "org/aspia/host/HostActivity";
 
 //--------------------------------------------------------------------------------------------------
 PermissionsWidget::PermissionsWidget(QWidget* parent)
-    : QWidget(parent)
+    : QWidget(parent),
+      stack_(new QStackedWidget(this)),
+      list_page_(new ScrollArea(this)),
+      consent_page_(createConsentPage())
 {
     LOG(INFO) << "Ctor";
 
-    ScrollArea* scroll_area = new ScrollArea(this);
-    QWidget* content = new QWidget(scroll_area);
+    QWidget* content = new QWidget(list_page_);
 
     QVBoxLayout* layout = new QVBoxLayout(content);
     layout->setContentsMargins(kContentMargin, kContentMargin, kContentMargin, kContentMargin);
@@ -87,7 +91,10 @@ PermissionsWidget::PermissionsWidget(QWidget* parent)
         row.granted_label = new Label(tr("Granted"), Label::Role::CAPTION, card);
 
         const Permission permission = item.permission;
-        connect(row.open_button, &Button::clicked, this, [permission]() { openSettings(permission); });
+        connect(row.open_button, &Button::clicked, this, [this, permission]()
+        {
+            onOpenClicked(permission);
+        });
 
         QHBoxLayout* card_row = new QHBoxLayout();
         card_row->setContentsMargins(0, 0, 0, 0);
@@ -112,11 +119,14 @@ PermissionsWidget::PermissionsWidget(QWidget* parent)
     }
 
     layout->addStretch();
-    scroll_area->setWidget(content);
+    list_page_->setWidget(content);
+
+    stack_->addWidget(list_page_);
+    stack_->addWidget(consent_page_);
 
     QVBoxLayout* outer_layout = new QVBoxLayout(this);
     outer_layout->setContentsMargins(0, 0, 0, 0);
-    outer_layout->addWidget(scroll_area);
+    outer_layout->addWidget(stack_);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -145,6 +155,93 @@ bool PermissionsWidget::refresh()
     }
 
     return all_granted;
+}
+
+//--------------------------------------------------------------------------------------------------
+void PermissionsWidget::goBack()
+{
+    stack_->setCurrentWidget(list_page_);
+    emit sig_titleChanged(QString(), false);
+}
+
+//--------------------------------------------------------------------------------------------------
+QWidget* PermissionsWidget::createConsentPage()
+{
+    QWidget* page = new QWidget(this);
+    ScrollArea* scroll_area = new ScrollArea(page);
+    QWidget* content = new QWidget(scroll_area);
+
+    QVBoxLayout* content_layout = new QVBoxLayout(content);
+    content_layout->setContentsMargins(
+        kContentMargin, kContentMargin, kContentMargin, kContentMargin);
+    content_layout->setSpacing(kCardSpacing);
+
+    const QString paragraphs[] =
+    {
+        tr("Aspia Host uses the AccessibilityService API of Android so that the user you allow to "
+           "connect can control this device. During a session, the application performs the taps, "
+           "gestures, key presses and text input sent by that user."),
+        tr("The service is not used to collect or store the contents of other applications. You can "
+           "turn it off at any time in the settings of Android.")
+    };
+
+    for (const QString& paragraph : paragraphs)
+    {
+        Label* label = new Label(paragraph, Label::Role::BODY, content);
+        label->setWordWrap(true);
+        content_layout->addWidget(label);
+    }
+
+    content_layout->addStretch();
+    scroll_area->setWidget(content);
+
+    Button* decline_button = new Button(tr("Decline"), Button::Role::TEXT, page);
+    Button* agree_button = new Button(tr("Agree"), Button::Role::FILLED, page);
+
+    connect(decline_button, &Button::clicked, this, [this]()
+    {
+        LOG(INFO) << "[ACTION] Accessibility service declined by user";
+        goBack();
+    });
+
+    connect(agree_button, &Button::clicked, this, [this]()
+    {
+        LOG(INFO) << "[ACTION] Accessibility service accepted by user";
+        goBack();
+        openSettings(Permission::ACCESSIBILITY);
+    });
+
+    // The buttons stay on the screen however long the text is.
+    QHBoxLayout* button_layout = new QHBoxLayout();
+    button_layout->setContentsMargins(
+        kContentMargin, kButtonSpacing, kContentMargin, kContentMargin);
+    button_layout->setSpacing(kButtonSpacing);
+    button_layout->addStretch();
+    button_layout->addWidget(decline_button);
+    button_layout->addWidget(agree_button);
+
+    QVBoxLayout* page_layout = new QVBoxLayout(page);
+    page_layout->setContentsMargins(0, 0, 0, 0);
+    page_layout->setSpacing(0);
+    page_layout->addWidget(scroll_area, 1);
+    page_layout->addLayout(button_layout);
+
+    return page;
+}
+
+//--------------------------------------------------------------------------------------------------
+void PermissionsWidget::onOpenClicked(Permission permission)
+{
+    // Google Play requires a separate disclosure with an explicit consent before the user is asked
+    // to turn on the accessibility service.
+    if (permission == Permission::ACCESSIBILITY)
+    {
+        stack_->setCurrentWidget(consent_page_);
+        emit sig_titleChanged(tr("Accessibility service"), true);
+        return;
+    }
+
+    openSettings(permission);
 }
 
 //--------------------------------------------------------------------------------------------------

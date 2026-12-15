@@ -55,6 +55,7 @@ private slots:
     void onSectionChanged(int index);
     void onSettingsTitleChanged(const QString& title, bool back_visible);
     void onSettingsActionsChanged();
+    void onPermissionsTitleChanged(const QString& title, bool back_visible);
     void onBackClicked();
     void onKeyboardActiveChanged(bool active);
 
