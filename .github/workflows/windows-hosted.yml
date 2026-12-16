@@ -26,22 +26,28 @@ env:
 
 jobs:
   build-all-matrix:
-    name: windows-2022-${{ matrix.arch }}-${{ matrix.build_type }}
-    # The windows-2025 image has no Windows Driver Kit, which the virtual display driver needs.
-    runs-on: windows-2022
+    name: ${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
+    runs-on: ${{ matrix.os }}
     strategy:
       # A failed debug job must not cancel the release job that saves the vcpkg cache.
       fail-fast: false
       matrix:
-        arch: [x86, x64]
+        arch: [x86, x64, arm64]
         build_type: [release, debug]
         include:
+          # The windows-2025 image has no Windows Driver Kit, which the virtual display driver needs.
           - arch: x86
+            os: windows-2022
             triplet: x86-windows-static
             msvc_arch: amd64_x86
           - arch: x64
+            os: windows-2022
             triplet: x64-windows-static
             msvc_arch: amd64
+          - arch: arm64
+            os: windows-11-arm
+            triplet: arm64-windows-static
+            msvc_arch: arm64
 
     env:
       VCPKG_TRIPLET: ${{ matrix.triplet }}
@@ -55,6 +61,21 @@ jobs:
           submodules: true
 
       # Step 2
+      # The arm64 image has no WiX Toolset.
+      - name: Install WiX Toolset
+        if: ${{ matrix.arch == 'arm64' }}
+        env:
+          WIX_URL: https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+          WIX_SHA256: 6ac824e1642d6f7277d0ed7ea09411a508f6116ba6fae0aa5f2c7daa2ff43d31
+        run: |
+          $archive = "$env:RUNNER_TEMP\wix.zip"
+          Invoke-WebRequest $env:WIX_URL -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $env:WIX_SHA256) { echo "Wrong WiX hash"; exit 1 }
+
+          Expand-Archive $archive "$env:RUNNER_TEMP\wix\bin"
+          echo "WIX=$env:RUNNER_TEMP\wix" >> $env:GITHUB_ENV
+
+      # Step 3
       - name: Check build tools
         id: image
         run: |
@@ -73,7 +94,7 @@ jobs:
 
           echo "version=$env:ImageVersion" >> $env:GITHUB_OUTPUT
 
-      # Step 3
+      # Step 4
       - name: Restore vcpkg cache
         uses: actions/cache/restore@v6
         with:
@@ -83,7 +104,7 @@ jobs:
             vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-
             vcpkg-${{ env.VCPKG_TRIPLET }}-
 
-      # Step 4
+      # Step 5
       - name: Prepare vcpkg directories
         run: |
           New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
@@ -93,14 +114,26 @@ jobs:
           $restored.BaseName | Out-File $env:RUNNER_TEMP/vcpkg-restored.txt
           echo "Restored packages: $($restored.Count)"
 
-      # Step 5
+      # Step 6
+      # The arm64 image has Visual Studio 2026, where vcpkg uses the newest toolset by default.
+      # The dependencies must be built with the same toolset as the project.
+      - name: Set vcpkg toolset
+        if: ${{ matrix.arch == 'arm64' }}
+        run: |
+          $triplets = "$env:RUNNER_TEMP\triplets"
+          New-Item -ItemType Directory -Force -Path $triplets | Out-Null
+          Copy-Item "vcpkg4aspia/triplets/community/$env:VCPKG_TRIPLET.cmake" $triplets
+          Add-Content "$triplets/$env:VCPKG_TRIPLET.cmake" 'set(VCPKG_PLATFORM_TOOLSET_VERSION 14.44)'
+          echo "VCPKG_OVERLAY_TRIPLETS=$triplets" >> $env:GITHUB_ENV
+
+      # Step 7
       - name: Set MSVC parameters
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: ${{ matrix.msvc_arch }}
           toolset: 14.44
 
-      # Step 6
+      # Step 8
       # The step has its own timeout below the 6 hour limit of the job. The packages built before
       # the timeout or before a new push cancels the run are still saved to the cache and the next
       # run continues from them.
@@ -109,7 +142,7 @@ jobs:
         timeout-minutes: 300
         run: cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
 
-      # Step 7
+      # Step 9
       # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
       # that the current build does not use are removed, otherwise the cache grows with every update.
       - name: Clean up vcpkg cache
@@ -131,7 +164,7 @@ jobs:
 
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
 
-      # Step 8
+      # Step 10
       # The release and debug jobs use the same packages, so only one of them saves the cache.
       - name: Save vcpkg cache
         if: ${{ always() && matrix.build_type == 'release' && steps.cache.outputs.changed == 'True' }}
@@ -140,17 +173,17 @@ jobs:
           path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
           key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-      # Step 9
+      # Step 11
       - name: Build
         id: build
         run: cmake --build --preset ci-${{ matrix.build_type }}
 
-      # Step 10
+      # Step 12
       - name: Tests
         timeout-minutes: 120
         run: ctest --preset ci-${{ matrix.build_type }} --output-on-failure --timeout 3600
 
-      # Step 11
+      # Step 13
       # The packages are built even if the tests fail.
       - name: Build MSI packages
         id: msi
@@ -173,22 +206,22 @@ jobs:
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
           exit 0
 
-      # Step 12
+      # Step 14
       - name: Upload Artifacts
         if: ${{ !cancelled() && steps.msi.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: build-windows-2022-${{ matrix.arch }}-${{ matrix.build_type }}
+          name: build-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
           path: ${{ github.workspace }}/builds/ci/${{ matrix.build_type }}/*-${{ matrix.arch }}.msi
           if-no-files-found: error
           retention-days: 7
 
-      # Step 13
+      # Step 15
       - name: Upload logs
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: logs-windows-2022-${{ matrix.arch }}-${{ matrix.build_type }}
+          name: logs-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
           path: |
             ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
             ${{ github.workspace }}/builds/ci/vcpkg-manifest-install.log
