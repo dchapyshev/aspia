@@ -185,7 +185,7 @@ SessionId peerSessionId(PipeHandle pipe_handle, bool is_server_side)
 IpcChannel::IpcChannel(QObject* parent)
     : QObject(parent),
       instance_id_(makeInstanceId()),
-      stream_(AsioEventDispatcher::ioContext())
+      io_(new IoState(Stream(AsioEventDispatcher::ioContext())))
 {
     // Nothing
 }
@@ -197,7 +197,7 @@ IpcChannel::IpcChannel(const QString& channel_name, Stream&& stream, QObject* pa
       session_id_(peerSessionId(stream.native_handle(), /* is_server_side */ true)),
       process_id_(peerProcessId(stream.native_handle(), /* is_server_side */ true)),
       channel_name_(channel_name),
-      stream_(std::move(stream)),
+      io_(new IoState(std::move(stream))),
       is_connected_(true)
 {
     io_->write_queue.reserve(kWriteQueueReservedSize);
@@ -313,7 +313,7 @@ bool IpcChannel::connectAttempt()
     }
 
     std::error_code error_code;
-    stream_.assign(handle.get(), error_code);
+    io_->stream.assign(handle.get(), error_code);
     if (error_code)
     {
         // On failure the stream does not take ownership; ScopedHandle closes the handle.
@@ -326,7 +326,7 @@ bool IpcChannel::connectAttempt()
 #else
     asio::local::stream_protocol::endpoint endpoint(channel_path.toLocal8Bit().toStdString());
     std::error_code error_code;
-    stream_.connect(endpoint, error_code);
+    io_->stream.connect(endpoint, error_code);
     if (error_code)
     {
         CLOG(ERROR) << "Unable to connect:" << error_code;
@@ -334,8 +334,8 @@ bool IpcChannel::connectAttempt()
     }
 #endif
 
-    session_id_ = peerSessionId(stream_.native_handle(), /* is_server_side */ false);
-    process_id_ = peerProcessId(stream_.native_handle(), /* is_server_side */ false);
+    session_id_ = peerSessionId(io_->stream.native_handle(), /* is_server_side */ false);
+    process_id_ = peerProcessId(io_->stream.native_handle(), /* is_server_side */ false);
     return true;
 }
 
@@ -371,8 +371,8 @@ void IpcChannel::disconnectFrom()
     is_connected_ = false;
 
     std::error_code ignored_code;
-    stream_.cancel(ignored_code);
-    stream_.close(ignored_code);
+    io_->stream.cancel(ignored_code);
+    io_->stream.close(ignored_code);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -413,7 +413,7 @@ void IpcChannel::doWriteHeader()
     }
 
     auto io = io_;
-    asio::async_write(stream_,
+    asio::async_write(io_->stream,
                       asio::buffer(&io_->write_header, sizeof(io_->write_header)),
                       [this, io](const std::error_code& error_code, size_t bytes_transferred)
     {
@@ -443,7 +443,7 @@ void IpcChannel::doWriteData()
 
     // Send the buffer to the recipient.
     auto io = io_;
-    asio::async_write(stream_, asio::buffer(buffer.data(), buffer.size()),
+    asio::async_write(io_->stream, asio::buffer(buffer.data(), buffer.size()),
                       [this, io](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
@@ -481,7 +481,7 @@ void IpcChannel::doReadHeader()
     read_state_ = ReadState::READ_HEADER;
 
     auto io = io_;
-    asio::async_read(stream_,
+    asio::async_read(io_->stream,
                      asio::buffer(&io_->read_header, sizeof(io_->read_header)),
                      [this, io](const std::error_code& error_code, size_t bytes_transferred)
     {
@@ -530,7 +530,7 @@ void IpcChannel::doReadData()
     io_->read_buffer.resize(io_->read_header.message_size);
 
     auto io = io_;
-    asio::async_read(stream_,
+    asio::async_read(io_->stream,
                      asio::buffer(io_->read_buffer.data(), io_->read_buffer.size()),
                      [this, io](const std::error_code& error_code, size_t bytes_transferred)
     {

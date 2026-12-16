@@ -73,7 +73,7 @@ void closeInheritedDescriptors()
 //--------------------------------------------------------------------------------------------------
 TerminalProcessUnix::TerminalProcessUnix(QObject* parent)
     : TerminalProcess(parent),
-      pty_(AsioEventDispatcher::ioContext())
+      io_(new IoState(AsioEventDispatcher::ioContext()))
 {
     LOG(INFO) << "Ctor";
 }
@@ -86,7 +86,7 @@ TerminalProcessUnix::~TerminalProcessUnix()
     io_->alive = false;
 
     std::error_code error_code;
-    pty_.close(error_code);
+    io_->pty.close(error_code);
 
     if (child_pid_ > 0)
     {
@@ -201,7 +201,7 @@ bool TerminalProcessUnix::start(int columns, int rows)
     child_pid_ = pid;
 
     std::error_code error_code;
-    pty_.assign(master_fd, error_code);
+    io_->pty.assign(master_fd, error_code);
     if (error_code)
     {
         LOG(ERROR) << "Unable to assign master descriptor:" << error_code;
@@ -216,7 +216,7 @@ bool TerminalProcessUnix::start(int columns, int rows)
 //--------------------------------------------------------------------------------------------------
 void TerminalProcessUnix::writeInput(const QByteArray& data)
 {
-    if (!pty_.is_open())
+    if (!io_->pty.is_open())
         return;
 
     const bool write_in_progress = !io_->write_queue.isEmpty();
@@ -229,7 +229,7 @@ void TerminalProcessUnix::writeInput(const QByteArray& data)
 //--------------------------------------------------------------------------------------------------
 void TerminalProcessUnix::resize(int columns, int rows)
 {
-    if (!pty_.is_open())
+    if (!io_->pty.is_open())
         return;
 
     struct winsize window_size;
@@ -237,14 +237,14 @@ void TerminalProcessUnix::resize(int columns, int rows)
     window_size.ws_col = static_cast<unsigned short>(columns);
     window_size.ws_row = static_cast<unsigned short>(rows);
 
-    ioctl(pty_.native_handle(), TIOCSWINSZ, &window_size);
+    ioctl(io_->pty.native_handle(), TIOCSWINSZ, &window_size);
 }
 
 //--------------------------------------------------------------------------------------------------
 void TerminalProcessUnix::doRead()
 {
     auto io = io_;
-    pty_.async_read_some(asio::buffer(io_->read_buffer),
+    io_->pty.async_read_some(asio::buffer(io_->read_buffer),
         [this, io](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
@@ -270,7 +270,7 @@ void TerminalProcessUnix::doWrite()
     const QByteArray& buffer = io_->write_queue.front();
 
     auto io = io_;
-    asio::async_write(pty_, asio::buffer(buffer.constData(), buffer.size()),
+    asio::async_write(io_->pty, asio::buffer(buffer.constData(), buffer.size()),
         [this, io](const std::error_code& error_code, size_t /* bytes_transferred */)
     {
         if (!io->alive)

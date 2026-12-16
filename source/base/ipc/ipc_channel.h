@@ -134,7 +134,14 @@ private:
 
     struct IoState
     {
+        explicit IoState(Stream&& stream)
+            : stream(std::move(stream))
+        {
+            // Nothing
+        }
+
         bool alive = true;
+        Stream stream;
         WriteQueue write_queue;
         Header write_header {};
         Header read_header {};
@@ -145,9 +152,8 @@ private:
     SessionId session_id_ = kInvalidSessionId;
     quint32 process_id_ = 0;
     QString channel_name_;
-    Stream stream_;
 
-    SharedPointer<IoState> io_ { new IoState() };
+    SharedPointer<IoState> io_;
 
     bool is_connected_ = false;
     bool is_paused_ = true;

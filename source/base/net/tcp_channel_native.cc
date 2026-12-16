@@ -50,7 +50,7 @@ QStringList endpointsToString(const asio::ip::tcp::resolver::results_type& endpo
 TcpChannelNative::TcpChannelNative(Type type, Authenticator* authenticator, QObject* parent)
     : TcpChannel(type, authenticator, parent),
       io_context_(AsioEventDispatcher::ioContext()),
-      socket_(io_context_),
+      socket_(new asio::ip::tcp::socket(io_context_)),
       resolver_(std::make_unique<asio::ip::tcp::resolver>(io_context_))
 {
     // Nothing
@@ -61,9 +61,9 @@ TcpChannelNative::TcpChannelNative(
     Type type, asio::ip::tcp::socket&& socket, Authenticator* authenticator, QObject* parent)
     : TcpChannel(type, authenticator, parent),
       io_context_(AsioEventDispatcher::ioContext()),
-      socket_(std::move(socket))
+      socket_(new asio::ip::tcp::socket(std::move(socket)))
 {
-    CDCHECK(socket_.is_open());
+    CDCHECK(socket_->is_open());
     onConnected();
 }
 
@@ -105,7 +105,7 @@ void TcpChannelNative::connectTo(const QString& address, quint16 port, Seconds t
         CLOG(TRACE) << "Address is an IP, skipping resolve for" << host << ":" << service;
 
         asio::ip::tcp::endpoint endpoint(ip_address, port);
-        socket_.async_connect(endpoint, [this, io = ioState(), watchdog, endpoint](
+        socket_->async_connect(endpoint, [this, io = ioState(), watchdog, endpoint](
             const std::error_code& error_code)
         {
             if (!io->alive)
@@ -150,7 +150,7 @@ void TcpChannelNative::connectTo(const QString& address, quint16 port, Seconds t
 
         CLOG(INFO) << "Resolved:" << endpointsToString(endpoints);
 
-        asio::async_connect(socket_, endpoints,
+        asio::async_connect(*socket_, endpoints,
             [](const std::error_code& error_code, const asio::ip::tcp::endpoint& next)
         {
             if (error_code == asio::error::operation_aborted)
@@ -162,7 +162,7 @@ void TcpChannelNative::connectTo(const QString& address, quint16 port, Seconds t
 
             return true;
         },
-            [this, io = ioState(), watchdog](
+            [this, io = ioState(), socket = socket_, watchdog](
                 const std::error_code& error_code, const asio::ip::tcp::endpoint& endpoint)
         {
             if (!io->alive)
@@ -194,7 +194,7 @@ bool TcpChannelNative::setReadBufferSize(int size)
     asio::socket_base::receive_buffer_size option(size);
 
     asio::error_code error_code;
-    socket_.set_option(option, error_code);
+    socket_->set_option(option, error_code);
     if (error_code)
     {
         CLOG(ERROR) << "Failed to set read buffer size:" << error_code;
@@ -211,7 +211,7 @@ bool TcpChannelNative::setWriteBufferSize(int size)
     asio::socket_base::send_buffer_size option(size);
 
     asio::error_code error_code;
-    socket_.set_option(option, error_code);
+    socket_->set_option(option, error_code);
     if (error_code)
     {
         CLOG(ERROR) << "Failed to set write buffer size:" << error_code;
@@ -225,8 +225,8 @@ bool TcpChannelNative::setWriteBufferSize(int size)
 //--------------------------------------------------------------------------------------------------
 void TcpChannelNative::readTransport(void* data, size_t size)
 {
-    asio::async_read(socket_, asio::buffer(data, size),
-        [this, io = ioState()](const std::error_code& error_code, size_t bytes_transferred)
+    asio::async_read(*socket_, asio::buffer(data, size),
+        [this, io = ioState(), socket = socket_](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
             return;
@@ -238,8 +238,8 @@ void TcpChannelNative::readTransport(void* data, size_t size)
 //--------------------------------------------------------------------------------------------------
 void TcpChannelNative::writeTransport(const void* data, size_t size)
 {
-    asio::async_write(socket_, asio::buffer(data, size),
-        [this, io = ioState()](const std::error_code& error_code, size_t bytes_transferred)
+    asio::async_write(*socket_, asio::buffer(data, size),
+        [this, io = ioState(), socket = socket_](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
             return;
@@ -259,11 +259,11 @@ void TcpChannelNative::closeTransport()
         resolver_.reset();
     }
 
-    if (socket_.is_open())
+    if (socket_->is_open())
     {
         std::error_code ignored_code;
-        socket_.cancel(ignored_code);
-        socket_.close(ignored_code);
+        socket_->cancel(ignored_code);
+        socket_->close(ignored_code);
     }
 }
 
@@ -274,24 +274,24 @@ void TcpChannelNative::onConnected()
     asio::error_code error_code;
 
     asio::ip::tcp::no_delay no_delay_option(true);
-    socket_.set_option(no_delay_option, error_code);
+    socket_->set_option(no_delay_option, error_code);
     if (!error_code)
         CLOG(TRACE) << "Nagle's algorithm is disabled";
 
     asio::socket_base::receive_buffer_size receive_option;
-    socket_.get_option(receive_option, error_code);
+    socket_->get_option(receive_option, error_code);
     if (!error_code)
         CLOG(TRACE) << "Read buffer size:" << receive_option.value();
 
     asio::socket_base::send_buffer_size send_option;
-    socket_.get_option(send_option, error_code);
+    socket_->get_option(send_option, error_code);
     if (!error_code)
         CLOG(TRACE) << "Write buffer size:" << send_option.value();
 
     try
     {
         std::error_code error_code;
-        asio::ip::tcp::endpoint endpoint = socket_.remote_endpoint(error_code);
+        asio::ip::tcp::endpoint endpoint = socket_->remote_endpoint(error_code);
         if (error_code)
         {
             CLOG(ERROR) << "Unable to get peer address:" << error_code;

@@ -80,12 +80,19 @@ private:
 
     struct IoState
     {
+        explicit IoState(asio::ip::tcp::socket&& socket)
+            : socket(std::move(socket))
+        {
+            // Nothing
+        }
+
         bool alive = true;
+        asio::ip::tcp::socket socket;
         quint32 buffer_size = 0;
         QByteArray buffer;
     };
 
-    SharedPointer<IoState> io_ { new IoState() };
+    SharedPointer<IoState> io_;
 
     std::string address_;
     TimePoint start_time_;
@@ -93,8 +100,6 @@ private:
     // Absolute deadline for the current phase: start_time_ + handshake timeout before the handshake,
     // extended to start_time_ + total-lifetime budget once it arrives.
     TimePoint deadline_;
-
-    asio::ip::tcp::socket socket_;
 
     QByteArray secret_;
     quint32 key_id_ = static_cast<quint32>(-1);

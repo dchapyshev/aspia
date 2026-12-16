@@ -46,7 +46,14 @@ public:
 private:
     struct IoState
     {
+        explicit IoState(asio::io_context& io_context)
+            : pty(io_context)
+        {
+            // Nothing
+        }
+
         bool alive = true;
+        asio::posix::stream_descriptor pty;
         std::array<char, 4096> read_buffer;
         QQueue<QByteArray> write_queue;
     };
@@ -54,8 +61,7 @@ private:
     void doRead();
     void doWrite();
 
-    SharedPointer<IoState> io_ { new IoState() };
-    asio::posix::stream_descriptor pty_;
+    SharedPointer<IoState> io_;
     int child_pid_ = -1;
 
     Q_DISABLE_COPY_MOVE(TerminalProcessUnix)

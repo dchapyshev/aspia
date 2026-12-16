@@ -75,13 +75,19 @@ private:
 
     struct IoState
     {
+        explicit IoState(std::pair<asio::ip::tcp::socket, asio::ip::tcp::socket>&& sockets)
+            : socket{ std::move(sockets.first), std::move(sockets.second) }
+        {
+            // Nothing
+        }
+
         bool alive = true;
+        asio::ip::tcp::socket socket[kNumberOfSides];
         std::array<quint8, kBufferSize> buffer[kNumberOfSides];
     };
 
-    SharedPointer<IoState> io_ { new IoState() };
+    SharedPointer<IoState> io_;
 
-    asio::ip::tcp::socket socket_[kNumberOfSides];
     std::string peer_address_[kNumberOfSides];
 
     LOG_DECLARE_CONTEXT(Session);

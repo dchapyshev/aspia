@@ -52,7 +52,7 @@ private:
     void onConnected();
 
     asio::io_context& io_context_;
-    asio::ip::tcp::socket socket_;
+    SharedPointer<asio::ip::tcp::socket> socket_;
     std::unique_ptr<asio::ip::tcp::resolver> resolver_;
 
     Q_DISABLE_COPY_MOVE(TcpChannelNative)

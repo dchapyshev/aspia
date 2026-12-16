@@ -41,12 +41,12 @@ constexpr quint32 kMaxMessageSize = 16 * 1024; // 16 KB
 //--------------------------------------------------------------------------------------------------
 PendingSession::PendingSession(asio::ip::tcp::socket&& socket, QObject* parent)
     : QObject(parent),
-      socket_(std::move(socket))
+      io_(new IoState(std::move(socket)))
 {
     try
     {
         std::error_code error_code;
-        asio::ip::tcp::endpoint endpoint = socket_.remote_endpoint(error_code);
+        asio::ip::tcp::endpoint endpoint = io_->socket.remote_endpoint(error_code);
         if (error_code)
         {
             CLOG(ERROR) << "Unable to get endpoint for pending session:" << error_code;
@@ -70,8 +70,8 @@ PendingSession::~PendingSession()
     io_->alive = false;
 
     std::error_code ignored_code;
-    socket_.cancel(ignored_code);
-    socket_.close(ignored_code);
+    io_->socket.cancel(ignored_code);
+    io_->socket.close(ignored_code);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -83,7 +83,7 @@ void PendingSession::start()
     asio::ip::tcp::no_delay option(true);
     asio::error_code error_code;
 
-    socket_.set_option(option, error_code);
+    io_->socket.set_option(option, error_code);
     if (error_code)
         CLOG(ERROR) << "Failed to disable Nagle's algorithm:" << error_code;
 
@@ -113,7 +113,7 @@ bool PendingSession::isPeerFor(const PendingSession& other) const
 //--------------------------------------------------------------------------------------------------
 asio::ip::tcp::socket PendingSession::takeSocket()
 {
-    return std::move(socket_);
+    return std::move(io_->socket);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -145,7 +145,7 @@ bool PendingSession::isExpired(TimePoint now) const
 void PendingSession::doReadMessage(PendingSession* session)
 {
     auto io = session->io_;
-    asio::async_read(session->socket_,
+    asio::async_read(io->socket,
         asio::buffer(&session->io_->buffer_size, sizeof(quint32)),
         [session, io](const std::error_code& error_code, size_t bytes_transferred)
     {
@@ -174,7 +174,7 @@ void PendingSession::doReadMessage(PendingSession* session)
 
         session->io_->buffer.resize(session->io_->buffer_size);
 
-        asio::async_read(session->socket_,
+        asio::async_read(io->socket,
             asio::buffer(session->io_->buffer.data(), session->io_->buffer.size()),
             [session, io](const std::error_code& error_code, size_t bytes_transferred)
         {

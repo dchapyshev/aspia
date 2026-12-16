@@ -306,7 +306,7 @@ void TcpChannelProxy::readTransport(void* data, size_t size)
     }
 
     asio::async_read(tunnel_->socket, asio::buffer(data, size),
-        [this, io = ioState()](const std::error_code& error_code, size_t bytes_transferred)
+        [this, io = ioState(), tunnel = tunnel_](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
             return;
@@ -333,7 +333,7 @@ void TcpChannelProxy::writeTransport(const void* data, size_t size)
     }
 
     asio::async_write(tunnel_->socket, asio::buffer(data, size),
-        [this, io = ioState()](const std::error_code& error_code, size_t bytes_transferred)
+        [this, io = ioState(), tunnel = tunnel_](const std::error_code& error_code, size_t bytes_transferred)
     {
         if (!io->alive)
             return;

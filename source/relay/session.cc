@@ -53,7 +53,7 @@ std::string peerAddress(const asio::ip::tcp::socket& socket)
 Session::Session(std::pair<asio::ip::tcp::socket, asio::ip::tcp::socket>&& sockets,
                  const QByteArray& secret, QObject* parent)
     : QObject(parent),
-      socket_{ std::move(sockets.first), std::move(sockets.second) }
+      io_(new IoState(std::move(sockets)))
 {
     static qint64 session_id = 0;
     ++session_id;
@@ -71,7 +71,7 @@ Session::Session(std::pair<asio::ip::tcp::socket, asio::ip::tcp::socket>&& socke
     for (size_t i = 0; i < kNumberOfSides; ++i)
     {
         std::fill(io_->buffer[i].begin(), io_->buffer[i].end(), 0);
-        peer_address_[i] = peerAddress(socket_[i]);
+        peer_address_[i] = peerAddress(io_->socket[i]);
     }
 }
 
@@ -85,8 +85,8 @@ Session::~Session()
     std::error_code ignored_code;
     for (int i = 0; i < kNumberOfSides; ++i)
     {
-        socket_[i].cancel(ignored_code);
-        socket_[i].close(ignored_code);
+        io_->socket[i].cancel(ignored_code);
+        io_->socket[i].close(ignored_code);
     }
 
     CLOG(INFO) << "Session stopped. Duration:" << duration(Clock::now()).count() << ","
@@ -122,7 +122,7 @@ Seconds Session::duration(TimePoint current_time) const
 void Session::doReadSome(Session* session, int source)
 {
     auto io = session->io_;
-    session->socket_[source].async_read_some(
+    io->socket[source].async_read_some(
         asio::buffer(session->io_->buffer[source].data(), session->io_->buffer[source].size()),
         [io, session, source](const std::error_code& error_code, size_t bytes_transferred)
     {
@@ -140,7 +140,7 @@ void Session::doReadSome(Session* session, int source)
         session->start_idle_time_ = Clock::now();
 
         asio::async_write(
-            session->socket_[(source + kNumberOfSides - 1) % kNumberOfSides],
+            io->socket[(source + kNumberOfSides - 1) % kNumberOfSides],
             asio::const_buffer(session->io_->buffer[source].data(), bytes_transferred),
             [io, session, source](const std::error_code& error_code, size_t /* bytes_transferred */)
         {

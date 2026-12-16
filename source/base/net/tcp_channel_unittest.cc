@@ -950,6 +950,25 @@ TEST_F(TcpChannelTest, PeerDisappearanceIsReported)
 }
 
 //--------------------------------------------------------------------------------------------------
+// The message goes out in several parts. The channel is deleted when the first of them is already
+// sent and its completion waits in the queue of the thread.
+TEST_F(TcpChannelTest, ChannelCanBeDeletedInTheMiddleOfAWrite)
+{
+    ASSERT_NE(connectAuthenticatedPair(), 0);
+    resumeBothEnds();
+
+    worker_->invoke([this]()
+    {
+        client_channel_->send(0, QByteArray(1024 * 1024, 'x'));
+
+        delete client_channel_;
+        client_channel_ = nullptr;
+    });
+
+    EXPECT_TRUE(server_error_.wait(1, kWaitTimeout));
+}
+
+//--------------------------------------------------------------------------------------------------
 // A ClientHello without the ML-KEM key is refused before the server answers it.
 TEST_F(TcpChannelTest, ClientHelloWithoutTheKemKeyIsRefused)
 {

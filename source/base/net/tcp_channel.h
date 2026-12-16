@@ -216,7 +216,8 @@ protected:
     void onErrorOccurred(const Location& location, ErrorCode error_code);
 
     // The subclass captures the result in each transport handler so the buffers stay valid until
-    // the handler runs, and checks |alive| before touching the channel.
+    // the handler runs, and checks |alive| before touching the channel. It captures its socket as
+    // well, because asio sends and receives long data in parts and uses the socket between them.
     SharedPointer<IoState> ioState() const { return io_; }
 
 private:
