@@ -9,21 +9,29 @@ on:
       - 'LICENSE.md'
       - 'CONTRIBUTING.md'
       - 'CODE_OF_CONDUCT.md'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   VCPKG_BINARY_SOURCES: 'default,readwrite'
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/builds/vcpkg-bincache
+  VCPKG_DOWNLOADS: ${{ github.workspace }}/builds/vcpkg-downloads
+  QT_VERSION: 6.11.2
+  ANDROID_NDK_VERSION: 27.2.12479018
 
 jobs:
   build-android:
     name: android-arm64-${{ matrix.build_type }}
-    runs-on: win11
-    if: github.event_name == 'push'
+    runs-on: windows-2022
     strategy:
-      fail-fast: true
+      # A failed debug job must not cancel the release job that saves the vcpkg cache.
+      fail-fast: false
       matrix:
         build_type: [release, debug]
 
@@ -35,45 +43,131 @@ jobs:
           submodules: true
 
       # Step 2
-      # Host tooling (qtprotoc_host ExternalProject, arm64-android vcpkg host ports)
-      # is compiled with MSVC, so the Developer Command Prompt must be set up. This
-      # also puts the bundled Ninja on PATH, which the Ninja generator requires.
+      # Installs the MinGW Qt with the host tools next to the Android one. The last release of
+      # aqtinstall (3.3.0) cannot install Qt 6.11 for Windows, so a fixed commit is used.
+      - name: Install Qt
+        id: qt
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: ${{ env.QT_VERSION }}
+          target: android
+          arch: android_arm64_v8a
+          dir: ${{ github.workspace }}/builds
+          set-env: false
+          cache: true
+          aqtsource: git+https://github.com/miurahr/aqtinstall.git@076e1659807d0b362a3ed684d54c2e9c775eb9c7
+
+      # Step 3
+      # Qt uses the newest platform and build tools of the SDK, and the SDK of the image has beta
+      # versions, so a separate SDK is installed.
+      - name: Install Android SDK
+        run: |
+          $sdk = "$env:GITHUB_WORKSPACE\builds\android-sdk"
+          $ndk = "$sdk\ndk\$env:ANDROID_NDK_VERSION"
+          New-Item -ItemType Directory -Force -Path $sdk | Out-Null
+          Copy-Item "$env:ANDROID_HOME\licenses" $sdk -Recurse
+
+          $env:JAVA_HOME = $env:JAVA_HOME_21_X64
+          & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" "--sdk_root=$sdk" `
+            "platforms;android-36" "build-tools;36.0.0" "ndk;$env:ANDROID_NDK_VERSION"
+
+          $required = @(
+            "$sdk\platforms\android-36\android.jar"
+            "$sdk\build-tools\36.0.0\aapt2.exe"
+            "$ndk\build\cmake\android.toolchain.cmake"
+          )
+          $missing = @($required | Where-Object { !(Test-Path $_) })
+          if ($missing) { echo "Not installed:" $missing; exit 1 }
+
+          # CMake treats a backslash in these paths as an escape character.
+          @(
+            "JAVA_HOME=$env:JAVA_HOME"
+            "ANDROID_HOME=$sdk"
+            "ANDROID_SDK_ROOT=$sdk"
+            "ANDROID_NDK=$ndk"
+            "ANDROID_NDK_HOME=$ndk"
+            "ANDROID_NDK_ROOT=$ndk"
+            "QT_ANDROID_PATH=${{ steps.qt.outputs.qt-root-dir }}"
+            "QT_HOST_PATH=${{ steps.qt.outputs.qt-host-path }}"
+          ) -replace '\\', '/' >> $env:GITHUB_ENV
+
+      # Step 4
+      - name: Restore vcpkg cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-arm64-android-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vcpkg-arm64-android-
+
+      # Step 5
+      - name: Prepare vcpkg directories
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DOWNLOADS | Out-Null
+
+          $restored = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $restored.BaseName | Out-File $env:RUNNER_TEMP/vcpkg-restored.txt
+          echo "Restored packages: $($restored.Count)"
+
+      # Step 6
+      # The host tools (qtprotoc_host and the host packages of vcpkg) are built with MSVC.
       - name: Set MSVC parameters
         uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: amd64
           toolset: 14.44
 
-      # Step 3
-      - name: Configure and build APK
-        env:
-          # Android toolchain (installed on the self-hosted runner).
-          # Paths use forward slashes: CMake treats a backslash sequence like
-          # "\Q" as an invalid escape when these land in cache variables.
-          QT_ANDROID_PATH: C:/Qt/6.11.2/android_arm64_v8a
-          QT_HOST_PATH: C:/Qt/6.11.2/mingw_64
-          ANDROID_SDK_ROOT: C:/Android/sdk
-          ANDROID_NDK_ROOT: C:/Android/sdk/ndk/27.2.12479018
-          ANDROID_NDK_HOME: C:/Android/sdk/ndk/27.2.12479018
-          JAVA_HOME: C:/Program Files/Eclipse Adoptium/jdk-21.0.11.10-hotspot
-          # The APK target drives Gradle; the daemon inherits the stdout handle and
-          # keeps the build from returning, so run it without a daemon.
-          GRADLE_OPTS: -Dorg.gradle.daemon=false
-          VCPKG_DEFAULT_BINARY_CACHE: C:\vcpkg\bincache-arm64-android
-          VCPKG_DOWNLOADS: C:\vcpkg\downloads
+      # Step 7
+      # The Android build uses a single-config generator, so each build type has its own configure
+      # preset and build directory.
+      - name: Dependencies
+        id: dependencies
         run: |
-          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
-          New-Item -ItemType Directory -Force -Path $env:VCPKG_DOWNLOADS | Out-Null
+          cmake --preset ci-android-${{ matrix.build_type }} `
+            "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
 
-          # Build vcpkg dependencies (arm64-android target, x64-windows-static host).
-          # The Android build uses a single-config generator, so each build type has
-          # its own configure preset (and build directory).
-          cmake --preset ci-android-${{ matrix.build_type }}
+      # Step 8
+      # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
+      # that the current build does not use are removed, otherwise the cache grows with every update.
+      - name: Clean up vcpkg cache
+        id: cache
+        if: ${{ always() && steps.dependencies.outcome != 'skipped' }}
+        run: |
+          if ('${{ steps.dependencies.outcome }}' -eq 'success') {
+            $installed = 'builds/ci-android-${{ matrix.build_type }}/vcpkg_installed'
+            $used = @(Get-ChildItem "$installed/*/share/*/vcpkg_abi_info.txt" |
+              ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash })
+            Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip |
+              Where-Object { $_.BaseName -notin $used } | Remove-Item
+          }
 
-          # Build the APK (aggregate target: aspia_client + aspia_host)
+          $restored = @(Get-Content $env:RUNNER_TEMP/vcpkg-restored.txt)
+          $packages = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $added = @($packages | Where-Object { $_.BaseName -notin $restored })
+          echo "Packages: $($packages.Count), built in this run: $($added.Count)"
+          echo "changed=$($added.Count -gt 0)" >> $env:GITHUB_OUTPUT
+
+      # Step 9
+      # The release and debug jobs use the same packages, so only one of them saves the cache.
+      - name: Save vcpkg cache
+        if: ${{ always() && matrix.build_type == 'release' && steps.cache.outputs.changed == 'True' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-arm64-android-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Step 10
+      # Builds the APK files of both applications.
+      - name: Build
+        env:
+          # The Gradle daemon inherits the stdout handle and keeps the build from returning.
+          GRADLE_OPTS: -Dorg.gradle.daemon=false
+        run: |
           cmake --build --preset ci-android-apk-${{ matrix.build_type }}
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
 
-      # Step 4
+      # Step 11
       - name: Upload Artifacts
         uses: actions/upload-artifact@v7
         with:
@@ -82,4 +176,16 @@ jobs:
             ${{ github.workspace }}/builds/ci-android-${{ matrix.build_type }}/source/client/android-build/build/outputs/apk/${{ matrix.build_type }}/*.apk
             ${{ github.workspace }}/builds/ci-android-${{ matrix.build_type }}/source/host/android-build/build/outputs/apk/${{ matrix.build_type }}/*.apk
           if-no-files-found: error
+          retention-days: 7
+
+      # Step 12
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-android-arm64-${{ matrix.build_type }}
+          path: |
+            ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
+            ${{ github.workspace }}/builds/ci-android-${{ matrix.build_type }}/vcpkg-manifest-install.log
+          if-no-files-found: ignore
           retention-days: 7
