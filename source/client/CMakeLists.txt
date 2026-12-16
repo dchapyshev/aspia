@@ -84,6 +84,7 @@ list(APPEND SOURCE_CLIENT_TESTS
     router/router_session_unittest.cc
     router/router_test_fixture.h
     page_model_unittest.cc
+    password_hash_test_stub.cc
     search_page_model_unittest.cc
     storage/auto_backup_unittest.cc
     storage/backup_unittest.cc

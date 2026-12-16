@@ -64,3 +64,38 @@ TEST(PasswordHashTest, Scrypt)
         }
     }
 }
+
+TEST(PasswordHashTest, Argon2id)
+{
+    struct TestData
+    {
+        QString password;
+        std::string salt;
+        std::string expected;
+    } const kTestTable[] =
+    {
+        {
+            "MyPassword",
+            "ee7eb0e6fb24d445597f3e6f1e0cdd649c71f7cd5c9699e270d5dc69f2d6baa5",
+            "3a836ebe2c4965ad0623a5b890430dcd22632817caa4973b2e5337814c705725"
+        },
+
+        {
+            "OtherMyPassword",
+            "a180f6b02ceba827b430e88eeff0c3cb7f583ca99e6537970f30efb15a66c762",
+            "a5482a66dd1e7707436f4ca17cb77ad0a5d1a9a3b9cf267da130e529a28d987f"
+        }
+    };
+
+    for (size_t i = 0; i < std::size(kTestTable); ++i)
+    {
+        QByteArray result = PasswordHash::hash(
+            PasswordHash::Type::ARGON2ID,
+            SecureString(kTestTable[i].password),
+            QByteArray::fromHex(QByteArray::fromStdString(kTestTable[i].salt)));
+
+        QByteArray expected = QByteArray::fromHex(QByteArray::fromStdString(kTestTable[i].expected));
+
+        EXPECT_EQ(result, expected);
+    }
+}

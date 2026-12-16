@@ -824,7 +824,7 @@ void printRow(const std::string& label, double qregion_us, double region_us)
 // region sizes, for both scattered input (typical of DXGI/scaler/uneven diffs) and grid-aligned
 // scanline input (QRegion's favourable case). The build+consume row is the metric that matches how
 // the capture/codec pipeline actually uses regions.
-TEST(RegionBenchmark, Operations)
+TEST(RegionBenchmark, DISABLED_Operations)
 {
     std::mt19937 rng(7);
     // Clamp to the full screen bounds: the region is already inside, so this is the no-op clamp that

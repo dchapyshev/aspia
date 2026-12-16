@@ -619,8 +619,12 @@ private:
     std::string trace_;
 };
 
-// Every scenario runs with a number of seeds.
+// Every scenario runs with a number of seeds. The simulation is many times slower in a debug build.
+#if defined(NDEBUG)
 const quint32 kSeeds = 30;
+#else
+const quint32 kSeeds = 3;
+#endif
 
 class BandwidthControllerUdpStandTest : public testing::TestWithParam<quint32>
 {

@@ -222,7 +222,7 @@ void printResult(const BenchmarkResult& r)
 
 } // namespace
 
-TEST(bucket_pool_benchmark, malloc_vs_pool)
+TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
 {
     constexpr size_t kIterations = 500000;
     constexpr size_t kAllocSize = 200;

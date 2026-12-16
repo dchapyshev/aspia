@@ -73,7 +73,7 @@ TEST(FrameTest, NewFrameIsZeroed)
         ASSERT_EQ(data[i], 0) << "Byte " << i << " is not zeroed";
 }
 
-TEST(FrameTest, Performance)
+TEST(FrameTest, DISABLED_Performance)
 {
     QRect frame_rect(QPoint(0, 0), QSize(1024, 768));
     auto frame1 = createTestFrame(frame_rect, 0);
