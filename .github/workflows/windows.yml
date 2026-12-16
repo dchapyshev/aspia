@@ -9,38 +9,49 @@ on:
       - 'LICENSE.md'
       - 'CONTRIBUTING.md'
       - 'CODE_OF_CONDUCT.md'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   VCPKG_INSTALLED_DIR: ${{ github.workspace }}/builds/ci/vcpkg_installed
   VCPKG_BINARY_SOURCES: 'default,readwrite'
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/builds/vcpkg-bincache
+  VCPKG_DOWNLOADS: ${{ github.workspace }}/builds/vcpkg-downloads
 
 jobs:
   build-all-matrix:
     name: ${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
     runs-on: ${{ matrix.os }}
-    if: github.event_name == 'push'
     strategy:
-      fail-fast: true
+      # A failed debug job must not cancel the release job that saves the vcpkg cache.
+      fail-fast: false
       matrix:
         arch: [x86, x64, arm64]
         build_type: [release, debug]
         include:
-          - os: win11
-            arch: x86
+          # The windows-2025 image has no Windows Driver Kit, which the virtual display driver needs.
+          - arch: x86
+            os: windows-2022
             triplet: x86-windows-static
             msvc_arch: amd64_x86
-          - os: win11
-            arch: x64
+          - arch: x64
+            os: windows-2022
             triplet: x64-windows-static
             msvc_arch: amd64
-          - os: win11_arm64
-            arch: arm64
+          - arch: arm64
+            os: windows-11-arm
             triplet: arm64-windows-static
             msvc_arch: arm64
+
+    env:
+      VCPKG_TRIPLET: ${{ matrix.triplet }}
+      VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
 
     steps:
       # Step 1
@@ -50,67 +61,170 @@ jobs:
           submodules: true
 
       # Step 2
-      # On Windows runners, let's ensure to have the Developer Command Prompt
-      # environment setup correctly. As used here the Developer Command Prompt
-      # created is targeting x86 and using the default the Windows SDK.
-      - name: Set MSVC x86/x64 parameters
+      # The arm64 image has no WiX Toolset.
+      - name: Install WiX Toolset
+        if: ${{ matrix.arch == 'arm64' }}
+        env:
+          WIX_URL: https://github.com/wixtoolset/wix3/releases/download/wix3141rtm/wix314-binaries.zip
+          WIX_SHA256: 6ac824e1642d6f7277d0ed7ea09411a508f6116ba6fae0aa5f2c7daa2ff43d31
+        run: |
+          $archive = "$env:RUNNER_TEMP\wix.zip"
+          Invoke-WebRequest $env:WIX_URL -OutFile $archive
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash -ne $env:WIX_SHA256) { echo "Wrong WiX hash"; exit 1 }
+
+          Expand-Archive $archive "$env:RUNNER_TEMP\wix\bin"
+          echo "WIX=$env:RUNNER_TEMP\wix" >> $env:GITHUB_ENV
+
+      # Step 3
+      - name: Check build tools
+        id: image
+        run: |
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+
+          $kits = "${env:ProgramFiles(x86)}\Windows Kits\10"
+          $required = @(
+            "$env:WIX\bin\candle.exe"
+            "$kits\bin\10.0.26100.0\x86\wisubstg.vbs"
+            "$kits\bin\10.0.26100.0\x86\wilangid.vbs"
+            "$kits\Include\10.0.26100.0\um\iddcx\1.4"
+            "$kits\Include\wdf\umdf\2.27"
+          )
+          $missing = @($required | Where-Object { !(Test-Path $_) })
+          if ($missing) { echo "Not found on the image:" $missing; exit 1 }
+
+          echo "version=$env:ImageVersion" >> $env:GITHUB_OUTPUT
+
+      # Step 4
+      - name: Restore vcpkg cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-
+            vcpkg-${{ env.VCPKG_TRIPLET }}-
+
+      # Step 5
+      - name: Prepare vcpkg directories
+        run: |
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE | Out-Null
+          New-Item -ItemType Directory -Force -Path $env:VCPKG_DOWNLOADS | Out-Null
+
+          $restored = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $restored.BaseName | Out-File $env:RUNNER_TEMP/vcpkg-restored.txt
+          echo "Restored packages: $($restored.Count)"
+
+      # Step 6
+      # The arm64 image has Visual Studio 2026, where vcpkg uses the newest toolset by default.
+      # The dependencies must be built with the same toolset as the project.
+      - name: Set vcpkg toolset
+        if: ${{ matrix.arch == 'arm64' }}
+        run: |
+          $triplets = "$env:RUNNER_TEMP\triplets"
+          New-Item -ItemType Directory -Force -Path $triplets | Out-Null
+          Copy-Item "vcpkg4aspia/triplets/community/$env:VCPKG_TRIPLET.cmake" $triplets
+          Add-Content "$triplets/$env:VCPKG_TRIPLET.cmake" 'set(VCPKG_PLATFORM_TOOLSET_VERSION 14.44)'
+          echo "VCPKG_OVERLAY_TRIPLETS=$triplets" >> $env:GITHUB_ENV
+
+      # Step 7
+      - name: Set MSVC parameters
         uses: ilammy/msvc-dev-cmd@v1
-        if: matrix.arch != 'amd64_arm64'
         with:
           arch: ${{ matrix.msvc_arch }}
           toolset: 14.44
 
-      # Step 4
-      - name: Dependencies, Build, Tests (Windows/PowerShell)
-        env:
-          # This vars used inside CMake
-          VCPKG_DEFAULT_BINARY_CACHE: C:\vcpkg\bincache-${{ matrix.triplet }}
-          VCPKG_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DOWNLOADS: C:\vcpkg\downloads
+      # Step 8
+      # The step has its own timeout below the 6 hour limit of the job. The packages built before
+      # the timeout or before a new push cancels the run are still saved to the cache and the next
+      # run continues from them.
+      - name: Dependencies
+        id: dependencies
+        timeout-minutes: 300
+        run: cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
+
+      # Step 9
+      # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
+      # that the current build does not use are removed, otherwise the cache grows with every update.
+      - name: Clean up vcpkg cache
+        id: cache
+        if: ${{ always() && steps.dependencies.outcome != 'skipped' }}
         run: |
-          Get-ChildItem env:
+          if ('${{ steps.dependencies.outcome }}' -eq 'success') {
+            $used = @(Get-ChildItem "$env:VCPKG_INSTALLED_DIR/$env:VCPKG_TRIPLET/share/*/vcpkg_abi_info.txt" |
+              ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash })
+            Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip |
+              Where-Object { $_.BaseName -notin $used } | Remove-Item
+          }
 
-          if (!$env:VCPKG_TRIPLET) { echo "VCPKG_TRIPLET is empty"; exit 1; }
+          $restored = @(Get-Content $env:RUNNER_TEMP/vcpkg-restored.txt)
+          $packages = @(Get-ChildItem $env:VCPKG_DEFAULT_BINARY_CACHE -Recurse -Filter *.zip)
+          $added = @($packages | Where-Object { $_.BaseName -notin $restored })
+          echo "Packages: $($packages.Count), built in this run: $($added.Count)"
+          echo "changed=$($added.Count -gt 0)" >> $env:GITHUB_OUTPUT
 
-          New-Item -ItemType Directory -Force -Path $env:VCPKG_DEFAULT_BINARY_CACHE
-          New-Item -ItemType Directory -Force -Path $env:VCPKG_DOWNLOADS
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
 
-          # Build vcpkg dependencies
-          cmake --preset ci
+      # Step 10
+      # The release and debug jobs use the same packages, so only one of them saves the cache.
+      - name: Save vcpkg cache
+        if: ${{ always() && matrix.build_type == 'release' && steps.cache.outputs.changed == 'True' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-          # Build project
-          cmake --build --preset ci-${{ matrix.build_type }}
+      # Step 11
+      - name: Build
+        id: build
+        run: cmake --build --preset ci-${{ matrix.build_type }}
 
-          # Run tests
-          ctest --preset ci-${{ matrix.build_type }}
+      # Step 12
+      - name: Tests
+        timeout-minutes: 120
+        run: ctest --preset ci-${{ matrix.build_type }} --output-on-failure --timeout 3600
 
-      # Step 5
-      - name: Get version
-        id: version
-        working-directory: ${{ github.workspace }}
+      # Step 13
+      # The packages are built even if the tests fail.
+      - name: Build MSI packages
+        id: msi
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           $text = Get-Content CMakeLists.txt -Raw
-          $major = [regex]::Match($text, 'set\(ASPIA_VERSION_MAJOR\s+(\d+)\)').Groups[1].Value
-          $minor = [regex]::Match($text, 'set\(ASPIA_VERSION_MINOR\s+(\d+)\)').Groups[1].Value
-          $patch = [regex]::Match($text, 'set\(ASPIA_VERSION_PATCH\s+(\d+)\)').Groups[1].Value
-          if (!$major -or !$minor -or !$patch) { echo "version not found in CMakeLists.txt"; exit 1 }
-          $line = "version=$major.$minor.$patch"
-          [System.IO.File]::AppendAllText($env:GITHUB_OUTPUT, "$line`n", [System.Text.UTF8Encoding]::new($false))
+          $version = ('MAJOR', 'MINOR', 'PATCH' | ForEach-Object {
+            [regex]::Match($text, "set\(ASPIA_VERSION_$_\s+(\d+)\)").Groups[1].Value }) -join '.'
 
-      # Step 6
-      - name: Build MSI packages
-        run: |
-          installer/windows/build.cmd ${{ steps.version.outputs.version }} ${{ matrix.arch }} ${{ github.workspace }} ${{ github.workspace }}/builds/ci/${{ matrix.build_type }}
-        shell: cmd
-        working-directory: ${{ github.workspace }}
+          $output = "$env:GITHUB_WORKSPACE/builds/ci/${{ matrix.build_type }}"
+          cmd /c "installer\windows\build.cmd $version ${{ matrix.arch }} $env:GITHUB_WORKSPACE $output"
 
-      # Step 7
+          # build.cmd does not report errors.
+          $products = if ('${{ matrix.arch }}' -eq 'x86') { 'host' } else { 'host', 'client', 'router', 'relay' }
+          $missing = @($products |
+            ForEach-Object { "$output/aspia-$_-$version-${{ matrix.arch }}.msi" } |
+            Where-Object { !(Test-Path $_) })
+          if ($missing) { echo "Not built:" $missing; exit 1 }
+
+          Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
+          exit 0
+
+      # Step 14
       - name: Upload Artifacts
+        if: ${{ !cancelled() && steps.msi.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
           name: build-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
-          path: |
-            ${{ github.workspace }}/builds/ci/${{ matrix.build_type }}/*-${{ matrix.arch }}.msi
+          path: ${{ github.workspace }}/builds/ci/${{ matrix.build_type }}/*-${{ matrix.arch }}.msi
           if-no-files-found: error
+          retention-days: 7
+
+      # Step 15
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
+          path: |
+            ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
+            ${{ github.workspace }}/builds/ci/vcpkg-manifest-install.log
+            ${{ github.workspace }}/builds/ci/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
           retention-days: 7
