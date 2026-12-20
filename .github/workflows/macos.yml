@@ -9,33 +9,46 @@ on:
       - 'LICENSE.md'
       - 'CONTRIBUTING.md'
       - 'CODE_OF_CONDUCT.md'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
   VCPKG_INSTALLED_DIR: ${{ github.workspace }}/builds/ci/vcpkg_installed
   VCPKG_BINARY_SOURCES: 'default,readwrite'
+  VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/builds/vcpkg-bincache
+  VCPKG_DOWNLOADS: ${{ github.workspace }}/builds/vcpkg-downloads
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build-all-matrix:
-    name: ${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
-    runs-on: ${{ matrix.os }}
-    if: github.event_name == 'push'
+    name: macos-${{ matrix.arch }}-${{ matrix.build_type }}
+    # The release is built with Xcode 27 on Apple Silicon for both architectures: the x86_64 host
+    # tools and tests run under Rosetta.
+    runs-on: xcode-27
     strategy:
-      fail-fast: true
+      # A failed debug job must not cancel the release job that saves the vcpkg cache.
+      fail-fast: false
       matrix:
-        os: [macos15]
         arch: [arm64, x86_64]
         build_type: [release, debug]
         include:
-          - os: macos15
-            arch: x86_64
-            triplet: x64-osx
-          - os: macos15
-            arch: arm64
+          - arch: arm64
             triplet: arm64-osx
+          - arch: x86_64
+            triplet: x64-osx
+
+    env:
+      VCPKG_TRIPLET: ${{ matrix.triplet }}
+      VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
 
     steps:
       # Step 1
@@ -45,55 +58,114 @@ jobs:
           submodules: true
 
       # Step 2
-      - name: Dependencies, Build, Tests (MacOS/Bash)
+      # The default Xcode of the image is older than the one the release is built with. The first
+      # version of the list that the image has is used.
+      - name: Select Xcode
+        id: image
         env:
-          # This vars used inside CMake
-          VCPKG_DEFAULT_BINARY_CACHE: /opt/vcpkg/bincache-${{ matrix.triplet }}
-          VCPKG_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DOWNLOADS: /opt/vcpkg/downloads
+          XCODE_VERSIONS: 27.3 27.2
         run: |
-          env
-
-          if [ -z "${{ matrix.triplet }}" ]; then
-            echo "VCPKG_TRIPLET is empty"
+          for version in $XCODE_VERSIONS; do
+            xcode="/Applications/Xcode_$version.app"
+            if [ -d "$xcode" ]; then break; fi
+            xcode=""
+          done
+          if [ -z "$xcode" ]; then
+            echo "None of Xcode $XCODE_VERSIONS is on the image:"
+            ls -d /Applications/Xcode*
             exit 1
           fi
 
-          # Need to backup vcpkg executable to prevent it's rebuild/redownload each time. The backup
-          # is named after the tool release the vcpkg scripts require, so after a vcpkg update the
-          # old executable is not restored and the toolchain downloads the required one. The checkout
-          # does not clean the submodules, so the executable of an earlier run is removed first.
-          rm -f vcpkg4aspia/vcpkg
-          VCPKG_TOOL_TAG=$(sed -n 's/^VCPKG_TOOL_RELEASE_TAG=//p' vcpkg4aspia/scripts/vcpkg-tool-metadata.txt | tr -d '\r')
-          VCPKG_BACKUP=$VCPKG_DEFAULT_BINARY_CACHE/vcpkg-$VCPKG_TOOL_TAG.bak
+          export DEVELOPER_DIR="$xcode/Contents/Developer"
+          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> "$GITHUB_ENV"
+          echo "version=$ImageVersion-xcode$version" >> "$GITHUB_OUTPUT"
 
-          if [ -f $VCPKG_BACKUP ]; then
-            echo "Restore vcpkg executable"
-            cp $VCPKG_BACKUP vcpkg4aspia/vcpkg
+          xcodebuild -version
+          df -h /
+
+      # Step 3
+      # vcpkg needs them to build libvpx and the ports with autotools.
+      - name: Install build tools
+        env:
+          HOMEBREW_NO_AUTO_UPDATE: 1
+          HOMEBREW_NO_INSTALL_CLEANUP: 1
+        run: brew install autoconf autoconf-archive automake libtool nasm
+
+      # Step 4
+      - name: Restore vcpkg cache
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-
+            vcpkg-${{ env.VCPKG_TRIPLET }}-
+
+      # Step 5
+      - name: Prepare vcpkg directories
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE" "$VCPKG_DOWNLOADS"
+
+          find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' -exec basename {} .zip \; |
+            sort > "$RUNNER_TEMP/vcpkg-restored.txt"
+          echo "Restored packages: $(wc -l < "$RUNNER_TEMP/vcpkg-restored.txt")"
+
+      # Step 6
+      # The step has its own timeout below the 6 hour limit of the job. The packages built before
+      # the timeout or before a new push cancels the run are still saved to the cache and the next
+      # run continues from them.
+      - name: Dependencies
+        id: dependencies
+        timeout-minutes: 300
+        run: cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
+
+      # Step 7
+      # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
+      # that the current build does not use are removed, otherwise the cache grows with every update.
+      - name: Clean up vcpkg cache
+        id: cache
+        if: ${{ always() && steps.dependencies.outcome != 'skipped' }}
+        run: |
+          used="$RUNNER_TEMP/vcpkg-used.txt"
+          packages="$RUNNER_TEMP/vcpkg-packages.txt"
+
+          if [ '${{ steps.dependencies.outcome }}' = 'success' ]; then
+            shasum -a 256 "$VCPKG_INSTALLED_DIR/$VCPKG_TRIPLET"/share/*/vcpkg_abi_info.txt |
+              cut -d ' ' -f 1 > "$used"
+            find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' | while read -r package; do
+              if ! grep -qx "$(basename "$package" .zip)" "$used"; then rm "$package"; fi
+            done
           fi
 
-          mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
-          mkdir -p $VCPKG_DOWNLOADS
+          find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' -exec basename {} .zip \; |
+            sort > "$packages"
+          added=$(comm -13 "$RUNNER_TEMP/vcpkg-restored.txt" "$packages" | wc -l)
+          echo "Packages: $(wc -l < "$packages"), built in this run: $added"
+          if [ "$added" -gt 0 ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
 
-          # Qt 6.10+ requires full Xcode, switch from CommandLineTools
-          export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-          echo "DEVELOPER_DIR=$DEVELOPER_DIR" >> $GITHUB_ENV
-          xcodebuild -version
+          df -h /
 
-          # The runner is not started from a login shell and has no Homebrew in PATH. vcpkg needs
-          # python3 from Homebrew: meson requires a newer one than the system has.
-          export PATH="/Applications/CMake.app/Contents/bin:/opt/homebrew/bin:$PATH"
+      # Step 8
+      # The release and debug jobs use the same packages, so only one of them saves the cache.
+      - name: Save vcpkg cache
+        if: ${{ always() && matrix.build_type == 'release' && steps.cache.outputs.changed == 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.VCPKG_DEFAULT_BINARY_CACHE }}
+          key: vcpkg-${{ env.VCPKG_TRIPLET }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
 
-          # Build vcpkg dependencies
-          arch -arch ${{ matrix.arch }} cmake --preset ci
+      # Step 9
+      - name: Build
+        id: build
+        run: cmake --build --preset ci-${{ matrix.build_type }}
 
-          # Build project
-          arch -arch ${{ matrix.arch }} cmake --build --preset ci-${{ matrix.build_type }}
-
-          # The tests seal with OSCrypt, which keeps its key in the keychain. The login keychain of
-          # the runner is locked and nobody is there to unlock it, so the tests get a throwaway
-          # keychain with the key already in it, readable by every test binary.
+      # Step 10
+      # The tests seal with OSCrypt, which keeps its key in the keychain. An item created by one test
+      # binary is not readable by another one without a prompt, so the tests get a throwaway keychain
+      # with the key already in it, readable by every test binary.
+      - name: Tests
+        timeout-minutes: 120
+        run: |
           KEYCHAIN="$RUNNER_TEMP/aspia-ci.keychain-db"
           security create-keychain -p ci "$KEYCHAIN"
           security set-keychain-settings "$KEYCHAIN"
@@ -101,25 +173,13 @@ jobs:
           security add-generic-password -A -s Aspia -a OSCrypt -X "$(openssl rand -hex 32)" "$KEYCHAIN"
           security list-keychains -d user -s "$KEYCHAIN" login.keychain-db
 
-          # Run tests
-          ctest --preset ci-${{ matrix.build_type }}
+          ctest --preset ci-${{ matrix.build_type }} --output-on-failure --timeout 3600
 
-          # Need to backup vcpkg executable to prevent it's rebuild/redownload each time
-          if [ -f vcpkg4aspia/vcpkg ]; then
-            echo "Backup vcpkg executable"
-            rm -f $VCPKG_DEFAULT_BINARY_CACHE/vcpkg*.bak
-            cp vcpkg4aspia/vcpkg $VCPKG_BACKUP
-          fi
-
-      # Step 3
-      - name: Remove the test keychain
-        if: always()
-        run: |
-          security list-keychains -d user -s login.keychain-db
-          security delete-keychain "$RUNNER_TEMP/aspia-ci.keychain-db" || true
-
-      # Step 4
+      # Step 11
+      # The packages are built even if the tests fail.
       - name: Build installers (.pkg)
+        id: pkg
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: |
           case "${{ matrix.build_type }}" in
             release) CONFIG=Release ;;
@@ -127,20 +187,32 @@ jobs:
             *) echo "Unknown build_type: ${{ matrix.build_type }}"; exit 1 ;;
           esac
 
-          "${{ github.workspace }}/installer/macos/build_host_pkg.sh" \
-            "${{ github.workspace }}/builds/ci/${CONFIG}/aspia_host.app" \
-            --output "${{ github.workspace }}/aspia-host-${{ matrix.arch }}-${{ matrix.build_type }}.pkg"
+          for component in host client; do
+            installer/macos/build_${component}_pkg.sh "builds/ci/$CONFIG/aspia_$component.app" \
+              --output "$GITHUB_WORKSPACE/aspia-$component-${{ matrix.arch }}-${{ matrix.build_type }}.pkg"
+          done
 
-          "${{ github.workspace }}/installer/macos/build_client_pkg.sh" \
-            "${{ github.workspace }}/builds/ci/${CONFIG}/aspia_client.app" \
-            --output "${{ github.workspace }}/aspia-client-${{ matrix.arch }}-${{ matrix.build_type }}.pkg"
+          df -h /
 
-      # Step 5
+      # Step 12
       - name: Upload Artifacts
+        if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: build-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
-          path: |
-            ${{ github.workspace }}/*.pkg
+          name: build-macos-${{ matrix.arch }}-${{ matrix.build_type }}
+          path: ${{ github.workspace }}/*.pkg
           if-no-files-found: error
+          retention-days: 7
+
+      # Step 13
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-macos-${{ matrix.arch }}-${{ matrix.build_type }}
+          path: |
+            ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
+            ${{ github.workspace }}/builds/ci/vcpkg-manifest-install.log
+            ${{ github.workspace }}/builds/ci/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
           retention-days: 7
