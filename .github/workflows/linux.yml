@@ -52,7 +52,8 @@ jobs:
             triplet: arm64-linux
 
     env:
-      LANG: C.UTF-8
+      # Qt sorts without ICU in the C locale, and the tests of the sorted lists fail.
+      LANG: en_US.UTF-8
       VCPKG_TRIPLET: ${{ matrix.triplet }}
       VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
 
@@ -79,9 +80,9 @@ jobs:
 
           dnf -y -q install \
             autoconf autoconf-archive automake bison diffutils dpkg dpkg-dev file findutils flex \
-            gcc-toolset-12-binutils gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gettext git gperf \
-            libtool m4 make nasm patch perl pkgconf-pkg-config python3.11 python3.11-jinja2 \
-            rpm-build tar unzip which xz zip zstd
+            gcc-toolset-12-binutils gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gettext git \
+            glibc-langpack-en gperf libtool m4 make nasm patch perl pkgconf-pkg-config \
+            python3.11 python3.11-jinja2 rpm-build tar unzip which xz zip zstd
 
           dnf -y -q install \
             at-spi2-core-devel bzip2-devel dbus-devel expat-devel flite-devel fontconfig-devel \
