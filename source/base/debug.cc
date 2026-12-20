@@ -52,7 +52,7 @@ void debugBreak()
 #endif // Q_OS_WINDOWS
 
 #else // Q_CC_*
-#define Compiller support not implemented
+#error Compiler support not implemented
 #endif // Q_CC_*
 
 #elif defined(Q_PROCESSOR_ARM_64)
