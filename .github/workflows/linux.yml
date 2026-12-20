@@ -9,113 +9,299 @@ on:
       - 'LICENSE.md'
       - 'CONTRIBUTING.md'
       - 'CODE_OF_CONDUCT.md'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 env:
-  VCPKG_INSTALLED_DIR: ${{ github.workspace }}/builds/ci/vcpkg_installed
   VCPKG_BINARY_SOURCES: 'default,readwrite'
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build-all-matrix:
-    name: ${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
+    name: alma8.10-${{ matrix.arch }}-${{ matrix.build_type }}
     runs-on: ${{ matrix.os }}
-    if: github.event_name == 'push'
+    # The release is built on AlmaLinux 8.10. GitHub has no such runner, so the job runs in a
+    # container and takes nothing but the kernel from the Ubuntu of the runner.
+    container:
+      image: almalinux:8.10
+      volumes:
+        - /opt:/host/opt
+        - /usr/local:/host/usr/local
+        - /usr/share:/host/usr/share
     strategy:
-      fail-fast: true
+      # A failed debug job must not cancel the release job that saves the vcpkg cache.
+      fail-fast: false
       matrix:
-        os: [alma8.10, alma8.10_arm64]
+        arch: [x64, arm64]
         build_type: [release, debug]
         include:
-          - os: alma8.10
-            arch: x64
+          - arch: x64
+            os: ubuntu-26.04
             triplet: x64-linux
-          - os: alma8.10_arm64
-            arch: arm64
+          - arch: arm64
+            os: ubuntu-26.04-arm
             triplet: arm64-linux
+
+    env:
+      LANG: C.UTF-8
+      VCPKG_TRIPLET: ${{ matrix.triplet }}
+      VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
 
     steps:
       # Step 1
+      # A debug build does not fit into the free space of the runner.
+      - name: Free disk space
+        run: |
+          df -h /host/opt
+          rm -rf /host/usr/local/lib/android \
+                 /host/usr/local/.ghcup \
+                 /host/usr/share/dotnet \
+                 /host/usr/share/swift \
+                 /host/opt/hostedtoolcache/*
+          df -h /host/opt
+
+      # Step 2
+      # The development packages are the ones of the machines the release is built on. Git must be
+      # there before the checkout, which does not get the submodules without it.
+      - name: Install packages
+        run: |
+          dnf -y -q install epel-release dnf-plugins-core
+          dnf config-manager --set-enabled powertools
+
+          dnf -y -q install \
+            autoconf autoconf-archive automake bison diffutils dpkg dpkg-dev file findutils flex \
+            gcc-toolset-12-binutils gcc-toolset-12-gcc gcc-toolset-12-gcc-c++ gettext git gperf \
+            libtool m4 make nasm patch perl pkgconf-pkg-config python3.11 python3.11-jinja2 \
+            rpm-build tar unzip which xz zip zstd
+
+          dnf -y -q install \
+            at-spi2-core-devel bzip2-devel dbus-devel expat-devel flite-devel fontconfig-devel \
+            freetype-devel gettext-devel glib2-devel graphite2-devel harfbuzz-devel libX11-devel \
+            libXau-devel libXdmcp-devel libdrm-devel libepoxy-devel libglvnd-devel libicu-devel \
+            libpciaccess-devel libpng-devel libtool-ltdl-devel libuuid-devel libxcb-devel \
+            libxkbcommon-devel libxkbcommon-x11-devel mesa-libEGL-devel mesa-libgbm-devel \
+            pam-devel pcre-devel pipewire-devel procps-ng-devel pulseaudio-libs-devel \
+            speech-dispatcher-devel systemd-devel systemtap-sdt-devel xcb-util-cursor-devel \
+            xcb-util-devel xcb-util-image-devel xcb-util-keysyms-devel xcb-util-renderutil-devel \
+            xcb-util-wm-devel xkeyboard-config-devel xorg-x11-proto-devel
+
+      # Step 3
       - name: Checkout
         uses: actions/checkout@v6
         with:
           submodules: true
 
-      # Step 2
-      - name: Dependencies, Build, Tests (Linux/Bash)
+      # Step 4
+      # The versions of AlmaLinux are too old for the project and for the vcpkg ports.
+      - name: Install build tools
+        id: image
         env:
-          # This vars used inside CMake
-          VCPKG_DEFAULT_BINARY_CACHE: /home/shared/vcpkg/bincache-${{ matrix.triplet }}
-          VCPKG_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
-          VCPKG_DOWNLOADS: /home/shared/vcpkg/downloads
+          CMAKE_VERSION: 4.3.3
+          CMAKE_SHA256_x64: 927b2368a946c37269c3a66225ab00544e756459cdd0b5d0da438694fb9ff802
+          CMAKE_SHA256_arm64: 9ea38356dbd3e32e51029a3e09a0f2f8e117ef4fbcaad7a21ffb36409bbd5cb4
+          NINJA_VERSION: 1.13.2
+          NINJA_SHA256_x64: 5749cbc4e668273514150a80e387a957f933c6ed3f5f11e03fb30955e2bbead6
+          NINJA_SHA256_arm64: fd2cacc8050a7f12a16a2e48f9e06fca5c14fc4c2bee2babb67b58be17a607fc
+          BISON_VERSION: 3.8.2
+          BISON_SHA256: 9bba0214ccf7f1079c5d59210045227bcf619519840ebfa80cd3849cff5a5bf2
+          AUTOCONF_VERSION: 2.71
+          AUTOCONF_SHA256: f14c83cfebcc9427f2c3cea7258bd90df972d92eb26752da4ddad81c87a0faa4
         run: |
-          # AlmaLinux self-hosted runner: enable the gcc-toolset-12 compiler and the locally built
-          # cmake/ninja (both newer than the system packages).
-          if [ -f /opt/rh/gcc-toolset-12/enable ]; then
-            source /opt/rh/gcc-toolset-12/enable
-            export PATH=/usr/local/bin:$PATH
-            export CC=gcc CXX=g++
-          fi
-
-          env
-
-          if [ -z "${{ matrix.triplet }}" ]; then
-            echo "VCPKG_TRIPLET is empty"
-            exit 1
-          fi
-
-          # Need to backup vcpkg executable to prevent it's rebuild/redownload each time. The backup
-          # is named after the tool release the vcpkg scripts require, so after a vcpkg update the
-          # old executable is not restored and the toolchain downloads the required one. The checkout
-          # does not clean the submodules, so the executable of an earlier run is removed first.
-          rm -f vcpkg4aspia/vcpkg
-          VCPKG_TOOL_TAG=$(sed -n 's/^VCPKG_TOOL_RELEASE_TAG=//p' vcpkg4aspia/scripts/vcpkg-tool-metadata.txt | tr -d '\r')
-          VCPKG_BACKUP=$VCPKG_DEFAULT_BINARY_CACHE/vcpkg-$VCPKG_TOOL_TAG.bak
-
-          if [ -f $VCPKG_BACKUP ]; then
-            echo "Restore vcpkg executable"
-            cp $VCPKG_BACKUP vcpkg4aspia/vcpkg
-          fi
-
-          mkdir -p $VCPKG_DEFAULT_BINARY_CACHE
-          mkdir -p $VCPKG_DOWNLOADS
-
-          # Build vcpkg dependencies
-          cmake --preset ci
-
-          # Build project
-          cmake --build --preset ci-${{ matrix.build_type }}
-
-          # Run tests
-          ctest --preset ci-${{ matrix.build_type }}
-
-          # Create deb and rpm packages
-          case "${{ matrix.build_type }}" in
-            release) config=Release ;;
-            debug) config=Debug ;;
+          case "${{ matrix.arch }}" in
+            x64)
+              cmake_package=cmake-$CMAKE_VERSION-linux-x86_64.tar.gz
+              cmake_sha256=$CMAKE_SHA256_x64
+              ninja_package=ninja-linux.zip
+              ninja_sha256=$NINJA_SHA256_x64
+              ;;
+            arm64)
+              cmake_package=cmake-$CMAKE_VERSION-linux-aarch64.tar.gz
+              cmake_sha256=$CMAKE_SHA256_arm64
+              ninja_package=ninja-linux-aarch64.zip
+              ninja_sha256=$NINJA_SHA256_arm64
+              ;;
+            *) echo "Unknown arch: ${{ matrix.arch }}"; exit 1 ;;
           esac
 
-          installer/linux/build_packages.sh \
-              --build-dir ${{ github.workspace }}/builds/ci/$config \
-              --output-dir ${{ github.workspace }}
+          download() {
+            curl -fsSL --retry 5 --retry-connrefused "$1" -o "$2"
+            echo "$3  $2" | sha256sum -c -
+          }
 
-          # Need to backup vcpkg executable to prevent it's rebuild/redownload each time
-          if [ -f vcpkg4aspia/vcpkg ]; then
-            echo "Backup vcpkg executable"
-            rm -f $VCPKG_DEFAULT_BINARY_CACHE/vcpkg*.bak
-            cp vcpkg4aspia/vcpkg $VCPKG_BACKUP
+          tools="$RUNNER_TEMP/tools"
+          mkdir -p "$tools"
+          cd "$tools"
+
+          github=https://github.com
+          download "$github/Kitware/CMake/releases/download/v$CMAKE_VERSION/$cmake_package" \
+            cmake.tar.gz "$cmake_sha256"
+          tar -xzf cmake.tar.gz -C /usr/local --strip-components=1
+
+          download "$github/ninja-build/ninja/releases/download/v$NINJA_VERSION/$ninja_package" \
+            ninja.zip "$ninja_sha256"
+          unzip -q -o ninja.zip -d /usr/local/bin
+
+          gnu=https://ftpmirror.gnu.org/gnu
+          download "$gnu/bison/bison-$BISON_VERSION.tar.xz" bison.tar.xz "$BISON_SHA256"
+          download "$gnu/autoconf/autoconf-$AUTOCONF_VERSION.tar.xz" autoconf.tar.xz "$AUTOCONF_SHA256"
+
+          source /opt/rh/gcc-toolset-12/enable
+          for tool in "bison-$BISON_VERSION" "autoconf-$AUTOCONF_VERSION"; do
+            tar -xJf "${tool%-*}.tar.xz"
+            (cd "$tool" && ./configure -q && make -s -j "$(nproc)" && make -s install) > "$tool.log" 2>&1 ||
+              { cat "$tool.log"; exit 1; }
+          done
+
+          ln -s /usr/bin/python3.11 /usr/local/bin/python3
+
+          cd "$GITHUB_WORKSPACE"
+          rm -rf "$tools"
+
+          # The workspace belongs to the user of the runner and the container runs as root.
+          git config --global --add safe.directory '*'
+
+          # The workspace has another path in the container than the github.workspace expression.
+          echo "VCPKG_INSTALLED_DIR=$GITHUB_WORKSPACE/builds/ci/vcpkg_installed" >> "$GITHUB_ENV"
+          echo "VCPKG_DEFAULT_BINARY_CACHE=$GITHUB_WORKSPACE/builds/vcpkg-bincache" >> "$GITHUB_ENV"
+          echo "VCPKG_DOWNLOADS=$GITHUB_WORKSPACE/builds/vcpkg-downloads" >> "$GITHUB_ENV"
+
+          echo "version=alma8.10-gcc$(gcc -dumpfullversion)" >> "$GITHUB_OUTPUT"
+
+          gcc --version | head -n 1
+          cmake --version | head -n 1
+          echo "ninja $(ninja --version)"
+          bison --version | head -n 1
+          autoconf --version | head -n 1
+          python3 --version
+
+      # Step 5
+      - name: Restore vcpkg cache
+        uses: actions/cache/restore@v6
+        with:
+          path: builds/vcpkg-bincache
+          key: vcpkg-${{ matrix.triplet }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            vcpkg-${{ matrix.triplet }}-${{ steps.image.outputs.version }}-
+            vcpkg-${{ matrix.triplet }}-
+
+      # Step 6
+      - name: Prepare vcpkg directories
+        run: |
+          mkdir -p "$VCPKG_DEFAULT_BINARY_CACHE" "$VCPKG_DOWNLOADS"
+
+          find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' -exec basename {} .zip \; |
+            sort > "$RUNNER_TEMP/vcpkg-restored.txt"
+          echo "Restored packages: $(wc -l < "$RUNNER_TEMP/vcpkg-restored.txt")"
+
+      # Step 7
+      # The step has its own timeout below the 6 hour limit of the job. The packages built before
+      # the timeout or before a new push cancels the run are still saved to the cache and the next
+      # run continues from them.
+      - name: Dependencies
+        id: dependencies
+        timeout-minutes: 300
+        run: |
+          source /opt/rh/gcc-toolset-12/enable
+          export CC=gcc CXX=g++
+
+          cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
+
+      # Step 8
+      # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
+      # that the current build does not use are removed, otherwise the cache grows with every update.
+      - name: Clean up vcpkg cache
+        id: cache
+        if: ${{ always() && steps.dependencies.outcome != 'skipped' }}
+        run: |
+          used="$RUNNER_TEMP/vcpkg-used.txt"
+          packages="$RUNNER_TEMP/vcpkg-packages.txt"
+
+          if [ '${{ steps.dependencies.outcome }}' = 'success' ]; then
+            sha256sum "$VCPKG_INSTALLED_DIR/$VCPKG_TRIPLET"/share/*/vcpkg_abi_info.txt |
+              cut -d ' ' -f 1 > "$used"
+            find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' | while read -r package; do
+              if ! grep -qx "$(basename "$package" .zip)" "$used"; then rm "$package"; fi
+            done
           fi
 
-      # Step 4
+          find "$VCPKG_DEFAULT_BINARY_CACHE" -name '*.zip' -exec basename {} .zip \; |
+            sort > "$packages"
+          added=$(comm -13 "$RUNNER_TEMP/vcpkg-restored.txt" "$packages" | wc -l)
+          echo "Packages: $(wc -l < "$packages"), built in this run: $added"
+          if [ "$added" -gt 0 ]; then echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+
+          df -h /host/opt
+
+      # Step 9
+      # The release and debug jobs use the same packages, so only one of them saves the cache.
+      - name: Save vcpkg cache
+        if: ${{ always() && matrix.build_type == 'release' && steps.cache.outputs.changed == 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: builds/vcpkg-bincache
+          key: vcpkg-${{ matrix.triplet }}-${{ steps.image.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+
+      # Step 10
+      # Linking a debug executable takes about 3 GB of memory. By default Ninja runs two jobs more
+      # than there are cores, which is too many for the 16 GB of the runner.
+      - name: Build
+        id: build
+        run: |
+          source /opt/rh/gcc-toolset-12/enable
+          cmake --build --preset ci-${{ matrix.build_type }} -j "$(nproc)"
+
+      # Step 11
+      - name: Tests
+        timeout-minutes: 120
+        run: ctest --preset ci-${{ matrix.build_type }} --output-on-failure --timeout 3600
+
+      # Step 12
+      # The packages are built even if the tests fail.
+      - name: Build packages (.deb, .rpm)
+        id: packages
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: |
+          case "${{ matrix.build_type }}" in
+            release) CONFIG=Release ;;
+            debug)   CONFIG=Debug ;;
+            *) echo "Unknown build_type: ${{ matrix.build_type }}"; exit 1 ;;
+          esac
+
+          source /opt/rh/gcc-toolset-12/enable
+          installer/linux/build_packages.sh --build-dir "builds/ci/$CONFIG" --output-dir "$GITHUB_WORKSPACE"
+
+          df -h /host/opt
+
+      # Step 13
       - name: Upload Artifacts
+        if: ${{ !cancelled() && steps.packages.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: build-${{ matrix.os }}-${{ matrix.arch }}-${{ matrix.build_type }}
+          name: build-alma8.10-${{ matrix.arch }}-${{ matrix.build_type }}
           path: |
-            ${{ github.workspace }}/*.deb
-            ${{ github.workspace }}/*.rpm
+            *.deb
+            *.rpm
           if-no-files-found: error
+          retention-days: 7
+
+      # Step 14
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs-alma8.10-${{ matrix.arch }}-${{ matrix.build_type }}
+          path: |
+            vcpkg4aspia/buildtrees/**/*.log
+            builds/ci/vcpkg-manifest-install.log
+            builds/ci/Testing/Temporary/LastTest.log
+          if-no-files-found: ignore
           retention-days: 7
