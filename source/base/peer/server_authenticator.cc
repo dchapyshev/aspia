@@ -754,7 +754,8 @@ void ServerAuthenticator::doSessionChallenge()
     version->set_revision(GIT_COMMIT_COUNT);
 
     session_challenge.set_os_name(SysInfo::operatingSystemName().toStdString());
-    session_challenge.set_computer_name(SysInfo::computerName().toStdString());
+    session_challenge.set_computer_name(
+        SysInfo::computerName().left(kMaxComputerNameLength).toStdString());
     session_challenge.set_cpu_cores(static_cast<quint32>(SysInfo::processorThreads()));
     session_challenge.set_arch(QSysInfo::buildCpuArchitecture().toStdString());
 

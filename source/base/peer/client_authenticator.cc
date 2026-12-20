@@ -725,7 +725,7 @@ void ClientAuthenticator::sendSessionResponse()
     version->set_revision(GIT_COMMIT_COUNT);
 
     response.set_os_name(SysInfo::operatingSystemName().toStdString());
-    response.set_computer_name(SysInfo::computerName().toStdString());
+    response.set_computer_name(SysInfo::computerName().left(kMaxComputerNameLength).toStdString());
     response.set_cpu_cores(static_cast<quint32>(SysInfo::processorThreads()));
     response.set_display_name(display_name_.toStdString());
     response.set_arch(QSysInfo::buildCpuArchitecture().toStdString());

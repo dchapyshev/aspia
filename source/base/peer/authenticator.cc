@@ -36,7 +36,6 @@ namespace {
 constexpr Minutes kTimeout{ 1 };
 
 constexpr size_t kMaxOsNameLength = 64;
-constexpr size_t kMaxComputerNameLength = 64;
 constexpr size_t kMaxArchLength = 32;
 constexpr size_t kMaxDisplayNameLength = 64;
 constexpr quint32 kMaxVersionComponent = 999;

@@ -76,6 +76,7 @@ public:
     Q_ENUM(Direction)
 
     static const proto::key_exchange::HandshakeVersion kCurrentHandshakeVersion;
+    static const size_t kMaxComputerNameLength = 64;
 
     void setMinimumHandshakeVersion(proto::key_exchange::HandshakeVersion version);
     void start();
