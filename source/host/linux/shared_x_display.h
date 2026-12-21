@@ -69,8 +69,6 @@ public:
     // Processes pending XEvents, calling corresponding event handlers.
     void processPendingXEvents();
 
-    void ignoreXServerGrabs();
-
 private:
     typedef std::map<int, std::vector<XEventHandler*> > EventHandlersMap;
 
