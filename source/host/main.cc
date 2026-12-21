@@ -62,8 +62,8 @@
 #endif // defined(Q_OS_WINDOWS)
 
 #if defined(Q_OS_LINUX)
-#include <unistd.h>
 #include "base/linux/x11_headers.h"
+#include "base/linux/x11_util.h"
 #endif // defined(Q_OS_LINUX)
 
 #if defined(Q_OS_MACOS)
@@ -257,20 +257,6 @@ int runService(int& argc, char* argv[])
 
     return Service().exec(application);
 }
-
-#if defined(Q_OS_LINUX)
-//--------------------------------------------------------------------------------------------------
-// Called by Xlib when the X11 (Xwayland) connection is lost. The host GUI runs on Xwayland, so this
-// fires whenever the user's session ends or the active session switches at login. Exit cleanly here
-// instead of letting Qt's xcb plugin abort the process; the host service starts a fresh GUI for the
-// new session.
-int onX11IoError(Display* /* display */)
-{
-    LOG(INFO) << "X11 connection lost (session ended or switched); exiting host GUI";
-    _exit(0);
-    return 0;
-}
-#endif // defined(Q_OS_LINUX)
 
 //--------------------------------------------------------------------------------------------------
 bool waitForValidInputDesktop()
@@ -477,7 +463,7 @@ int main(int argc, char* argv[])
     // Qt's xcb plugin installs its own X11 I/O-error handler in the line above that aborts the process
     // when the Xwayland connection drops (every session end / login switch). Override it so the GUI
     // exits cleanly instead of crashing.
-    XSetIOErrorHandler(onX11IoError);
+    X11Util::exitOnConnectionLoss();
 #endif
 
     LOG(INFO) << "QPA platform:" << Application::platformName();

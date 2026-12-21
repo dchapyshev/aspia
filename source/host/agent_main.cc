@@ -35,6 +35,10 @@
 #include "host/win/portable_host.h"
 #endif // defined(Q_OS_WINDOWS)
 
+#if defined(Q_OS_LINUX)
+#include "base/linux/x11_util.h"
+#endif // defined(Q_OS_LINUX)
+
 #if defined(Q_OS_MACOS)
 #include "base/mac/login_utils.h"
 #include "host/screen_capturer_mac.h"
@@ -52,6 +56,10 @@ int runDesktopAgent(CoreApplication& application)
         return 1;
     }
 #endif // defined(Q_OS_MACOS)
+
+#if defined(Q_OS_LINUX)
+    X11Util::exitOnConnectionLoss();
+#endif // defined(Q_OS_LINUX)
 
     HostUtils::printDebugInfo(
         HostUtils::INCLUDE_VIDEO_ADAPTERS | HostUtils::INCLUDE_WINDOW_STATIONS);

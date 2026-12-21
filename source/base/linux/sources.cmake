@@ -32,5 +32,7 @@ collect_sources(SOURCE_BASE_LINUX
     session_util.cc
     session_util.h
     x11_headers.h
+    x11_util.cc
+    x11_util.h
     x_server_clipboard.cc
     x_server_clipboard.h)
