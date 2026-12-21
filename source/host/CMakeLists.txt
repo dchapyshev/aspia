@@ -62,10 +62,8 @@ if (ANDROID)
 
     qt_add_executable(aspia_host ${SOURCE_HOST} ${SOURCE_HOST_ANDROID})
     target_link_libraries(aspia_host PRIVATE
-        aspia_base
-        aspia_common
-        aspia_proto
-        ${QT_COMMON_LIBS}
+        aspia_base aspia_common aspia_proto
+        ${QT_CORE_LIBS} ${QT_GUI_LIBS}
         ${THIRD_PARTY_LIBS})
     set_property(TARGET aspia_host PROPERTY AUTOMOC ON)
     set_property(TARGET aspia_host PROPERTY AUTORCC ON)
@@ -300,12 +298,9 @@ add_library(aspia_host_core STATIC
     ${SOURCE_HOST_LINUX})
 
 target_link_libraries(aspia_host_core
-    aspia_base
-    aspia_common
-    aspia_proto
+    aspia_base aspia_common aspia_proto
     ${HOST_PLATFORM_LIBS}
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS}
+    ${QT_CORE_LIBS} ${QT_GUI_LIBS}
     ${THIRD_PARTY_LIBS})
 
 set_property(TARGET aspia_host_core PROPERTY AUTOMOC ON)

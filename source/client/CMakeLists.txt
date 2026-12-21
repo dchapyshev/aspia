@@ -232,12 +232,9 @@ else()
 endif()
 
 target_link_libraries(aspia_client_core
-    aspia_base
-    aspia_common
-    aspia_proto
+    aspia_base aspia_common aspia_proto
     ${CLIENT_PLATFORM_LIBS}
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS}
+    ${QT_CORE_LIBS} ${QT_GUI_LIBS}
     ${THIRD_PARTY_LIBS})
 
 set_property(TARGET aspia_client_core PROPERTY AUTOMOC ON)
@@ -248,9 +245,7 @@ add_ui_headers(aspia_client_core)
 if (ANDROID)
     qt_add_executable(aspia_client ${SOURCE_CLIENT})
 else()
-    add_executable(aspia_client MACOSX_BUNDLE
-        ${aspia_client_ICON}
-        ${SOURCE_CLIENT})
+    add_executable(aspia_client MACOSX_BUNDLE ${aspia_client_ICON} ${SOURCE_CLIENT})
 endif()
 
 target_link_libraries(aspia_client PRIVATE

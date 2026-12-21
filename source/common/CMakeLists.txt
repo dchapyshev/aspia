@@ -119,10 +119,8 @@ add_library(aspia_common STATIC
     ${SOURCE_COMMON_MAC}
     ${SOURCE_COMMON_RESOURCES})
 target_link_libraries(aspia_common PRIVATE
-    aspia_base
-    aspia_proto
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS}
+    aspia_base aspia_proto
+    ${QT_CORE_LIBS} ${QT_GUI_LIBS}
     ${THIRD_PARTY_LIBS})
 set_property(TARGET aspia_common PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_common PROPERTY AUTORCC ON)
@@ -143,15 +141,12 @@ endif()
 
 add_executable(aspia_common_tests ${SOURCE_COMMON_TESTS})
 target_link_libraries(aspia_common_tests PRIVATE
-    aspia_common
-    aspia_base
-    aspia_proto
+    aspia_common aspia_base aspia_proto
     GTest::gtest
     Qt6::Test
     ${COMMON_TESTS_PLATFORM_LIBS}
     ${THIRD_PARTY_LIBS}
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS})
+    ${QT_CORE_LIBS} ${QT_GUI_LIBS})
 set_property(TARGET aspia_common_tests PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_common_tests PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_common_tests PROPERTY AUTORCC ON)

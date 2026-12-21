@@ -82,4 +82,4 @@ protobuf_generate(LANGUAGE qt
                   GENERATE_EXTENSIONS .h .cc
                   ${PROTO_FILES})
 
-target_link_libraries(aspia_proto ${THIRD_PARTY_LIBS} ${QT_COMMON_LIBS} ${QT_PLATFORM_LIBS})
+target_link_libraries(aspia_proto ${THIRD_PARTY_LIBS} ${QT_CORE_LIBS})

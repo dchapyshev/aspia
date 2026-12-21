@@ -99,12 +99,10 @@ add_library(aspia_router_core STATIC ${SOURCE_ROUTER_CORE} ${SOURCE_ROUTER_HANDL
     ${SOURCE_ROUTER_STORAGE} ${SOURCE_ROUTER_WORKERS})
 
 target_link_libraries(aspia_router_core
-    aspia_base
-    aspia_proto
+    aspia_base aspia_proto
     OpenSSL::Crypto
     ${Protobuf_LITE_LIBRARIES}
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS}
+    ${QT_CORE_LIBS}
     ${ROUTER_PLATFORM_LIBS})
 
 set_property(TARGET aspia_router_core PROPERTY AUTOMOC ON)
@@ -135,6 +133,5 @@ target_link_libraries(aspia_router_tests
 set_property(TARGET aspia_router_tests PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_router_tests PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_router_tests PROPERTY AUTORCC ON)
-qt_import_plugins(aspia_router_tests INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE "" EXCLUDE_BY_TYPE imageformats)
 
 add_test(NAME aspia_router_tests COMMAND aspia_router_tests)

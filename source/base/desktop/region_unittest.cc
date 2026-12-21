@@ -20,8 +20,6 @@
 
 #include <gtest/gtest.h>
 
-#include <QRegion>
-
 #include <algorithm>
 #include <iomanip>
 #include <iostream>
@@ -33,7 +31,7 @@
 
 namespace {
 
-// Extracts the rectangles produced by iterating a region (Region or QRegion).
+// This function puts the rectangles of a region in a vector.
 template <typename RegionType>
 std::vector<QRect> rectsOf(const RegionType& region)
 {
@@ -44,13 +42,102 @@ std::vector<QRect> rectsOf(const RegionType& region)
 }
 
 //--------------------------------------------------------------------------------------------------
-QRegion toQRegion(const std::vector<QRect>& rects)
+std::vector<QRect> subtracted(const std::vector<QRect>& rects, const QRect& hole)
 {
-    QRegion region;
+    std::vector<QRect> result;
+
     for (const QRect& rect : rects)
-        region += rect;
-    return region;
+    {
+        const QRect cut = rect.intersected(hole);
+        if (cut.isEmpty())
+        {
+            result.push_back(rect);
+            continue;
+        }
+
+        if (rect.top() < cut.top())
+            result.emplace_back(rect.topLeft(), QPoint(rect.right(), cut.top() - 1));
+        if (rect.left() < cut.left())
+            result.emplace_back(QPoint(rect.left(), cut.top()), QPoint(cut.left() - 1, cut.bottom()));
+        if (cut.right() < rect.right())
+            result.emplace_back(QPoint(cut.right() + 1, cut.top()), QPoint(rect.right(), cut.bottom()));
+        if (cut.bottom() < rect.bottom())
+            result.emplace_back(QPoint(rect.left(), cut.bottom() + 1), rect.bottomRight());
+    }
+
+    return result;
 }
+
+//--------------------------------------------------------------------------------------------------
+std::vector<QRect> subtracted(std::vector<QRect> rects, const std::vector<QRect>& holes)
+{
+    for (const QRect& hole : holes)
+        rects = subtracted(rects, hole);
+    return rects;
+}
+
+// This class is a simple model of a region for a comparison with Region.
+class ReferenceRegion
+{
+public:
+    ReferenceRegion() = default;
+    explicit ReferenceRegion(const QRect& rect) { *this += rect; }
+
+    bool isEmpty() const { return rects_.empty(); }
+
+    ReferenceRegion& operator+=(const QRect& rect)
+    {
+        if (!rect.isEmpty())
+        {
+            rects_ = subtracted(rects_, rect);
+            rects_.push_back(rect);
+        }
+        return *this;
+    }
+
+    ReferenceRegion& operator+=(const ReferenceRegion& other)
+    {
+        for (const QRect& rect : other.rects_)
+            *this += rect;
+        return *this;
+    }
+
+    ReferenceRegion intersected(const QRect& clip) const
+    {
+        ReferenceRegion result;
+        for (const QRect& rect : rects_)
+            result += rect.intersected(clip);
+        return result;
+    }
+
+    ReferenceRegion intersected(const ReferenceRegion& other) const
+    {
+        ReferenceRegion result;
+        for (const QRect& rect : other.rects_)
+            result += intersected(rect);
+        return result;
+    }
+
+    bool contains(const QRect& query) const
+    {
+        return std::any_of(rects_.begin(), rects_.end(), [&](const QRect& rect)
+        {
+            return rect.intersects(query);
+        });
+    }
+
+    void translate(int dx, int dy)
+    {
+        for (QRect& rect : rects_)
+            rect.translate(dx, dy);
+    }
+
+    std::vector<QRect>::const_iterator begin() const { return rects_.begin(); }
+    std::vector<QRect>::const_iterator end() const { return rects_.end(); }
+
+private:
+    std::vector<QRect> rects_;
+};
 
 //--------------------------------------------------------------------------------------------------
 qint64 totalArea(const std::vector<QRect>& rects)
@@ -61,13 +148,9 @@ qint64 totalArea(const std::vector<QRect>& rects)
     return area;
 }
 
-// Verifies the structural invariants of the canonical y-banded form produced by a region: no empty
-// rectangles, ordered top-to-bottom then left-to-right, pairwise disjoint, and no two spans left
-// unmerged inside the same band (same top and bottom, touching or overlapping horizontally). Note
-// that two vertically adjacent rectangles with identical horizontal extent are NOT necessarily a
-// missed merge: in banded form a column is legitimately split wherever a neighbouring span starts
-// or ends, exactly as QRegion does. The expensive pairwise checks are skipped for very large
-// outputs - disjointness there is covered by the area comparison in expectEquivalent().
+// A region divides a column where an adjacent span starts or ends. Thus, a rectangle that touches
+// the rectangle above it is not an error. If there are more than 200 rectangles, the comparison of
+// the areas in expectEquivalent() finds each overlap.
 void checkCanonical(const std::vector<QRect>& rects)
 {
     for (const QRect& rect : rects)
@@ -101,24 +184,23 @@ void checkCanonical(const std::vector<QRect>& rects)
     }
 }
 
-// Checks that |region| covers exactly the same geometry as the QRegion |oracle| and that its
-// canonical decomposition is well formed and disjoint (the latter follows from the area equality
-// because the oracle decomposition is always disjoint).
+// The rectangles of |oracle| do not overlap. Thus, if the areas are equal, the rectangles of
+// |region| also do not overlap.
 template <typename RegionType>
-void expectEquivalent(const RegionType& region, const QRegion& oracle)
+void expectEquivalent(const RegionType& region, const ReferenceRegion& oracle)
 {
     const std::vector<QRect> mine = rectsOf(region);
+    const std::vector<QRect> expected = rectsOf(oracle);
     checkCanonical(mine);
 
-    const QRegion mine_region = toQRegion(mine);
-    EXPECT_TRUE(mine_region.subtracted(oracle).isEmpty()) << "region covers area outside oracle";
-    EXPECT_TRUE(oracle.subtracted(mine_region).isEmpty()) << "region misses area of oracle";
-    EXPECT_EQ(totalArea(mine), totalArea(rectsOf(oracle))) << "rectangles overlap or miss area";
+    EXPECT_TRUE(subtracted(mine, expected).empty()) << "region covers area outside oracle";
+    EXPECT_TRUE(subtracted(expected, mine).empty()) << "region misses area of oracle";
+    EXPECT_EQ(totalArea(mine), totalArea(expected)) << "rectangles overlap or miss area";
 }
 
 void expectMatchesOracle(const std::vector<QRect>& input)
 {
-    QRegion oracle;
+    ReferenceRegion oracle;
     Region region;
 
     for (const QRect& rect : input)
@@ -283,7 +365,7 @@ TEST(RegionTest, CrossShapeNotOverMerged)
     region += QRect(10, 0, 10, 30);  // vertical bar
     region += QRect(0, 10, 30, 10);  // horizontal bar
 
-    QRegion oracle(QRect(10, 0, 10, 30));
+    ReferenceRegion oracle(QRect(10, 0, 10, 30));
     oracle += QRect(0, 10, 30, 10);
 
     expectEquivalent(region, oracle);
@@ -312,9 +394,7 @@ TEST(RegionTest, Grid)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Builds a region from far more rectangles than the internal compaction threshold so that the
-// periodic (non-lazy) normalization path is exercised, and compares it with QRegion.
-TEST(RegionTest, LargeUnionCrossesCompaction)
+TEST(RegionTest, LargeUnion)
 {
     std::mt19937 rng(99);
     expectMatchesOracle(scatteredRects(rng, 1500, 1280, 720, 8, 120));
@@ -330,7 +410,7 @@ TEST(RegionTest, UnionRegion)
     Region b;
     b += QRect(20, 10, 50, 10);
 
-    QRegion oracle(QRect(0, 0, 30, 30));
+    ReferenceRegion oracle(QRect(0, 0, 30, 30));
     oracle += QRect(60, 0, 30, 30);
     oracle += QRect(20, 10, 50, 10);
 
@@ -346,7 +426,7 @@ TEST(RegionTest, SelfUnion)
     a += QRect(40, 40, 10, 10);
     a += a;
 
-    QRegion oracle(QRect(0, 0, 30, 30));
+    ReferenceRegion oracle(QRect(0, 0, 30, 30));
     oracle += QRect(40, 40, 10, 10);
 
     expectEquivalent(a, oracle);
@@ -359,7 +439,7 @@ TEST(RegionTest, IntersectRect)
     region += QRect(0, 0, 100, 100);
     region += QRect(150, 150, 50, 50);
 
-    QRegion oracle(QRect(0, 0, 100, 100));
+    ReferenceRegion oracle(QRect(0, 0, 100, 100));
     oracle += QRect(150, 150, 50, 50);
 
     QRect clip(50, 50, 120, 120);
@@ -383,7 +463,7 @@ TEST(RegionTest, IntersectInPlace)
     region += QRect(150, 150, 50, 50);
     region.intersect(QRect(50, 50, 120, 120));
 
-    QRegion oracle(QRect(0, 0, 100, 100));
+    ReferenceRegion oracle(QRect(0, 0, 100, 100));
     oracle += QRect(150, 150, 50, 50);
 
     expectEquivalent(region, oracle.intersected(QRect(50, 50, 120, 120)));
@@ -420,7 +500,7 @@ TEST(RegionTest, ClearAndRebuild)
     region += QRect(70, 5, 20, 10);
     region += QRect(100, 100, 40, 40);
 
-    QRegion oracle(QRect(10, 5, 20, 10));
+    ReferenceRegion oracle(QRect(10, 5, 20, 10));
     oracle += QRect(70, 5, 20, 10);
     oracle += QRect(100, 100, 40, 40);
 
@@ -441,7 +521,7 @@ TEST(RegionTest, UnionIntoEmpty)
 
     a += b; // exercises the empty-LHS fast path
 
-    QRegion oracle(QRect(0, 0, 30, 30));
+    ReferenceRegion oracle(QRect(0, 0, 30, 30));
     oracle += QRect(40, 40, 10, 10);
 
     expectEquivalent(a, oracle);
@@ -456,8 +536,8 @@ TEST(RegionTest, IntersectRegion)
     Region b;
     b += QRect(40, 0, 100, 100);
 
-    QRegion oracle_a(QRect(0, 0, 100, 60));
-    QRegion oracle_b(QRect(40, 0, 100, 100));
+    ReferenceRegion oracle_a(QRect(0, 0, 100, 60));
+    ReferenceRegion oracle_b(QRect(40, 0, 100, 100));
 
     expectEquivalent(a.intersected(b), oracle_a.intersected(oracle_b));
 }
@@ -470,7 +550,7 @@ TEST(RegionTest, Translate)
     region += QRect(40, 40, 20, 20);
     region.translate(100, -10);
 
-    QRegion oracle(QRect(0, 0, 20, 20));
+    ReferenceRegion oracle(QRect(0, 0, 20, 20));
     oracle += QRect(40, 40, 20, 20);
     oracle.translate(100, -10);
 
@@ -486,7 +566,7 @@ TEST(RegionTest, TranslateBeforeNormalize)
     region += QRect(20, 0, 10, 10);
     region.translate(5, 5);
 
-    QRegion oracle(QRect(0, 0, 10, 10));
+    ReferenceRegion oracle(QRect(0, 0, 10, 10));
     oracle += QRect(20, 0, 10, 10);
     oracle.translate(5, 5);
 
@@ -500,10 +580,10 @@ TEST(RegionTest, Contains)
     region += QRect(0, 0, 100, 100);
     region += QRect(100, 0, 50, 50); // touches the first rect, forms an L-shape
 
-    QRegion oracle(QRect(0, 0, 100, 100));
+    ReferenceRegion oracle(QRect(0, 0, 100, 100));
     oracle += QRect(100, 0, 50, 50);
 
-    // QRegion::contains(QRect) reports any overlap, not full containment - match it exactly.
+    // The result of contains() is also true when only a part of |query| is in the region.
     const QRect queries[] =
     {
         QRect(10, 10, 20, 20),    // fully inside the first rect
@@ -583,9 +663,7 @@ TEST(RegionTest, IterationIsIdempotent)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Exhaustive differential test: a randomized sequence of every supported operation is applied in
-// lockstep to a QRegion oracle and to the region under test. After each sequence the region must be
-// geometrically equal to the oracle and its decomposition must be well formed.
+// After each random sequence of operations, |region| must have the same geometry as |oracle|.
 template <typename RegionType>
 void runDifferential(unsigned seed)
 {
@@ -609,7 +687,7 @@ void runDifferential(unsigned seed)
             return QRect(base_x + offset(rng), base_y + offset(rng), extent(rng), extent(rng));
         };
 
-        QRegion oracle;
+        ReferenceRegion oracle;
         RegionType region;
 
         const int ops = op_count(rng);
@@ -628,7 +706,7 @@ void runDifferential(unsigned seed)
                 case 1: // union with another (small) region
                 {
                     const int n = small_count(rng);
-                    QRegion oracle_other;
+                    ReferenceRegion oracle_other;
                     RegionType region_other;
 
                     for (int k = 0; k < n; ++k)
@@ -669,8 +747,7 @@ void runDifferential(unsigned seed)
     }
 }
 
-// Differential test for contains(): build a random region, then compare the answer for many query
-// rectangles against QRegion::contains().
+// This function compares contains() of a random region with contains() of the oracle.
 template <typename RegionType>
 void runContains(unsigned seed)
 {
@@ -681,7 +758,7 @@ void runContains(unsigned seed)
 
     for (int trial = 0; trial < 1000; ++trial)
     {
-        QRegion oracle;
+        ReferenceRegion oracle;
         RegionType region;
 
         const int n = count(rng);
@@ -702,8 +779,8 @@ void runContains(unsigned seed)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(RegionFuzz, DifferentialAgainstQRegion) { runDifferential<Region>(0xA11CE); }
-TEST(RegionFuzz, ContainsAgainstQRegion) { runContains<Region>(0xC0FFEE); }
+TEST(RegionFuzz, DifferentialAgainstReference) { runDifferential<Region>(0xA11CE); }
+TEST(RegionFuzz, ContainsAgainstReference) { runContains<Region>(0xC0FFEE); }
 
 namespace {
 
@@ -742,8 +819,7 @@ double timePerOpUs(Body&& body)
     }
 }
 
-template <typename RegionType>
-qint64 consume(const RegionType& region)
+qint64 consume(const Region& region)
 {
     qint64 area = 0;
     for (const QRect& rect : region)
@@ -751,12 +827,11 @@ qint64 consume(const RegionType& region)
     return area;
 }
 
-template <typename RegionType>
 double benchBuildConsume(const std::vector<QRect>& rects)
 {
     return timePerOpUs([&](int) -> qint64
     {
-        RegionType region;
+        Region region;
         for (const QRect& rect : rects)
             region += rect;
         return consume(region);
@@ -777,30 +852,23 @@ double benchReuseConsume(const std::vector<QRect>& rects)
     });
 }
 
-// In-place clip, matching how the pipeline actually clamps a region to bounds. QRegion exposes
-// operator&=(QRect); our Region exposes intersect(QRect).
-void intersectInPlace(QRegion& region, const QRect& clip) { region &= clip; }
-void intersectInPlace(Region& region, const QRect& clip) { region.intersect(clip); }
-
-template <typename RegionType>
 double benchBuildIntersect(const std::vector<QRect>& rects, const QRect& clip)
 {
     return timePerOpUs([&](int) -> qint64
     {
-        RegionType region;
+        Region region;
         for (const QRect& rect : rects)
             region += rect;
-        intersectInPlace(region, clip);
+        region.intersect(clip);
         return consume(region);
     });
 }
 
-template <typename RegionType>
 double benchBuildTranslate(const std::vector<QRect>& rects)
 {
     return timePerOpUs([&](int) -> qint64
     {
-        RegionType region;
+        Region region;
         for (const QRect& rect : rects)
             region += rect;
         region.translate(7, 13);
@@ -808,22 +876,19 @@ double benchBuildTranslate(const std::vector<QRect>& rects)
     });
 }
 
-void printRow(const std::string& label, double qregion_us, double region_us)
+void printRow(const std::string& label, double region_us)
 {
     std::cout << "    " << std::left << std::setw(26) << label << std::right
-              << " QRegion " << std::setw(10) << std::fixed << std::setprecision(3) << qregion_us
-              << " us   Region " << std::setw(10) << region_us
-              << " us   speedup " << std::setprecision(2) << (qregion_us / region_us) << "x"
+              << std::setw(10) << std::fixed << std::setprecision(3) << region_us << " us"
               << std::endl;
 }
 
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-// Not a pass/fail test: prints per-operation timings of Region against QRegion across a range of
-// region sizes, for both scattered input (typical of DXGI/scaler/uneven diffs) and grid-aligned
-// scanline input (QRegion's favourable case). The build+consume row is the metric that matches how
-// the capture/codec pipeline actually uses regions.
+// This benchmark prints the time of each operation of Region and has no pass or fail result. The
+// scattered input is typical of DXGI, the scaler, and uneven diffs. The build+consume row shows how
+// the capture and codec pipeline uses regions.
 TEST(RegionBenchmark, DISABLED_Operations)
 {
     std::mt19937 rng(7);
@@ -843,12 +908,9 @@ TEST(RegionBenchmark, DISABLED_Operations)
 
         std::cout << "  n=" << n << " input rects, " << rectsOf(probe).size()
                   << " canonical rects" << std::endl;
-        printRow("build+consume", benchBuildConsume<QRegion>(rects),
-                 benchBuildConsume<Region>(rects));
-        printRow("build+clamp+consume", benchBuildIntersect<QRegion>(rects, clip),
-                 benchBuildIntersect<Region>(rects, clip));
-        printRow("build+translate+consume", benchBuildTranslate<QRegion>(rects),
-                 benchBuildTranslate<Region>(rects));
+        printRow("build+consume", benchBuildConsume(rects));
+        printRow("build+clamp+consume", benchBuildIntersect(rects, clip));
+        printRow("build+translate+consume", benchBuildTranslate(rects));
     }
 
     std::cout << "=== grid-aligned scanline input (16px blocks) ===" << std::endl;
@@ -861,25 +923,22 @@ TEST(RegionBenchmark, DISABLED_Operations)
         const std::vector<QRect> rects = scanlineBlocks(rng, cols, rows, 16, density);
 
         std::cout << "  ~" << rects.size() << " input blocks" << std::endl;
-        printRow("build+consume", benchBuildConsume<QRegion>(rects),
-                 benchBuildConsume<Region>(rects));
+        printRow("build+consume", benchBuildConsume(rects));
     }
 
     std::cout << "=== grid-aligned merged rects (differ-like) ===" << std::endl;
     for (int n : sizes)
     {
         const std::vector<QRect> rects = mergedGridRects(rng, n, 120, 68, 16);
-        printRow("build+consume", benchBuildConsume<QRegion>(rects),
-                 benchBuildConsume<Region>(rects));
-        printRow("build+clamp+consume", benchBuildIntersect<QRegion>(rects, clip),
-                 benchBuildIntersect<Region>(rects, clip));
+        printRow("build+consume", benchBuildConsume(rects));
+        printRow("build+clamp+consume", benchBuildIntersect(rects, clip));
     }
 
     std::cout << "=== Region reuse: fresh object vs clear() across frames ===" << std::endl;
     for (int n : sizes)
     {
         const std::vector<QRect> rects = scatteredRects(rng, n, 1920, 1080, 8, 200);
-        const double fresh = benchBuildConsume<Region>(rects);
+        const double fresh = benchBuildConsume(rects);
         const double reuse = benchReuseConsume(rects);
         std::cout << "    n=" << std::setw(5) << n << "   fresh "
                   << std::setw(9) << std::fixed << std::setprecision(3) << fresh

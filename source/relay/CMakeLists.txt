@@ -69,12 +69,10 @@ endif()
 add_library(aspia_relay_core STATIC ${SOURCE_RELAY_CORE} ${SOURCE_RELAY_WORKERS})
 
 target_link_libraries(aspia_relay_core
-    aspia_base
-    aspia_proto
+    aspia_base aspia_proto
     OpenSSL::Crypto
     ${Protobuf_LITE_LIBRARIES}
-    ${QT_COMMON_LIBS}
-    ${QT_PLATFORM_LIBS}
+    ${QT_CORE_LIBS}
     ${RELAY_PLATFORM_LIBS})
 
 set_property(TARGET aspia_relay_core PROPERTY AUTOMOC ON)
@@ -104,6 +102,5 @@ target_link_libraries(aspia_relay_tests
 set_property(TARGET aspia_relay_tests PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_relay_tests PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_relay_tests PROPERTY AUTORCC ON)
-qt_import_plugins(aspia_relay_tests INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE "" EXCLUDE_BY_TYPE imageformats)
 
 add_test(NAME aspia_relay_tests COMMAND aspia_relay_tests)

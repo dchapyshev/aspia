@@ -50,16 +50,11 @@ add_definitions(#-DQT_NO_CAST_FROM_ASCII
                 -DQT_NO_CAST_FROM_BYTEARRAY
                 -DQT_USE_QSTRINGBUILDER)
 
-set(QT_COMMON_LIBS
-    Qt6::Core
-    Qt6::Gui
-    Qt6::Network
-    Qt6::Widgets
-    Qt6::Svg
-    Qt6::Xml)
+set(QT_CORE_LIBS Qt6::Core Qt6::Network Qt6::Xml)
+set(QT_GUI_LIBS Qt6::Gui Qt6::Widgets Qt6::Svg)
 
 if (NOT ANDROID)
-    list(APPEND QT_COMMON_LIBS
+    list(APPEND QT_GUI_LIBS
         Qt6::DeviceDiscoverySupportPrivate
         Qt6::FbSupportPrivate
         Qt6::QICOPlugin
@@ -68,19 +63,16 @@ if (NOT ANDROID)
 endif()
 
 if (WIN32)
-    set(QT_PLATFORM_LIBS Qt6::QWindowsIntegrationPlugin)
+    list(APPEND QT_GUI_LIBS Qt6::QWindowsIntegrationPlugin)
 endif()
 
 if (LINUX)
-    set(QT_PLATFORM_LIBS
-        Qt6::XcbQpaPrivate
-        Qt6::DBus)
+    list(APPEND QT_CORE_LIBS Qt6::DBus)
+    list(APPEND QT_GUI_LIBS Qt6::XcbQpaPrivate)
 endif()
 
 if (APPLE)
-    set(QT_PLATFORM_LIBS
-        Qt6::OpenGL
-        Qt6::QMacStylePlugin)
+    list(APPEND QT_GUI_LIBS Qt6::OpenGL Qt6::QMacStylePlugin)
 endif()
 
 set(THIRD_PARTY_LIBS
