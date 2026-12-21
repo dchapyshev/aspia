@@ -441,10 +441,9 @@ TEST(scale_reducer_test, all_quality_levels_produce_valid_output)
 }
 
 #if defined(Q_OS_WINDOWS)
-// The update that crashed the desktop agent on Windows 7: a GDI frame of 1920x1080 shown at 1614x908
-// and a rectangle that starts inside the screen and reaches its right and bottom edges. Without
-// aspia_clip-limits.diff in the libyuv port the clipped scaling reads past the end of the frame, and
-// the memory of a DIB ends right there.
+// This update caused a crash of the desktop agent on Windows 7. The GDI frame was 1920x1080 and its
+// view was 1614x908. The rectangle starts inside the screen and ends at its right and bottom edges.
+// Before version 1989, libyuv read past the end of the frame, where the memory of a DIB ends.
 TEST(scale_reducer_test, update_at_bottom_of_dib_frame)
 {
     ScopedCreateDC dc(CreateCompatibleDC(nullptr));

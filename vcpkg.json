@@ -19,12 +19,7 @@
       "name": "icu",
       "platform": "linux | osx"
     },
-    {
-      "name": "libvpx",
-      "features": [
-        "realtime"
-      ]
-    },
+    "libvpx",
     "libwebm",
     "libjpeg-turbo",
     "libyuv",
@@ -62,10 +57,6 @@
         "doubleconversion",
         {
           "name": "fontconfig",
-          "platform": "linux"
-        },
-        {
-          "name": "xrender",
           "platform": "linux"
         },
         {
