@@ -118,6 +118,10 @@ set_property(TARGET aspia_router PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_router PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_router PROPERTY AUTORCC ON)
 
+if (LINUX)
+    split_symbols(aspia_router)
+endif()
+
 add_executable(aspia_router_tests ${SOURCE_ROUTER_TESTS} ${SOURCE_ROUTER_HANDLERS_TESTS}
     ${SOURCE_ROUTER_STORAGE_TESTS} ${SOURCE_ROUTER_WORKERS_TESTS})
 

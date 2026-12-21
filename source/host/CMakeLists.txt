@@ -371,6 +371,7 @@ qt_import_plugins(aspia_host INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE imageformats 
 
 if (LINUX)
     qt_import_plugins(aspia_host INCLUDE Qt6::QComposePlatformInputContextPlugin)
+    split_symbols(aspia_host)
 endif()
 
 add_executable(aspia_host_tests ${SOURCE_HOST_TESTS} ${SOURCE_HOST_WORKERS_TESTS})

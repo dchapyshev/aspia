@@ -45,3 +45,12 @@ function(add_ui_headers target)
         endif()
     endforeach()
 endfunction()
+
+function(split_symbols target)
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_OBJCOPY} --only-keep-debug
+            $<TARGET_FILE:${target}> $<TARGET_FILE:${target}>.debug
+        COMMAND ${CMAKE_OBJCOPY} --strip-all --add-gnu-debuglink=$<TARGET_FILE:${target}>.debug
+            $<TARGET_FILE:${target}>
+        VERBATIM)
+endfunction()

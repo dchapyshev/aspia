@@ -257,6 +257,7 @@ qt_import_plugins(aspia_client INCLUDE "" EXCLUDE "" INCLUDE_BY_TYPE imageformat
 
 if (LINUX)
     qt_import_plugins(aspia_client INCLUDE Qt6::QComposePlatformInputContextPlugin)
+    split_symbols(aspia_client)
 endif()
 
 if (ANDROID)

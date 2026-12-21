@@ -88,6 +88,10 @@ set_property(TARGET aspia_relay PROPERTY AUTOMOC ON)
 set_property(TARGET aspia_relay PROPERTY AUTOUIC ON)
 set_property(TARGET aspia_relay PROPERTY AUTORCC ON)
 
+if (LINUX)
+    split_symbols(aspia_relay)
+endif()
+
 add_executable(aspia_relay_tests ${SOURCE_RELAY_TESTS} ${SOURCE_RELAY_WORKERS_TESTS})
 
 target_link_libraries(aspia_relay_tests
