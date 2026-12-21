@@ -16,6 +16,11 @@
     },
     "gtest",
     {
+      "name": "harfbuzz",
+      "default-features": false,
+      "platform": "!android"
+    },
+    {
       "name": "icu",
       "platform": "linux | osx"
     },
