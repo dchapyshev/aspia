@@ -22,6 +22,7 @@
 
 #include "base/logging.h"
 #include "base/linux/x11_headers.h"
+#include "proto/desktop_input.h"
 
 namespace {
 
@@ -40,4 +41,27 @@ int onIoError(Display* /* display */)
 void X11Util::exitOnConnectionLoss()
 {
     XSetIOErrorHandler(onIoError);
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+quint32 X11Util::lockKeyFlags()
+{
+    Display* display = XOpenDisplay(nullptr);
+    if (!display)
+    {
+        LOG(ERROR) << "XOpenDisplay failed";
+        return 0;
+    }
+
+    unsigned int state = 0;
+    XkbGetIndicatorState(display, XkbUseCoreKbd, &state);
+    XCloseDisplay(display);
+
+    quint32 flags = 0;
+    if (state & 1)
+        flags |= proto::input::KeyEvent::CAPSLOCK;
+    if (state & 2)
+        flags |= proto::input::KeyEvent::NUMLOCK;
+    return flags;
 }

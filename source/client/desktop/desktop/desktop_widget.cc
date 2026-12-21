@@ -39,7 +39,7 @@
 #endif // defined(Q_OS_WINDOWS)
 
 #if defined(Q_OS_LINUX)
-#include "base/linux/x11_headers.h"
+#include "base/linux/x11_util.h"
 #endif // defined(Q_OS_LINUX)
 
 #if defined(Q_OS_MACOS)
@@ -63,21 +63,7 @@ quint32 lockKeyFlags()
     if (GetKeyState(VK_NUMLOCK) != 0)
         flags |= proto::input::KeyEvent::NUMLOCK;
 #elif defined(Q_OS_LINUX)
-    Display* display = XOpenDisplay(nullptr);
-    if (!display)
-    {
-        LOG(ERROR) << "XOpenDisplay failed";
-        return flags;
-    }
-
-    unsigned state = 0;
-    XkbGetIndicatorState(display, XkbUseCoreKbd, &state);
-    XCloseDisplay(display);
-
-    if (state & 1)
-        flags |= proto::input::KeyEvent::CAPSLOCK;
-    if (state & 2)
-        flags |= proto::input::KeyEvent::NUMLOCK;
+    flags |= X11Util::lockKeyFlags();
 #elif defined(Q_OS_MACOS)
     CGEventFlags event_flags = CGEventSourceFlagsState(kCGEventSourceStateCombinedSessionState);
     if (event_flags & kCGEventFlagMaskAlphaShift)

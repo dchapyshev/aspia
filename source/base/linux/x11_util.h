@@ -28,6 +28,9 @@ public:
     // The exit code is 0. This applies to all the connections of the process.
     static void exitOnConnectionLoss();
 
+    // Returns the flags of proto::input::KeyEvent for the Caps Lock and Num Lock keys that are on.
+    static quint32 lockKeyFlags();
+
 private:
     Q_DISABLE_COPY_MOVE(X11Util)
 };
