@@ -44,7 +44,6 @@ void* alignedAlloc(size_t size, size_t alignment)
 
     CHECK(ptr);
 
-    // Sanity check alignment just to be safe.
     DCHECK_EQ((reinterpret_cast<uintptr_t>(ptr) & (alignment - 1)), 0U);
     return ptr;
 }

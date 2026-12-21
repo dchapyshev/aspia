@@ -52,7 +52,6 @@ TEST(bucket_pool_test, allocate_and_deallocate)
     void* p = pool.allocate(100);
     ASSERT_NE(p, nullptr);
 
-    // Memory should be writable.
     std::memset(p, 0xAB, 100);
 
     pool.deallocate(p);
@@ -70,14 +69,13 @@ TEST(bucket_pool_test, allocate_zero)
 TEST(bucket_pool_test, deallocate_null)
 {
     TestPool pool(kBuckets);
-    pool.deallocate(nullptr); // Should not crash.
+    pool.deallocate(nullptr);
 }
 
 TEST(bucket_pool_test, reuse_after_deallocate)
 {
     TestPool pool(kBuckets);
 
-    // Allocate and free a block, then allocate again. The pool should reuse the block.
     void* p1 = pool.allocate(50);
     ASSERT_NE(p1, nullptr);
     pool.deallocate(p1);
@@ -85,7 +83,6 @@ TEST(bucket_pool_test, reuse_after_deallocate)
     void* p2 = pool.allocate(50);
     ASSERT_NE(p2, nullptr);
 
-    // Same bucket, same size -> should get the same block back.
     EXPECT_EQ(p1, p2);
     pool.deallocate(p2);
 }
@@ -109,13 +106,11 @@ TEST(bucket_pool_test, oversized_allocation)
 {
     TestPool pool(kBuckets);
 
-    // Larger than the biggest bucket - should go directly to malloc.
     void* p = pool.allocate(16000);
     ASSERT_NE(p, nullptr);
     std::memset(p, 0xCD, 16000);
     pool.deallocate(p);
 
-    // Oversized blocks are not pooled, so the next allocation should return a different address.
     void* p2 = pool.allocate(16000);
     ASSERT_NE(p2, nullptr);
     pool.deallocate(p2);
@@ -125,7 +120,6 @@ TEST(bucket_pool_test, pool_limit_exceeded)
 {
     TestPool pool(kBuckets);
 
-    // Allocate more blocks than kMaxFreePerBucket and free them all.
     constexpr size_t kCount = kMaxFreePerBucket + 16;
     std::vector<void*> ptrs(kCount);
 
@@ -138,7 +132,6 @@ TEST(bucket_pool_test, pool_limit_exceeded)
     for (size_t i = 0; i < kCount; ++i)
         pool.deallocate(ptrs[i]);
 
-    // Pool keeps at most kMaxFreePerBucket. Allocate them back to verify no corruption.
     for (size_t i = 0; i < kMaxFreePerBucket; ++i)
     {
         void* p = pool.allocate(50);
@@ -151,15 +144,14 @@ TEST(bucket_pool_test, multiple_buckets_interleaved)
 {
     TestPool pool(kBuckets);
 
-    void* a1 = pool.allocate(30);   // bucket 64
-    void* b1 = pool.allocate(100);  // bucket 128
-    void* c1 = pool.allocate(300);  // bucket 512
+    void* a1 = pool.allocate(30);
+    void* b1 = pool.allocate(100);
+    void* c1 = pool.allocate(300);
 
     pool.deallocate(b1);
     pool.deallocate(a1);
     pool.deallocate(c1);
 
-    // Re-allocate in different order - each should come from its own bucket.
     void* c2 = pool.allocate(300);
     void* a2 = pool.allocate(30);
     void* b2 = pool.allocate(100);
@@ -181,16 +173,13 @@ TEST(bucket_pool_test, data_integrity)
     void* p = pool.allocate(kSize);
     ASSERT_NE(p, nullptr);
 
-    // Write a pattern.
     std::memset(p, 0x55, kSize);
     pool.deallocate(p);
 
-    // Re-acquire and write a different pattern.
     void* p2 = pool.allocate(kSize);
     ASSERT_NE(p2, nullptr);
     std::memset(p2, 0xAA, kSize);
 
-    // Verify the pattern.
     auto* bytes = static_cast<unsigned char*>(p2);
     for (size_t i = 0; i < kSize; ++i)
         EXPECT_EQ(bytes[i], 0xAA) << "mismatch at byte " << i;
@@ -231,7 +220,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
     std::cout << "Iterations: " << kIterations
               << ", alloc size: " << kAllocSize << " bytes" << std::endl;
 
-    // --- std::malloc / std::free ---
     {
         auto start = Clock::now();
 
@@ -252,7 +240,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
         printResult(r);
     }
 
-    // --- BucketPool ---
     {
         TestPool pool(kBuckets);
 
@@ -277,14 +264,12 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
 
     std::cout << std::endl;
 
-    // --- Batch: allocate N, then free N ---
     constexpr size_t kBatchSize = 64;
     constexpr size_t kBatchIterations = kIterations / kBatchSize;
 
     std::cout << "Batch mode: " << kBatchIterations << " batches x "
               << kBatchSize << " allocations, size: " << kAllocSize << " bytes" << std::endl;
 
-    // std::malloc batch
     {
         std::vector<void*> ptrs(kBatchSize);
 
@@ -309,7 +294,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
         printResult(r);
     }
 
-    // BucketPool batch
     {
         TestPool pool(kBuckets);
         std::vector<void*> ptrs(kBatchSize);
@@ -337,7 +321,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
 
     std::cout << std::endl;
 
-    // --- Mixed sizes ---
     constexpr size_t kMixedSizes[] = { 16, 50, 100, 200, 500, 1000, 4000 };
     constexpr size_t kMixedCount = std::size(kMixedSizes);
     constexpr size_t kMixedIterations = kIterations / kMixedCount;
@@ -345,7 +328,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
     std::cout << "Mixed sizes: " << kMixedIterations << " rounds x "
               << kMixedCount << " sizes" << std::endl;
 
-    // std::malloc mixed
     {
         auto start = Clock::now();
 
@@ -369,7 +351,6 @@ TEST(bucket_pool_benchmark, DISABLED_malloc_vs_pool)
         printResult(r);
     }
 
-    // BucketPool mixed
     {
         TestPool pool(kBuckets);
 

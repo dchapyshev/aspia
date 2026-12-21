@@ -16,32 +16,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-// AlignedMemory is a POD type that gives you a portable way to specify static
-// or local stack data of a given alignment and size. For example, if you need
-// static storage for a class, but you want manual control over when the object
-// is constructed and destructed (you don't want static initialization and
-// destruction), use AlignedMemory:
-//
-//   static AlignedMemory<sizeof(MyClass), ALIGNOF(MyClass)> my_class;
-//
-//   // ... at runtime:
-//   new(my_class.void_data()) MyClass();
-//
-//   // ... use it:
-//   MyClass* mc = my_class.data_as<MyClass>();
-//
-//   // ... later, to destruct my_class:
-//   my_class.data_as<MyClass>()->MyClass::~MyClass();
-//
-// Alternatively, a runtime sized aligned allocation can be created:
-//
+// alignedAlloc() gives aligned memory with a number of bytes that you know at runtime:
 //   float* my_array = static_cast<float*>(alignedAlloc(size, alignment));
-//
-//   // ... later, to release the memory:
+//   // After you use the memory, you can release the memory with alignedFree():
 //   alignedFree(my_array);
-//
-// Or using unique_ptr:
-//
+// You can also use std::unique_ptr:
 //   std::unique_ptr<float, AlignedFreeDeleter> my_array(
 //       static_cast<float*>(alignedAlloc(size, alignment)));
 
@@ -68,7 +47,7 @@ inline void alignedFree(void* ptr)
 #endif
 }
 
-// Deleter for use with unique_ptr. E.g., use as std::unique_ptr<Foo, AlignedFreeDeleter> foo;
+// This deleter is for std::unique_ptr (for example, std::unique_ptr<Foo, AlignedFreeDeleter> foo).
 struct AlignedFreeDeleter
 {
     void operator()(void* ptr) const

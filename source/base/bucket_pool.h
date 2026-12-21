@@ -23,41 +23,29 @@
 #include <cstdint>
 #include <cstdlib>
 
-// Bucket descriptor for BucketPool. Pairs up a bucket size with its cache cap. |size| is the
-// maximum total allocation (including internal header) for the bucket. |max_free| is the maximum
-// cached blocks before releasing to system.
-//
-// Declared outside the pool template so that the same type is used across all instantiations
-// (allowing std::size() to deduce BucketCount from the array passed to the constructor).
+// This is the descriptor of a bucket for BucketPool.
 struct Bucket
 {
     size_t size;
     size_t max_free;
 };
 
-// Bucket-based memory pool. Not synchronized - wrap the instance in `thread_local` or otherwise
-// guarantee single-threaded access. Allocations are bucketed by size class; oversized allocations
-// fall through to std::malloc.
-//
-// Usage:
+// This pool gives memory from buckets. std::malloc gives blocks that are too large for the buckets.
+// This is an example:
 //   constexpr Bucket kBuckets[] = {
 //       { 64,   32 },
 //       { 128,  16 },
 //       { 4096,  4 },
 //   };
 //   using MyPool = BucketPool<std::size(kBuckets)>;
-//   thread_local MyPool pool(kBuckets);
-//   void* p = pool.allocate(100);  // returns block from 128-byte bucket
-//   pool.deallocate(p);            // returns block to pool for reuse
-//
-// Template parameters:
-//   BucketCount - number of size classes
-//
+//   thread_local MyPool pool(kBuckets); // Two threads must not use an instance at the same time.
+//   void* p = pool.allocate(100); // The block is from the 128-byte bucket.
+//   pool.deallocate(p); // The pool keeps the block for subsequent allocations.
 template <size_t BucketCount>
 class BucketPool
 {
 public:
-    // |buckets| must be sorted by |size| in ascending order.
+    // In |buckets|, each |size| must not be less than the |size| before it.
     explicit BucketPool(const Bucket (&buckets)[BucketCount])
     {
         for (size_t i = 0; i < BucketCount; ++i)
@@ -80,7 +68,7 @@ public:
 
     void* allocate(size_t user_size)
     {
-        // Guard against size_t overflow before adding the header size.
+        // This check prevents an overflow of size_t when the function adds sizeof(AllocHeader).
         if (user_size > SIZE_MAX - sizeof(AllocHeader))
             return nullptr;
 

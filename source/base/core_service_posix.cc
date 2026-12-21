@@ -80,17 +80,17 @@ int CoreService::exec(CoreApplication& application)
 
     std::unique_ptr<QSocketNotifier> signal_notifier;
 
-    // A signal handler may run at any moment, so it must be async-signal-safe. It only writes the
-    // signal number to this self-pipe; the actual handling happens in onSignalActivated() on the
-    // event loop thread.
+    // A signal handler can start at an unknown time. Thus, the signal handler must be
+    // async-signal-safe. The signal handler only writes the signal number to this self-pipe, and
+    // onSignalActivated() processes the signal on the thread of the event loop.
     if (::socketpair(AF_UNIX, SOCK_STREAM, 0, signal_fd_) != 0)
     {
         PLOG(ERROR) << "socketpair failed";
     }
     else
     {
-        // Non-blocking so the handler never blocks; close-on-exec so the descriptors do not leak
-        // into child processes.
+        // With O_NONBLOCK, the signal handler does not wait. With FD_CLOEXEC, the child processes
+        // do not get the descriptors.
         for (int fd : signal_fd_)
         {
             ::fcntl(fd, F_SETFL, ::fcntl(fd, F_GETFL, 0) | O_NONBLOCK);
@@ -102,9 +102,9 @@ int CoreService::exec(CoreApplication& application)
         signal_notifier = std::make_unique<QSocketNotifier>(signal_fd_[1], QSocketNotifier::Read);
         connect(signal_notifier.get(), &QSocketNotifier::activated, this, &CoreService::onSignalActivated);
 
-        // Install the handlers only when the self-pipe exists. Otherwise the default disposition is
-        // kept, so the process can still be terminated by SIGTERM/SIGINT/SIGQUIT instead of trapping
-        // them in a handler that can no longer do anything.
+        // This function installs the signal handlers only if the self-pipe is available. If there
+        // is no self-pipe, the signals keep SIG_DFL. Thus, SIGTERM, SIGINT, and SIGQUIT can stop
+        // the process. A signal handler without the self-pipe cannot stop the process.
         if (signal(SIGKILL, signalHandler) == SIG_ERR)
             LOG(ERROR) << "Unable to install signal handler for SIGKILL";
 
@@ -131,10 +131,10 @@ int CoreService::exec(CoreApplication& application)
     int ret = application.exec();
     onStop();
 
-    // Stop routing signals through the pipe and release the descriptors.
+    // This function disconnects the signal handler from the self-pipe and releases the descriptors.
     g_signal_write_fd = -1;
 
-    // Destroy the notifier before closing the descriptor it watches.
+    // This function deletes the notifier, and then closes the descriptor of the notifier.
     signal_notifier.reset();
 
     if (signal_fd_[0] != -1)
@@ -160,7 +160,7 @@ void CoreService::onSignalActivated()
     unsigned char buffer[32];
     ssize_t count;
 
-    // Drain the pipe: several signals may have been coalesced into it.
+    // The self-pipe can contain more than one signal number. Thus, the function reads all the data.
     while ((count = ::read(signal_fd_[1], buffer, sizeof(buffer))) > 0)
     {
         for (ssize_t i = 0; i < count; ++i)
@@ -175,7 +175,6 @@ void CoreService::onSignalActivated()
 
     if (stop_requested)
     {
-        // A message loop termination command was received.
         QCoreApplication::quit();
     }
 }
@@ -184,8 +183,8 @@ void CoreService::onSignalActivated()
 // static
 void CoreService::signalHandler(int sig)
 {
-    // Async-signal-safe: forward the signal number through the self-pipe and return. Anything heavier
-    // (logging, memory allocation, Qt calls) would be unsafe in this context.
+    // This function is async-signal-safe. It only writes the signal number to the self-pipe.
+    // Logging, memory allocation, and Qt functions are not safe here.
     if (g_signal_write_fd == -1)
         return;
 

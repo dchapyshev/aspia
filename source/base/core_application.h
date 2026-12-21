@@ -43,14 +43,14 @@ public:
 
     enum class PowerEvent
     {
-        SUSPEND, // The system is about to sleep.
-        RESUME   // The system has woken up.
+        SUSPEND, // The sleep mode will start.
+        RESUME // The operating system operates again.
     };
     Q_ENUM(PowerEvent)
 
-    // The loop the application runs. With the loop of AppKit the process counts as a running instance
-    // of the application bundle on macOS, so a click on the application opens a window instead of
-    // failing. The other systems always run the loop of Qt.
+    // This is the event loop of the application. With APPKIT, the operating system knows that the
+    // process is an instance of the application bundle. Thus, if you click the application, a
+    // window opens, and there is no error.
     enum class Loop
     {
         QT,
@@ -60,8 +60,8 @@ public:
 
     int exec(Loop loop = Loop::QT);
 
-    // Hides QCoreApplication::quit(), because the loop of AppKit does not end by itself when the
-    // application is asked to stop.
+    // This function hides QCoreApplication::quit(), because QCoreApplication::quit() does not stop
+    // the AppKit loop.
     static void quit();
 
     static CoreApplication* instance();

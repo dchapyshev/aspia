@@ -90,7 +90,7 @@ QString formatStackTable(const QList<FrameInfo>& frames)
         src_w = std::max(src_w, static_cast<int>(f.source.size()));
     }
 
-    constexpr int kAddrWidth = 18; // "0x" + 16 hex digits
+    constexpr int kAddrWidth = 18; // This is the number of characters in "0x" and 16 hex digits.
 
     auto makeRow = [&](const QString& idx, const QString& addr,
                        const QString& mod, const QString& sym, const QString& src)
@@ -178,7 +178,7 @@ void initializeSymbols()
     SymInitialize(GetCurrentProcess(), nullptr, TRUE);
 }
 
-// Requires g_dbghelp_lock to be held.
+// The caller must hold g_dbghelp_lock.
 //--------------------------------------------------------------------------------------------------
 FrameInfo extractFrameInfo(DWORD64 address)
 {
@@ -223,7 +223,7 @@ FrameInfo extractFrameInfo(DWORD64 address)
     return info;
 }
 
-// Requires g_dbghelp_lock to be held.
+// The caller must hold g_dbghelp_lock.
 //--------------------------------------------------------------------------------------------------
 QList<FrameInfo> walkStackFromContext(const CONTEXT* context)
 {
@@ -398,13 +398,13 @@ LONG WINAPI exceptionFilter(EXCEPTION_POINTERS* exception_pointers)
 
 #elif (defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)) || defined(Q_OS_MACOS)
 
-// Fatal signals the crash handler is installed for.
+// These are the signals for the crash handler.
 const int kFatalSignals[] = { SIGSEGV, SIGBUS, SIGILL, SIGFPE, SIGABRT, SIGSYS };
 
 std::atomic<int> g_crash_log_fd{-1};
 std::atomic<bool> g_in_handler{false};
 
-// The handler is delivered on this stack, so a stack-overflow SIGSEGV can still be reported.
+// With this stack, the signal handler can also write a report about a stack overflow (SIGSEGV).
 char g_alt_stack[64 * 1024];
 
 //--------------------------------------------------------------------------------------------------
@@ -422,7 +422,7 @@ const char* signalName(int sig)
     }
 }
 
-// Async-signal-safe formatting helpers: the signal handler cannot use QString or even snprintf.
+// The signal handler uses these functions, because QString and snprintf are not async-signal-safe.
 //--------------------------------------------------------------------------------------------------
 size_t appendString(char* buffer, size_t pos, size_t capacity, const char* str)
 {
@@ -478,8 +478,8 @@ void writeRawToCrashLog(const char* data, size_t size)
 //--------------------------------------------------------------------------------------------------
 void signalHandler(int sig, siginfo_t* info, void* /* context */)
 {
-    // A crash inside the handler (or a concurrently crashing thread) goes straight to the default
-    // disposition.
+    // If a crash occurs in the signal handler or in a different thread at the same time, the signal
+    // immediately gets SIG_DFL.
     bool expected = false;
     if (!g_in_handler.compare_exchange_strong(expected, true))
     {
@@ -506,8 +506,8 @@ void signalHandler(int sig, siginfo_t* info, void* /* context */)
 
     writeRawToCrashLog(buffer, pos);
 
-    // Re-raise with the default disposition so the OS produces a core dump (systemd-coredump on
-    // Linux, ReportCrash on macOS) - the platform analogue of the Windows minidump.
+    // The signal handler sends the signal again with SIG_DFL. Thus, the operating system makes a
+    // core dump (systemd-coredump on Linux and ReportCrash on macOS).
     signal(sig, SIG_DFL);
     raise(sig);
 }
@@ -530,7 +530,7 @@ void installCrashHandler(const QString& dump_file_prefix)
 
     SetUnhandledExceptionFilter(exceptionFilter);
 
-    // Reserve stack space for the handler so that a stack-overflow exception can still be reported.
+    // This stack space lets the exception filter write a report about a stack overflow exception.
     ULONG stack_size = 64 * 1024;
     SetThreadStackGuarantee(&stack_size);
 }
@@ -566,8 +566,8 @@ QString captureStackTrace(int skip_frames)
 //--------------------------------------------------------------------------------------------------
 void installCrashHandler(const QString& /* dump_file_prefix */)
 {
-    // The prefix is not used: crash artifacts on these platforms are the OS core dumps, named by
-    // the system.
+    // This function does not use |dump_file_prefix|, because the operating system makes the core
+    // dump and gives a name to the core dump.
 
     stack_t alt_stack = {};
     alt_stack.ss_sp = g_alt_stack;
@@ -579,7 +579,7 @@ void installCrashHandler(const QString& /* dump_file_prefix */)
     action.sa_flags = SA_SIGINFO | SA_ONSTACK;
     sigemptyset(&action.sa_mask);
 
-    // Hold back the other fatal signals while the report is being written.
+    // The other signals in kFatalSignals wait until the signal handler completes the report.
     for (int sig : kFatalSignals)
         sigaddset(&action.sa_mask, sig);
 
@@ -637,12 +637,12 @@ QString captureStackTrace(int skip_frames)
     return formatStackTable(frames);
 }
 
-#else // Android and any other platform without a crash handler implementation.
+#else // These functions are for Android and the other operating systems without a crash handler.
 
 //--------------------------------------------------------------------------------------------------
 void installCrashHandler(const QString& /* dump_file_prefix */)
 {
-    // No-op: bionic has no backtrace() before API 33.
+    // This function has no effect, because bionic has no backtrace() before API 33.
 }
 
 //--------------------------------------------------------------------------------------------------

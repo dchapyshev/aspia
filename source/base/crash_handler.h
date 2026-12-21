@@ -21,24 +21,19 @@
 
 #include <QString>
 
-// Initializes the symbolizer and installs the platform crash handler.
-// |dump_file_prefix| is used as the leading part of the minidump file name.
-// On Windows an unhandled SEH filter is set that writes a stack trace to the
-// log and produces a minidump file. On Linux and macOS handlers for the fatal
-// signals are installed that write a crash report to the log and re-raise the
-// signal so the OS produces a core dump. On Android this is a no-op.
+// This function installs the crash handler. After a crash, the crash handler writes a report to the
+// log file, and there is a minidump or a core dump. |dump_file_prefix| is the first part of the
+// minidump file name. For some operating systems, this function has no effect.
 void installCrashHandler(const QString& dump_file_prefix);
 
-// Provides the active log file native descriptor so the crash handler can append
-// crash information to it directly, bypassing CRT and user-space locking. The value
-// is platform-specific (see LoggingFile::nativeHandle): a Win32 HANDLE cast to qintptr
-// on Windows, a POSIX file descriptor elsewhere. Pass -1 to detach.
-// No-op on platforms where the crash handler is not implemented.
+// |handle| is the native descriptor of the active log file. The crash handler writes the report
+// directly to the log file without the CRT and without user-space locks. If |handle| is -1, this
+// function disconnects the log file. For some operating systems, this function has no effect.
 void setCrashLogHandle(qintptr handle);
 
-// Returns a symbolized stack trace of the current call stack as a string.
-// |skip_frames| controls how many innermost frames to skip (defaults to the
-// caller of this function).
+// This function gives a string with the stack trace (with function names) of the thread that calls
+// this function. |skip_frames| is the number of frames at the top of the stack that the string does
+// not contain. With the default value, the first frame is the caller of this function.
 QString captureStackTrace(int skip_frames = 1);
 
 #endif // BASE_CRASH_HANDLER_H

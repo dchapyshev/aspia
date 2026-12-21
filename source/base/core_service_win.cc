@@ -30,16 +30,16 @@
 
 namespace {
 
-// Concatenates ACE type, permissions and sid given as SDDL strings into an ACE
-// definition in SDDL form.
+// This macro puts three SDDL strings (the ACE type, the permissions, and the SID) together to make
+// an ACE definition in the SDDL format.
 #define SDDL_ACE(type, permissions, sid) L"(" type L";;" permissions L";;;" sid L")"
 
-// Text representation of COM_RIGHTS_EXECUTE and COM_RIGHTS_EXECUTE_LOCAL
-// permission bits that is used in the SDDL definition below.
+// This is the SDDL text of the COM_RIGHTS_EXECUTE and COM_RIGHTS_EXECUTE_LOCAL permission bits. The
+// SDDL definition that follows uses this text.
 #define SDDL_COM_EXECUTE_LOCAL L"0x3"
 
-// Security descriptor allowing local processes running under SYSTEM or
-// LocalService accounts to call COM methods exposed by the daemon.
+// This security descriptor lets the local processes of the SYSTEM and LocalService accounts call
+// the COM methods of the service.
 const wchar_t kComProcessSd[] =
     SDDL_OWNER L":" SDDL_LOCAL_SYSTEM
     SDDL_GROUP L":" SDDL_LOCAL_SYSTEM
@@ -47,9 +47,8 @@ const wchar_t kComProcessSd[] =
     SDDL_ACE(SDDL_ACCESS_ALLOWED, SDDL_COM_EXECUTE_LOCAL, SDDL_LOCAL_SYSTEM)
     SDDL_ACE(SDDL_ACCESS_ALLOWED, SDDL_COM_EXECUTE_LOCAL, SDDL_LOCAL_SERVICE);
 
-// Appended to |kComProcessSd| to specify that only callers running at medium
-// or higher integrity level are allowed to call COM methods exposed by the
-// daemon.
+// In the full SDDL text, this label follows kComProcessSd. With the label, only callers with an
+// integrity level that is not less than SDDL_ML_MEDIUM can call the COM methods of the service.
 const wchar_t kComProcessMandatoryLabel[] =
     SDDL_SACL L":"
     SDDL_ACE(SDDL_MANDATORY_LABEL, SDDL_NO_EXECUTE_UP, SDDL_ML_MEDIUM);
@@ -252,15 +251,15 @@ void WINAPI ServiceThread::serviceMain(DWORD /* argc */, LPWSTR* /* argv */)
     if (!self)
         return;
 
-    // Start creating the application instance.
+    // This notification lets the main thread continue CoreService::exec().
     {
         std::scoped_lock lock(self->startup_lock);
         self->startup_state = State::SERVICE_MAIN_CALLED;
         self->startup_condition.notify_all();
     }
 
-    // Waiting for the completion of the creation. The main thread may have already advanced past
-    // MESSAGE_LOOP_CREATED to SERVICE_STARTED, so wait for leaving SERVICE_MAIN_CALLED.
+    // The main thread can change MESSAGE_LOOP_CREATED to SERVICE_STARTED before this thread
+    // continues. Thus, this thread waits until |startup_state| is not SERVICE_MAIN_CALLED.
     {
         std::unique_lock lock(self->startup_lock);
 
@@ -279,7 +278,7 @@ void WINAPI ServiceThread::serviceMain(DWORD /* argc */, LPWSTR* /* argv */)
 
     self->setStatus(SERVICE_START_PENDING);
 
-    // Wait until onStart() has completed in CoreService::exec.
+    // This thread waits until onStart() is completed in CoreService::exec().
     {
         std::unique_lock lock(self->startup_lock);
 
@@ -377,12 +376,11 @@ int CoreService::exec(CoreApplication& application)
 
     std::unique_ptr<ServiceThread> service_thread = std::make_unique<ServiceThread>(this);
 
-    // Waiting for the launch ServiceThread::serviceMain.
+    // This thread waits until ServiceThread::serviceMain() starts.
     {
         std::unique_lock lock(service_thread->startup_lock);
         service_thread->startup_state = ServiceThread::State::NOT_STARTED;
 
-        // Starts handler thread.
         service_thread->start();
 
         while (service_thread->startup_state == ServiceThread::State::NOT_STARTED)
@@ -392,7 +390,7 @@ int CoreService::exec(CoreApplication& application)
             return 1;
     }
 
-    // Now we can complete the registration of the service.
+    // This notification lets ServiceThread::serviceMain() complete the registration of the service.
     {
         std::scoped_lock lock(service_thread->startup_lock);
         service_thread->startup_state = ServiceThread::State::MESSAGE_LOOP_CREATED;

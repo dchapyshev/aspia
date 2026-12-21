@@ -38,8 +38,8 @@ void startNewInstance()
 
     LOG(INFO) << "Start new instance:" << bundle;
 
-    // "-n" is required, because the process asked to open is itself the instance a plain "open"
-    // reuses, and nothing would appear on the screen.
+    // "-n" is necessary. Without "-n", "open" uses this process, because this process is an
+    // instance of the application. Thus, no window opens.
     if (!QProcess::startDetached("open", QStringList() << "-n" << bundle))
         LOG(ERROR) << "Unable to start new instance";
 }
@@ -73,12 +73,12 @@ void startNewInstance()
 
     LOG(INFO) << "Quit requested (reason:" << QString::number(reason, 16) << "sender:" << sender_path << ")";
 
-    // The end of the session comes from loginwindow and is left as it is. The system restarting the
-    // application to apply a privacy permission just given sends the same reasons.
+    // At the end of the session, loginwindow can stop this process. For a new privacy permission,
+    // the operating system sends the same |reason| as loginwindow and starts the application again.
     if (QFileInfo(sender_path).fileName() == "loginwindow")
         return NSTerminateNow;
 
-    // launchd starts this process again only after a failed exit.
+    // launchd starts this process again only if the exit code shows an error.
     g_appkit_exit_code = 1;
     CoreApplication::quit();
     return NSTerminateCancel;
@@ -95,8 +95,8 @@ int CoreApplication::execAppKitLoop()
 
     [NSApplication sharedApplication];
 
-    // The application does not retain its delegate, and this one is needed as long as the process
-    // runs.
+    // NSApplication does not keep its delegate, and this delegate is necessary until the process
+    // stops.
     [NSApp setDelegate:[[AspiaApplicationDelegate alloc] init]];
 
     [NSApp run];
@@ -111,8 +111,8 @@ void CoreApplication::stopAppKitLoop()
 {
     LOG(INFO) << "Stop the loop of AppKit";
 
-    // The stop takes effect when the next event arrives, and an idle process has none, so one is
-    // posted.
+    // The AppKit loop stops only after the next event, but it is possible that there are no events.
+    // Thus, this function sends one event.
     [NSApp stop:nil];
     [NSApp postEvent:[NSEvent otherEventWithType:NSEventTypeApplicationDefined
                                         location:NSZeroPoint

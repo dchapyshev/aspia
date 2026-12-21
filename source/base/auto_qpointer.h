@@ -21,8 +21,7 @@
 
 #include <QPointer>
 
-// Owning pointer for a QObject. Unlike ScopedQPointer it deletes the object right away when going
-// out of scope, and does nothing if the Qt parent has already destroyed it.
+// This class immediately deletes its QObject at the scope end if no Qt parent deleted the QObject.
 template <typename T>
 class AutoQPointer
 {

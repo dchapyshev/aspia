@@ -24,8 +24,8 @@
 
 namespace {
 
-// Byte offsets of the fields inside the ATA IDENTIFY DEVICE block. The block is defined as an array
-// of 16-bit words, the word number of each field is given in the comment.
+// These are the byte offsets of the fields in the ATA IDENTIFY DEVICE block (an array of 16-bit
+// words). The comment of each field gives the word numbers of the field.
 constexpr qsizetype kGeneralConfiguration = 0; // 0
 constexpr qsizetype kSerialNumber = 20; // 10-19
 constexpr qsizetype kCacheSize = 42; // 21
@@ -42,22 +42,22 @@ constexpr qsizetype kModelNumberSize = 40;
 constexpr quint16 kRemovableMedia = 0x0080;
 constexpr quint16 kSmartSupported = 0x0001;
 
-// Rotation rates outside of this range are either reserved or mean "not reported".
+// A rotation rate out of this range is a reserved value or a value for a drive that gives no rate.
 constexpr quint16 kNonRotatingMedia = 0x0001;
 constexpr quint16 kMinRotationRate = 0x0401;
 constexpr quint16 kMaxRotationRate = 0xFFFE;
 
-// The drive cache size is reported in 512-byte units.
+// The drive gives the capacity of its cache in units of 512 bytes.
 constexpr quint32 kCacheSizeUnit = 512;
 
-// Layout of the S.M.A.R.T. data and threshold tables. Both tables hold the same number of fixed
-// size entries and start right after the two byte data structure revision number.
+// The S.M.A.R.T. attribute and threshold tables have equal numbers of entries of kTableEntrySize
+// bytes. The entries start immediately after the two-byte revision number of the data structure.
 constexpr qsizetype kTableSectorSize = 512;
 constexpr qsizetype kTableEntrySize = 12;
 constexpr qsizetype kTableFirstEntry = 2;
 constexpr int kTableEntryCount = 30;
 
-// Byte offsets of the fields inside the NVMe health log page.
+// These are the byte offsets of the fields in the health log page of an NVMe drive.
 constexpr qsizetype kCriticalWarning = 0;
 constexpr qsizetype kCompositeTemperature = 1;
 constexpr qsizetype kAvailableSpare = 3;
@@ -78,8 +78,8 @@ constexpr qsizetype kCriticalTemperatureTime = 196;
 constexpr qsizetype kTemperatureSensor = 200;
 
 //--------------------------------------------------------------------------------------------------
-// Strings of the identification block are stored as 16-bit words with the characters of each word
-// in reverse order.
+// The strings of the IDENTIFY DEVICE block are in 16-bit words, and the two characters of each word
+// are interchanged.
 std::string readString(const quint8* data, qsizetype size)
 {
     std::string result(static_cast<size_t>(size), '\0');
@@ -94,13 +94,13 @@ std::string readString(const quint8* data, qsizetype size)
     if (end != std::string::npos)
         result.resize(end);
 
-    // The field is declared as ASCII, so a byte above it means the drive filled it with something
-    // else. Reading it as Latin-1 keeps what is there and leaves the result valid UTF-8.
+    // The field must contain ASCII. Thus, if a byte is not ASCII, the drive put different data in
+    // the field. The conversion from Latin-1 keeps this data and gives correct UTF-8.
     return strFromLatin1(strTrimmed(result));
 }
 
 //--------------------------------------------------------------------------------------------------
-// Reads the 48-bit raw value of an attribute table entry.
+// This function reads the 48-bit raw value of an entry in the attribute table.
 quint64 readRaw(const quint8* data)
 {
     quint64 result = 0;
@@ -120,8 +120,8 @@ quint8 findThreshold(const QByteArray& thresholds, quint8 attribute_id)
     const quint8* entry =
         reinterpret_cast<const quint8*>(thresholds.constData()) + kTableFirstEntry;
 
-    // The threshold table is not required to list the attributes in the same order as the data
-    // table, so the entry has to be looked up by identifier.
+    // The sequence of the attributes in the threshold table can be different from the sequence in
+    // the attribute table. Thus, the function uses the identifier to find the entry.
     for (int i = 0; i < kTableEntryCount; ++i, entry += kTableEntrySize)
     {
         if (entry[0] == attribute_id)
@@ -132,7 +132,7 @@ quint8 findThreshold(const QByteArray& thresholds, quint8 attribute_id)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Reads the low 64 bits of a 128-bit little endian counter of the health log page.
+// This function reads the low 64 bits of a 128-bit little-endian counter in the health log page.
 quint64 readCounter(const quint8* data)
 {
     return qFromLittleEndian<quint64>(data);
@@ -181,7 +181,7 @@ AtaSmart::AtaSmart(const QByteArray& attributes, const QByteArray& thresholds)
 
     for (int i = 0; i < kTableEntryCount; ++i, entry += kTableEntrySize)
     {
-        // Identifier 0 marks an unused table slot.
+        // Identifier 0 shows an empty entry.
         if (!entry[0])
             continue;
 

@@ -27,14 +27,14 @@
 inline constexpr QLatin1StringView kDefaultLocale("en");
 inline constexpr QLatin1StringView kUpdateServer("https://aspia.org/updates");
 
-// Update channels, each with a directory of its own on the update server.
+// These are the update channels. Each channel has a different file on the update server.
 inline constexpr QLatin1StringView kStableUpdateChannel("stable");
 inline constexpr QLatin1StringView kBetaUpdateChannel("beta");
 inline constexpr QLatin1StringView kAlphaUpdateChannel("alpha");
 inline constexpr std::array<QLatin1StringView, 3> kUpdateChannels =
     { kStableUpdateChannel, kBetaUpdateChannel, kAlphaUpdateChannel };
 
-// The names the applications go by in the manifest of a release.
+// These are the names of the applications in the manifest of a release.
 inline constexpr QLatin1StringView kClientUpdatePackage("client");
 inline constexpr QLatin1StringView kHostUpdatePackage("host");
 inline constexpr QLatin1StringView kRelayUpdatePackage("relay");
@@ -48,8 +48,8 @@ inline constexpr quint16 kDefaultRouterUpdateTcpPort = 8064;
 inline constexpr quint16 kDefaultRelayPeerTcpPort    = 8070;
 inline constexpr quint16 kDefaultStunPort            = 8065;
 
-// Public keys the update files are signed with. There is room for more than one so that a key
-// can be replaced without cutting off the applications that know only the old one.
+// These public keys are for the signatures of the update files. With more than one key, you can
+// replace a key, and the applications without the new key continue to get updates.
 extern const std::array<QByteArrayView, 1> kUpdatePublicKeys;
 
 #endif // BASE_BUILD_CONFIG_H

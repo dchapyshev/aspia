@@ -32,15 +32,15 @@
 
 namespace {
 
-// Leaves the vendors have defined so far end well below these. A processor answering something
-// else for the maximum leaf is not followed there.
+// The leaf numbers of the vendors are much less than these limits at this time. If the maximum leaf
+// of a processor is larger than the limit, the dump does not contain the leaves after the limit.
 constexpr quint32 kMaxBasicLeaf = 0x40;
 constexpr quint32 kMaxHypervisorLeaf = 0x40000010;
 constexpr quint32 kMaxExtendedLeaf = 0x80000040;
 constexpr quint32 kMaxCentaurLeaf = 0xC0000010;
 
-// Leaves with subleaves are asked until they say there is nothing more, and this is where the
-// asking stops in any case.
+// CpuidUtil::dump() reads the subleaves of a leaf until the last subleaf. But the maximum number of
+// subleaves that CpuidUtil::dump() reads for each leaf is kMaxSubleafs.
 constexpr quint32 kMaxSubleafs = 32;
 
 //--------------------------------------------------------------------------------------------------
@@ -65,9 +65,9 @@ void addSubleafs(QList<CpuidUtil::Leaf>* leafs, quint32 leaf)
 {
     switch (leaf)
     {
-        // Cache leaves list the caches one by one and end with a subleaf that reports none. The
-        // first subleaf is kept even then: a leaf the processor does not use still belongs in the
-        // dump.
+        // A cache leaf has one subleaf for each cache and then a subleaf that shows no cache. The
+        // dump always contains the first subleaf, because a leaf that the processor does not use
+        // must also be in the dump.
         case 0x00000004:
         case 0x8000001D:
         {
@@ -84,7 +84,7 @@ void addSubleafs(QList<CpuidUtil::Leaf>* leafs, quint32 leaf)
         }
         break;
 
-        // Topology leaves end with a subleaf that reports no level.
+        // The last subleaf of a topology leaf shows no topology level.
         case 0x0000000B:
         case 0x0000001F:
         case 0x80000026:
@@ -101,7 +101,7 @@ void addSubleafs(QList<CpuidUtil::Leaf>* leafs, quint32 leaf)
         }
         break;
 
-        // Leaves whose first subleaf tells how many more of them there are.
+        // In these leaves, the first subleaf gives the number of subleaves that follow.
         case 0x00000007:
         case 0x00000014:
         case 0x00000017:
@@ -119,8 +119,8 @@ void addSubleafs(QList<CpuidUtil::Leaf>* leafs, quint32 leaf)
         }
         break;
 
-        // The state components of the extended state leaf: the first two subleaves are always
-        // there, the rest only when the processor supports the component.
+        // In the extended state leaf, the first two subleaves are always available. The other
+        // subleaves are only for the state components that the processor has.
         case 0x0000000D:
         {
             addLeaf(leafs, leaf, 0);
@@ -136,7 +136,7 @@ void addSubleafs(QList<CpuidUtil::Leaf>* leafs, quint32 leaf)
         }
         break;
 
-        // Leaves with a fixed and small number of subleaves.
+        // These leaves have a small and constant number of subleaves.
         case 0x0000000F:
         case 0x00000010:
         case 0x00000012:
@@ -220,13 +220,13 @@ QList<CpuidUtil::Leaf> CpuidUtil::dump()
 
     addLeafs(&leafs, 0x00000000, std::min(max_basic, kMaxBasicLeaf));
 
-    // The leaves of a hypervisor lie above the maximum leaf of the processor and are only defined
-    // when the processor says it runs under one.
+    // The leaves of a hypervisor are after the maximum leaf of the processor. These leaves are
+    // available only if the processor shows that there is a hypervisor.
     if (CpuidUtil(1).ecx() & (1u << 31))
     {
         const quint32 max_hypervisor = CpuidUtil(0x40000000).eax();
 
-        // Not every hypervisor fills in the leaf it supports up to.
+        // Some hypervisors do not give their maximum leaf.
         if (max_hypervisor > 0x40000000)
             addLeafs(&leafs, 0x40000000, std::min(max_hypervisor, kMaxHypervisorLeaf));
         else
@@ -237,8 +237,8 @@ QList<CpuidUtil::Leaf> CpuidUtil::dump()
     if (max_extended > 0x80000000)
         addLeafs(&leafs, 0x80000000, std::min(max_extended, kMaxExtendedLeaf));
 
-    // Centaur processors answer in a range of their own. No other processor places its maximum
-    // leaf there, so a value out of the range means there is no range.
+    // Centaur processors have one more range of leaves. The maximum leaf of other processors is not
+    // in this range. Thus, a value out of this range shows that this range is not available.
     const quint32 max_centaur = CpuidUtil(static_cast<int>(0xC0000000)).eax();
     if (max_centaur > 0xC0000000 && max_centaur < 0xC0001000)
         addLeafs(&leafs, 0xC0000000, std::min(max_centaur, kMaxCentaurLeaf));
@@ -250,11 +250,10 @@ QList<CpuidUtil::Leaf> CpuidUtil::dump()
 // static
 bool CpuidUtil::hasAesNi()
 {
-    // Check if function 1 is supported.
     if (CpuidUtil(0).eax() < 1)
         return false;
 
-    // Bit 25 of register ECX set to 1 indicates the support of AES instructions.
+    // If bit 25 of the ECX register is 1, the processor has the AES instructions.
     return BitSet<quint32>(CpuidUtil(1).ecx()).test(25);
 }
 

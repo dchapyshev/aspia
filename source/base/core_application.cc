@@ -48,9 +48,7 @@ volatile auto g_powerEventType = qRegisterMetaType<CoreApplication::PowerEvent>(
 #endif // defined(Q_OS_MACOS)
 
 #if defined(Q_OS_MACOS)
-// Reports console session changes (fast user switching, login-screen) and power transitions
-// (sleep/wake) of the local machine; each callback hops back to the application thread
-// instead of requiring a CFRunLoop.
+// This class sends signals when the console session or the sleep mode of this computer changes.
 class EventMonitor
 {
 public:
@@ -64,11 +62,11 @@ private:
 
     dispatch_queue_t queue_ = nullptr;
 
-    // Console session (fast user switching, login-screen) via SCDynamicStore.
+    // SCDynamicStore monitors fast user switching and the login screen in the console session.
     SCDynamicStoreRef session_store_ = nullptr;
     SessionId last_active_session_ = kInvalidSessionId;
 
-    // Sleep/wake via IOKit.
+    // IOKit monitors the sleep mode.
     io_connect_t power_root_port_ = MACH_PORT_NULL;
     IONotificationPortRef power_notify_port_ = nullptr;
     io_object_t power_notifier_ = IO_OBJECT_NULL;
@@ -115,9 +113,9 @@ EventMonitor::EventMonitor()
 //--------------------------------------------------------------------------------------------------
 EventMonitor::~EventMonitor()
 {
-    // Detach both notification sources from the queue first, then drain it synchronously: a
-    // callback already enqueued finishes with a valid |this| before the barrier returns, and
-    // nothing new is scheduled after it, so the releases below cannot race with a callback.
+    // This destructor disconnects the two notification sources and waits until the dispatch queue
+    // is empty. The callbacks are completed while |this| is available, and no subsequent callback
+    // can start. Thus, the destructor cannot release a notification source during a callback.
     if (session_store_)
         SCDynamicStoreSetDispatchQueue(session_store_, nullptr);
 
@@ -148,8 +146,8 @@ void EventMonitor::sessionStoreCallback(
 {
     EventMonitor* self = static_cast<EventMonitor*>(info);
 
-    // Runs on the serial notification queue. The instance can already be gone if a notification races
-    // with application shutdown.
+    // This function operates in the serial dispatch queue. If the application stops during a
+    // notification, it is possible that there is no application instance.
     CoreApplication* application = CoreApplication::instance();
     if (!application)
         return;
@@ -161,8 +159,6 @@ void EventMonitor::sessionStoreCallback(
     LOG(INFO) << "Active console session changed:" << self->last_active_session_ << "->" << active;
     self->last_active_session_ = active;
 
-    // The auto/queued connections marshal the slots to their own threads, as on Windows where the emit
-    // happens on the UI thread.
     emit application->sig_sessionEvent(0, static_cast<quint32>(active));
 }
 
@@ -173,27 +169,27 @@ void EventMonitor::powerCallback(
 {
     EventMonitor* self = static_cast<EventMonitor*>(refcon);
 
-    // The instance can already be gone if a notification races with application shutdown; the power
-    // change is still acknowledged so the system does not stall.
+    // If the application stops during a notification, it is possible that there is no application
+    // instance. But this function calls IOAllowPowerChange(), because the operating system waits.
     CoreApplication* application = CoreApplication::instance();
 
     switch (message_type)
     {
         case kIOMessageCanSystemSleep:
-            // Do not veto idle sleep. The acknowledgement is mandatory, otherwise the system waits
-            // 30 seconds before sleeping.
+            // This function does not prevent idle sleep. IOAllowPowerChange() is mandatory. Without
+            // it, the operating system waits for 30 seconds before the sleep mode starts.
             IOAllowPowerChange(self->power_root_port_, reinterpret_cast<long>(message_arg));
             break;
 
         case kIOMessageSystemWillSleep:
             if (application)
                 emit application->sig_powerEvent(CoreApplication::PowerEvent::SUSPEND);
-            // Acknowledge so the system proceeds to sleep without waiting for the timeout.
+            // Without IOAllowPowerChange(), the sleep mode starts only after the timeout.
             IOAllowPowerChange(self->power_root_port_, reinterpret_cast<long>(message_arg));
             break;
 
-        // Only the second one means the system is running again. kIOMessageSystemWillPowerOn
-        // arrives before that and would announce a wake that has not happened yet.
+        // Only kIOMessageSystemHasPoweredOn shows that the operating system operates again. When
+        // the operating system sends kIOMessageSystemWillPowerOn, the sleep mode is not completed.
         case kIOMessageSystemHasPoweredOn:
             if (application)
                 emit application->sig_powerEvent(CoreApplication::PowerEvent::RESUME);
@@ -220,7 +216,7 @@ CoreApplication::CoreApplication(int& argc, char* argv[])
         {
             case WM_WTSSESSION_CHANGE:
             {
-                if (!is_service_) // Service emits these signals.
+                if (!is_service_) // The service sends these signals.
                 {
                     quint32 event = static_cast<quint32>(wparam);
                     quint32 session_id = static_cast<quint32>(lparam);
@@ -236,7 +232,7 @@ CoreApplication::CoreApplication(int& argc, char* argv[])
 
             case WM_POWERBROADCAST:
             {
-                if (!is_service_) // Service emits these signals.
+                if (!is_service_) // The service sends these signals.
                 {
                     quint32 event = static_cast<quint32>(wparam);
                     LOG(INFO) << "WM_POWERBROADCAST received (event:" << event << ")";
@@ -319,9 +315,9 @@ CoreApplication::CoreApplication(int& argc, char* argv[])
 #endif // defined(Q_OS_WINDOWS)
 
 #if defined(Q_OS_LINUX) && !defined(Q_OS_ANDROID)
-    // Watch the active session on the local seat via logind and report changes, so the service can
-    // follow the console session (user switching, display-manager greeter) like the WTS session
-    // notifications on Windows.
+    // With logind, the application monitors the active session of the local seat and sends a signal
+    // when the active session changes. Thus, the service can monitor the console session (for
+    // example, user switching and the login screen).
     if (LibSystemd::loginMonitorNew("session", &login_monitor_) >= 0 && login_monitor_)
     {
         last_active_session_ = activeConsoleSessionId();

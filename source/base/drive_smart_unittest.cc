@@ -36,7 +36,7 @@ void setIdentifyWord(QByteArray* data, int word, quint16 value)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Strings are stored as 16-bit words with the characters of each word swapped.
+// The strings are in 16-bit words, and the two characters of each word are interchanged.
 void setIdentifyString(QByteArray* data, int word, qsizetype size, const QByteArray& value)
 {
     quint8* raw = reinterpret_cast<quint8*>(data->data()) + (word * 2);
@@ -57,10 +57,10 @@ QByteArray createIdentifyData()
     setIdentifyString(&data, 10, 20, "S6Z1NJ0T123456");
     setIdentifyString(&data, 23, 8, "4B2QJXD7");
 
-    // Cache size in 512-byte units.
+    // This is the capacity of the cache in units of 512 bytes.
     setIdentifyWord(&data, 21, 512);
 
-    // S.M.A.R.T. supported and enabled.
+    // S.M.A.R.T. is available and enabled.
     setIdentifyWord(&data, 82, 0x0001);
     setIdentifyWord(&data, 85, 0x0001);
 
@@ -72,7 +72,7 @@ QByteArray createTableSector()
 {
     QByteArray sector(kTableSectorSize, 0);
 
-    // Data structure revision number.
+    // This is the revision number of the data structure.
     sector[0] = 0x10;
 
     return sector;
@@ -130,7 +130,7 @@ void setLogDword(QByteArray* log, qsizetype offset, quint32 value)
 }
 
 //--------------------------------------------------------------------------------------------------
-// The counters of the log page are 128 bits wide.
+// The counters of the health log page have 128 bits.
 void setLogCounter(QByteArray* log, qsizetype offset, quint64 low, quint64 high)
 {
     quint8* raw = reinterpret_cast<quint8*>(log->data()) + offset;
@@ -197,7 +197,6 @@ TEST(AtaIdentifyTest, Smart)
     EXPECT_TRUE(supported.isSmartSupported());
     EXPECT_TRUE(supported.isSmartEnabled());
 
-    // A drive can support the feature while having it turned off.
     setIdentifyWord(&data, 85, 0x0000);
 
     AtaIdentify disabled(data);
@@ -231,7 +230,6 @@ TEST(AtaIdentifyTest, ReservedRotationRate)
 {
     QByteArray data = createIdentifyData();
 
-    // Rates between 0002h and 0400h are reserved and must not be reported as a rate.
     setIdentifyWord(&data, 217, 0x0400);
 
     AtaIdentify reserved(data);
@@ -281,7 +279,6 @@ TEST(AtaSmartTest, EmptySlotsAreSkipped)
 {
     QByteArray attributes = createTableSector();
 
-    // The used slots do not have to be the first ones.
     setTableAttribute(&attributes, 3, 0x09, AtaSmart::STATUS_FLAG_ONLINE, 95, 90, 1234);
     setTableAttribute(&attributes, 7, 0x0C, AtaSmart::STATUS_FLAG_ONLINE, 99, 99, 56);
 
@@ -311,7 +308,6 @@ TEST(AtaSmartTest, AttributeFields)
     EXPECT_EQ(attribute.value, 100);
     EXPECT_EQ(attribute.worst_value, 98);
 
-    // The raw value is 48 bits wide and must not pick up the reserved byte that follows it.
     EXPECT_EQ(attribute.raw, 0x0000FFFFFFFFFFFFull);
 }
 
@@ -332,7 +328,6 @@ TEST(AtaSmartTest, ThresholdsMatchedById)
     setTableAttribute(&attributes, 0, 0x05, 0, 100, 100, 0);
     setTableAttribute(&attributes, 1, 0x09, 0, 95, 95, 0);
 
-    // The threshold table lists the attributes in a different order.
     QByteArray thresholds = createTableSector();
     setTableThreshold(&thresholds, 0, 0x09, 0);
     setTableThreshold(&thresholds, 1, 0x05, 36);
@@ -364,7 +359,6 @@ TEST(AtaSmartTest, AllSlotsUsed)
 
     AtaSmart smart(attributes, QByteArray());
 
-    // The table holds 30 entries and the parser must not read past the last one.
     EXPECT_EQ(smart.attributes().count(), 30);
 }
 
@@ -397,7 +391,7 @@ TEST(NvmeSmartTest, Fields)
     QByteArray log(NvmeSmart::kHealthLogSize, 0);
 
     setLogByte(&log, 0, NvmeSmart::CRITICAL_WARNING_RELIABILITY_DEGRADED);
-    setLogWord(&log, 1, 313); // 40 degrees Celsius.
+    setLogWord(&log, 1, 313);
     setLogByte(&log, 3, 96);
     setLogByte(&log, 4, 10);
     setLogByte(&log, 5, 4);
@@ -439,7 +433,6 @@ TEST(NvmeSmartTest, Fields)
     EXPECT_EQ(info.warning_temperature_time, 15u);
     EXPECT_EQ(info.critical_temperature_time, 2u);
 
-    // Only the first and the last sensor were filled in.
     EXPECT_EQ(info.temperature_sensor[0], 310);
     EXPECT_EQ(info.temperature_sensor[1], 0);
     EXPECT_EQ(info.temperature_sensor[7], 320);
