@@ -62,10 +62,6 @@ if (LINUX)
     set(RELAY_PLATFORM_LIBS stdc++fs)
 endif()
 
-if (APPLE)
-    set(RELAY_PLATFORM_LIBS ${FOUNDATION_LIB})
-endif()
-
 add_library(aspia_relay_core STATIC ${SOURCE_RELAY_CORE} ${SOURCE_RELAY_WORKERS})
 
 target_link_libraries(aspia_relay_core

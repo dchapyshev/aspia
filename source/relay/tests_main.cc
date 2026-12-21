@@ -46,8 +46,6 @@ int countOpenHandles()
 #else
 #if defined(Q_OS_LINUX)
     const char* fd_dir = "/proc/self/fd";
-#elif defined(Q_OS_MACOS)
-    const char* fd_dir = "/dev/fd";
 #else
     return -1;
 #endif

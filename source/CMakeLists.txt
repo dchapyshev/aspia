@@ -227,7 +227,7 @@ endif()
 if (NOT ANDROID)
     add_subdirectory(drivers)
 
-    if (NOT ASPIA_HOST_ONLY)
+    if (NOT ASPIA_HOST_ONLY AND NOT APPLE)
         add_subdirectory(relay)
         add_subdirectory(router)
     endif()

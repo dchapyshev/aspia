@@ -91,10 +91,6 @@ if (LINUX)
     set(ROUTER_PLATFORM_LIBS stdc++fs)
 endif()
 
-if (APPLE)
-    set(ROUTER_PLATFORM_LIBS ${FOUNDATION_LIB})
-endif()
-
 add_library(aspia_router_core STATIC ${SOURCE_ROUTER_CORE} ${SOURCE_ROUTER_HANDLERS}
     ${SOURCE_ROUTER_STORAGE} ${SOURCE_ROUTER_WORKERS})
 
