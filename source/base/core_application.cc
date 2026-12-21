@@ -45,6 +45,7 @@ volatile auto g_powerEventType = qRegisterMetaType<CoreApplication::PowerEvent>(
 #include <IOKit/IOMessage.h>
 #include <IOKit/pwr_mgt/IOPMLib.h>
 #include <dispatch/dispatch.h>
+#include "base/mac/scoped_cftyperef.h"
 #endif // defined(Q_OS_MACOS)
 
 #if defined(Q_OS_MACOS)
@@ -63,7 +64,7 @@ private:
     dispatch_queue_t queue_ = nullptr;
 
     // SCDynamicStore monitors fast user switching and the login screen in the console session.
-    SCDynamicStoreRef session_store_ = nullptr;
+    ScopedCFTypeRef<SCDynamicStoreRef> session_store_;
     SessionId last_active_session_ = kInvalidSessionId;
 
     // IOKit monitors the sleep mode.
@@ -83,19 +84,16 @@ EventMonitor::EventMonitor()
     SCDynamicStoreContext context = {};
     context.info = this;
 
-    session_store_ =
-        SCDynamicStoreCreate(nullptr, CFSTR("org.aspia.host"), sessionStoreCallback, &context);
+    session_store_.reset(
+        SCDynamicStoreCreate(nullptr, CFSTR("org.aspia.host"), sessionStoreCallback, &context));
     if (session_store_)
     {
-        CFStringRef key = SCDynamicStoreKeyCreateConsoleUser(nullptr);
-        CFArrayRef keys = CFArrayCreate(
-            nullptr, reinterpret_cast<const void**>(&key), 1, &kCFTypeArrayCallBacks);
+        ScopedCFTypeRef<CFStringRef> key(SCDynamicStoreKeyCreateConsoleUser(nullptr));
+        const void* values[] = { key.get() };
+        ScopedCFTypeRef<CFArrayRef> keys(CFArrayCreate(nullptr, values, 1, &kCFTypeArrayCallBacks));
 
-        SCDynamicStoreSetNotificationKeys(session_store_, keys, nullptr);
-        SCDynamicStoreSetDispatchQueue(session_store_, queue_);
-
-        CFRelease(keys);
-        CFRelease(key);
+        SCDynamicStoreSetNotificationKeys(session_store_.get(), keys.get(), nullptr);
+        SCDynamicStoreSetDispatchQueue(session_store_.get(), queue_);
     }
     else
     {
@@ -117,7 +115,7 @@ EventMonitor::~EventMonitor()
     // is empty. The callbacks are completed while |this| is available, and no subsequent callback
     // can start. Thus, the destructor cannot release a notification source during a callback.
     if (session_store_)
-        SCDynamicStoreSetDispatchQueue(session_store_, nullptr);
+        SCDynamicStoreSetDispatchQueue(session_store_.get(), nullptr);
 
     if (power_notify_port_)
         IONotificationPortSetDispatchQueue(power_notify_port_, nullptr);
@@ -127,9 +125,6 @@ EventMonitor::~EventMonitor()
         dispatch_sync_f(queue_, nullptr, [](void* /* context */) {});
         dispatch_release(queue_);
     }
-
-    if (session_store_)
-        CFRelease(session_store_);
 
     if (power_notify_port_)
     {

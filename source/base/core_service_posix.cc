@@ -26,7 +26,6 @@
 #include <memory>
 #include <signal.h>
 #include <sys/socket.h>
-#include <unistd.h>
 
 #include "base/logging.h"
 
@@ -83,23 +82,27 @@ int CoreService::exec(CoreApplication& application)
     // A signal handler can start at an unknown time. Thus, the signal handler must be
     // async-signal-safe. The signal handler only writes the signal number to this self-pipe, and
     // onSignalActivated() processes the signal on the thread of the event loop.
-    if (::socketpair(AF_UNIX, SOCK_STREAM, 0, signal_fd_) != 0)
+    int fds[2] = { -1, -1 };
+    if (::socketpair(AF_UNIX, SOCK_STREAM, 0, fds) != 0)
     {
         PLOG(ERROR) << "socketpair failed";
     }
     else
     {
+        signal_fd_[0].reset(fds[0]);
+        signal_fd_[1].reset(fds[1]);
+
         // With O_NONBLOCK, the signal handler does not wait. With FD_CLOEXEC, the child processes
         // do not get the descriptors.
-        for (int fd : signal_fd_)
+        for (int fd : fds)
         {
             ::fcntl(fd, F_SETFL, ::fcntl(fd, F_GETFL, 0) | O_NONBLOCK);
             ::fcntl(fd, F_SETFD, ::fcntl(fd, F_GETFD, 0) | FD_CLOEXEC);
         }
 
-        g_signal_write_fd = signal_fd_[0];
+        g_signal_write_fd = signal_fd_[0].get();
 
-        signal_notifier = std::make_unique<QSocketNotifier>(signal_fd_[1], QSocketNotifier::Read);
+        signal_notifier = std::make_unique<QSocketNotifier>(signal_fd_[1].get(), QSocketNotifier::Read);
         connect(signal_notifier.get(), &QSocketNotifier::activated, this, &CoreService::onSignalActivated);
 
         // This function installs the signal handlers only if the self-pipe is available. If there
@@ -137,17 +140,8 @@ int CoreService::exec(CoreApplication& application)
     // This function deletes the notifier, and then closes the descriptor of the notifier.
     signal_notifier.reset();
 
-    if (signal_fd_[0] != -1)
-    {
-        ::close(signal_fd_[0]);
-        signal_fd_[0] = -1;
-    }
-
-    if (signal_fd_[1] != -1)
-    {
-        ::close(signal_fd_[1]);
-        signal_fd_[1] = -1;
-    }
+    signal_fd_[0].reset();
+    signal_fd_[1].reset();
 
     LOG(INFO) << "End";
     return ret;
@@ -161,7 +155,7 @@ void CoreService::onSignalActivated()
     ssize_t count;
 
     // The self-pipe can contain more than one signal number. Thus, the function reads all the data.
-    while ((count = ::read(signal_fd_[1], buffer, sizeof(buffer))) > 0)
+    while ((count = ::read(signal_fd_[1].get(), buffer, sizeof(buffer))) > 0)
     {
         for (ssize_t i = 0; i < count; ++i)
         {

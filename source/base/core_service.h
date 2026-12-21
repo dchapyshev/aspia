@@ -23,6 +23,10 @@
 
 #include "base/core_application.h"
 
+#if defined(Q_OS_UNIX)
+#include "base/scoped_fd.h"
+#endif // defined(Q_OS_UNIX)
+
 namespace {
 class ServiceThread;
 } // namespace
@@ -54,7 +58,7 @@ private:
     void onSignalActivated();
     static void signalHandler(int sig);
 
-    int signal_fd_[2] = { -1, -1 };
+    ScopedFd signal_fd_[2];
 #endif // defined(Q_OS_UNIX)
 
     QString name_;
