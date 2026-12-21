@@ -127,8 +127,7 @@ if (APPLE)
 
     message(STATUS "CMAKE_OSX_ARCHITECTURES: ${CMAKE_OSX_ARCHITECTURES}")
 
-    # ScreenCaptureKit (host screen capture) requires macOS 12.3; 13.0 is the supported floor.
-    set(CMAKE_OSX_DEPLOYMENT_TARGET "13.0")
+    set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4")
     message(STATUS "CMAKE_OSX_DEPLOYMENT_TARGET: ${CMAKE_OSX_DEPLOYMENT_TARGET}")
 
     find_package(Qt6OpenGL CONFIG REQUIRED)

@@ -43,6 +43,8 @@
 	<string>Aspia Client needs access to the local network to connect to remote computers.</string>
 	<key>CSResourcesFileMapped</key>
 	<true/>
+	<key>LSMinimumSystemVersion</key>
+	<string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Dmitry Chapyshev</string>
 	<key>NSPrincipalClass</key>

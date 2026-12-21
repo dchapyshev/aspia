@@ -36,6 +36,8 @@
 	<string>????</string>
 	<key>CFBundleVersion</key>
 	<string>@ASPIA_VERSION_MAJOR@.@ASPIA_VERSION_MINOR@.@ASPIA_VERSION_PATCH@</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>@CMAKE_OSX_DEPLOYMENT_TARGET@</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>Dmitry Chapyshev</string>
 	<key>NSPrincipalClass</key>
