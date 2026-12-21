@@ -22,6 +22,7 @@
 #include <QLocale>
 
 #include "common/gui_application.h"
+#include "common/desktop/formatter.h"
 #include "common/desktop/ui_chat_incoming_message.h"
 
 //--------------------------------------------------------------------------------------------------
@@ -56,7 +57,7 @@ void ChatIncomingMessage::setMessageText(const QString& text)
 
     QDateTime date_time = QDateTime::fromSecsSinceEpoch(timestamp());
     ui->label_time->setText(QLocale::system().toString(date_time.time(), "HH:mm:ss"));
-    ui->label_time->setToolTip(QLocale::system().toString(date_time, QLocale::LongFormat));
+    ui->label_time->setToolTip(Formatter::fullTimeToString(timestamp()));
 }
 
 //--------------------------------------------------------------------------------------------------

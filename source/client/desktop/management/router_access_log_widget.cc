@@ -20,13 +20,11 @@
 
 #include <QApplication>
 #include <QClipboard>
-#include <QDateTime>
 #include <QHeaderView>
 #include <QIODevice>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
-#include <QLocale>
 #include <QMenu>
 #include <QSaveFile>
 #include <QSignalBlocker>
@@ -38,6 +36,7 @@
 #include "client/desktop/management/ui_router_access_log_widget.h"
 #include "client/router/router_controller.h"
 #include "common/desktop/date_edit.h"
+#include "common/desktop/formatter.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/session_type.h"
 #include "proto/peer.h"
@@ -290,8 +289,7 @@ void RouterAccessLogWidget::save()
 
         QJsonObject entry_object;
 
-        entry_object.insert("time", QLocale::system().toString(
-            QDateTime::fromSecsSinceEpoch(entry.time()), QLocale::LongFormat));
+        entry_object.insert("time", Formatter::fullTimeToString(entry.time()));
         entry_object.insert("user", QString::fromStdString(entry.user_name()));
         entry_object.insert("session_type", model_->data(
             model_->index(i, static_cast<int>(AccessLogListModel::Column::SESSION_TYPE)), Qt::DisplayRole).toString());

@@ -147,3 +147,14 @@ QString Formatter::timeToString(time_t time)
 {
     return QLocale::system().toString(QDateTime::fromSecsSinceEpoch(time), QLocale::ShortFormat);
 }
+
+//--------------------------------------------------------------------------------------------------
+// static
+QString Formatter::fullTimeToString(time_t time)
+{
+    const QLocale locale = QLocale::system();
+    const QDateTime date_time = QDateTime::fromSecsSinceEpoch(time);
+
+    return locale.toString(date_time.date(), QLocale::LongFormat) + ' ' +
+           locale.toString(date_time.time(), "HH:mm:ss");
+}

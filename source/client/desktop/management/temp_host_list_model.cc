@@ -22,8 +22,6 @@
 #include <QIcon>
 #include <QLocale>
 
-#include <algorithm>
-
 namespace {
 
 constexpr int kColumnCount = 6;

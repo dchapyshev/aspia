@@ -20,8 +20,6 @@
 
 #include <QIcon>
 
-#include <algorithm>
-
 #include "base/time_types.h"
 #include "common/desktop/formatter.h"
 

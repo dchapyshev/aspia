@@ -39,8 +39,6 @@
 #include <QTimer>
 #include <QToolButton>
 
-#include <algorithm>
-
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
 #include "base/time_types.h"

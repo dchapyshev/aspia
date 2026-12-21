@@ -22,8 +22,6 @@
 #include <QIcon>
 #include <QLocale>
 
-#include <algorithm>
-
 #include "proto/peer.h"
 
 namespace {

@@ -18,13 +18,10 @@
 
 #include "client/desktop/management/access_log_list_model.h"
 
-#include <QDateTime>
 #include <QIcon>
-#include <QLocale>
-
-#include <algorithm>
 
 #include "base/peer/host_id.h"
+#include "common/desktop/formatter.h"
 #include "common/desktop/session_type.h"
 #include "proto/peer.h"
 
@@ -139,8 +136,7 @@ QVariant AccessLogListModel::data(const QModelIndex& index, int role) const
             if (column != Column::TIME)
                 return QVariant();
 
-            return QLocale::system().toString(
-                QDateTime::fromSecsSinceEpoch(entry->time()), QLocale::LongFormat);
+            return Formatter::fullTimeToString(entry->time());
         }
 
         default:
@@ -236,8 +232,7 @@ QString AccessLogListModel::textAt(const proto::router::AccessLogEntry& entry, C
     switch (column)
     {
         case Column::TIME:
-            return QLocale::system().toString(
-                QDateTime::fromSecsSinceEpoch(entry.time()), QLocale::ShortFormat);
+            return Formatter::timeToString(entry.time());
 
         case Column::USER:
             return QString::fromStdString(entry.user_name());

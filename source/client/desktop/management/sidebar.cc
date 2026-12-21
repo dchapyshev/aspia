@@ -33,7 +33,6 @@
 #include <QUuid>
 #include <QVBoxLayout>
 
-#include <algorithm>
 #include <unordered_map>
 
 #include "base/auto_qpointer.h"

@@ -22,7 +22,6 @@
 #include <QIcon>
 #include <QLocale>
 
-#include <algorithm>
 #include <unordered_map>
 #include <unordered_set>
 

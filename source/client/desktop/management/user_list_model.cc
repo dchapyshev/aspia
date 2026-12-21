@@ -21,8 +21,6 @@
 #include <QIcon>
 #include <QStringList>
 
-#include <algorithm>
-
 #include "base/peer/user.h"
 #include "proto/router_admin.h"
 #include "proto/router_constants.h"

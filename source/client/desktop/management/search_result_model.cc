@@ -20,8 +20,6 @@
 
 #include <QIcon>
 
-#include <algorithm>
-
 namespace {
 
 constexpr int kColumnCount = 4;
