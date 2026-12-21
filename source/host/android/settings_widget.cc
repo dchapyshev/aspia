@@ -27,7 +27,7 @@
 #include <optional>
 
 #include "base/crypto/secure_string.h"
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "common/android/about_widget.h"
 #include "common/android/button.h"
 #include "common/android/combo_box.h"

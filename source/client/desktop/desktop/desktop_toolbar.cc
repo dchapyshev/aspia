@@ -27,12 +27,12 @@
 #include <QToolButton>
 
 #include "base/auto_qpointer.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/time_types.h"
 #include "client/desktop/desktop/select_screen_action.h"
 #include "client/desktop/desktop/ui_desktop_toolbar.h"
 #include "common/desktop_session_constants.h"
+#include "common/gui_application.h"
 #include "common/desktop/msg_box.h"
 #include "proto/desktop_control.h"
 #include "proto/desktop_power.h"

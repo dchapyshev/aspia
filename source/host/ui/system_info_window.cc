@@ -21,10 +21,10 @@
 #include <QCloseEvent>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/version_constants.h"
+#include "common/gui_application.h"
 #include "common/sys_info/sys_info_view.h"
 #include "host/user_settings.h"
 #include "host/workers/sys_info_worker.h"

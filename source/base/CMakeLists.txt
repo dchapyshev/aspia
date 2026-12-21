@@ -38,8 +38,6 @@ list(APPEND SOURCE_BASE
     edid.h
     event_enumerator.cc
     event_enumerator.h
-    gui_application.cc
-    gui_application.h
     ini_file.cc
     ini_file.h
     location.cc

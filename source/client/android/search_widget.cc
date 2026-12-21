@@ -29,7 +29,7 @@
 #include <QHBoxLayout>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "common/android/icon_button.h"
 #include "common/android/label.h"
 #include "common/android/tree_widget.h"

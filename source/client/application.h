@@ -19,7 +19,7 @@
 #ifndef CLIENT_APPLICATION_H
 #define CLIENT_APPLICATION_H
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 
 class Application final : public GuiApplication
 {

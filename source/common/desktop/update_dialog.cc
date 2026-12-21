@@ -21,13 +21,13 @@
 #include <QCloseEvent>
 #include <QTimer>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/process_util.h"
 #include "base/version_constants.h"
 #include "base/net/http_file_downloader.h"
 #include "base/update/update_checker.h"
 #include "base/update/update_installer.h"
+#include "common/gui_application.h"
 #include "common/desktop/elevate_util.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/ui_update_dialog.h"

@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 
 #include <QAbstractNativeEventFilter>
 #include <QCryptographicHash>

@@ -23,7 +23,6 @@
 #include <QTimer>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/net/tcp_channel.h"
@@ -43,6 +42,7 @@
 #include "client/workers/audio_worker.h"
 #include "client/workers/network_worker.h"
 #include "client/workers/video_worker.h"
+#include "common/gui_application.h"
 #include "common/android/bottom_sheet.h"
 #include "common/android/button.h"
 #include "common/android/floating_action_button.h"

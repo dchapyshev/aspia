@@ -19,7 +19,7 @@
 #ifndef HOST_ANDROID_APPLICATION_H
 #define HOST_ANDROID_APPLICATION_H
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 
 class Application final : public GuiApplication
 {

@@ -21,7 +21,7 @@
 #include <QMouseEvent>
 #include <QPainter>
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "common/android/controls.h"
 
 namespace {

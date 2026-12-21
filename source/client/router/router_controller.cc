@@ -18,7 +18,6 @@
 
 #include "client/router/router_controller.h"
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/version_constants.h"
@@ -26,6 +25,7 @@
 #include "client/router/router_hosts_cleaner.h"
 #include "client/storage/router_store.h"
 #include "client/workers/router_worker.h"
+#include "common/gui_application.h"
 #include "common/desktop/router_error.h"
 #include "proto/router_constants.h"
 

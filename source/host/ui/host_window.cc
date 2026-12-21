@@ -33,11 +33,11 @@
 
 #include "base/auto_qpointer.h"
 #include "base/build_config.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/process_util.h"
 #include "base/peer/host_id.h"
 #include "common/clipboard.h"
+#include "common/gui_application.h"
 #include "common/desktop/about_dialog.h"
 #include "common/desktop/chat_widget.h"
 #include "common/desktop/language_action.h"

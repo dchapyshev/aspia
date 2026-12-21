@@ -35,6 +35,8 @@ list(APPEND SOURCE_COMMON
     file_task.h
     file_task_factory.cc
     file_task_factory.h
+    gui_application.cc
+    gui_application.h
     keycode_converter.cc
     keycode_converter.h
     system_info_constants.cc

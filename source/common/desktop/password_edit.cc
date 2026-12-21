@@ -23,7 +23,7 @@
 #include <QStyle>
 
 #include "base/crypto/secure_string.h"
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 
 namespace {
 

@@ -25,7 +25,7 @@
 #include <QScreen>
 #include <QStyle>
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 
 namespace {
 

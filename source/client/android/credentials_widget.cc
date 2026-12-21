@@ -24,7 +24,6 @@
 #include <QTreeWidgetItem>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/crypto/data_cryptor.h"
 #include "client/config.h"
@@ -33,6 +32,7 @@
 #include "client/android/credential_import_widget.h"
 #include "client/router/router_controller.h"
 #include "client/storage/credential_store.h"
+#include "common/gui_application.h"
 #include "common/android/icon_button.h"
 #include "common/android/menu.h"
 #include "common/android/tree_widget.h"

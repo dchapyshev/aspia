@@ -28,7 +28,6 @@
 
 #include "base/auto_qpointer.h"
 #include "base/core_application.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/process_util.h"
 #include "base/service_controller.h"
@@ -44,6 +43,7 @@
 #include "base/win/scoped_com_initializer.h"
 #include "base/win/scoped_object.h"
 #include "base/win/security_helpers.h"
+#include "common/gui_application.h"
 #include "host/host_constants.h"
 #include "host/host_utils.h"
 #include "host/user_settings.h"

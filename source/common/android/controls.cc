@@ -23,7 +23,7 @@
 
 #include <cmath>
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "common/android/animation.h"
 
 namespace {

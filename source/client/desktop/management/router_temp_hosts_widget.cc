@@ -28,12 +28,12 @@
 #include <QVBoxLayout>
 
 #include "base/auto_qpointer.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/shared_pointer.h"
 #include "base/time_types.h"
 #include "base/peer/host_id.h"
 #include "client/router/router_controller.h"
+#include "common/gui_application.h"
 #include "common/desktop/icon_text_button.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/router_error.h"

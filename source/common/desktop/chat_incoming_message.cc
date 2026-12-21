@@ -21,7 +21,7 @@
 #include <QDateTime>
 #include <QLocale>
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "common/desktop/ui_chat_incoming_message.h"
 
 //--------------------------------------------------------------------------------------------------

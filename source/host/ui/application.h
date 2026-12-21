@@ -19,7 +19,7 @@
 #ifndef HOST_UI_APPLICATION_H
 #define HOST_UI_APPLICATION_H
 
-#include "base/gui_application.h"
+#include "common/gui_application.h"
 #include "host/host_constants.h"
 
 class Application final : public GuiApplication

@@ -39,7 +39,6 @@
 
 #include "base/auto_qpointer.h"
 #include "base/build_config.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/process_util.h"
 #include "base/crypto/secure_string.h"
@@ -55,6 +54,7 @@
 #include "client/storage/settings_store.h"
 #include "client/storage/system_settings.h"
 #include "client/storage/user_settings.h"
+#include "common/gui_application.h"
 #include "common/desktop/credentials_dialog.h"
 #include "common/desktop/elevate_util.h"
 #include "common/desktop/msg_box.h"

@@ -16,8 +16,8 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#ifndef BASE_GUI_APPLICATION_H
-#define BASE_GUI_APPLICATION_H
+#ifndef COMMON_GUI_APPLICATION_H
+#define COMMON_GUI_APPLICATION_H
 
 #include <QApplication>
 #include <QHash>
@@ -129,4 +129,4 @@ private:
     Q_DISABLE_COPY_MOVE(GuiApplication)
 };
 
-#endif // BASE_GUI_APPLICATION_H
+#endif // COMMON_GUI_APPLICATION_H

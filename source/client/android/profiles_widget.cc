@@ -22,12 +22,12 @@
 #include <QTreeWidgetItem>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "client/config.h"
 #include "client/android/profile_editor.h"
 #include "client/router/router_controller.h"
 #include "client/storage/profile_store.h"
+#include "common/gui_application.h"
 #include "common/android/icon_button.h"
 #include "common/android/tree_widget.h"
 

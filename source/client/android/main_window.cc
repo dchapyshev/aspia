@@ -28,7 +28,6 @@
 
 #include <optional>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/peer/host_id.h"
 #include "client/android/authorization_window.h"
@@ -46,6 +45,7 @@
 #include "client/storage/master_password.h"
 #include "client/storage/router_host_store.h"
 #include "client/storage/router_store.h"
+#include "common/gui_application.h"
 #include "common/android/app_bar.h"
 #include "common/android/bottom_navigation_bar.h"
 #include "common/android/bottom_sheet.h"

@@ -26,12 +26,12 @@
 #include <algorithm>
 
 #include "base/crypto/os_crypt.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "client/router/router_controller.h"
 #include "client/storage/router_store.h"
 #include "client/workers/router_worker.h"
+#include "common/gui_application.h"
 #include "proto/router_constants.h"
 
 //--------------------------------------------------------------------------------------------------

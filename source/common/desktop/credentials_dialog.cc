@@ -22,9 +22,9 @@
 #include <QShowEvent>
 #include <QTimer>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/crypto/secure_string.h"
+#include "common/gui_application.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/password_edit.h"
 #include "common/desktop/ui_credentials_dialog.h"

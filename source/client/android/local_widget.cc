@@ -27,7 +27,6 @@
 #include <QVBoxLayout>
 
 #include "base/auto_qpointer.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/crypto/data_cryptor.h"
 #include "client/config.h"
@@ -41,6 +40,7 @@
 #include "client/storage/local_group_store.h"
 #include "client/storage/local_host_store.h"
 #include "client/storage/router_store.h"
+#include "common/gui_application.h"
 #include "common/android/bottom_sheet.h"
 #include "common/android/icon_button.h"
 #include "common/android/menu.h"

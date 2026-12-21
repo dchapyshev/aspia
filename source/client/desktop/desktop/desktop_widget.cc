@@ -26,11 +26,11 @@
 
 #include <cmath>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/time_types.h"
 #include "base/desktop/frame.h"
 #include "client/desktop/desktop/keyboard_hook.h"
+#include "common/gui_application.h"
 #include "common/keycode_converter.h"
 #include "proto/desktop_input.h"
 

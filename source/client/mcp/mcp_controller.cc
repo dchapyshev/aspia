@@ -22,7 +22,6 @@
 
 #include <algorithm>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "client/config.h"
 #include "client/mcp/mcp_worker.h"
@@ -44,6 +43,7 @@
 #include "client/mcp/tools/show_client_tool.h"
 #include "client/mcp/tools/system_info_client_tool.h"
 #include "client/mcp/tools/terminal_client_tool.h"
+#include "common/gui_application.h"
 
 namespace {
 

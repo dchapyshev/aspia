@@ -20,7 +20,6 @@
 
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/os_account.h"
 #include "base/crypto/secure_string.h"
@@ -28,6 +27,7 @@
 #include "client/config.h"
 #include "client/router/router_controller.h"
 #include "client/storage/credential_store.h"
+#include "common/gui_application.h"
 #include "common/android/button.h"
 #include "common/android/combo_box.h"
 #include "common/android/controls.h"

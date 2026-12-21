@@ -25,8 +25,8 @@
 #include <QSizePolicy>
 #include <QVBoxLayout>
 
-#include "base/gui_application.h"
 #include "client/router/router_controller.h"
+#include "common/gui_application.h"
 #include "common/android/button.h"
 #include "common/android/card.h"
 #include "common/android/controls.h"

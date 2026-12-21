@@ -30,7 +30,6 @@
 #include <QWindow>
 
 #include "base/auto_qpointer.h"
-#include "base/gui_application.h"
 #include "base/logging.h"
 #include "base/update/update_info.h"
 #include "client/desktop/app_lock.h"
@@ -60,6 +59,7 @@
 #include "client/storage/system_settings.h"
 #include "client/storage/user_settings.h"
 #include "client/workers/update_worker.h"
+#include "common/gui_application.h"
 #include "common/desktop/about_dialog.h"
 #include "common/desktop/msg_box.h"
 #include "common/desktop/session_type.h"

@@ -29,8 +29,8 @@
 #include <QVBoxLayout>
 #include <QWindow>
 
-#include "base/gui_application.h"
 #include "base/logging.h"
+#include "common/gui_application.h"
 #include "common/android/app_bar.h"
 #include "common/android/bottom_navigation_bar.h"
 #include "common/android/keyboard_inset.h"
