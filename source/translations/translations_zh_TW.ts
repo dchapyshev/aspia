@@ -157,132 +157,160 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
-        <location filename="../common/android/about_widget.cc" line="141"/>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Logs</source>
         <translation>記錄檔</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>記錄檔已儲存至「%1」。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
         <source>There are no logs to save.</source>
         <translation>沒有可儲存的記錄檔。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Unable to save the logs.</source>
         <translation>無法儲存記錄檔。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="154"/>
+        <location filename="../common/android/about_widget.cc" line="141"/>
         <source>Version: %1 (%2)</source>
         <translation>版本：%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="144"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia 是依 GNU General Public License 3 發布的自由軟體。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="145"/>
         <source>You can get a copy of license here:</source>
         <translation>您可以在這裡取得授權副本：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Links</source>
         <translation>連結</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Home page:</source>
         <translation>首頁：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>GitHub 頁面：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="163"/>
+        <location filename="../common/android/about_widget.cc" line="150"/>
         <source>Privacy policy:</source>
         <translation>隱私權政策：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="170"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Developers</source>
         <translation>開發人員</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="171"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Translators</source>
         <translation>翻譯人員</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="172"/>
+        <location filename="../common/android/about_widget.cc" line="159"/>
         <source>Third-party components</source>
         <translation>第三方元件</translation>
     </message>
 </context>
 <context>
+    <name>AccessLogEntryDialog</name>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="14"/>
+        <source>Event Details</source>
+        <translation>事件詳細資料</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="36"/>
+        <source>Parameter</source>
+        <translation>參數</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="41"/>
+        <source>Value</source>
+        <translation>值</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="83"/>
+        <source>Copy Row</source>
+        <translation>複製列</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="84"/>
+        <source>Copy Value</source>
+        <translation>複製值</translation>
+    </message>
+</context>
+<context>
     <name>AccessLogListModel</name>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="160"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="156"/>
         <source>Time</source>
         <translation>時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="163"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="159"/>
         <source>User</source>
         <translation>使用者</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="166"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="162"/>
         <source>Session Type</source>
         <translation>工作階段類型</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="169"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="165"/>
         <source>Client Address</source>
         <translation>用戶端位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="172"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="168"/>
         <source>Client Computer</source>
         <translation>用戶端電腦</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="175"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="171"/>
         <source>Client Version</source>
         <translation>用戶端版本</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="178"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="174"/>
         <source>Client OS</source>
         <translation>用戶端作業系統</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="181"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="177"/>
         <source>Host ID</source>
         <translation>主機 ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="184"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="180"/>
         <source>Host Computer</source>
         <translation>主機電腦</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="187"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="183"/>
         <source>Host Address</source>
         <translation>主機位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="249"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="244"/>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -425,103 +453,103 @@
     <name>AndroidMainWindow</name>
     <message>
         <location filename="../client/android/main_window.cc" line="164"/>
-        <location filename="../client/android/main_window.cc" line="344"/>
-        <location filename="../client/android/main_window.cc" line="408"/>
+        <location filename="../client/android/main_window.cc" line="358"/>
+        <location filename="../client/android/main_window.cc" line="422"/>
         <source>Remote</source>
         <translation>遠端</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="165"/>
-        <location filename="../client/android/main_window.cc" line="348"/>
-        <location filename="../client/android/main_window.cc" line="398"/>
+        <location filename="../client/android/main_window.cc" line="362"/>
+        <location filename="../client/android/main_window.cc" line="412"/>
         <source>Router</source>
         <translation>路由器</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="166"/>
-        <location filename="../client/android/main_window.cc" line="352"/>
-        <location filename="../client/android/main_window.cc" line="418"/>
+        <location filename="../client/android/main_window.cc" line="366"/>
+        <location filename="../client/android/main_window.cc" line="432"/>
         <location filename="../host/android/main_window.cc" line="86"/>
-        <location filename="../host/android/main_window.cc" line="102"/>
-        <location filename="../host/android/main_window.cc" line="402"/>
+        <location filename="../host/android/main_window.cc" line="103"/>
+        <location filename="../host/android/main_window.cc" line="416"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="515"/>
+        <location filename="../client/android/main_window.cc" line="529"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>無法從本機資料庫取得主機資訊。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="744"/>
+        <location filename="../client/android/main_window.cc" line="758"/>
         <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
         <translation>路由器 %1 提供了不同的金鑰。如果它未被重新安裝，可能有人正在攔截連線。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Router key changed</source>
         <translation>路由器金鑰已變更</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Replace</source>
         <translation>取代</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Error</source>
         <translation>錯誤</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Failed to save the router.</source>
         <translation>無法儲存路由器。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="805"/>
+        <location filename="../client/android/main_window.cc" line="819"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>連線到主機需透過路由器，但尚未設定路由器。請新增路由器，或輸入主機的位址而非其 ID。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="808"/>
+        <location filename="../client/android/main_window.cc" line="822"/>
         <source>Failed to read the router.</source>
         <translation>無法讀取路由器。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="817"/>
+        <location filename="../client/android/main_window.cc" line="831"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>路由器已停用。請在路由器設定中啟用路由器，以連線到此主機。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="510"/>
+        <location filename="../client/android/main_window.cc" line="524"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>主機的資料已損壞。請編輯主機並重新輸入。</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="163"/>
-        <location filename="../client/android/main_window.cc" line="340"/>
-        <location filename="../client/android/main_window.cc" line="388"/>
+        <location filename="../client/android/main_window.cc" line="354"/>
+        <location filename="../client/android/main_window.cc" line="402"/>
         <source>Personal</source>
         <translation>個人</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="803"/>
+        <location filename="../client/android/main_window.cc" line="817"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="509"/>
-        <location filename="../client/android/main_window.cc" line="514"/>
-        <location filename="../client/android/main_window.cc" line="810"/>
-        <location filename="../client/android/main_window.cc" line="816"/>
+        <location filename="../client/android/main_window.cc" line="523"/>
+        <location filename="../client/android/main_window.cc" line="528"/>
+        <location filename="../client/android/main_window.cc" line="824"/>
+        <location filename="../client/android/main_window.cc" line="830"/>
         <location filename="../host/android/main_window.cc" line="85"/>
-        <location filename="../host/android/main_window.cc" line="101"/>
-        <location filename="../host/android/main_window.cc" line="400"/>
+        <location filename="../host/android/main_window.cc" line="102"/>
+        <location filename="../host/android/main_window.cc" line="414"/>
         <source>Connection</source>
         <translation>連線</translation>
     </message>
     <message>
-        <location filename="../host/android/main_window.cc" line="277"/>
+        <location filename="../host/android/main_window.cc" line="291"/>
         <source>Permissions</source>
         <translation>權限</translation>
     </message>
@@ -1142,37 +1170,37 @@
 <context>
     <name>ClientListModel</name>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="139"/>
         <source>Computer Name</source>
         <translation>電腦名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="142"/>
         <source>User Name</source>
         <translation>使用者名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="145"/>
         <source>IP Address</source>
         <translation>IP 位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="148"/>
         <source>Connect Time</source>
         <translation>連線時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="151"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>架構</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>作業系統</translation>
     </message>
@@ -2873,32 +2901,32 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="606"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="592"/>
         <source>The session was paused by a remote user</source>
         <translation>工作階段已被遠端使用者暫停</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="609"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="595"/>
         <source>The session is temporarily unavailable</source>
         <translation>工作階段暫時無法使用</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="612"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="598"/>
         <source>The session is permanently unavailable</source>
         <translation>工作階段永久無法使用</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="615"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="601"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>正在等待遠端使用者確認螢幕擷取</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="618"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="604"/>
         <source>The remote device screen is locked</source>
         <translation>遠端裝置的螢幕已鎖定</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="621"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="607"/>
         <source>Error while receiving video stream: %1</source>
         <translation>接收視訊串流時發生錯誤：%1</translation>
     </message>
@@ -3955,17 +3983,17 @@ Credentials replaced: %2</source>
 <context>
     <name>GuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="820"/>
+        <location filename="../common/gui_application.cc" line="820"/>
         <source>Dark</source>
         <translation>深色</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="822"/>
+        <location filename="../common/gui_application.cc" line="822"/>
         <source>Light</source>
         <translation>淺色</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="823"/>
+        <location filename="../common/gui_application.cc" line="823"/>
         <source>Auto</source>
         <translation>自動</translation>
     </message>
@@ -3973,8 +4001,8 @@ Credentials replaced: %2</source>
 <context>
     <name>Host</name>
     <message>
-        <location filename="../host/main.cc" line="556"/>
-        <location filename="../host/main.cc" line="591"/>
+        <location filename="../host/main.cc" line="542"/>
+        <location filename="../host/main.cc" line="577"/>
         <source>Settings storage is unavailable.</source>
         <translation>設定儲存空間無法使用。</translation>
     </message>
@@ -4108,32 +4136,32 @@ Credentials replaced: %2</source>
 <context>
     <name>HostMain</name>
     <message>
-        <location filename="../host/main.cc" line="488"/>
+        <location filename="../host/main.cc" line="474"/>
         <source>Launch the application hidden.</source>
         <translation>以隱藏方式啟動應用程式。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="490"/>
+        <location filename="../host/main.cc" line="476"/>
         <source>Export parameters to file.</source>
         <translation>將參數匯出到檔案。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="492"/>
+        <location filename="../host/main.cc" line="478"/>
         <source>Import parameters from file.</source>
         <translation>從檔案匯入參數。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="494"/>
+        <location filename="../host/main.cc" line="480"/>
         <source>Do not display any messages during import and export.</source>
         <translation>匯入和匯出期間不顯示任何訊息。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="496"/>
+        <location filename="../host/main.cc" line="482"/>
         <source>Calling the settings dialog.</source>
         <translation>呼叫設定對話方塊。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="498"/>
+        <location filename="../host/main.cc" line="484"/>
         <source>Calling the security log dialog.</source>
         <translation>呼叫安全性記錄對話方塊。</translation>
     </message>
@@ -4811,52 +4839,52 @@ Credentials replaced: %2</source>
 <context>
     <name>LocalHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="284"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="283"/>
         <source>Name</source>
         <translation>名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="287"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="286"/>
         <source>Address / ID</source>
         <translation>位址 / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="290"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="289"/>
         <source>Comment</source>
         <translation>註解</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="293"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="292"/>
         <source>Created</source>
         <translation>建立時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="296"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="295"/>
         <source>Modified</source>
         <translation>修改時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="299"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="298"/>
         <source>Last Connect</source>
         <translation>上次連線</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="302"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="301"/>
         <source>Status</source>
         <translation>狀態</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="385"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="384"/>
         <source>Online</source>
         <translation>線上</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="388"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="387"/>
         <source>Offline</source>
         <translation>離線</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="391"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="390"/>
         <source>Skipped</source>
         <translation>已略過</translation>
     </message>
@@ -5018,7 +5046,7 @@ Credentials replaced: %2</source>
     <name>MainWindow</name>
     <message>
         <location filename="../client/desktop/main_window.ui" line="123"/>
-        <location filename="../client/desktop/main_window.ui" line="237"/>
+        <location filename="../client/desktop/main_window.ui" line="238"/>
         <source>Tool Bar</source>
         <translation>工具列</translation>
     </message>
@@ -5033,12 +5061,12 @@ Credentials replaced: %2</source>
         <translation>檢視</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="229"/>
+        <location filename="../client/desktop/main_window.ui" line="230"/>
         <source>Exit</source>
         <translation>離開</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="145"/>
+        <location filename="../client/desktop/main_window.ui" line="146"/>
         <source>Online Help...</source>
         <translation>線上說明...</translation>
     </message>
@@ -5064,57 +5092,57 @@ Credentials replaced: %2</source>
         <translation>工作階段類型</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="163"/>
+        <location filename="../client/desktop/main_window.ui" line="164"/>
         <source>Quick Connect...</source>
         <translation>快速連線...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="172"/>
+        <location filename="../client/desktop/main_window.ui" line="173"/>
         <source>Credentials...</source>
         <translation>認證...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <location filename="../client/desktop/main_window.ui" line="182"/>
         <source>Profiles...</source>
         <translation>設定檔...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="202"/>
+        <location filename="../client/desktop/main_window.ui" line="203"/>
         <source>MCP Connector</source>
         <translation>MCP 連接器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="211"/>
+        <location filename="../client/desktop/main_window.ui" line="212"/>
         <source>Change Database...</source>
         <translation>切換資料庫...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="220"/>
+        <location filename="../client/desktop/main_window.ui" line="221"/>
         <source>Lock</source>
         <translation>鎖定</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="245"/>
+        <location filename="../client/desktop/main_window.ui" line="246"/>
         <source>Search Field</source>
         <translation>搜尋欄位</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="253"/>
+        <location filename="../client/desktop/main_window.ui" line="254"/>
         <source>Large icons</source>
         <translation>大圖示</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="261"/>
+        <location filename="../client/desktop/main_window.ui" line="262"/>
         <source>Open Sessions in Tabs</source>
         <translation>在索引標籤中開啟工作階段</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="269"/>
+        <location filename="../client/desktop/main_window.ui" line="270"/>
         <source>Always on Top</source>
         <translation>總在最上層</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="154"/>
+        <location filename="../client/desktop/main_window.ui" line="155"/>
         <source>About</source>
         <translation>關於</translation>
     </message>
@@ -5124,7 +5152,7 @@ Credentials replaced: %2</source>
         <translation>動作</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="190"/>
+        <location filename="../client/desktop/main_window.ui" line="191"/>
         <source>Settings...</source>
         <translation>設定...</translation>
     </message>
@@ -5238,7 +5266,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="2154"/>
+        <location filename="../client/desktop/management_tab.cc" line="2168"/>
         <source>Delete Host</source>
         <translation>刪除主機</translation>
     </message>
@@ -5347,206 +5375,211 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="365"/>
+        <source>Event Details</source>
+        <translation>事件詳細資料</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.ui" line="374"/>
         <source>Save...</source>
         <translation>儲存...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="368"/>
+        <location filename="../client/desktop/management_tab.ui" line="377"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="377"/>
+        <location filename="../client/desktop/management_tab.ui" line="386"/>
         <source>Reload</source>
         <translation>重新載入</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="380"/>
+        <location filename="../client/desktop/management_tab.ui" line="389"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="389"/>
+        <location filename="../client/desktop/management_tab.ui" line="398"/>
         <source>Create Backup...</source>
         <translation>建立備份...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="398"/>
+        <location filename="../client/desktop/management_tab.ui" line="407"/>
         <source>Restore from Backup...</source>
         <translation>從備份還原...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="406"/>
+        <location filename="../client/desktop/management_tab.ui" line="415"/>
         <source>Auto-refresh Status</source>
         <translation>自動重新整理狀態</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1071"/>
+        <location filename="../client/desktop/management_tab.cc" line="1075"/>
         <source>(copy)</source>
         <translation>（複製）</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1041"/>
-        <location filename="../client/desktop/management_tab.cc" line="1120"/>
-        <location filename="../client/desktop/management_tab.cc" line="2456"/>
+        <location filename="../client/desktop/management_tab.cc" line="1045"/>
+        <location filename="../client/desktop/management_tab.cc" line="1124"/>
+        <location filename="../client/desktop/management_tab.cc" line="2475"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>無法從本機資料庫取得主機資訊。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="873"/>
+        <location filename="../client/desktop/management_tab.cc" line="877"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>工作階段類型「%1」無法用於 Quick Support。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1076"/>
+        <location filename="../client/desktop/management_tab.cc" line="1080"/>
         <source>Failed to add the host to the local database.</source>
         <translation>無法將主機加入本機資料庫。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1138"/>
+        <location filename="../client/desktop/management_tab.cc" line="1142"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>確定要刪除主機「%1」嗎？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1140"/>
+        <location filename="../client/desktop/management_tab.cc" line="1144"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>確定要刪除 %n 個主機嗎？</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1169"/>
+        <location filename="../client/desktop/management_tab.cc" line="1173"/>
         <source>Unable to remove host</source>
         <translation>無法移除主機</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1171"/>
+        <location filename="../client/desktop/management_tab.cc" line="1175"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>無法刪除所選主機中的 %n 個。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1239"/>
-        <location filename="../client/desktop/management_tab.cc" line="1319"/>
-        <location filename="../client/desktop/management_tab.cc" line="1352"/>
-        <location filename="../client/desktop/management_tab.cc" line="1375"/>
+        <location filename="../client/desktop/management_tab.cc" line="1243"/>
+        <location filename="../client/desktop/management_tab.cc" line="1323"/>
+        <location filename="../client/desktop/management_tab.cc" line="1356"/>
+        <location filename="../client/desktop/management_tab.cc" line="1382"/>
         <source>Copy Row</source>
         <translation>複製列</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1240"/>
-        <location filename="../client/desktop/management_tab.cc" line="1320"/>
-        <location filename="../client/desktop/management_tab.cc" line="1353"/>
-        <location filename="../client/desktop/management_tab.cc" line="1376"/>
+        <location filename="../client/desktop/management_tab.cc" line="1244"/>
+        <location filename="../client/desktop/management_tab.cc" line="1324"/>
+        <location filename="../client/desktop/management_tab.cc" line="1357"/>
+        <location filename="../client/desktop/management_tab.cc" line="1383"/>
         <source>Copy Value</source>
         <translation>複製值</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1650"/>
+        <location filename="../client/desktop/management_tab.cc" line="1657"/>
         <source>Failed to delete the group.</source>
         <translation>無法刪除群組。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1688"/>
-        <location filename="../client/desktop/management_tab.cc" line="1744"/>
+        <location filename="../client/desktop/management_tab.cc" line="1695"/>
+        <location filename="../client/desktop/management_tab.cc" line="1751"/>
         <source>The database is not available.</source>
         <translation>資料庫無法使用。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1694"/>
+        <location filename="../client/desktop/management_tab.cc" line="1701"/>
         <source>Create Backup</source>
         <translation>建立備份</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1726"/>
+        <location filename="../client/desktop/management_tab.cc" line="1733"/>
         <source>Router exported</source>
         <translation>已匯出路由器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <location filename="../client/desktop/management_tab.cc" line="1736"/>
         <source>Personal groups exported: %1</source>
         <translation>已匯出個人群組：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1730"/>
+        <location filename="../client/desktop/management_tab.cc" line="1737"/>
         <source>Personal hosts exported: %1</source>
         <translation>已匯出個人主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1764"/>
+        <location filename="../client/desktop/management_tab.cc" line="1771"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>目前儲存的所有內容都將被刪除，並以備份中的內容取代。路由器上以及備份中所儲存帳號的其他裝置上的同步資料也將被取代。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1831"/>
+        <location filename="../client/desktop/management_tab.cc" line="1838"/>
         <source>Router imported</source>
         <translation>已匯入路由器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1834"/>
+        <location filename="../client/desktop/management_tab.cc" line="1841"/>
         <source>Personal groups imported: %1</source>
         <translation>已匯入個人群組：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1835"/>
+        <location filename="../client/desktop/management_tab.cc" line="1842"/>
         <source>Personal hosts imported: %1</source>
         <translation>已匯入個人主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1889"/>
+        <location filename="../client/desktop/management_tab.cc" line="1896"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>確定要中斷主機「%1」的連線嗎？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1891"/>
+        <location filename="../client/desktop/management_tab.cc" line="1898"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>確定要中斷 %n 個主機的連線嗎？</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1902"/>
+        <location filename="../client/desktop/management_tab.cc" line="1909"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>無法中斷所選主機中 %n 個的連線。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1924"/>
+        <location filename="../client/desktop/management_tab.cc" line="1931"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>刪除主機將會刪除其連線到路由器的所有設定，且主機上的應用程式將被解除安裝。此操作無法復原。確定要繼續嗎？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1929"/>
+        <location filename="../client/desktop/management_tab.cc" line="1936"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>將刪除 %n 個主機。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1940"/>
+        <location filename="../client/desktop/management_tab.cc" line="1947"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>無法刪除所選主機中的 %n 個。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1964"/>
+        <location filename="../client/desktop/management_tab.cc" line="1971"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>無法為所選主機中的 %n 個檢查更新。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1988"/>
+        <location filename="../client/desktop/management_tab.cc" line="1995"/>
         <source>Failed to change the update channel of %n of the selected hosts.</source>
         <translation>
             <numerusform>無法變更所選主機中 %n 個的更新頻道。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2104"/>
+        <location filename="../client/desktop/management_tab.cc" line="2118"/>
         <source>The key of router %1 does not match the key saved at the first connection.
 
 This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
@@ -5559,194 +5592,194 @@ Replace the saved key and connect?</source>
 要取代已儲存的金鑰並連線嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2118"/>
+        <location filename="../client/desktop/management_tab.cc" line="2132"/>
         <source>Failed to save the router.</source>
         <translation>無法儲存路由器。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2215"/>
+        <location filename="../client/desktop/management_tab.cc" line="2230"/>
         <source>Delete Hosts</source>
         <translation>刪除主機</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2364"/>
+        <location filename="../client/desktop/management_tab.cc" line="2383"/>
         <source>Update Channel</source>
         <translation>更新頻道</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2370"/>
+        <location filename="../client/desktop/management_tab.cc" line="2389"/>
         <source>Stable</source>
         <translation>穩定版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2371"/>
+        <location filename="../client/desktop/management_tab.cc" line="2390"/>
         <source>Beta</source>
         <translation>測試版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2372"/>
+        <location filename="../client/desktop/management_tab.cc" line="2391"/>
         <source>Alpha</source>
         <translation>早期測試版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2373"/>
+        <location filename="../client/desktop/management_tab.cc" line="2392"/>
         <source>No Automatic Updates</source>
         <translation>不自動更新</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2451"/>
+        <location filename="../client/desktop/management_tab.cc" line="2470"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>主機的資料已損壞。請編輯主機並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2471"/>
+        <location filename="../client/desktop/management_tab.cc" line="2490"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>路由器的資料已損壞。請編輯路由器並重新輸入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2477"/>
+        <location filename="../client/desktop/management_tab.cc" line="2496"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>連線到主機需透過路由器，但尚未設定路由器。請新增路由器，或輸入主機的位址而非其 ID。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2484"/>
+        <location filename="../client/desktop/management_tab.cc" line="2503"/>
         <source>Failed to read the router.</source>
         <translation>無法讀取路由器。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2490"/>
+        <location filename="../client/desktop/management_tab.cc" line="2509"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>路由器已停用。請在路由器設定中啟用路由器，以連線到此主機。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1719"/>
+        <location filename="../client/desktop/management_tab.cc" line="1726"/>
         <source>Failed to create the backup.</source>
         <translation>無法建立備份。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1723"/>
+        <location filename="../client/desktop/management_tab.cc" line="1730"/>
         <source>Export completed successfully.</source>
         <translation>匯出成功完成。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1728"/>
+        <location filename="../client/desktop/management_tab.cc" line="1735"/>
         <source>Router hosts exported: %1</source>
         <translation>已匯出路由器主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1731"/>
+        <location filename="../client/desktop/management_tab.cc" line="1738"/>
         <source>Credentials exported: %1</source>
         <translation>已匯出認證：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1732"/>
+        <location filename="../client/desktop/management_tab.cc" line="1739"/>
         <source>Profiles exported: %1</source>
         <translation>已匯出設定檔：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1750"/>
-        <location filename="../client/desktop/management_tab.cc" line="1785"/>
+        <location filename="../client/desktop/management_tab.cc" line="1757"/>
+        <location filename="../client/desktop/management_tab.cc" line="1792"/>
         <source>Restore from Backup</source>
         <translation>從備份還原</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1767"/>
+        <location filename="../client/desktop/management_tab.cc" line="1774"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>目前儲存的所有內容都將被刪除，並以備份中的內容取代。要繼續嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1787"/>
+        <location filename="../client/desktop/management_tab.cc" line="1794"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>此備份是在另一個安裝上建立的。請輸入該處使用的主密碼。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1812"/>
+        <location filename="../client/desktop/management_tab.cc" line="1819"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>備份中沒有資料，因此未做任何變更。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1820"/>
+        <location filename="../client/desktop/management_tab.cc" line="1827"/>
         <source>The file is not a valid backup.</source>
         <translation>此檔案不是有效的備份。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1824"/>
+        <location filename="../client/desktop/management_tab.cc" line="1831"/>
         <source>Failed to restore from the backup.</source>
         <translation>無法從備份還原。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1828"/>
+        <location filename="../client/desktop/management_tab.cc" line="1835"/>
         <source>Import completed successfully.</source>
         <translation>匯入成功完成。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1833"/>
+        <location filename="../client/desktop/management_tab.cc" line="1840"/>
         <source>Router hosts imported: %1</source>
         <translation>已匯入路由器主機：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1836"/>
+        <location filename="../client/desktop/management_tab.cc" line="1843"/>
         <source>Credentials imported: %1</source>
         <translation>已匯入認證：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1837"/>
+        <location filename="../client/desktop/management_tab.cc" line="1844"/>
         <source>Profiles imported: %1</source>
         <translation>已匯入設定檔：%1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1695"/>
-        <location filename="../client/desktop/management_tab.cc" line="1751"/>
+        <location filename="../client/desktop/management_tab.cc" line="1702"/>
+        <location filename="../client/desktop/management_tab.cc" line="1758"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Aspia 備份 (*.aspia-backup);;所有檔案 (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1711"/>
+        <location filename="../client/desktop/management_tab.cc" line="1718"/>
         <source>Unable to write the file.</source>
         <translation>無法寫入檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1816"/>
+        <location filename="../client/desktop/management_tab.cc" line="1823"/>
         <source>Unable to read the file.</source>
         <translation>無法讀取檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1515"/>
+        <location filename="../client/desktop/management_tab.cc" line="1522"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>確定要刪除空間「%1」嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1535"/>
+        <location filename="../client/desktop/management_tab.cc" line="1542"/>
         <source>Failed to delete the space.</source>
         <translation>無法刪除空間。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1632"/>
+        <location filename="../client/desktop/management_tab.cc" line="1639"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>確定要刪除群組「%1」嗎？指派給此群組或其子群組的主機將被移至空間根目錄。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1715"/>
+        <location filename="../client/desktop/management_tab.cc" line="1722"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>資料庫中有部分記錄已損壞。請修復或刪除這些記錄後再試一次。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1804"/>
+        <location filename="../client/desktop/management_tab.cc" line="1811"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>無法使用指定的密碼解密檔案。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1808"/>
+        <location filename="../client/desktop/management_tab.cc" line="1815"/>
         <source>Unsupported file format version.</source>
         <translation>不支援的檔案格式版本。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2497"/>
+        <location filename="../client/desktop/management_tab.cc" line="2516"/>
         <source>The host has an invalid host ID.</source>
         <translation>主機的 ID 無效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2506"/>
+        <location filename="../client/desktop/management_tab.cc" line="2525"/>
         <source>The host has an incorrect address.</source>
         <translation>主機的位址不正確。</translation>
     </message>
@@ -6100,37 +6133,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>PeerListModel</name>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="140"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="138"/>
         <source>User Name</source>
         <translation>使用者名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="141"/>
         <source>Host ID</source>
         <translation>主機 ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="144"/>
         <source>Host Address</source>
         <translation>主機位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="147"/>
         <source>Client Address</source>
         <translation>用戶端位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="152"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="150"/>
         <source>Transferred</source>
         <translation>已傳輸</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="155"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="153"/>
         <source>Duration</source>
         <translation>持續時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="158"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="156"/>
         <source>Idle</source>
         <translation>閒置</translation>
     </message>
@@ -6762,17 +6795,17 @@ Replace the saved key and connect?</source>
 <context>
     <name>QAbstractSpinBox</name>
     <message>
-        <location filename="../base/gui_application.cc" line="105"/>
+        <location filename="../common/gui_application.cc" line="105"/>
         <source>&amp;Select All</source>
         <translation>全選(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="106"/>
+        <location filename="../common/gui_application.cc" line="106"/>
         <source>&amp;Step up</source>
         <translation>增加(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="107"/>
+        <location filename="../common/gui_application.cc" line="107"/>
         <source>Step &amp;down</source>
         <translation>減少(&amp;D)</translation>
     </message>
@@ -6780,12 +6813,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>QGnomeTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="115"/>
+        <location filename="../common/gui_application.cc" line="115"/>
         <source>&amp;OK</source>
         <translation>確定(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="116"/>
+        <location filename="../common/gui_application.cc" line="116"/>
         <source>&amp;Cancel</source>
         <translation>取消(&amp;C)</translation>
     </message>
@@ -6793,7 +6826,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>QGuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="84"/>
+        <location filename="../common/gui_application.cc" line="84"/>
         <source>QT_LAYOUT_DIRECTION</source>
         <translation>LTR</translation>
     </message>
@@ -6801,37 +6834,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>QLineEdit</name>
     <message>
-        <location filename="../base/gui_application.cc" line="90"/>
+        <location filename="../common/gui_application.cc" line="90"/>
         <source>&amp;Undo</source>
         <translation>復原(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="91"/>
+        <location filename="../common/gui_application.cc" line="91"/>
         <source>&amp;Redo</source>
         <translation>重做(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="92"/>
+        <location filename="../common/gui_application.cc" line="92"/>
         <source>Cu&amp;t</source>
         <translation>剪下(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="93"/>
+        <location filename="../common/gui_application.cc" line="93"/>
         <source>&amp;Copy</source>
         <translation>複製(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="94"/>
+        <location filename="../common/gui_application.cc" line="94"/>
         <source>&amp;Paste</source>
         <translation>貼上(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="95"/>
+        <location filename="../common/gui_application.cc" line="95"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="96"/>
+        <location filename="../common/gui_application.cc" line="96"/>
         <source>Select All</source>
         <translation>全選</translation>
     </message>
@@ -6853,12 +6886,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="113"/>
+        <location filename="../common/gui_application.cc" line="113"/>
         <source>OK</source>
         <translation>確定</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="114"/>
+        <location filename="../common/gui_application.cc" line="114"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -6866,42 +6899,42 @@ Replace the saved key and connect?</source>
 <context>
     <name>QWidgetTextControl</name>
     <message>
-        <location filename="../base/gui_application.cc" line="97"/>
+        <location filename="../common/gui_application.cc" line="97"/>
         <source>&amp;Undo</source>
         <translation>復原(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="98"/>
+        <location filename="../common/gui_application.cc" line="98"/>
         <source>&amp;Redo</source>
         <translation>重做(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="99"/>
+        <location filename="../common/gui_application.cc" line="99"/>
         <source>Cu&amp;t</source>
         <translation>剪下(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="100"/>
+        <location filename="../common/gui_application.cc" line="100"/>
         <source>&amp;Copy</source>
         <translation>複製(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="101"/>
+        <location filename="../common/gui_application.cc" line="101"/>
         <source>Copy &amp;Link Location</source>
         <translation>複製連結位址(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="102"/>
+        <location filename="../common/gui_application.cc" line="102"/>
         <source>&amp;Paste</source>
         <translation>貼上(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="103"/>
+        <location filename="../common/gui_application.cc" line="103"/>
         <source>Delete</source>
         <translation>刪除</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="104"/>
+        <location filename="../common/gui_application.cc" line="104"/>
         <source>Select All</source>
         <translation>全選</translation>
     </message>
@@ -6932,37 +6965,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>RelayListModel</name>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="139"/>
         <source>Address</source>
         <translation>位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="142"/>
         <source>Connect Time</source>
         <translation>連線時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="145"/>
         <source>Pool Size</source>
         <translation>金鑰池大小</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="148"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="151"/>
         <source>Computer Name</source>
         <translation>電腦名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>架構</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>作業系統</translation>
     </message>
@@ -7093,32 +7126,32 @@ Replace the saved key and connect?</source>
         <translation>每頁項目數：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="120"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="123"/>
         <source>All Session Types</source>
         <translation>所有工作階段類型</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>Save File</source>
         <translation>儲存檔案</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 檔案 (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="281"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="285"/>
         <source>Could not open file for writing.</source>
         <translation>無法開啟檔案進行寫入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="316"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="319"/>
         <source>Unable to write file.</source>
         <translation>無法寫入檔案。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="526"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="545"/>
         <source>%n entry(s)</source>
         <translation>
             <numerusform>%n 筆記錄</numerusform>
@@ -7789,39 +7822,39 @@ Replace the saved key and connect?</source>
         <translation>每頁項目數：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="147"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="145"/>
         <source>All spaces</source>
         <translation>所有空間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="148"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="146"/>
         <source>Not in any space</source>
         <translation>不屬於任何空間</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="690"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="688"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n 個主機</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>Save File</source>
         <translation>儲存檔案</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>JSON files (*.json)</source>
         <translation>JSON 檔案 (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="742"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="740"/>
         <source>Could not open file for writing.</source>
         <translation>無法開啟檔案進行寫入。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="790"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>Unable to write file.</source>
         <translation>無法寫入檔案。</translation>
     </message>
@@ -8644,22 +8677,22 @@ Replace the saved key and connect?</source>
 <context>
     <name>SearchResultModel</name>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="183"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="181"/>
         <source>Name</source>
         <translation>名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="186"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="184"/>
         <source>Address / ID</source>
         <translation>位址 / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="189"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="187"/>
         <source>Group</source>
         <translation>群組</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="192"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="190"/>
         <source>Comment</source>
         <translation>註解</translation>
     </message>
@@ -9623,110 +9656,110 @@ Replace the saved key and connect?</source>
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="176"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="231"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="292"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="175"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="230"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="291"/>
         <source>Failed to read data. The list may be out of date.</source>
         <translation>無法讀取資料。清單可能已過時。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="563"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="562"/>
         <source>Change Password</source>
         <translation>變更密碼</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="570"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>密碼長度不能少於 %n 個字元。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="572"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
         <source>The password can not be longer than %n characters.</source>
         <translation>
             <numerusform>密碼不能超過 %n 個字元。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="579"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>輸入的密碼不符合安全性要求！</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="581"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>密碼必須包含大小寫字母和數字，且長度不能少於 %n 個字元。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="584"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="583"/>
         <source>Do you want to enter a different password?</source>
         <translation>要輸入其他密碼嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="607"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="606"/>
         <source>Changing the password. Waiting for the session to sign in again...</source>
         <translation>正在變更密碼。正在等待工作階段重新登入...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="813"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="812"/>
         <source>Are you sure you want to delete group &quot;%1&quot;?</source>
         <translation>確定要刪除群組「%1」嗎？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="823"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="822"/>
         <source>Unable to remove group</source>
         <translation>無法移除群組</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1519"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1518"/>
         <source>A group with this name already exists in the selected parent group.</source>
         <translation>所選的父群組中已存在同名群組。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1629"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
         <source>%n of the selected hosts were not moved because hosts with the same names already exist in the selected group.</source>
         <translation>
             <numerusform>所選主機中有 %n 個未移動，因為所選群組中已存在同名主機。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1637"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1829"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
         <source>Failed to move %n of the selected hosts.</source>
         <translation>
             <numerusform>無法移動所選主機中的 %n 個。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1509"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1528"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1732"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1508"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1527"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1731"/>
         <source>Failed to move the group.</source>
         <translation>無法移動群組。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1592"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
         <source>Failed to move the hosts to the selected group.</source>
         <translation>無法將主機移至所選群組。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1627"/>
         <source>A host with this name already exists in the selected group.</source>
         <translation>所選群組中已存在同名主機。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1590"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1635"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1827"/>
         <source>Failed to move the host to the selected group.</source>
         <translation>無法將主機移至所選群組。</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/search_widget.cc" line="109"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="151"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="150"/>
         <source>Personal</source>
         <translation>個人</translation>
     </message>
@@ -14058,32 +14091,32 @@ Replace the saved key and connect?</source>
 <context>
     <name>TempHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="133"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="131"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="136"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="134"/>
         <source>Computer Name</source>
         <translation>電腦名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="139"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="137"/>
         <source>Operating System</source>
         <translation>作業系統</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="142"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="140"/>
         <source>Version</source>
         <translation>版本</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="145"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="143"/>
         <source>Address</source>
         <translation>位址</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="148"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="146"/>
         <source>Connect Time</source>
         <translation>連線時間</translation>
     </message>
@@ -15046,42 +15079,42 @@ Delete the database?</source>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="141"/>
         <source>Name</source>
         <translation>名稱</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="144"/>
         <source>Enabled</source>
         <translation>已啟用</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="147"/>
         <source>Session Types</source>
         <translation>工作階段類型</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>Yes</source>
         <translation>是</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>No</source>
         <translation>否</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="209"/>
         <source>Administrator</source>
         <translation>系統管理員</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
         <source>Manager</source>
         <translation>管理者</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="215"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
         <source>Operator</source>
         <translation>操作員</translation>
     </message>

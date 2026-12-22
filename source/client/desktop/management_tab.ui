@@ -362,7 +362,7 @@
      <normaloff>:/img/day-view-info.svg</normaloff>:/img/day-view-info.svg</iconset>
    </property>
    <property name="text">
-    <string>Details</string>
+    <string>Event Details</string>
    </property>
   </action>
   <action name="action_save">

@@ -157,132 +157,160 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
-        <location filename="../common/android/about_widget.cc" line="141"/>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Logs</source>
         <translation>ログ</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>ログを &quot;%1&quot; に保存しました。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
         <source>There are no logs to save.</source>
         <translation>保存するログがありません。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Unable to save the logs.</source>
         <translation>ログを保存できません。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="154"/>
+        <location filename="../common/android/about_widget.cc" line="141"/>
         <source>Version: %1 (%2)</source>
         <translation>バージョン: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="144"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia は GNU General Public License 3 の下で公開されているフリー ソフトウェアです。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="145"/>
         <source>You can get a copy of license here:</source>
         <translation>ライセンスのコピーはこちらで入手できます:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Links</source>
         <translation>リンク</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Home page:</source>
         <translation>ホーム ページ:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>GitHub ページ:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="163"/>
+        <location filename="../common/android/about_widget.cc" line="150"/>
         <source>Privacy policy:</source>
         <translation>プライバシー ポリシー:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="170"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Developers</source>
         <translation>開発者</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="171"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Translators</source>
         <translation>翻訳者</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="172"/>
+        <location filename="../common/android/about_widget.cc" line="159"/>
         <source>Third-party components</source>
         <translation>サードパーティ コンポーネント</translation>
     </message>
 </context>
 <context>
+    <name>AccessLogEntryDialog</name>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="14"/>
+        <source>Event Details</source>
+        <translation>イベントの詳細</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="36"/>
+        <source>Parameter</source>
+        <translation>パラメーター</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="41"/>
+        <source>Value</source>
+        <translation>値</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="83"/>
+        <source>Copy Row</source>
+        <translation>行のコピー</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="84"/>
+        <source>Copy Value</source>
+        <translation>値のコピー</translation>
+    </message>
+</context>
+<context>
     <name>AccessLogListModel</name>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="160"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="156"/>
         <source>Time</source>
         <translation>時刻</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="163"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="159"/>
         <source>User</source>
         <translation>ユーザー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="166"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="162"/>
         <source>Session Type</source>
         <translation>セッションの種類</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="169"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="165"/>
         <source>Client Address</source>
         <translation>クライアント アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="172"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="168"/>
         <source>Client Computer</source>
         <translation>クライアント コンピューター</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="175"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="171"/>
         <source>Client Version</source>
         <translation>クライアント バージョン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="178"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="174"/>
         <source>Client OS</source>
         <translation>クライアント OS</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="181"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="177"/>
         <source>Host ID</source>
         <translation>ホスト ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="184"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="180"/>
         <source>Host Computer</source>
         <translation>ホスト コンピューター</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="187"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="183"/>
         <source>Host Address</source>
         <translation>ホスト アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="249"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="244"/>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -425,103 +453,103 @@
     <name>AndroidMainWindow</name>
     <message>
         <location filename="../client/android/main_window.cc" line="164"/>
-        <location filename="../client/android/main_window.cc" line="344"/>
-        <location filename="../client/android/main_window.cc" line="408"/>
+        <location filename="../client/android/main_window.cc" line="358"/>
+        <location filename="../client/android/main_window.cc" line="422"/>
         <source>Remote</source>
         <translation>リモート</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="165"/>
-        <location filename="../client/android/main_window.cc" line="348"/>
-        <location filename="../client/android/main_window.cc" line="398"/>
+        <location filename="../client/android/main_window.cc" line="362"/>
+        <location filename="../client/android/main_window.cc" line="412"/>
         <source>Router</source>
         <translation>ルーター</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="166"/>
-        <location filename="../client/android/main_window.cc" line="352"/>
-        <location filename="../client/android/main_window.cc" line="418"/>
+        <location filename="../client/android/main_window.cc" line="366"/>
+        <location filename="../client/android/main_window.cc" line="432"/>
         <location filename="../host/android/main_window.cc" line="86"/>
-        <location filename="../host/android/main_window.cc" line="102"/>
-        <location filename="../host/android/main_window.cc" line="402"/>
+        <location filename="../host/android/main_window.cc" line="103"/>
+        <location filename="../host/android/main_window.cc" line="416"/>
         <source>Settings</source>
         <translation>設定</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="515"/>
+        <location filename="../client/android/main_window.cc" line="529"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>ローカル データベースからホスト情報を取得できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="744"/>
+        <location filename="../client/android/main_window.cc" line="758"/>
         <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
         <translation>ルーター %1 が異なるキーを提示しました。再インストールされていない場合、誰かが接続を傍受している可能性があります。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Router key changed</source>
         <translation>ルーターのキーが変更されました</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Replace</source>
         <translation>置き換え</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Error</source>
         <translation>エラー</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Failed to save the router.</source>
         <translation>ルーターを保存できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="805"/>
+        <location filename="../client/android/main_window.cc" line="819"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>ホストへの接続はルーター経由で行われますが、ルーターが設定されていません。ルーターを追加するか、ホストの ID の代わりにアドレスを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="808"/>
+        <location filename="../client/android/main_window.cc" line="822"/>
         <source>Failed to read the router.</source>
         <translation>ルーターを読み取れませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="817"/>
+        <location filename="../client/android/main_window.cc" line="831"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>ルーターは無効です。このホストに接続するには、ルーターの設定で有効にしてください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="510"/>
+        <location filename="../client/android/main_window.cc" line="524"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>ホストのデータが破損しています。ホストを編集してもう一度入力してください。</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="163"/>
-        <location filename="../client/android/main_window.cc" line="340"/>
-        <location filename="../client/android/main_window.cc" line="388"/>
+        <location filename="../client/android/main_window.cc" line="354"/>
+        <location filename="../client/android/main_window.cc" line="402"/>
         <source>Personal</source>
         <translation>個人用</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="803"/>
+        <location filename="../client/android/main_window.cc" line="817"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>ルーターのデータが破損しています。ルーターを編集してもう一度入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="509"/>
-        <location filename="../client/android/main_window.cc" line="514"/>
-        <location filename="../client/android/main_window.cc" line="810"/>
-        <location filename="../client/android/main_window.cc" line="816"/>
+        <location filename="../client/android/main_window.cc" line="523"/>
+        <location filename="../client/android/main_window.cc" line="528"/>
+        <location filename="../client/android/main_window.cc" line="824"/>
+        <location filename="../client/android/main_window.cc" line="830"/>
         <location filename="../host/android/main_window.cc" line="85"/>
-        <location filename="../host/android/main_window.cc" line="101"/>
-        <location filename="../host/android/main_window.cc" line="400"/>
+        <location filename="../host/android/main_window.cc" line="102"/>
+        <location filename="../host/android/main_window.cc" line="414"/>
         <source>Connection</source>
         <translation>接続</translation>
     </message>
     <message>
-        <location filename="../host/android/main_window.cc" line="277"/>
+        <location filename="../host/android/main_window.cc" line="291"/>
         <source>Permissions</source>
         <translation>権限</translation>
     </message>
@@ -1142,37 +1170,37 @@
 <context>
     <name>ClientListModel</name>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="139"/>
         <source>Computer Name</source>
         <translation>コンピューター名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="142"/>
         <source>User Name</source>
         <translation>ユーザー名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="145"/>
         <source>IP Address</source>
         <translation>IP アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="148"/>
         <source>Connect Time</source>
         <translation>接続日時</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="151"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>アーキテクチャ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>オペレーティング システム</translation>
     </message>
@@ -2873,32 +2901,32 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="606"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="592"/>
         <source>The session was paused by a remote user</source>
         <translation>セッションはリモート ユーザーによって一時停止されました</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="609"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="595"/>
         <source>The session is temporarily unavailable</source>
         <translation>セッションは一時的に利用できません</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="612"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="598"/>
         <source>The session is permanently unavailable</source>
         <translation>セッションは恒久的に利用できません</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="615"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="601"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>リモート ユーザーによる画面キャプチャの確認を待機中</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="618"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="604"/>
         <source>The remote device screen is locked</source>
         <translation>リモート デバイスの画面はロックされています</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="621"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="607"/>
         <source>Error while receiving video stream: %1</source>
         <translation>ビデオ ストリームの受信中にエラーが発生しました: %1</translation>
     </message>
@@ -3955,17 +3983,17 @@ Credentials replaced: %2</source>
 <context>
     <name>GuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="820"/>
+        <location filename="../common/gui_application.cc" line="820"/>
         <source>Dark</source>
         <translation>ダーク</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="822"/>
+        <location filename="../common/gui_application.cc" line="822"/>
         <source>Light</source>
         <translation>ライト</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="823"/>
+        <location filename="../common/gui_application.cc" line="823"/>
         <source>Auto</source>
         <translation>自動</translation>
     </message>
@@ -3973,8 +4001,8 @@ Credentials replaced: %2</source>
 <context>
     <name>Host</name>
     <message>
-        <location filename="../host/main.cc" line="556"/>
-        <location filename="../host/main.cc" line="591"/>
+        <location filename="../host/main.cc" line="542"/>
+        <location filename="../host/main.cc" line="577"/>
         <source>Settings storage is unavailable.</source>
         <translation>設定ストレージを利用できません。</translation>
     </message>
@@ -4108,32 +4136,32 @@ Credentials replaced: %2</source>
 <context>
     <name>HostMain</name>
     <message>
-        <location filename="../host/main.cc" line="488"/>
+        <location filename="../host/main.cc" line="474"/>
         <source>Launch the application hidden.</source>
         <translation>アプリケーションを非表示で起動します。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="490"/>
+        <location filename="../host/main.cc" line="476"/>
         <source>Export parameters to file.</source>
         <translation>パラメーターをファイルにエクスポートします。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="492"/>
+        <location filename="../host/main.cc" line="478"/>
         <source>Import parameters from file.</source>
         <translation>パラメーターをファイルからインポートします。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="494"/>
+        <location filename="../host/main.cc" line="480"/>
         <source>Do not display any messages during import and export.</source>
         <translation>インポートおよびエクスポート中にメッセージを表示しません。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="496"/>
+        <location filename="../host/main.cc" line="482"/>
         <source>Calling the settings dialog.</source>
         <translation>設定ダイアログを呼び出します。</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="498"/>
+        <location filename="../host/main.cc" line="484"/>
         <source>Calling the security log dialog.</source>
         <translation>セキュリティ ログ ダイアログを呼び出します。</translation>
     </message>
@@ -4811,52 +4839,52 @@ Credentials replaced: %2</source>
 <context>
     <name>LocalHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="284"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="283"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="287"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="286"/>
         <source>Address / ID</source>
         <translation>アドレス / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="290"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="289"/>
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="293"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="292"/>
         <source>Created</source>
         <translation>作成日時</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="296"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="295"/>
         <source>Modified</source>
         <translation>更新日時</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="299"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="298"/>
         <source>Last Connect</source>
         <translation>最終接続</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="302"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="301"/>
         <source>Status</source>
         <translation>状態</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="385"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="384"/>
         <source>Online</source>
         <translation>オンライン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="388"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="387"/>
         <source>Offline</source>
         <translation>オフライン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="391"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="390"/>
         <source>Skipped</source>
         <translation>スキップ</translation>
     </message>
@@ -5054,77 +5082,77 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/main_window.ui" line="123"/>
-        <location filename="../client/desktop/main_window.ui" line="237"/>
+        <location filename="../client/desktop/main_window.ui" line="238"/>
         <source>Tool Bar</source>
         <translation>ツール バー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="145"/>
+        <location filename="../client/desktop/main_window.ui" line="146"/>
         <source>Online Help...</source>
         <translation>オンライン ヘルプ...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="154"/>
+        <location filename="../client/desktop/main_window.ui" line="155"/>
         <source>About</source>
         <translation>バージョン情報</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="163"/>
+        <location filename="../client/desktop/main_window.ui" line="164"/>
         <source>Quick Connect...</source>
         <translation>クイック接続...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="172"/>
+        <location filename="../client/desktop/main_window.ui" line="173"/>
         <source>Credentials...</source>
         <translation>資格情報...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <location filename="../client/desktop/main_window.ui" line="182"/>
         <source>Profiles...</source>
         <translation>プロファイル...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="190"/>
+        <location filename="../client/desktop/main_window.ui" line="191"/>
         <source>Settings...</source>
         <translation>設定...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="202"/>
+        <location filename="../client/desktop/main_window.ui" line="203"/>
         <source>MCP Connector</source>
         <translation>MCP コネクタ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="211"/>
+        <location filename="../client/desktop/main_window.ui" line="212"/>
         <source>Change Database...</source>
         <translation>データベースの切り替え...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="220"/>
+        <location filename="../client/desktop/main_window.ui" line="221"/>
         <source>Lock</source>
         <translation>ロック</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="229"/>
+        <location filename="../client/desktop/main_window.ui" line="230"/>
         <source>Exit</source>
         <translation>終了</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="245"/>
+        <location filename="../client/desktop/main_window.ui" line="246"/>
         <source>Search Field</source>
         <translation>検索フィールド</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="253"/>
+        <location filename="../client/desktop/main_window.ui" line="254"/>
         <source>Large icons</source>
         <translation>大きいアイコン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="261"/>
+        <location filename="../client/desktop/main_window.ui" line="262"/>
         <source>Open Sessions in Tabs</source>
         <translation>セッションをタブで開く</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="269"/>
+        <location filename="../client/desktop/main_window.ui" line="270"/>
         <source>Always on Top</source>
         <translation>常に手前に表示</translation>
     </message>
@@ -5238,7 +5266,7 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="2154"/>
+        <location filename="../client/desktop/management_tab.cc" line="2168"/>
         <source>Delete Host</source>
         <translation>ホストの削除</translation>
     </message>
@@ -5347,353 +5375,358 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="365"/>
+        <source>Event Details</source>
+        <translation>イベントの詳細</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.ui" line="374"/>
         <source>Save...</source>
         <translation>保存...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="368"/>
+        <location filename="../client/desktop/management_tab.ui" line="377"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="377"/>
+        <location filename="../client/desktop/management_tab.ui" line="386"/>
         <source>Reload</source>
         <translation>再読み込み</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="380"/>
+        <location filename="../client/desktop/management_tab.ui" line="389"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="389"/>
+        <location filename="../client/desktop/management_tab.ui" line="398"/>
         <source>Create Backup...</source>
         <translation>バックアップの作成...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="398"/>
+        <location filename="../client/desktop/management_tab.ui" line="407"/>
         <source>Restore from Backup...</source>
         <translation>バックアップからの復元...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="406"/>
+        <location filename="../client/desktop/management_tab.ui" line="415"/>
         <source>Auto-refresh Status</source>
         <translation>状態を自動更新</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1041"/>
-        <location filename="../client/desktop/management_tab.cc" line="1120"/>
-        <location filename="../client/desktop/management_tab.cc" line="2456"/>
+        <location filename="../client/desktop/management_tab.cc" line="1045"/>
+        <location filename="../client/desktop/management_tab.cc" line="1124"/>
+        <location filename="../client/desktop/management_tab.cc" line="2475"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>ローカル データベースからホスト情報を取得できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1071"/>
+        <location filename="../client/desktop/management_tab.cc" line="1075"/>
         <source>(copy)</source>
         <translation>(コピー)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1076"/>
+        <location filename="../client/desktop/management_tab.cc" line="1080"/>
         <source>Failed to add the host to the local database.</source>
         <translation>ホストをローカル データベースに追加できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1138"/>
+        <location filename="../client/desktop/management_tab.cc" line="1142"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>ホスト &quot;%1&quot; を削除してもよろしいですか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1169"/>
+        <location filename="../client/desktop/management_tab.cc" line="1173"/>
         <source>Unable to remove host</source>
         <translation>ホストを削除できません</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1239"/>
-        <location filename="../client/desktop/management_tab.cc" line="1319"/>
-        <location filename="../client/desktop/management_tab.cc" line="1352"/>
-        <location filename="../client/desktop/management_tab.cc" line="1375"/>
+        <location filename="../client/desktop/management_tab.cc" line="1243"/>
+        <location filename="../client/desktop/management_tab.cc" line="1323"/>
+        <location filename="../client/desktop/management_tab.cc" line="1356"/>
+        <location filename="../client/desktop/management_tab.cc" line="1382"/>
         <source>Copy Row</source>
         <translation>行のコピー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1240"/>
-        <location filename="../client/desktop/management_tab.cc" line="1320"/>
-        <location filename="../client/desktop/management_tab.cc" line="1353"/>
-        <location filename="../client/desktop/management_tab.cc" line="1376"/>
+        <location filename="../client/desktop/management_tab.cc" line="1244"/>
+        <location filename="../client/desktop/management_tab.cc" line="1324"/>
+        <location filename="../client/desktop/management_tab.cc" line="1357"/>
+        <location filename="../client/desktop/management_tab.cc" line="1383"/>
         <source>Copy Value</source>
         <translation>値のコピー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1650"/>
+        <location filename="../client/desktop/management_tab.cc" line="1657"/>
         <source>Failed to delete the group.</source>
         <translation>グループを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1688"/>
-        <location filename="../client/desktop/management_tab.cc" line="1744"/>
+        <location filename="../client/desktop/management_tab.cc" line="1695"/>
+        <location filename="../client/desktop/management_tab.cc" line="1751"/>
         <source>The database is not available.</source>
         <translation>データベースを利用できません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1694"/>
+        <location filename="../client/desktop/management_tab.cc" line="1701"/>
         <source>Create Backup</source>
         <translation>バックアップの作成</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1726"/>
+        <location filename="../client/desktop/management_tab.cc" line="1733"/>
         <source>Router exported</source>
         <translation>ルーターをエクスポートしました</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <location filename="../client/desktop/management_tab.cc" line="1736"/>
         <source>Personal groups exported: %1</source>
         <translation>エクスポートされた個人用グループ: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1730"/>
+        <location filename="../client/desktop/management_tab.cc" line="1737"/>
         <source>Personal hosts exported: %1</source>
         <translation>エクスポートされた個人用ホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1831"/>
+        <location filename="../client/desktop/management_tab.cc" line="1838"/>
         <source>Router imported</source>
         <translation>ルーターをインポートしました</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1834"/>
+        <location filename="../client/desktop/management_tab.cc" line="1841"/>
         <source>Personal groups imported: %1</source>
         <translation>インポートされた個人用グループ: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1835"/>
+        <location filename="../client/desktop/management_tab.cc" line="1842"/>
         <source>Personal hosts imported: %1</source>
         <translation>インポートされた個人用ホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2451"/>
+        <location filename="../client/desktop/management_tab.cc" line="2470"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>ホストのデータが破損しています。ホストを編集してもう一度入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2471"/>
+        <location filename="../client/desktop/management_tab.cc" line="2490"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>ルーターのデータが破損しています。ルーターを編集してもう一度入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2477"/>
+        <location filename="../client/desktop/management_tab.cc" line="2496"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>ホストへの接続はルーター経由で行われますが、ルーターが設定されていません。ルーターを追加するか、ホストの ID の代わりにアドレスを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2484"/>
+        <location filename="../client/desktop/management_tab.cc" line="2503"/>
         <source>Failed to read the router.</source>
         <translation>ルーターを読み取れませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2490"/>
+        <location filename="../client/desktop/management_tab.cc" line="2509"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>ルーターは無効です。このホストに接続するには、ルーターの設定で有効にしてください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1719"/>
+        <location filename="../client/desktop/management_tab.cc" line="1726"/>
         <source>Failed to create the backup.</source>
         <translation>バックアップを作成できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1750"/>
-        <location filename="../client/desktop/management_tab.cc" line="1785"/>
+        <location filename="../client/desktop/management_tab.cc" line="1757"/>
+        <location filename="../client/desktop/management_tab.cc" line="1792"/>
         <source>Restore from Backup</source>
         <translation>バックアップからの復元</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1767"/>
+        <location filename="../client/desktop/management_tab.cc" line="1774"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>現在保存されている内容はすべて削除され、バックアップの内容に置き換えられます。続行しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1787"/>
+        <location filename="../client/desktop/management_tab.cc" line="1794"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>このバックアップは別のインストール環境で作成されたものです。そこで使用されていたマスター パスワードを入力してください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1812"/>
+        <location filename="../client/desktop/management_tab.cc" line="1819"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>このバックアップにはデータが含まれていないため、何も変更されませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1820"/>
+        <location filename="../client/desktop/management_tab.cc" line="1827"/>
         <source>The file is not a valid backup.</source>
         <translation>このファイルは有効なバックアップではありません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1824"/>
+        <location filename="../client/desktop/management_tab.cc" line="1831"/>
         <source>Failed to restore from the backup.</source>
         <translation>バックアップから復元できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1695"/>
-        <location filename="../client/desktop/management_tab.cc" line="1751"/>
+        <location filename="../client/desktop/management_tab.cc" line="1702"/>
+        <location filename="../client/desktop/management_tab.cc" line="1758"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Aspia バックアップ (*.aspia-backup);;すべてのファイル (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1711"/>
+        <location filename="../client/desktop/management_tab.cc" line="1718"/>
         <source>Unable to write the file.</source>
         <translation>ファイルに書き込めません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1816"/>
+        <location filename="../client/desktop/management_tab.cc" line="1823"/>
         <source>Unable to read the file.</source>
         <translation>ファイルを読み取れません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="873"/>
+        <location filename="../client/desktop/management_tab.cc" line="877"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>セッションの種類 &quot;%1&quot; はクイック サポートでは利用できません。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1140"/>
+        <location filename="../client/desktop/management_tab.cc" line="1144"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>%n 台のホストを削除してもよろしいですか？</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1171"/>
+        <location filename="../client/desktop/management_tab.cc" line="1175"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を削除できませんでした。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1515"/>
+        <location filename="../client/desktop/management_tab.cc" line="1522"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>スペース &quot;%1&quot; を削除してもよろしいですか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1535"/>
+        <location filename="../client/desktop/management_tab.cc" line="1542"/>
         <source>Failed to delete the space.</source>
         <translation>スペースを削除できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1632"/>
+        <location filename="../client/desktop/management_tab.cc" line="1639"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>グループ &quot;%1&quot; を削除してもよろしいですか？このグループまたはそのサブグループに割り当てられているホストはスペースのルートに移動されます。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1715"/>
+        <location filename="../client/desktop/management_tab.cc" line="1722"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>データベースの一部のレコードが破損しています。修正または削除してから、もう一度お試しください。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1723"/>
+        <location filename="../client/desktop/management_tab.cc" line="1730"/>
         <source>Export completed successfully.</source>
         <translation>エクスポートが正常に完了しました。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1728"/>
+        <location filename="../client/desktop/management_tab.cc" line="1735"/>
         <source>Router hosts exported: %1</source>
         <translation>エクスポートされたルーターのホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1731"/>
+        <location filename="../client/desktop/management_tab.cc" line="1738"/>
         <source>Credentials exported: %1</source>
         <translation>エクスポートされた資格情報: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1732"/>
+        <location filename="../client/desktop/management_tab.cc" line="1739"/>
         <source>Profiles exported: %1</source>
         <translation>エクスポートされたプロファイル: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1764"/>
+        <location filename="../client/desktop/management_tab.cc" line="1771"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>現在保存されている内容はすべて削除され、バックアップの内容に置き換えられます。ルーター上と、バックアップに保存されているアカウントの他のデバイス上の同期済みデータも置き換えられます。続行しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1804"/>
+        <location filename="../client/desktop/management_tab.cc" line="1811"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>指定されたパスワードではファイルを復号できません。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1808"/>
+        <location filename="../client/desktop/management_tab.cc" line="1815"/>
         <source>Unsupported file format version.</source>
         <translation>サポートされていないファイル形式のバージョンです。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1828"/>
+        <location filename="../client/desktop/management_tab.cc" line="1835"/>
         <source>Import completed successfully.</source>
         <translation>インポートが正常に完了しました。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1833"/>
+        <location filename="../client/desktop/management_tab.cc" line="1840"/>
         <source>Router hosts imported: %1</source>
         <translation>インポートされたルーターのホスト: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1836"/>
+        <location filename="../client/desktop/management_tab.cc" line="1843"/>
         <source>Credentials imported: %1</source>
         <translation>インポートされた資格情報: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1837"/>
+        <location filename="../client/desktop/management_tab.cc" line="1844"/>
         <source>Profiles imported: %1</source>
         <translation>インポートされたプロファイル: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1889"/>
+        <location filename="../client/desktop/management_tab.cc" line="1896"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>ホスト &quot;%1&quot; を切断してもよろしいですか？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1891"/>
+        <location filename="../client/desktop/management_tab.cc" line="1898"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>%n 台のホストを切断してもよろしいですか？</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1902"/>
+        <location filename="../client/desktop/management_tab.cc" line="1909"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を切断できませんでした。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1924"/>
+        <location filename="../client/desktop/management_tab.cc" line="1931"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>ホストを削除すると、ルーターへの接続に関するすべての構成が削除され、ホスト上のアプリケーションがアンインストールされます。この操作は元に戻せません。本当に実行しますか？</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1929"/>
+        <location filename="../client/desktop/management_tab.cc" line="1936"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>%n 台のホストが削除されます。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1940"/>
+        <location filename="../client/desktop/management_tab.cc" line="1947"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を削除できませんでした。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1964"/>
+        <location filename="../client/desktop/management_tab.cc" line="1971"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台で更新を確認できませんでした。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1988"/>
+        <location filename="../client/desktop/management_tab.cc" line="1995"/>
         <source>Failed to change the update channel of %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台の更新チャネルを変更できませんでした。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2104"/>
+        <location filename="../client/desktop/management_tab.cc" line="2118"/>
         <source>The key of router %1 does not match the key saved at the first connection.
 
 This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
@@ -5706,47 +5739,47 @@ Replace the saved key and connect?</source>
 保存されたキーを置き換えて接続しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2118"/>
+        <location filename="../client/desktop/management_tab.cc" line="2132"/>
         <source>Failed to save the router.</source>
         <translation>ルーターを保存できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2215"/>
+        <location filename="../client/desktop/management_tab.cc" line="2230"/>
         <source>Delete Hosts</source>
         <translation>ホストの削除</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2364"/>
+        <location filename="../client/desktop/management_tab.cc" line="2383"/>
         <source>Update Channel</source>
         <translation>更新チャネル</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2370"/>
+        <location filename="../client/desktop/management_tab.cc" line="2389"/>
         <source>Stable</source>
         <translation>安定版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2371"/>
+        <location filename="../client/desktop/management_tab.cc" line="2390"/>
         <source>Beta</source>
         <translation>ベータ版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2372"/>
+        <location filename="../client/desktop/management_tab.cc" line="2391"/>
         <source>Alpha</source>
         <translation>アルファ版</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2373"/>
+        <location filename="../client/desktop/management_tab.cc" line="2392"/>
         <source>No Automatic Updates</source>
         <translation>自動更新なし</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2497"/>
+        <location filename="../client/desktop/management_tab.cc" line="2516"/>
         <source>The host has an invalid host ID.</source>
         <translation>ホストのホスト ID が無効です。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2506"/>
+        <location filename="../client/desktop/management_tab.cc" line="2525"/>
         <source>The host has an incorrect address.</source>
         <translation>ホストのアドレスが正しくありません。</translation>
     </message>
@@ -6100,37 +6133,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>PeerListModel</name>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="140"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="138"/>
         <source>User Name</source>
         <translation>ユーザー名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="141"/>
         <source>Host ID</source>
         <translation>ホスト ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="144"/>
         <source>Host Address</source>
         <translation>ホスト アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="147"/>
         <source>Client Address</source>
         <translation>クライアント アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="152"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="150"/>
         <source>Transferred</source>
         <translation>転送量</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="155"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="153"/>
         <source>Duration</source>
         <translation>継続時間</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="158"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="156"/>
         <source>Idle</source>
         <translation>アイドル</translation>
     </message>
@@ -6762,17 +6795,17 @@ Replace the saved key and connect?</source>
 <context>
     <name>QAbstractSpinBox</name>
     <message>
-        <location filename="../base/gui_application.cc" line="105"/>
+        <location filename="../common/gui_application.cc" line="105"/>
         <source>&amp;Select All</source>
         <translation>すべて選択(&amp;A)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="106"/>
+        <location filename="../common/gui_application.cc" line="106"/>
         <source>&amp;Step up</source>
         <translation>値を増やす(&amp;S)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="107"/>
+        <location filename="../common/gui_application.cc" line="107"/>
         <source>Step &amp;down</source>
         <translation>値を減らす(&amp;D)</translation>
     </message>
@@ -6780,12 +6813,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>QGnomeTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="115"/>
+        <location filename="../common/gui_application.cc" line="115"/>
         <source>&amp;OK</source>
         <translation>OK(&amp;O)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="116"/>
+        <location filename="../common/gui_application.cc" line="116"/>
         <source>&amp;Cancel</source>
         <translation>キャンセル(&amp;C)</translation>
     </message>
@@ -6793,7 +6826,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>QGuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="84"/>
+        <location filename="../common/gui_application.cc" line="84"/>
         <source>QT_LAYOUT_DIRECTION</source>
         <translation>LTR</translation>
     </message>
@@ -6801,37 +6834,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>QLineEdit</name>
     <message>
-        <location filename="../base/gui_application.cc" line="90"/>
+        <location filename="../common/gui_application.cc" line="90"/>
         <source>&amp;Undo</source>
         <translation>元に戻す(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="91"/>
+        <location filename="../common/gui_application.cc" line="91"/>
         <source>&amp;Redo</source>
         <translation>やり直し(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="92"/>
+        <location filename="../common/gui_application.cc" line="92"/>
         <source>Cu&amp;t</source>
         <translation>切り取り(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="93"/>
+        <location filename="../common/gui_application.cc" line="93"/>
         <source>&amp;Copy</source>
         <translation>コピー(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="94"/>
+        <location filename="../common/gui_application.cc" line="94"/>
         <source>&amp;Paste</source>
         <translation>貼り付け(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="95"/>
+        <location filename="../common/gui_application.cc" line="95"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="96"/>
+        <location filename="../common/gui_application.cc" line="96"/>
         <source>Select All</source>
         <translation>すべて選択</translation>
     </message>
@@ -6853,12 +6886,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="113"/>
+        <location filename="../common/gui_application.cc" line="113"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="114"/>
+        <location filename="../common/gui_application.cc" line="114"/>
         <source>Cancel</source>
         <translation>キャンセル</translation>
     </message>
@@ -6866,42 +6899,42 @@ Replace the saved key and connect?</source>
 <context>
     <name>QWidgetTextControl</name>
     <message>
-        <location filename="../base/gui_application.cc" line="97"/>
+        <location filename="../common/gui_application.cc" line="97"/>
         <source>&amp;Undo</source>
         <translation>元に戻す(&amp;U)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="98"/>
+        <location filename="../common/gui_application.cc" line="98"/>
         <source>&amp;Redo</source>
         <translation>やり直し(&amp;R)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="99"/>
+        <location filename="../common/gui_application.cc" line="99"/>
         <source>Cu&amp;t</source>
         <translation>切り取り(&amp;T)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="100"/>
+        <location filename="../common/gui_application.cc" line="100"/>
         <source>&amp;Copy</source>
         <translation>コピー(&amp;C)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="101"/>
+        <location filename="../common/gui_application.cc" line="101"/>
         <source>Copy &amp;Link Location</source>
         <translation>リンクのアドレスをコピー(&amp;L)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="102"/>
+        <location filename="../common/gui_application.cc" line="102"/>
         <source>&amp;Paste</source>
         <translation>貼り付け(&amp;P)</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="103"/>
+        <location filename="../common/gui_application.cc" line="103"/>
         <source>Delete</source>
         <translation>削除</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="104"/>
+        <location filename="../common/gui_application.cc" line="104"/>
         <source>Select All</source>
         <translation>すべて選択</translation>
     </message>
@@ -6932,37 +6965,37 @@ Replace the saved key and connect?</source>
 <context>
     <name>RelayListModel</name>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="139"/>
         <source>Address</source>
         <translation>アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="142"/>
         <source>Connect Time</source>
         <translation>接続日時</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="145"/>
         <source>Pool Size</source>
         <translation>プール サイズ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="148"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="151"/>
         <source>Computer Name</source>
         <translation>コンピューター名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>アーキテクチャ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>オペレーティング システム</translation>
     </message>
@@ -7093,32 +7126,32 @@ Replace the saved key and connect?</source>
         <translation>1 ページあたりの項目数:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="120"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="123"/>
         <source>All Session Types</source>
         <translation>すべてのセッションの種類</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>Save File</source>
         <translation>ファイルの保存</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>JSON files (*.json)</source>
         <translation>JSON ファイル (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="281"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="285"/>
         <source>Could not open file for writing.</source>
         <translation>ファイルを書き込み用に開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="316"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="319"/>
         <source>Unable to write file.</source>
         <translation>ファイルに書き込めません。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="526"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="545"/>
         <source>%n entry(s)</source>
         <translation>
             <numerusform>%n 件のエントリ</numerusform>
@@ -7789,39 +7822,39 @@ Replace the saved key and connect?</source>
         <translation>1 ページあたりの項目数:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="147"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="145"/>
         <source>All spaces</source>
         <translation>すべてのスペース</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="148"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="146"/>
         <source>Not in any space</source>
         <translation>スペース未割り当て</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="690"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="688"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n 台のホスト</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>Save File</source>
         <translation>ファイルの保存</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>JSON files (*.json)</source>
         <translation>JSON ファイル (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="742"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="740"/>
         <source>Could not open file for writing.</source>
         <translation>ファイルを書き込み用に開けませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="790"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>Unable to write file.</source>
         <translation>ファイルに書き込めません。</translation>
     </message>
@@ -8644,22 +8677,22 @@ Replace the saved key and connect?</source>
 <context>
     <name>SearchResultModel</name>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="183"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="181"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="186"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="184"/>
         <source>Address / ID</source>
         <translation>アドレス / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="189"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="187"/>
         <source>Group</source>
         <translation>グループ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="192"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="190"/>
         <source>Comment</source>
         <translation>コメント</translation>
     </message>
@@ -9623,110 +9656,110 @@ Replace the saved key and connect?</source>
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="176"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="231"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="292"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="175"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="230"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="291"/>
         <source>Failed to read data. The list may be out of date.</source>
         <translation>データを読み取れませんでした。一覧が古くなっている可能性があります。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="563"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="562"/>
         <source>Change Password</source>
         <translation>パスワードの変更</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="570"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>パスワードは %n 文字以上でなければなりません。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="572"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
         <source>The password can not be longer than %n characters.</source>
         <translation>
             <numerusform>パスワードは %n 文字を超えることはできません。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="579"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>入力されたパスワードはセキュリティ要件を満たしていません！</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="581"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>パスワードには小文字、大文字、数字を含める必要があり、%n 文字以上でなければなりません。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="584"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="583"/>
         <source>Do you want to enter a different password?</source>
         <translation>別のパスワードを入力しますか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="607"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="606"/>
         <source>Changing the password. Waiting for the session to sign in again...</source>
         <translation>パスワードを変更しています。セッションの再サインインを待っています...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="813"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="812"/>
         <source>Are you sure you want to delete group &quot;%1&quot;?</source>
         <translation>グループ &quot;%1&quot; を削除してもよろしいですか？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="823"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="822"/>
         <source>Unable to remove group</source>
         <translation>グループを削除できません</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1519"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1518"/>
         <source>A group with this name already exists in the selected parent group.</source>
         <translation>選択した親グループには、この名前のグループが既に存在します。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1629"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
         <source>%n of the selected hosts were not moved because hosts with the same names already exist in the selected group.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台は、同じ名前のホストが選択したグループに既に存在するため移動されませんでした。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1637"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1829"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
         <source>Failed to move %n of the selected hosts.</source>
         <translation>
             <numerusform>選択したホストのうち %n 台を移動できませんでした。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1509"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1528"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1732"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1508"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1527"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1731"/>
         <source>Failed to move the group.</source>
         <translation>グループを移動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1592"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
         <source>Failed to move the hosts to the selected group.</source>
         <translation>ホストを選択したグループに移動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1627"/>
         <source>A host with this name already exists in the selected group.</source>
         <translation>選択したグループには、この名前のホストが既に存在します。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1590"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1635"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1827"/>
         <source>Failed to move the host to the selected group.</source>
         <translation>ホストを選択したグループに移動できませんでした。</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/search_widget.cc" line="109"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="151"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="150"/>
         <source>Personal</source>
         <translation>個人用</translation>
     </message>
@@ -14058,32 +14091,32 @@ Replace the saved key and connect?</source>
 <context>
     <name>TempHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="133"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="131"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="136"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="134"/>
         <source>Computer Name</source>
         <translation>コンピューター名</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="139"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="137"/>
         <source>Operating System</source>
         <translation>オペレーティング システム</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="142"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="140"/>
         <source>Version</source>
         <translation>バージョン</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="145"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="143"/>
         <source>Address</source>
         <translation>アドレス</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="148"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="146"/>
         <source>Connect Time</source>
         <translation>接続日時</translation>
     </message>
@@ -15046,42 +15079,42 @@ Delete the database?</source>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="141"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="144"/>
         <source>Enabled</source>
         <translation>有効</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="147"/>
         <source>Session Types</source>
         <translation>セッションの種類</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>Yes</source>
         <translation>はい</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>No</source>
         <translation>いいえ</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="209"/>
         <source>Administrator</source>
         <translation>管理者</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
         <source>Manager</source>
         <translation>マネージャー</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="215"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
         <source>Operator</source>
         <translation>オペレーター</translation>
     </message>

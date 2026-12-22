@@ -157,132 +157,160 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
-        <location filename="../common/android/about_widget.cc" line="141"/>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Logs</source>
         <translation>Registros</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="137"/>
+        <location filename="../common/android/about_widget.cc" line="124"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Los registros se han guardado en &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="128"/>
         <source>There are no logs to save.</source>
         <translation>No hay registros que guardar.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>Unable to save the logs.</source>
         <translation>No se pudieron guardar los registros.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="154"/>
+        <location filename="../common/android/about_widget.cc" line="141"/>
         <source>Version: %1 (%2)</source>
         <translation>Versión: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="144"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia es software libre publicado bajo la Licencia Pública General GNU 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="145"/>
         <source>You can get a copy of license here:</source>
         <translation>Puede obtener una copia de la licencia aquí:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Links</source>
         <translation>Enlaces</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Home page:</source>
         <translation>Página web:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="162"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>Página de GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="163"/>
+        <location filename="../common/android/about_widget.cc" line="150"/>
         <source>Privacy policy:</source>
         <translation>Política de privacidad:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="170"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Developers</source>
         <translation>Desarrolladores</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="171"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Translators</source>
         <translation>Traductores</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="172"/>
+        <location filename="../common/android/about_widget.cc" line="159"/>
         <source>Third-party components</source>
         <translation>Componentes de terceros</translation>
     </message>
 </context>
 <context>
+    <name>AccessLogEntryDialog</name>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="14"/>
+        <source>Event Details</source>
+        <translation>Detalles del evento</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="36"/>
+        <source>Parameter</source>
+        <translation>Parámetro</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.ui" line="41"/>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="83"/>
+        <source>Copy Row</source>
+        <translation>Copiar fila</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management/access_log_entry_dialog.cc" line="84"/>
+        <source>Copy Value</source>
+        <translation>Copiar valor</translation>
+    </message>
+</context>
+<context>
     <name>AccessLogListModel</name>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="160"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="156"/>
         <source>Time</source>
         <translation>Hora</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="163"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="159"/>
         <source>User</source>
         <translation>Usuario</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="166"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="162"/>
         <source>Session Type</source>
         <translation>Tipo de sesión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="169"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="165"/>
         <source>Client Address</source>
         <translation>Dirección del cliente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="172"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="168"/>
         <source>Client Computer</source>
         <translation>Equipo del cliente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="175"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="171"/>
         <source>Client Version</source>
         <translation>Versión del cliente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="178"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="174"/>
         <source>Client OS</source>
         <translation>SO del cliente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="181"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="177"/>
         <source>Host ID</source>
         <translation>ID del host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="184"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="180"/>
         <source>Host Computer</source>
         <translation>Equipo del host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="187"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="183"/>
         <source>Host Address</source>
         <translation>Dirección del host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/access_log_list_model.cc" line="249"/>
+        <location filename="../client/desktop/management/access_log_list_model.cc" line="244"/>
         <source>Unknown</source>
         <translation>Desconocido</translation>
     </message>
@@ -425,103 +453,103 @@
     <name>AndroidMainWindow</name>
     <message>
         <location filename="../client/android/main_window.cc" line="164"/>
-        <location filename="../client/android/main_window.cc" line="344"/>
-        <location filename="../client/android/main_window.cc" line="408"/>
+        <location filename="../client/android/main_window.cc" line="358"/>
+        <location filename="../client/android/main_window.cc" line="422"/>
         <source>Remote</source>
         <translation>Remoto</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="165"/>
-        <location filename="../client/android/main_window.cc" line="348"/>
-        <location filename="../client/android/main_window.cc" line="398"/>
+        <location filename="../client/android/main_window.cc" line="362"/>
+        <location filename="../client/android/main_window.cc" line="412"/>
         <source>Router</source>
         <translation>Router</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="166"/>
-        <location filename="../client/android/main_window.cc" line="352"/>
-        <location filename="../client/android/main_window.cc" line="418"/>
+        <location filename="../client/android/main_window.cc" line="366"/>
+        <location filename="../client/android/main_window.cc" line="432"/>
         <location filename="../host/android/main_window.cc" line="86"/>
-        <location filename="../host/android/main_window.cc" line="102"/>
-        <location filename="../host/android/main_window.cc" line="402"/>
+        <location filename="../host/android/main_window.cc" line="103"/>
+        <location filename="../host/android/main_window.cc" line="416"/>
         <source>Settings</source>
         <translation>Configuración</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="515"/>
+        <location filename="../client/android/main_window.cc" line="529"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>No se pudo obtener la información del host de la base de datos local.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="744"/>
+        <location filename="../client/android/main_window.cc" line="758"/>
         <source>Router %1 presented a different key. If it was not reinstalled, someone may be intercepting the connection.</source>
         <translation>El router %1 presentó una clave diferente. Si no se reinstaló, es posible que alguien esté interceptando la conexión.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Router key changed</source>
         <translation>La clave del router ha cambiado</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="747"/>
+        <location filename="../client/android/main_window.cc" line="761"/>
         <source>Replace</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Error</source>
         <translation>Error</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="756"/>
+        <location filename="../client/android/main_window.cc" line="770"/>
         <source>Failed to save the router.</source>
         <translation>No se pudo guardar el router.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="805"/>
+        <location filename="../client/android/main_window.cc" line="819"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>La conexión con el host se realiza a través de un router, pero no hay ningún router configurado. Añada un router o introduzca la dirección del host en lugar de su ID.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="808"/>
+        <location filename="../client/android/main_window.cc" line="822"/>
         <source>Failed to read the router.</source>
         <translation>No se pudo leer el router.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="817"/>
+        <location filename="../client/android/main_window.cc" line="831"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>El router está deshabilitado. Habilítelo en la configuración del router para conectarse a este host.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="510"/>
+        <location filename="../client/android/main_window.cc" line="524"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Los datos del host están dañados. Edite el host e introdúzcalos de nuevo.</translation>
     </message>
     <message>
         <location filename="../client/android/main_window.cc" line="163"/>
-        <location filename="../client/android/main_window.cc" line="340"/>
-        <location filename="../client/android/main_window.cc" line="388"/>
+        <location filename="../client/android/main_window.cc" line="354"/>
+        <location filename="../client/android/main_window.cc" line="402"/>
         <source>Personal</source>
         <translation>Personales</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="803"/>
+        <location filename="../client/android/main_window.cc" line="817"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Los datos del router están dañados. Edite el router e introdúzcalos de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/android/main_window.cc" line="509"/>
-        <location filename="../client/android/main_window.cc" line="514"/>
-        <location filename="../client/android/main_window.cc" line="810"/>
-        <location filename="../client/android/main_window.cc" line="816"/>
+        <location filename="../client/android/main_window.cc" line="523"/>
+        <location filename="../client/android/main_window.cc" line="528"/>
+        <location filename="../client/android/main_window.cc" line="824"/>
+        <location filename="../client/android/main_window.cc" line="830"/>
         <location filename="../host/android/main_window.cc" line="85"/>
-        <location filename="../host/android/main_window.cc" line="101"/>
-        <location filename="../host/android/main_window.cc" line="400"/>
+        <location filename="../host/android/main_window.cc" line="102"/>
+        <location filename="../host/android/main_window.cc" line="414"/>
         <source>Connection</source>
         <translation>Conexión</translation>
     </message>
     <message>
-        <location filename="../host/android/main_window.cc" line="277"/>
+        <location filename="../host/android/main_window.cc" line="291"/>
         <source>Permissions</source>
         <translation>Permisos</translation>
     </message>
@@ -1145,37 +1173,37 @@
 <context>
     <name>ClientListModel</name>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="139"/>
         <source>Computer Name</source>
         <translation>Nombre del equipo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="142"/>
         <source>User Name</source>
         <translation>Nombre de usuario</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="145"/>
         <source>IP Address</source>
         <translation>Dirección IP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="148"/>
         <source>Connect Time</source>
         <translation>Hora de conexión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="151"/>
         <source>Version</source>
         <translation>Versión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>Arquitectura</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/client_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/client_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>Sistema operativo</translation>
     </message>
@@ -2884,32 +2912,32 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>DesktopWidget</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="606"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="592"/>
         <source>The session was paused by a remote user</source>
         <translation>La sesión fue pausada por un usuario remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="609"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="595"/>
         <source>The session is temporarily unavailable</source>
         <translation>La sesión no está disponible temporalmente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="612"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="598"/>
         <source>The session is permanently unavailable</source>
         <translation>La sesión no está disponible de forma permanente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="615"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="601"/>
         <source>Waiting for the remote user to confirm screen capture</source>
         <translation>Esperando a que el usuario remoto confirme la captura de pantalla</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="618"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="604"/>
         <source>The remote device screen is locked</source>
         <translation>La pantalla del dispositivo remoto está bloqueada</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_widget.cc" line="621"/>
+        <location filename="../client/desktop/desktop/desktop_widget.cc" line="607"/>
         <source>Error while receiving video stream: %1</source>
         <translation>Error al recibir la transmisión de vídeo: %1</translation>
     </message>
@@ -3970,17 +3998,17 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>GuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="820"/>
+        <location filename="../common/gui_application.cc" line="820"/>
         <source>Dark</source>
         <translation>Oscuro</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="822"/>
+        <location filename="../common/gui_application.cc" line="822"/>
         <source>Light</source>
         <translation>Claro</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="823"/>
+        <location filename="../common/gui_application.cc" line="823"/>
         <source>Auto</source>
         <translation>Automático</translation>
     </message>
@@ -3988,8 +4016,8 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>Host</name>
     <message>
-        <location filename="../host/main.cc" line="556"/>
-        <location filename="../host/main.cc" line="591"/>
+        <location filename="../host/main.cc" line="542"/>
+        <location filename="../host/main.cc" line="577"/>
         <source>Settings storage is unavailable.</source>
         <translation>El almacenamiento de configuración no está disponible.</translation>
     </message>
@@ -4123,32 +4151,32 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>HostMain</name>
     <message>
-        <location filename="../host/main.cc" line="488"/>
+        <location filename="../host/main.cc" line="474"/>
         <source>Launch the application hidden.</source>
         <translation>Inicia la aplicación oculta.</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="490"/>
+        <location filename="../host/main.cc" line="476"/>
         <source>Export parameters to file.</source>
         <translation>Exporta los parámetros a un archivo.</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="492"/>
+        <location filename="../host/main.cc" line="478"/>
         <source>Import parameters from file.</source>
         <translation>Importa los parámetros desde un archivo.</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="494"/>
+        <location filename="../host/main.cc" line="480"/>
         <source>Do not display any messages during import and export.</source>
         <translation>No mostrar mensajes durante la importación y exportación.</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="496"/>
+        <location filename="../host/main.cc" line="482"/>
         <source>Calling the settings dialog.</source>
         <translation>Abre el diálogo de configuración.</translation>
     </message>
     <message>
-        <location filename="../host/main.cc" line="498"/>
+        <location filename="../host/main.cc" line="484"/>
         <source>Calling the security log dialog.</source>
         <translation>Abre el diálogo del registro de seguridad.</translation>
     </message>
@@ -4834,52 +4862,52 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>LocalHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="284"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="283"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="287"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="286"/>
         <source>Address / ID</source>
         <translation>Dirección / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="290"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="289"/>
         <source>Comment</source>
         <translation>Comentario</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="293"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="292"/>
         <source>Created</source>
         <translation>Creado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="296"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="295"/>
         <source>Modified</source>
         <translation>Modificado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="299"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="298"/>
         <source>Last Connect</source>
         <translation>Última conexión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="302"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="301"/>
         <source>Status</source>
         <translation>Estado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="385"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="384"/>
         <source>Online</source>
         <translation>En línea</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="388"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="387"/>
         <source>Offline</source>
         <translation>Desconectado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/local_host_list_model.cc" line="391"/>
+        <location filename="../client/desktop/management/local_host_list_model.cc" line="390"/>
         <source>Skipped</source>
         <translation>Omitido</translation>
     </message>
@@ -5041,7 +5069,7 @@ Credenciales reemplazadas: %2</translation>
     <name>MainWindow</name>
     <message>
         <location filename="../client/desktop/main_window.ui" line="123"/>
-        <location filename="../client/desktop/main_window.ui" line="237"/>
+        <location filename="../client/desktop/main_window.ui" line="238"/>
         <source>Tool Bar</source>
         <translation>Barra de herramientas</translation>
     </message>
@@ -5051,12 +5079,12 @@ Credenciales reemplazadas: %2</translation>
         <translation>Ayuda</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="229"/>
+        <location filename="../client/desktop/main_window.ui" line="230"/>
         <source>Exit</source>
         <translation>Salir</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="145"/>
+        <location filename="../client/desktop/main_window.ui" line="146"/>
         <source>Online Help...</source>
         <translation>Ayuda en línea...</translation>
     </message>
@@ -5082,57 +5110,57 @@ Credenciales reemplazadas: %2</translation>
         <translation>Tipo de sesión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="163"/>
+        <location filename="../client/desktop/main_window.ui" line="164"/>
         <source>Quick Connect...</source>
         <translation>Conexión rápida...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="172"/>
+        <location filename="../client/desktop/main_window.ui" line="173"/>
         <source>Credentials...</source>
         <translation>Credenciales...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="181"/>
+        <location filename="../client/desktop/main_window.ui" line="182"/>
         <source>Profiles...</source>
         <translation>Perfiles...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="202"/>
+        <location filename="../client/desktop/main_window.ui" line="203"/>
         <source>MCP Connector</source>
         <translation>Conector MCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="211"/>
+        <location filename="../client/desktop/main_window.ui" line="212"/>
         <source>Change Database...</source>
         <translation>Cambiar de base de datos...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="220"/>
+        <location filename="../client/desktop/main_window.ui" line="221"/>
         <source>Lock</source>
         <translation>Bloquear</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="245"/>
+        <location filename="../client/desktop/main_window.ui" line="246"/>
         <source>Search Field</source>
         <translation>Campo de búsqueda</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="253"/>
+        <location filename="../client/desktop/main_window.ui" line="254"/>
         <source>Large icons</source>
         <translation>Iconos grandes</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="261"/>
+        <location filename="../client/desktop/main_window.ui" line="262"/>
         <source>Open Sessions in Tabs</source>
         <translation>Abrir sesiones en pestañas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="269"/>
+        <location filename="../client/desktop/main_window.ui" line="270"/>
         <source>Always on Top</source>
         <translation>Siempre visible</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="154"/>
+        <location filename="../client/desktop/main_window.ui" line="155"/>
         <source>About</source>
         <translation>Acerca de</translation>
     </message>
@@ -5142,7 +5170,7 @@ Credenciales reemplazadas: %2</translation>
         <translation>Acciones</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.ui" line="190"/>
+        <location filename="../client/desktop/main_window.ui" line="191"/>
         <source>Settings...</source>
         <translation>Configuración...</translation>
     </message>
@@ -5261,7 +5289,7 @@ Credenciales reemplazadas: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="110"/>
-        <location filename="../client/desktop/management_tab.cc" line="2154"/>
+        <location filename="../client/desktop/management_tab.cc" line="2168"/>
         <source>Delete Host</source>
         <translation>Eliminar host</translation>
     </message>
@@ -5370,68 +5398,73 @@ Credenciales reemplazadas: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/management_tab.ui" line="365"/>
+        <source>Event Details</source>
+        <translation>Detalles del evento</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/management_tab.ui" line="374"/>
         <source>Save...</source>
         <translation>Guardar...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="368"/>
+        <location filename="../client/desktop/management_tab.ui" line="377"/>
         <source>Ctrl+S</source>
         <translation>Ctrl+S</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="377"/>
+        <location filename="../client/desktop/management_tab.ui" line="386"/>
         <source>Reload</source>
         <translation>Recargar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="380"/>
+        <location filename="../client/desktop/management_tab.ui" line="389"/>
         <source>F5</source>
         <translation>F5</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="389"/>
+        <location filename="../client/desktop/management_tab.ui" line="398"/>
         <source>Create Backup...</source>
         <translation>Crear copia de seguridad...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="398"/>
+        <location filename="../client/desktop/management_tab.ui" line="407"/>
         <source>Restore from Backup...</source>
         <translation>Restaurar desde copia de seguridad...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.ui" line="406"/>
+        <location filename="../client/desktop/management_tab.ui" line="415"/>
         <source>Auto-refresh Status</source>
         <translation>Actualizar estado automáticamente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1071"/>
+        <location filename="../client/desktop/management_tab.cc" line="1075"/>
         <source>(copy)</source>
         <translation>(copia)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1041"/>
-        <location filename="../client/desktop/management_tab.cc" line="1120"/>
-        <location filename="../client/desktop/management_tab.cc" line="2456"/>
+        <location filename="../client/desktop/management_tab.cc" line="1045"/>
+        <location filename="../client/desktop/management_tab.cc" line="1124"/>
+        <location filename="../client/desktop/management_tab.cc" line="2475"/>
         <source>Failed to retrieve host information from the local database.</source>
         <translation>No se pudo obtener la información del host de la base de datos local.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="873"/>
+        <location filename="../client/desktop/management_tab.cc" line="877"/>
         <source>The &quot;%1&quot; session type is not available for Quick Support.</source>
         <translation>El tipo de sesión &quot;%1&quot; no está disponible para Quick Support.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1076"/>
+        <location filename="../client/desktop/management_tab.cc" line="1080"/>
         <source>Failed to add the host to the local database.</source>
         <translation>No se pudo añadir el host a la base de datos local.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1138"/>
+        <location filename="../client/desktop/management_tab.cc" line="1142"/>
         <source>Are you sure you want to delete host &quot;%1&quot;?</source>
         <translation>¿Seguro que desea eliminar el host &quot;%1&quot;?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1140"/>
+        <location filename="../client/desktop/management_tab.cc" line="1144"/>
         <source>Are you sure you want to delete %n hosts?</source>
         <translation>
             <numerusform>¿Seguro que desea eliminar %n host?</numerusform>
@@ -5439,12 +5472,12 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1169"/>
+        <location filename="../client/desktop/management_tab.cc" line="1173"/>
         <source>Unable to remove host</source>
         <translation>No se pudo eliminar el host</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1171"/>
+        <location filename="../client/desktop/management_tab.cc" line="1175"/>
         <source>Failed to delete %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo eliminar %n de los hosts seleccionados.</numerusform>
@@ -5452,79 +5485,79 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1239"/>
-        <location filename="../client/desktop/management_tab.cc" line="1319"/>
-        <location filename="../client/desktop/management_tab.cc" line="1352"/>
-        <location filename="../client/desktop/management_tab.cc" line="1375"/>
+        <location filename="../client/desktop/management_tab.cc" line="1243"/>
+        <location filename="../client/desktop/management_tab.cc" line="1323"/>
+        <location filename="../client/desktop/management_tab.cc" line="1356"/>
+        <location filename="../client/desktop/management_tab.cc" line="1382"/>
         <source>Copy Row</source>
         <translation>Copiar fila</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1240"/>
-        <location filename="../client/desktop/management_tab.cc" line="1320"/>
-        <location filename="../client/desktop/management_tab.cc" line="1353"/>
-        <location filename="../client/desktop/management_tab.cc" line="1376"/>
+        <location filename="../client/desktop/management_tab.cc" line="1244"/>
+        <location filename="../client/desktop/management_tab.cc" line="1324"/>
+        <location filename="../client/desktop/management_tab.cc" line="1357"/>
+        <location filename="../client/desktop/management_tab.cc" line="1383"/>
         <source>Copy Value</source>
         <translation>Copiar valor</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1650"/>
+        <location filename="../client/desktop/management_tab.cc" line="1657"/>
         <source>Failed to delete the group.</source>
         <translation>No se pudo eliminar el grupo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1688"/>
-        <location filename="../client/desktop/management_tab.cc" line="1744"/>
+        <location filename="../client/desktop/management_tab.cc" line="1695"/>
+        <location filename="../client/desktop/management_tab.cc" line="1751"/>
         <source>The database is not available.</source>
         <translation>La base de datos no está disponible.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1694"/>
+        <location filename="../client/desktop/management_tab.cc" line="1701"/>
         <source>Create Backup</source>
         <translation>Crear copia de seguridad</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1726"/>
+        <location filename="../client/desktop/management_tab.cc" line="1733"/>
         <source>Router exported</source>
         <translation>Router exportado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1729"/>
+        <location filename="../client/desktop/management_tab.cc" line="1736"/>
         <source>Personal groups exported: %1</source>
         <translation>Grupos personales exportados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1730"/>
+        <location filename="../client/desktop/management_tab.cc" line="1737"/>
         <source>Personal hosts exported: %1</source>
         <translation>Hosts personales exportados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1764"/>
+        <location filename="../client/desktop/management_tab.cc" line="1771"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. The synchronized data on the router and on the other devices of the account saved in the backup will be replaced as well. Continue?</source>
         <translation>Todo lo almacenado ahora se eliminará y se reemplazará por lo que contiene la copia de seguridad. Los datos sincronizados en el router y en los demás dispositivos de la cuenta guardada en la copia de seguridad también se reemplazarán. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1831"/>
+        <location filename="../client/desktop/management_tab.cc" line="1838"/>
         <source>Router imported</source>
         <translation>Router importado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1834"/>
+        <location filename="../client/desktop/management_tab.cc" line="1841"/>
         <source>Personal groups imported: %1</source>
         <translation>Grupos personales importados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1835"/>
+        <location filename="../client/desktop/management_tab.cc" line="1842"/>
         <source>Personal hosts imported: %1</source>
         <translation>Hosts personales importados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1889"/>
+        <location filename="../client/desktop/management_tab.cc" line="1896"/>
         <source>Are you sure you want to disconnect host &quot;%1&quot;?</source>
         <translation>¿Seguro que desea desconectar el host &quot;%1&quot;?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1891"/>
+        <location filename="../client/desktop/management_tab.cc" line="1898"/>
         <source>Are you sure you want to disconnect %n hosts?</source>
         <translation>
             <numerusform>¿Seguro que desea desconectar %n host?</numerusform>
@@ -5532,7 +5565,7 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1902"/>
+        <location filename="../client/desktop/management_tab.cc" line="1909"/>
         <source>Failed to disconnect %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo desconectar %n de los hosts seleccionados.</numerusform>
@@ -5540,12 +5573,12 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1924"/>
+        <location filename="../client/desktop/management_tab.cc" line="1931"/>
         <source>Deleting a host will result in all its configuration for connecting to the router being deleted, and the application will be uninstalled on the host. This operation is irreversible. Are you sure you want to do this?</source>
         <translation>Eliminar un host borrará toda su configuración de conexión al router y la aplicación se desinstalará en el host. Esta operación es irreversible. ¿Seguro que desea hacerlo?</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1929"/>
+        <location filename="../client/desktop/management_tab.cc" line="1936"/>
         <source>%n hosts will be deleted.</source>
         <translation>
             <numerusform>Se eliminará %n host.</numerusform>
@@ -5553,7 +5586,7 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1940"/>
+        <location filename="../client/desktop/management_tab.cc" line="1947"/>
         <source>Failed to remove %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo eliminar %n de los hosts seleccionados.</numerusform>
@@ -5561,7 +5594,7 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1964"/>
+        <location filename="../client/desktop/management_tab.cc" line="1971"/>
         <source>Failed to check for updates on %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo buscar actualizaciones en %n de los hosts seleccionados.</numerusform>
@@ -5569,7 +5602,7 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management_tab.cc" line="1988"/>
+        <location filename="../client/desktop/management_tab.cc" line="1995"/>
         <source>Failed to change the update channel of %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo cambiar el canal de actualizaciones de %n de los hosts seleccionados.</numerusform>
@@ -5577,7 +5610,7 @@ Credenciales reemplazadas: %2</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2104"/>
+        <location filename="../client/desktop/management_tab.cc" line="2118"/>
         <source>The key of router %1 does not match the key saved at the first connection.
 
 This happens when the router is reinstalled or its keys are recreated. Otherwise someone may be impersonating the router to intercept the connection and your password.
@@ -5590,194 +5623,194 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 ¿Reemplazar la clave guardada y conectar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2118"/>
+        <location filename="../client/desktop/management_tab.cc" line="2132"/>
         <source>Failed to save the router.</source>
         <translation>No se pudo guardar el router.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2215"/>
+        <location filename="../client/desktop/management_tab.cc" line="2230"/>
         <source>Delete Hosts</source>
         <translation>Eliminar hosts</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2364"/>
+        <location filename="../client/desktop/management_tab.cc" line="2383"/>
         <source>Update Channel</source>
         <translation>Canal de actualizaciones</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2370"/>
+        <location filename="../client/desktop/management_tab.cc" line="2389"/>
         <source>Stable</source>
         <translation>Estable</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2371"/>
+        <location filename="../client/desktop/management_tab.cc" line="2390"/>
         <source>Beta</source>
         <translation>Beta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2372"/>
+        <location filename="../client/desktop/management_tab.cc" line="2391"/>
         <source>Alpha</source>
         <translation>Alfa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2373"/>
+        <location filename="../client/desktop/management_tab.cc" line="2392"/>
         <source>No Automatic Updates</source>
         <translation>Sin actualizaciones automáticas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2451"/>
+        <location filename="../client/desktop/management_tab.cc" line="2470"/>
         <source>The data of the host is damaged. Edit the host and enter it again.</source>
         <translation>Los datos del host están dañados. Edite el host e introdúzcalos de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2471"/>
+        <location filename="../client/desktop/management_tab.cc" line="2490"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Los datos del router están dañados. Edite el router e introdúzcalos de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2477"/>
+        <location filename="../client/desktop/management_tab.cc" line="2496"/>
         <source>The host is reached through a router, but no router is set. Add a router or enter the address of the host instead of its ID.</source>
         <translation>La conexión con el host se realiza a través de un router, pero no hay ningún router configurado. Añada un router o introduzca la dirección del host en lugar de su ID.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2484"/>
+        <location filename="../client/desktop/management_tab.cc" line="2503"/>
         <source>Failed to read the router.</source>
         <translation>No se pudo leer el router.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2490"/>
+        <location filename="../client/desktop/management_tab.cc" line="2509"/>
         <source>The router is turned off. Turn it on in the router settings to connect to this host.</source>
         <translation>El router está deshabilitado. Habilítelo en la configuración del router para conectarse a este host.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1719"/>
+        <location filename="../client/desktop/management_tab.cc" line="1726"/>
         <source>Failed to create the backup.</source>
         <translation>No se pudo crear la copia de seguridad.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1723"/>
+        <location filename="../client/desktop/management_tab.cc" line="1730"/>
         <source>Export completed successfully.</source>
         <translation>Exportación completada correctamente.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1728"/>
+        <location filename="../client/desktop/management_tab.cc" line="1735"/>
         <source>Router hosts exported: %1</source>
         <translation>Hosts de routers exportados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1731"/>
+        <location filename="../client/desktop/management_tab.cc" line="1738"/>
         <source>Credentials exported: %1</source>
         <translation>Credenciales exportadas: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1732"/>
+        <location filename="../client/desktop/management_tab.cc" line="1739"/>
         <source>Profiles exported: %1</source>
         <translation>Perfiles exportados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1750"/>
-        <location filename="../client/desktop/management_tab.cc" line="1785"/>
+        <location filename="../client/desktop/management_tab.cc" line="1757"/>
+        <location filename="../client/desktop/management_tab.cc" line="1792"/>
         <source>Restore from Backup</source>
         <translation>Restaurar desde copia de seguridad</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1767"/>
+        <location filename="../client/desktop/management_tab.cc" line="1774"/>
         <source>Everything stored now is deleted and replaced with what the backup holds. Continue?</source>
         <translation>Todo lo almacenado ahora se eliminará y se reemplazará por lo que contiene la copia de seguridad. ¿Continuar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1787"/>
+        <location filename="../client/desktop/management_tab.cc" line="1794"/>
         <source>The backup was made on another installation. Enter the master password used there.</source>
         <translation>La copia de seguridad se creó en otra instalación. Introduzca la contraseña maestra utilizada allí.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1812"/>
+        <location filename="../client/desktop/management_tab.cc" line="1819"/>
         <source>The backup carries no data, so nothing was changed.</source>
         <translation>La copia de seguridad no contiene datos, por lo que no se cambió nada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1820"/>
+        <location filename="../client/desktop/management_tab.cc" line="1827"/>
         <source>The file is not a valid backup.</source>
         <translation>El archivo no es una copia de seguridad válida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1824"/>
+        <location filename="../client/desktop/management_tab.cc" line="1831"/>
         <source>Failed to restore from the backup.</source>
         <translation>No se pudo restaurar desde la copia de seguridad.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1828"/>
+        <location filename="../client/desktop/management_tab.cc" line="1835"/>
         <source>Import completed successfully.</source>
         <translation>Importación completada correctamente.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1833"/>
+        <location filename="../client/desktop/management_tab.cc" line="1840"/>
         <source>Router hosts imported: %1</source>
         <translation>Hosts de routers importados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1836"/>
+        <location filename="../client/desktop/management_tab.cc" line="1843"/>
         <source>Credentials imported: %1</source>
         <translation>Credenciales importadas: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1837"/>
+        <location filename="../client/desktop/management_tab.cc" line="1844"/>
         <source>Profiles imported: %1</source>
         <translation>Perfiles importados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1695"/>
-        <location filename="../client/desktop/management_tab.cc" line="1751"/>
+        <location filename="../client/desktop/management_tab.cc" line="1702"/>
+        <location filename="../client/desktop/management_tab.cc" line="1758"/>
         <source>Aspia Backup (*.aspia-backup);;All files (*)</source>
         <translation>Copia de seguridad de Aspia (*.aspia-backup);;Todos los archivos (*)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1711"/>
+        <location filename="../client/desktop/management_tab.cc" line="1718"/>
         <source>Unable to write the file.</source>
         <translation>No se pudo escribir el archivo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1816"/>
+        <location filename="../client/desktop/management_tab.cc" line="1823"/>
         <source>Unable to read the file.</source>
         <translation>No se pudo leer el archivo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1515"/>
+        <location filename="../client/desktop/management_tab.cc" line="1522"/>
         <source>Are you sure you want to delete space &quot;%1&quot;?</source>
         <translation>¿Seguro que desea eliminar el espacio &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1535"/>
+        <location filename="../client/desktop/management_tab.cc" line="1542"/>
         <source>Failed to delete the space.</source>
         <translation>No se pudo eliminar el espacio.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1632"/>
+        <location filename="../client/desktop/management_tab.cc" line="1639"/>
         <source>Are you sure you want to delete the group &quot;%1&quot;? Hosts assigned to this group or its subgroups will be moved to the space root.</source>
         <translation>¿Seguro que desea eliminar el grupo &quot;%1&quot;? Los hosts asignados a este grupo o a sus subgrupos se moverán a la raíz del espacio.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1715"/>
+        <location filename="../client/desktop/management_tab.cc" line="1722"/>
         <source>Some records of the database are damaged. Fix or delete them and try again.</source>
         <translation>Algunos registros de la base de datos están dañados. Corríjalos o elimínelos e inténtelo de nuevo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1804"/>
+        <location filename="../client/desktop/management_tab.cc" line="1811"/>
         <source>Unable to decrypt the file with the specified password.</source>
         <translation>No se pudo descifrar el archivo con la contraseña especificada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="1808"/>
+        <location filename="../client/desktop/management_tab.cc" line="1815"/>
         <source>Unsupported file format version.</source>
         <translation>Versión de formato de archivo no compatible.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2497"/>
+        <location filename="../client/desktop/management_tab.cc" line="2516"/>
         <source>The host has an invalid host ID.</source>
         <translation>El host tiene un ID de host no válido.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management_tab.cc" line="2506"/>
+        <location filename="../client/desktop/management_tab.cc" line="2525"/>
         <source>The host has an incorrect address.</source>
         <translation>El host tiene una dirección incorrecta.</translation>
     </message>
@@ -6132,37 +6165,37 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>PeerListModel</name>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="140"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="138"/>
         <source>User Name</source>
         <translation>Nombre de usuario</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="141"/>
         <source>Host ID</source>
         <translation>ID del host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="144"/>
         <source>Host Address</source>
         <translation>Dirección del host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="147"/>
         <source>Client Address</source>
         <translation>Dirección del cliente</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="152"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="150"/>
         <source>Transferred</source>
         <translation>Transferido</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="155"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="153"/>
         <source>Duration</source>
         <translation>Duración</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/peer_list_model.cc" line="158"/>
+        <location filename="../client/desktop/management/peer_list_model.cc" line="156"/>
         <source>Idle</source>
         <translation>Inactividad</translation>
     </message>
@@ -6796,17 +6829,17 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QAbstractSpinBox</name>
     <message>
-        <location filename="../base/gui_application.cc" line="105"/>
+        <location filename="../common/gui_application.cc" line="105"/>
         <source>&amp;Select All</source>
         <translation>&amp;Seleccionar todo</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="106"/>
+        <location filename="../common/gui_application.cc" line="106"/>
         <source>&amp;Step up</source>
         <translation>&amp;Aumentar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="107"/>
+        <location filename="../common/gui_application.cc" line="107"/>
         <source>Step &amp;down</source>
         <translation>Dis&amp;minuir</translation>
     </message>
@@ -6814,12 +6847,12 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QGnomeTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="115"/>
+        <location filename="../common/gui_application.cc" line="115"/>
         <source>&amp;OK</source>
         <translation>&amp;Aceptar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="116"/>
+        <location filename="../common/gui_application.cc" line="116"/>
         <source>&amp;Cancel</source>
         <translation>&amp;Cancelar</translation>
     </message>
@@ -6827,7 +6860,7 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QGuiApplication</name>
     <message>
-        <location filename="../base/gui_application.cc" line="84"/>
+        <location filename="../common/gui_application.cc" line="84"/>
         <source>QT_LAYOUT_DIRECTION</source>
         <translation>LTR</translation>
     </message>
@@ -6835,37 +6868,37 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QLineEdit</name>
     <message>
-        <location filename="../base/gui_application.cc" line="90"/>
+        <location filename="../common/gui_application.cc" line="90"/>
         <source>&amp;Undo</source>
         <translation>&amp;Deshacer</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="91"/>
+        <location filename="../common/gui_application.cc" line="91"/>
         <source>&amp;Redo</source>
         <translation>&amp;Rehacer</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="92"/>
+        <location filename="../common/gui_application.cc" line="92"/>
         <source>Cu&amp;t</source>
         <translation>Cor&amp;tar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="93"/>
+        <location filename="../common/gui_application.cc" line="93"/>
         <source>&amp;Copy</source>
         <translation>&amp;Copiar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="94"/>
+        <location filename="../common/gui_application.cc" line="94"/>
         <source>&amp;Paste</source>
         <translation>&amp;Pegar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="95"/>
+        <location filename="../common/gui_application.cc" line="95"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="96"/>
+        <location filename="../common/gui_application.cc" line="96"/>
         <source>Select All</source>
         <translation>Seleccionar todo</translation>
     </message>
@@ -6887,12 +6920,12 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QPlatformTheme</name>
     <message>
-        <location filename="../base/gui_application.cc" line="113"/>
+        <location filename="../common/gui_application.cc" line="113"/>
         <source>OK</source>
         <translation>Aceptar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="114"/>
+        <location filename="../common/gui_application.cc" line="114"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
@@ -6900,42 +6933,42 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>QWidgetTextControl</name>
     <message>
-        <location filename="../base/gui_application.cc" line="97"/>
+        <location filename="../common/gui_application.cc" line="97"/>
         <source>&amp;Undo</source>
         <translation>&amp;Deshacer</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="98"/>
+        <location filename="../common/gui_application.cc" line="98"/>
         <source>&amp;Redo</source>
         <translation>&amp;Rehacer</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="99"/>
+        <location filename="../common/gui_application.cc" line="99"/>
         <source>Cu&amp;t</source>
         <translation>Cor&amp;tar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="100"/>
+        <location filename="../common/gui_application.cc" line="100"/>
         <source>&amp;Copy</source>
         <translation>&amp;Copiar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="101"/>
+        <location filename="../common/gui_application.cc" line="101"/>
         <source>Copy &amp;Link Location</source>
         <translation>Copiar la dirección del en&amp;lace</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="102"/>
+        <location filename="../common/gui_application.cc" line="102"/>
         <source>&amp;Paste</source>
         <translation>&amp;Pegar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="103"/>
+        <location filename="../common/gui_application.cc" line="103"/>
         <source>Delete</source>
         <translation>Eliminar</translation>
     </message>
     <message>
-        <location filename="../base/gui_application.cc" line="104"/>
+        <location filename="../common/gui_application.cc" line="104"/>
         <source>Select All</source>
         <translation>Seleccionar todo</translation>
     </message>
@@ -6966,37 +6999,37 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>RelayListModel</name>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="141"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="139"/>
         <source>Address</source>
         <translation>Dirección</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="144"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="142"/>
         <source>Connect Time</source>
         <translation>Hora de conexión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="147"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="145"/>
         <source>Pool Size</source>
         <translation>Tamaño del pool</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="150"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="148"/>
         <source>Version</source>
         <translation>Versión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="153"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="151"/>
         <source>Computer Name</source>
         <translation>Nombre del equipo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="156"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="154"/>
         <source>Architecture</source>
         <translation>Arquitectura</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/relay_list_model.cc" line="159"/>
+        <location filename="../client/desktop/management/relay_list_model.cc" line="157"/>
         <source>Operating System</source>
         <translation>Sistema operativo</translation>
     </message>
@@ -7127,32 +7160,32 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         <translation>Elementos por página:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="120"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="123"/>
         <source>All Session Types</source>
         <translation>Todos los tipos de sesión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>Save File</source>
         <translation>Guardar archivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="270"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="274"/>
         <source>JSON files (*.json)</source>
         <translation>Archivos JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="281"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="285"/>
         <source>Could not open file for writing.</source>
         <translation>No se pudo abrir el archivo para escritura.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="316"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="319"/>
         <source>Unable to write file.</source>
         <translation>No se pudo escribir el archivo.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_access_log_widget.cc" line="526"/>
+        <location filename="../client/desktop/management/router_access_log_widget.cc" line="545"/>
         <source>%n entry(s)</source>
         <translation>
             <numerusform>%n entrada</numerusform>
@@ -7828,17 +7861,17 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         <translation>Elementos por página:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="147"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="145"/>
         <source>All spaces</source>
         <translation>Todos los espacios</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="148"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="146"/>
         <source>Not in any space</source>
         <translation>En ningún espacio</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="690"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="688"/>
         <source>%n host(s)</source>
         <translation>
             <numerusform>%n host</numerusform>
@@ -7846,22 +7879,22 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>Save File</source>
         <translation>Guardar archivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="731"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="729"/>
         <source>JSON files (*.json)</source>
         <translation>Archivos JSON (*.json)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="742"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="740"/>
         <source>Could not open file for writing.</source>
         <translation>No se pudo abrir el archivo para escritura.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_hosts_widget.cc" line="790"/>
+        <location filename="../client/desktop/management/router_hosts_widget.cc" line="788"/>
         <source>Unable to write file.</source>
         <translation>No se pudo escribir el archivo.</translation>
     </message>
@@ -8694,22 +8727,22 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>SearchResultModel</name>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="183"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="181"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="186"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="184"/>
         <source>Address / ID</source>
         <translation>Dirección / ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="189"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="187"/>
         <source>Group</source>
         <translation>Grupo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/search_result_model.cc" line="192"/>
+        <location filename="../client/desktop/management/search_result_model.cc" line="190"/>
         <source>Comment</source>
         <translation>Comentario</translation>
     </message>
@@ -9676,19 +9709,19 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>Sidebar</name>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="176"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="231"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="292"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="175"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="230"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="291"/>
         <source>Failed to read data. The list may be out of date.</source>
         <translation>No se pudieron leer los datos. Es posible que la lista esté desactualizada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="563"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="562"/>
         <source>Change Password</source>
         <translation>Cambiar contraseña</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="570"/>
         <source>The password can not be shorter than %n characters.</source>
         <translation>
             <numerusform>La contraseña no puede tener menos de %n carácter.</numerusform>
@@ -9696,7 +9729,7 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="572"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="571"/>
         <source>The password can not be longer than %n characters.</source>
         <translation>
             <numerusform>La contraseña no puede exceder %n carácter.</numerusform>
@@ -9704,12 +9737,12 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="579"/>
         <source>Password you entered does not meet the security requirements!</source>
         <translation>¡La contraseña introducida no cumple los requisitos de seguridad!</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="581"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="580"/>
         <source>The password must contain lowercase and uppercase characters, numbers and should not be shorter than %n characters.</source>
         <translation>
             <numerusform>La contraseña debe contener letras minúsculas y mayúsculas, números y no debe tener menos de %n carácter.</numerusform>
@@ -9717,32 +9750,32 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="584"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="583"/>
         <source>Do you want to enter a different password?</source>
         <translation>¿Desea introducir una contraseña diferente?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="607"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="606"/>
         <source>Changing the password. Waiting for the session to sign in again...</source>
         <translation>Cambiando la contraseña. Esperando a que la sesión vuelva a iniciarse...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="813"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="812"/>
         <source>Are you sure you want to delete group &quot;%1&quot;?</source>
         <translation>¿Seguro que desea eliminar el grupo &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="823"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="822"/>
         <source>Unable to remove group</source>
         <translation>No se pudo eliminar el grupo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1519"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1518"/>
         <source>A group with this name already exists in the selected parent group.</source>
         <translation>Ya existe un grupo con este nombre en el grupo padre seleccionado.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1629"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
         <source>%n of the selected hosts were not moved because hosts with the same names already exist in the selected group.</source>
         <translation>
             <numerusform>%n de los hosts seleccionados no se movió porque ya existe un host con el mismo nombre en el grupo seleccionado.</numerusform>
@@ -9750,8 +9783,8 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/management/sidebar.cc" line="1637"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1829"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
         <source>Failed to move %n of the selected hosts.</source>
         <translation>
             <numerusform>No se pudo mover %n de los hosts seleccionados.</numerusform>
@@ -9759,32 +9792,32 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1509"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1528"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1732"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1508"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1527"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1731"/>
         <source>Failed to move the group.</source>
         <translation>No se pudo mover el grupo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1592"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
         <source>Failed to move the hosts to the selected group.</source>
         <translation>No se pudieron mover los hosts al grupo seleccionado.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1628"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1627"/>
         <source>A host with this name already exists in the selected group.</source>
         <translation>Ya existe un host con este nombre en el grupo seleccionado.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/sidebar.cc" line="1591"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1636"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="1828"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1590"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1635"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="1827"/>
         <source>Failed to move the host to the selected group.</source>
         <translation>No se pudo mover el host al grupo seleccionado.</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/search_widget.cc" line="109"/>
-        <location filename="../client/desktop/management/sidebar.cc" line="151"/>
+        <location filename="../client/desktop/management/sidebar.cc" line="150"/>
         <source>Personal</source>
         <translation>Personales</translation>
     </message>
@@ -14117,32 +14150,32 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
 <context>
     <name>TempHostListModel</name>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="133"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="131"/>
         <source>ID</source>
         <translation>ID</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="136"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="134"/>
         <source>Computer Name</source>
         <translation>Nombre del equipo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="139"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="137"/>
         <source>Operating System</source>
         <translation>Sistema operativo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="142"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="140"/>
         <source>Version</source>
         <translation>Versión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="145"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="143"/>
         <source>Address</source>
         <translation>Dirección</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/temp_host_list_model.cc" line="148"/>
+        <location filename="../client/desktop/management/temp_host_list_model.cc" line="146"/>
         <source>Connect Time</source>
         <translation>Hora de conexión</translation>
     </message>
@@ -15113,42 +15146,42 @@ Delete the database?</source>
 <context>
     <name>UserListModel</name>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="143"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="141"/>
         <source>Name</source>
         <translation>Nombre</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="146"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="144"/>
         <source>Enabled</source>
         <translation>Habilitado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="149"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="147"/>
         <source>Session Types</source>
         <translation>Tipos de sesión</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>Yes</source>
         <translation>Sí</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="204"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="202"/>
         <source>No</source>
         <translation>No</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="209"/>
         <source>Administrator</source>
         <translation>Administrador</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="211"/>
         <source>Manager</source>
         <translation>Gestor</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/user_list_model.cc" line="215"/>
+        <location filename="../client/desktop/management/user_list_model.cc" line="213"/>
         <source>Operator</source>
         <translation>Operador</translation>
     </message>
