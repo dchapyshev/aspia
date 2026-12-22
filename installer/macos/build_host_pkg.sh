@@ -116,6 +116,8 @@ pkgbuild \
     --version "$VERSION" \
     --scripts "$SCRIPT_DIR/scripts" \
     --install-location / \
+    --compression latest \
+    --min-os-version 14.4 \
     "$COMPONENT_PKG"
 
 #--------------------------------------------------------------------------------------------------

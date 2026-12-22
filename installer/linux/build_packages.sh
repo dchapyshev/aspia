@@ -275,6 +275,7 @@ build_rpm()
         # build-id links of its own.
         echo "%define __os_install_post %{nil}"
         echo "%define _build_id_links none"
+        echo "%define _binary_payload w6.xzdio"
         echo
 
         echo "%description"

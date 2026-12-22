@@ -63,12 +63,12 @@ call :BUILD_MULTILINGUAL_MSI client
 echo "##################################################"
 echo "Creating MSI packages for Aspia Router"
 "%WIX%\bin\candle" -out "%ASPIA_BIN_DIR%\\" -arch %CANDLE_ARCH% -ext WixUtilExtension -ext WixUIExtension router.wxs
-"%WIX%\bin\light" -sval -out "%ASPIA_BIN_DIR%\aspia-router-%ASPIA_VERSION%-%ASPIA_ARCH%.msi" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -loc translations\router.en-us.wxl "%ASPIA_BIN_DIR%\router.wixobj"
+"%WIX%\bin\light" -sval -dcl:high -out "%ASPIA_BIN_DIR%\aspia-router-%ASPIA_VERSION%-%ASPIA_ARCH%.msi" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -loc translations\router.en-us.wxl "%ASPIA_BIN_DIR%\router.wixobj"
 
 echo "##################################################"
 echo "Creating MSI packages for Aspia Relay"
 "%WIX%\bin\candle" -out "%ASPIA_BIN_DIR%\\" -arch %CANDLE_ARCH% -ext WixUtilExtension -ext WixUIExtension relay.wxs
-"%WIX%\bin\light" -sval -out "%ASPIA_BIN_DIR%\aspia-relay-%ASPIA_VERSION%-%ASPIA_ARCH%.msi" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -loc translations\relay.en-us.wxl "%ASPIA_BIN_DIR%\relay.wixobj"
+"%WIX%\bin\light" -sval -dcl:high -out "%ASPIA_BIN_DIR%\aspia-relay-%ASPIA_VERSION%-%ASPIA_ARCH%.msi" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -loc translations\relay.en-us.wxl "%ASPIA_BIN_DIR%\relay.wixobj"
 
 :DONE
 rem Restore working directory
@@ -85,16 +85,22 @@ setlocal
 set PRODUCT=%~1
 set PRODUCT_EN_US_MSI=%ASPIA_BIN_DIR%\aspia-%PRODUCT%-%EN_US_POSTFIX%.msi
 
+rem The MSI packages of all the languages contain the same cabinet.
+set CAB_CACHE_DIR=%ASPIA_BIN_DIR%\%PRODUCT%-cab
+if exist "%CAB_CACHE_DIR%" ( rmdir /s /q "%CAB_CACHE_DIR%" )
+
 echo "##################################################"
 echo "Creating MSI packages for Aspia %PRODUCT%"
 "%WIX%\bin\candle" -out "%ASPIA_BIN_DIR%\\" -arch %CANDLE_ARCH% -ext WixUtilExtension -ext WixUIExtension -ext WixFirewallExtension %PRODUCT%.wxs
-"%WIX%\bin\light" -sval -out "%PRODUCT_EN_US_MSI%" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -ext WixFirewallExtension -loc translations\%PRODUCT%.en-us.wxl "%ASPIA_BIN_DIR%\%PRODUCT%.wixobj"
+"%WIX%\bin\light" -sval -dcl:high -cc "%CAB_CACHE_DIR%" -reusecab -out "%PRODUCT_EN_US_MSI%" -cultures:en-us -ext WixUtilExtension -ext WixUIExtension -ext WixFirewallExtension -loc translations\%PRODUCT%.en-us.wxl "%ASPIA_BIN_DIR%\%PRODUCT%.wixobj"
 
 for %%L in (%LOCALES%) do (
     for /f "tokens=1,2 delims=:" %%A in ("%%L") do (
-        "%WIX%\bin\light" -sval -out "%ASPIA_BIN_DIR%\aspia-%PRODUCT%-%%A.msi" -cultures:%%A;en-us -ext WixUtilExtension -ext WixUIExtension -ext WixFirewallExtension -loc translations\%PRODUCT%.%%A.wxl -loc translations\%PRODUCT%.en-us.wxl "%ASPIA_BIN_DIR%\%PRODUCT%.wixobj"
+        "%WIX%\bin\light" -sval -dcl:high -cc "%CAB_CACHE_DIR%" -reusecab -out "%ASPIA_BIN_DIR%\aspia-%PRODUCT%-%%A.msi" -cultures:%%A;en-us -ext WixUtilExtension -ext WixUIExtension -ext WixFirewallExtension -loc translations\%PRODUCT%.%%A.wxl -loc translations\%PRODUCT%.en-us.wxl "%ASPIA_BIN_DIR%\%PRODUCT%.wixobj"
     )
 )
+
+rmdir /s /q "%CAB_CACHE_DIR%"
 
 echo "##################################################"
 echo "Creating MSI transforms for Aspia %PRODUCT%"
