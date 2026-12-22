@@ -17,6 +17,9 @@
 #
 
 collect_sources(SOURCE_CLIENT_CORE_DESKTOP_MANAGEMENT_TAB
+    access_log_entry_dialog.cc
+    access_log_entry_dialog.h
+    access_log_entry_dialog.ui
     access_log_list_model.cc
     access_log_list_model.h
     client_list_model.cc

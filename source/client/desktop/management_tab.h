@@ -124,6 +124,7 @@ private slots:
     void onHostTelemetryAction();
     void onChangeUpdateApprovalAction();
     void onCheckUpdatesAction();
+    void onAccessLogEntryAction();
     void onOnlineCheckToggled(bool checked);
     void onTwoFactorRequired();
     void onRouterKeyChanged(const QString& address);

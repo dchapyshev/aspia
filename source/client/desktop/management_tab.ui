@@ -356,6 +356,15 @@
     <string>Select Channels</string>
    </property>
   </action>
+  <action name="action_access_log_entry">
+   <property name="icon">
+    <iconset resource="../../common/resources/common.qrc">
+     <normaloff>:/img/day-view-info.svg</normaloff>:/img/day-view-info.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Details</string>
+   </property>
+  </action>
   <action name="action_save">
    <property name="icon">
     <iconset resource="../../common/resources/common.qrc">

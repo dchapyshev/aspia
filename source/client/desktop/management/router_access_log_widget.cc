@@ -33,6 +33,7 @@
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
 #include "client/desktop/file_dialog.h"
+#include "client/desktop/management/access_log_entry_dialog.h"
 #include "client/desktop/management/ui_router_access_log_widget.h"
 #include "client/router/router_controller.h"
 #include "common/desktop/date_edit.h"
@@ -79,6 +80,9 @@ RouterAccessLogWidget::RouterAccessLogWidget(QWidget* parent)
     ui->tree_log->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(ui->tree_log, &QWidget::customContextMenuRequested,
             this, &RouterAccessLogWidget::onLogContextMenu);
+    connect(ui->tree_log, &QAbstractItemView::activated, this, &RouterAccessLogWidget::onShowEntry);
+    connect(ui->tree_log->selectionModel(), &QItemSelectionModel::currentChanged,
+            this, &RouterAccessLogWidget::sig_currentChanged);
 
     header->setContextMenuPolicy(Qt::CustomContextMenu);
     connect(header, &QHeaderView::customContextMenuRequested,
@@ -162,6 +166,7 @@ RouterAccessLogWidget::RouterAccessLogWidget(QWidget* parent)
             page_.clear();
             updatePagination();
             updateCountLabel();
+            emit sig_currentChanged();
         }
     });
 }
@@ -317,6 +322,21 @@ void RouterAccessLogWidget::save()
 }
 
 //--------------------------------------------------------------------------------------------------
+void RouterAccessLogWidget::onShowEntry()
+{
+    if (!hasCurrentEntry())
+    {
+        LOG(INFO) << "No current entry";
+        return;
+    }
+
+    LOG(INFO) << "[ACTION] Show access log entry";
+    AutoQPointer<AccessLogEntryDialog> dialog(
+        new AccessLogEntryDialog(*model_, ui->tree_log->currentIndex().row(), this));
+    dialog->exec();
+}
+
+//--------------------------------------------------------------------------------------------------
 void RouterAccessLogWidget::onAccessLogReceived(const proto::router::AccessLogList& list)
 {
     if (list.error_code() != proto::router::kErrorOk)
@@ -343,6 +363,7 @@ void RouterAccessLogWidget::onAccessLogReceived(const proto::router::AccessLogLi
     if (page_moved)
         fetchEntries();
 
+    emit sig_currentChanged();
     updateCountLabel();
 }
 

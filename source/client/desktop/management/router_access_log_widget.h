@@ -58,7 +58,11 @@ public:
     bool canSave() const final { return true; }
     void save() final;
 
+public slots:
+    void onShowEntry();
+
 signals:
+    void sig_currentChanged();
     void sig_contextMenu(const QPoint& global_pos, int column);
 
 private slots:
