@@ -61,13 +61,20 @@ const char* kThirdParty[] =
     "miniupnpc &copy; 2005-2025 Thomas Bernard; BSD 3-Clause License",
     "nayuki-qr-code-generator &copy; 2022 Project Nayuki; MIT License",
     "oboe &copy; 2016 The Android Open Source Project; Apache License 2.0",
-    "openssl &copy; 1998-2018 The OpenSSL Project; OpenSSL License",
+    "openssl &copy; 1998-2018 The OpenSSL Project; Apache License 2.0",
     "opus &copy; 2001-2011 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry,"
         " CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo; BSD License",
     "protobuf &copy; 2014 Google Inc.; BSD 3-Clause License",
     "qt &copy; 2015 The Qt Company Ltd.; GNU General Public License 3.0",
     "sqlite; Public Domain",
     "zstd &copy; 2016 Yann Collet, Facebook, Inc.; BSD License"
+};
+
+const char* kGraphicsAndFonts[] =
+{
+    "Icons8; Universal Multimedia License Agreement for Icons8",
+    "JetBrains Mono &copy; 2020 The JetBrains Mono Project Authors; SIL Open Font License 1.1",
+    "Material Symbols &copy; Google LLC; Apache License 2.0"
 };
 
 constexpr int kContentMargin = 16;
@@ -157,6 +164,7 @@ void AboutWidget::buildContent()
     html += "<p>" + createList(tr("Developers"), kDevelopers, std::size(kDevelopers)) + "</p>";
     html += "<p>" + createList(tr("Translators"), kTranslators, std::size(kTranslators)) + "</p>";
     html += "<p>" + createList(tr("Third-party components"), kThirdParty, std::size(kThirdParty)) + "</p>";
+    html += "<p>" + createList(tr("Graphics and fonts"), kGraphicsAndFonts, std::size(kGraphicsAndFonts)) + "</p>";
     html += "</body></html>";
 
     QLabel* text = new QLabel();

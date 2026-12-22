@@ -69,7 +69,7 @@ const char* kThirdParty[] =
     "libyuv &copy; 2011 The LibYuv Project Authors; BSD 3-Clause License",
     "miniupnpc &copy; 2005-2025 Thomas Bernard; BSD 3-Clause License",
     "nayuki-qr-code-generator &copy; 2022 Project Nayuki; MIT License",
-    "openssl &copy; 1998-2018 The OpenSSL Project; OpenSSL License",
+    "openssl &copy; 1998-2018 The OpenSSL Project; Apache License 2.0",
     "opus &copy; 2001-2011 Xiph.Org, Skype Limited, Octasic, Jean-Marc Valin, Timothy B. Terriberry,"
         " CSIRO, Gregory Maxwell, Mark Borgerding, Erik de Castro Lopo; BSD License",
     "protobuf &copy; 2014 Google Inc.; BSD 3-Clause License",
@@ -80,6 +80,24 @@ const char* kThirdParty[] =
 #if defined(Q_OS_MACOS)
     "portaudio &copy; 1999-2000 Ross Bencina and Phil Burk; MIT License",
 #endif // defined(Q_OS_MACOS)
+
+#if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
+    "icu &copy; 1991-2026 Unicode, Inc.; ICU License",
+#endif // defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
+
+#if defined(Q_OS_LINUX)
+    "wayland &copy; 2008-2012 Kristian H&oslash;gsberg, Intel Corporation, Benjamin Franzke, Collabora, Ltd.;"
+        " MIT License",
+    "wayland-protocols &copy; 2017 Red Hat Inc.; MIT License",
+    "wlr-protocols &copy; 2018-2019 Simon Ser, Andri Yngvason; MIT License",
+#endif // defined(Q_OS_LINUX)
+};
+
+const char* kGraphicsAndFonts[] =
+{
+    "Icons8; Universal Multimedia License Agreement for Icons8",
+    "JetBrains Mono &copy; 2020 The JetBrains Mono Project Authors; SIL Open Font License 1.1",
+    "Material Symbols &copy; Google LLC; Apache License 2.0"
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -136,9 +154,8 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
         createList(tr("Translators"), kTranslators, std::size(kTranslators));
     QString third_party =
         createList(tr("Third-party components"), kThirdParty, std::size(kThirdParty));
-    QString icons =
-        "<b>" + tr("Graphics and images") + "</b><br>&bull; " +
-        tr("Icons by %1").arg("<a href='https://icons8.com'>Icons8</a>");
+    QString graphics_and_fonts =
+        createList(tr("Graphics and fonts"), kGraphicsAndFonts, std::size(kGraphicsAndFonts));
 
     QString html;
 
@@ -149,7 +166,7 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
     html += "<p>" + developers + "</p>";
     html += "<p>" + translators + "</p>";
     html += "<p>" + third_party + "</p>";
-    html += "<p>" + icons + "</p>";
+    html += "<p>" + graphics_and_fonts + "</p>";
     html += "</body><html>";
 
     ui->text_edit->setHtml(html);
