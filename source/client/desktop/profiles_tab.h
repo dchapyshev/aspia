@@ -45,16 +45,22 @@ public:
 signals:
     void sig_desktopConfigChanged();
 
+protected:
+    // QObject implementation.
+    bool eventFilter(QObject* watched, QEvent* event) final;
+
 private slots:
     void onProfileChanged();
     void onAddProfile();
     void onRenameProfile();
     void onDeleteProfile();
+    void onContextMenu(const QPoint& pos);
     void onProfilesChanged();
     void onDesktopFeatureChanged();
     void onSelectRecordingPath();
 
 private:
+    qint64 currentProfileId() const;
     void loadProfileList(qint64 profile_id, bool warn);
     void reloadProfiles(qint64 profile_id, bool warn = true);
     void showProfile(bool warn = true);
