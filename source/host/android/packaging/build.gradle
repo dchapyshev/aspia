@@ -1,7 +1,6 @@
-// Overrides the Qt Android build.gradle template via QT_ANDROID_PACKAGE_SOURCE_DIR. The only change
-// versus the stock template is the removed `resConfig "en"` line in defaultConfig: the stock
-// template keeps English resources only, which strips the localized app name from
-// res/values-<locale>/strings.xml. Refresh this copy if the Qt template changes after an upgrade.
+// This file is different from the template of Qt only in the value of useLegacyPackaging. With this
+// value, Gradle compresses the libraries. Thus, the APK is smaller. If the template changes, it is
+// necessary to change this file.
 
 buildscript {
     repositories {
@@ -11,8 +10,7 @@ buildscript {
 
     dependencies {
         //noinspection AndroidGradlePluginVersion
-        classpath 'com.android.tools.build:gradle:9.0.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.3.0"
+        classpath 'com.android.tools.build:gradle:9.2.1'
     }
 }
 
@@ -64,17 +62,12 @@ android {
     }
 
     tasks.withType(JavaCompile) {
-        options.incremental = true
         options.compilerArgs += ['-Xlint:all']
     }
 
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
-    }
-
-    lintOptions {
-        abortOnError = false
     }
 
     aaptOptions {
@@ -84,7 +77,7 @@ android {
 
     packagingOptions {
         jniLibs {
-            useLegacyPackaging = legacyPackaging
+            useLegacyPackaging = true
         }
     }
 

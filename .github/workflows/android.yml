@@ -22,7 +22,7 @@ env:
   VCPKG_BINARY_SOURCES: 'default,readwrite'
   VCPKG_DEFAULT_BINARY_CACHE: ${{ github.workspace }}/builds/vcpkg-bincache
   VCPKG_DOWNLOADS: ${{ github.workspace }}/builds/vcpkg-downloads
-  QT_VERSION: 6.11.2
+  QT_VERSION: 6.12.1
   ANDROID_NDK_VERSION: 27.2.12479018
 
 jobs:
@@ -69,10 +69,10 @@ jobs:
 
           $env:JAVA_HOME = $env:JAVA_HOME_21_X64
           & "$env:ANDROID_HOME\cmdline-tools\latest\bin\sdkmanager.bat" "--sdk_root=$sdk" `
-            "platforms;android-36" "build-tools;36.0.0" "ndk;$env:ANDROID_NDK_VERSION"
+            "platforms;android-37.0" "build-tools;36.0.0" "ndk;$env:ANDROID_NDK_VERSION"
 
           $required = @(
-            "$sdk\platforms\android-36\android.jar"
+            "$sdk\platforms\android-37.0\android.jar"
             "$sdk\build-tools\36.0.0\aapt2.exe"
             "$ndk\build\cmake\android.toolchain.cmake"
           )
