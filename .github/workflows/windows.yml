@@ -194,14 +194,9 @@ jobs:
             [regex]::Match($text, "set\(ASPIA_VERSION_$_\s+(\d+)\)").Groups[1].Value }) -join '.'
 
           $output = "$env:GITHUB_WORKSPACE/builds/ci/${{ matrix.build_type }}"
-          cmd /c "installer\windows\build.cmd $version ${{ matrix.arch }} $env:GITHUB_WORKSPACE $output"
-
-          # build.cmd does not report errors.
-          $products = if ('${{ matrix.arch }}' -eq 'x86') { 'host' } else { 'host', 'client', 'router', 'relay' }
-          $missing = @($products |
-            ForEach-Object { "$output/aspia-$_-$version-${{ matrix.arch }}.msi" } |
-            Where-Object { !(Test-Path $_) })
-          if ($missing) { echo "Not built:" $missing; exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File installer\windows\build.ps1 `
+            $version ${{ matrix.arch }} $env:GITHUB_WORKSPACE $output
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
           exit 0
