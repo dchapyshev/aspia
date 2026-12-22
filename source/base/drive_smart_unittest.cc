@@ -57,7 +57,7 @@ QByteArray createIdentifyData()
     setIdentifyString(&data, 10, 20, "S6Z1NJ0T123456");
     setIdentifyString(&data, 23, 8, "4B2QJXD7");
 
-    // This is the capacity of the cache in units of 512 bytes.
+    // This is the capacity of the cache in 512-byte units.
     setIdentifyWord(&data, 21, 512);
 
     // S.M.A.R.T. is available and enabled.
@@ -230,6 +230,7 @@ TEST(AtaIdentifyTest, ReservedRotationRate)
 {
     QByteArray data = createIdentifyData();
 
+    // Rates between 0002h and 0400h are reserved and must not be reported as a rate.
     setIdentifyWord(&data, 217, 0x0400);
 
     AtaIdentify reserved(data);
@@ -308,6 +309,7 @@ TEST(AtaSmartTest, AttributeFields)
     EXPECT_EQ(attribute.value, 100);
     EXPECT_EQ(attribute.worst_value, 98);
 
+    // The raw value is 48 bits wide and must not pick up the reserved byte that follows it.
     EXPECT_EQ(attribute.raw, 0x0000FFFFFFFFFFFFull);
 }
 
@@ -359,6 +361,7 @@ TEST(AtaSmartTest, AllSlotsUsed)
 
     AtaSmart smart(attributes, QByteArray());
 
+    // The table holds 30 entries and the parser must not read past the last one.
     EXPECT_EQ(smart.attributes().count(), 30);
 }
 
@@ -391,7 +394,7 @@ TEST(NvmeSmartTest, Fields)
     QByteArray log(NvmeSmart::kHealthLogSize, 0);
 
     setLogByte(&log, 0, NvmeSmart::CRITICAL_WARNING_RELIABILITY_DEGRADED);
-    setLogWord(&log, 1, 313);
+    setLogWord(&log, 1, 313); // 40 degrees Celsius.
     setLogByte(&log, 3, 96);
     setLogByte(&log, 4, 10);
     setLogByte(&log, 5, 4);

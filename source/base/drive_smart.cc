@@ -47,7 +47,7 @@ constexpr quint16 kNonRotatingMedia = 0x0001;
 constexpr quint16 kMinRotationRate = 0x0401;
 constexpr quint16 kMaxRotationRate = 0xFFFE;
 
-// The drive gives the capacity of its cache in units of 512 bytes.
+// The drive gives the capacity of its cache in 512-byte units.
 constexpr quint32 kCacheSizeUnit = 512;
 
 // The S.M.A.R.T. attribute and threshold tables have equal numbers of entries of kTableEntrySize

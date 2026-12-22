@@ -43,9 +43,16 @@ public:
     const std::string& model() const { return model_; }
     const std::string& serialNumber() const { return serial_number_; }
     const std::string& firmwareRevision() const { return firmware_revision_; }
+
+    // Nominal media rotation rate in RPM. 0 when the drive does not report a rate, which is also
+    // the case for solid state drives.
     quint32 rotationRate() const { return rotation_rate_; }
+
     bool isSolidState() const { return solid_state_; }
+
+    // Size of the drive cache in bytes. 0 when not reported.
     quint32 bufferSize() const { return buffer_size_; }
+
     bool isRemovable() const { return removable_; }
     bool isSmartSupported() const { return smart_supported_; }
     bool isSmartEnabled() const { return smart_enabled_; }
@@ -89,11 +96,21 @@ public:
 
     struct Attribute
     {
+        // Vendor specific meaning, but the widely used identifiers are the same across vendors.
         quint8 id = 0;
+
+        // Bit mask of StatusFlag.
         quint16 status_flags = 0;
+
+        // Normalized current and lifetime worst values. Higher is better.
         quint8 value = 0;
         quint8 worst_value = 0;
+
+        // |value| at or below the threshold means the attribute failed. 0 means the drive does not
+        // define a threshold for the attribute.
         quint8 threshold = 0;
+
+        // 48-bit vendor specific counter. Its meaning depends on |id| and on the drive model.
         quint64 raw = 0;
     };
 
@@ -110,7 +127,7 @@ private:
 class NvmeSmart
 {
 public:
-    // |health_log| is the health log page ("SMART / Health Information", log identifier 02h).
+    // |health_log| is the 512-byte SMART / Health Information log page (log identifier 02h).
     explicit NvmeSmart(const QByteArray& health_log);
     ~NvmeSmart() = default;
 
@@ -135,24 +152,39 @@ public:
 
     struct HealthInfo
     {
+        // Bit mask of CriticalWarning.
         quint8 critical_warning = 0;
+
+        // Temperatures are in Kelvin as reported by the drive. 0 means not reported.
         quint16 composite_temperature = 0;
         quint16 temperature_sensor[kTemperatureSensorCount] = {};
+
+        // Percentage of the remaining spare capacity and the threshold below which the drive
+        // reports CRITICAL_WARNING_SPARE_BELOW_THRESHOLD.
         quint8 available_spare = 0;
         quint8 available_spare_threshold = 0;
+
+        // Estimated wear of the drive in percent of its rated endurance. May exceed 100.
         quint8 percentage_used = 0;
+
+        // The counters below are 128-bit at the source and are truncated to their low 64 bits.
+
+        // One data unit is 1000 blocks of 512 bytes.
         quint64 data_units_read = 0;
         quint64 data_units_written = 0;
+
         quint64 host_read_commands = 0;
         quint64 host_write_commands = 0;
-        quint64 controller_busy_time = 0;
+        quint64 controller_busy_time = 0; // minutes
         quint64 power_cycles = 0;
         quint64 power_on_hours = 0;
         quint64 unsafe_shutdowns = 0;
         quint64 media_errors = 0;
         quint64 error_log_entries = 0;
-        quint32 warning_temperature_time = 0;
-        quint32 critical_temperature_time = 0;
+
+        // Time the drive spent above its warning and critical temperature thresholds.
+        quint32 warning_temperature_time = 0; // minutes
+        quint32 critical_temperature_time = 0; // minutes
     };
 
     bool isValid() const { return valid_; }
