@@ -53,6 +53,7 @@ protected:
 private:
     void showMessage(const QString& message, bool busy);
 
+    QLabel* icon_label_ = nullptr;
     QLabel* message_label_ = nullptr;
     QProgressBar* busy_bar_ = nullptr;
     QPushButton* reconnect_button_ = nullptr;

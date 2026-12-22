@@ -26,6 +26,7 @@
 #include <QVBoxLayout>
 
 #include "base/logging.h"
+#include "common/gui_application.h"
 
 //--------------------------------------------------------------------------------------------------
 StatusOverlay::StatusOverlay(QWidget* parent)
@@ -34,6 +35,8 @@ StatusOverlay::StatusOverlay(QWidget* parent)
     CHECK(parent);
 
     setAutoFillBackground(true);
+
+    icon_label_ = new QLabel(this);
 
     message_label_ = new QLabel(this);
     message_label_->setAlignment(Qt::AlignCenter);
@@ -59,6 +62,7 @@ StatusOverlay::StatusOverlay(QWidget* parent)
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setSpacing(12);
     layout->addStretch();
+    layout->addWidget(icon_label_, 0, Qt::AlignHCenter);
     layout->addWidget(message_label_);
     layout->addWidget(busy_bar_, 0, Qt::AlignHCenter);
     layout->addLayout(buttons_layout);
@@ -115,6 +119,8 @@ bool StatusOverlay::eventFilter(QObject* object, QEvent* event)
 //--------------------------------------------------------------------------------------------------
 void StatusOverlay::showMessage(const QString& message, bool busy)
 {
+    icon_label_->setPixmap(GuiApplication::svgPixmap(
+        busy ? ":/img/connected.svg" : ":/img/disconnect.svg", QSize(128, 128)));
     message_label_->setText(message);
     busy_bar_->setVisible(busy);
     show();
