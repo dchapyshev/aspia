@@ -49,6 +49,9 @@ public:
     ~AndroidMainWindow() final;
 
 protected:
+    // QWidget implementation.
+    bool event(QEvent* event) final;
+
     // QObject implementation.
     bool eventFilter(QObject* watched, QEvent* event) final;
 

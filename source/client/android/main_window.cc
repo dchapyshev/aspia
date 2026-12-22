@@ -219,6 +219,19 @@ AndroidMainWindow::~AndroidMainWindow()
 }
 
 //--------------------------------------------------------------------------------------------------
+bool AndroidMainWindow::event(QEvent* event)
+{
+    if (event->type() == QEvent::PlatformSurface &&
+        static_cast<QPlatformSurfaceEvent*>(event)->surfaceEventType() ==
+            QPlatformSurfaceEvent::SurfaceAboutToBeDestroyed)
+    {
+        return true;
+    }
+
+    return QWidget::event(event);
+}
+
+//--------------------------------------------------------------------------------------------------
 bool AndroidMainWindow::eventFilter(QObject* watched, QEvent* event)
 {
     // Only the system Back that comes to this window. It is taken here, before the focused widget: a
