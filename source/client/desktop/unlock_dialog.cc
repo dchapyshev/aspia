@@ -64,8 +64,6 @@ UnlockDialog::UnlockDialog(Mode mode, QWidget* parent)
 
     ui->label_icon->setPixmap(GuiApplication::svgPixmap(":/img/lock.svg", QSize(48, 48)));
     ui->edit_name->setMaxLength(kMaxNameLength);
-    ui->edit_password->setShowPasswordButtonVisible(true);
-    ui->edit_confirm->setShowPasswordButtonVisible(true);
     ui->combo_database->setEnabled(mode_ == Mode::STARTUP);
 
     connect(ui->combo_database, &QComboBox::currentIndexChanged, ui->edit_password, &QLineEdit::clear);
@@ -547,6 +545,7 @@ void UnlockDialog::setCreating(bool creating)
     ui->formLayout->setRowVisible(ui->checkbox_default, !creating && mode_ == Mode::STARTUP);
     ui->formLayout->setRowVisible(ui->edit_name, creating);
     ui->formLayout->setRowVisible(ui->edit_confirm, creating);
+    ui->edit_password->setShowPasswordButtonVisible(!creating);
     ui->button_create->setVisible(!creating && mode_ == Mode::STARTUP);
     ui->button_rename->setVisible(!creating && mode_ == Mode::STARTUP);
     ui->button_delete->setVisible(!creating && mode_ == Mode::STARTUP);
@@ -558,6 +557,7 @@ void UnlockDialog::setCreating(bool creating)
         return;
     }
 
+    ui->edit_password->setShowPassword(false);
     setPasswordVisible(true);
     ui->label_description->setText(tr("Enter the name and the master password of the new database."));
 }
