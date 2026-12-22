@@ -206,7 +206,7 @@
   <action name="action_change_database">
    <property name="icon">
     <iconset resource="../../common/resources/common.qrc">
-     <normaloff>:/img/database.svg</normaloff>:/img/database.svg</iconset>
+     <normaloff>:/img/database-switch.svg</normaloff>:/img/database-switch.svg</iconset>
    </property>
    <property name="text">
     <string>Change Database...</string>
