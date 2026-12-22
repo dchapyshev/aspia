@@ -29,127 +29,122 @@
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="114"/>
+        <location filename="../common/desktop/about_dialog.cc" line="132"/>
         <source>Version: %1 (%2)</source>
         <translation>Versão: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="137"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia é um software livre lançado sob a licença GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="120"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>You can get a copy of license here:</source>
         <translation>Você pode obter uma cópia da licença aqui:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="125"/>
+        <location filename="../common/desktop/about_dialog.cc" line="143"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>Você também pode obter uma tradução da licença GNU GPL aqui:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="147"/>
         <source>Links</source>
         <translation>Links</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="148"/>
         <source>Home page:</source>
         <translation>Página inicial:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="131"/>
+        <location filename="../common/desktop/about_dialog.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>Página no GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="134"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>Developers</source>
         <translation>Desenvolvedores</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="136"/>
+        <location filename="../common/desktop/about_dialog.cc" line="154"/>
         <source>Translators</source>
         <translation>Tradutores</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="156"/>
         <source>Third-party components</source>
         <translation>Componentes de terceiros</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
-        <source>Graphics and images</source>
-        <translation>Gráficos e imagens</translation>
+        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <source>Graphics and fonts</source>
+        <translation>Gráficos e fontes</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="141"/>
-        <source>Icons by %1</source>
-        <translation>Ícones por %1</translation>
-    </message>
-    <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Application</source>
         <translation>Aplicativo</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Path: %1</source>
         <translation>Caminho: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="170"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Logging directory: %1</source>
         <translation>Diretório de logs: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="172"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Logging file: %1</source>
         <translation>Arquivo de log: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="194"/>
         <source>Build Information</source>
         <translation>Informações de compilação</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="178"/>
+        <location filename="../common/desktop/about_dialog.cc" line="195"/>
         <source>Git branch: %1</source>
         <translation>Branch do Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="180"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Git commit: %1</source>
         <translation>Commit do Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="202"/>
         <source>Compilation</source>
         <translation>Compilação</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="203"/>
         <source>Compilation date: %1</source>
         <translation>Data de compilação: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
         <source>Compilation time: %1</source>
         <translation>Hora de compilação: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <location filename="../common/desktop/about_dialog.cc" line="217"/>
         <source>No problems detected</source>
         <translation>Nenhum problema detectado</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="221"/>
         <source>Detected Problems</source>
         <translation>Problemas detectados</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="232"/>
+        <location filename="../common/desktop/about_dialog.cc" line="249"/>
         <source>Version Information</source>
         <translation>Informações da versão</translation>
     </message>
@@ -157,76 +152,81 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
-        <location filename="../common/android/about_widget.cc" line="128"/>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Logs</source>
         <translation>Logs</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Os logs foram salvos em &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
         <source>There are no logs to save.</source>
         <translation>Não há logs para salvar.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Unable to save the logs.</source>
         <translation>Não foi possível salvar os logs.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="148"/>
         <source>Version: %1 (%2)</source>
         <translation>Versão: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="151"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia é um software livre lançado sob a licença GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>You can get a copy of license here:</source>
         <translation>Você pode obter uma cópia da licença aqui:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Links</source>
         <translation>Links</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Home page:</source>
         <translation>Página inicial:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>GitHub page:</source>
         <translation>Página no GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="150"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Privacy policy:</source>
         <translation>Política de privacidade:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="164"/>
         <source>Developers</source>
         <translation>Desenvolvedores</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Translators</source>
         <translation>Tradutores</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="159"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Third-party components</source>
         <translation>Componentes de terceiros</translation>
+    </message>
+    <message>
+        <location filename="../common/android/about_widget.cc" line="167"/>
+        <source>Graphics and fonts</source>
+        <translation>Gráficos e fontes</translation>
     </message>
 </context>
 <context>
@@ -6535,234 +6535,234 @@ Substituir a chave salva e conectar?</translation>
 <context>
     <name>ProfilesTab</name>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="99"/>
         <source>Desktop Features</source>
         <translation>Recursos da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="105"/>
         <source>Enable audio</source>
         <translation>Habilitar áudio</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>Habilitar área de transferência</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show shape of remote cursor</source>
         <translation>Mostrar forma do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Show position of remote cursor</source>
         <translation>Mostrar posição do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop effects</source>
         <translation>Desabilitar efeitos da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Disable desktop wallpaper</source>
         <translation>Desabilitar papel de parede</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Lock computer at disconnect</source>
         <translation>Bloquear o computador ao desconectar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Block remote input</source>
         <translation>Bloquear entrada remota</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
         <source>Send key combinations</source>
         <translation>Enviar combinações de teclas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
         <source>Desktop Screen</source>
         <translation>Tela da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
         <source>Preferred resolution:</source>
         <translation>Resolução preferida:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
         <source>Quality:</source>
         <translation>Qualidade:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
         <source>Scale image to window size on the host side</source>
         <translation>Ajustar a imagem ao tamanho da janela no lado do host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
         <source>Desktop Recording</source>
         <translation>Gravação da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>Iniciar gravação das sessões automaticamente ao conectar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
         <source>Write path:</source>
         <translation>Caminho de gravação:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
         <source>UDP Connections</source>
         <translation>Conexões UDP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
         <source>Allow direct connections</source>
         <translation>Permitir conexões diretas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Permitir UDP Hole Punching</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
         <source>Allow PCP protocol</source>
         <translation>Permitir protocolo PCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Permitir protocolo NAT-PMP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Allow UPnP protocol</source>
         <translation>Permitir protocolo UPnP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Algumas configurações não têm efeito se o Aspia Host ou o sistema operacional em que ele é executado não oferecer suporte a elas.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="357"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
         <source>Add Profile...</source>
         <translation>Adicionar perfil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
         <source>Rename Profile...</source>
         <translation>Renomear perfil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="375"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
         <source>Delete Profile</source>
         <translation>Excluir perfil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="112"/>
         <source>None</source>
         <translation>Nenhum</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="107"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="117"/>
         <source>Automatic</source>
         <translation>Automática</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="108"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="118"/>
         <source>Low</source>
         <translation>Baixa</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="109"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="119"/>
         <source>Medium</source>
         <translation>Média</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="110"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
         <source>High</source>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="193"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
         <source>Add Profile</source>
         <translation>Adicionar perfil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="203"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
         <source>Unable to add profile.</source>
         <translation>Não foi possível adicionar o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="225"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="236"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="394"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
         <source>Failed to read the profile.</source>
         <translation>Falha ao ler o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="229"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
         <source>Rename Profile</source>
         <translation>Renomear perfil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="244"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
         <source>Unable to rename profile.</source>
         <translation>Não foi possível renomear o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>Tem certeza de que deseja excluir o perfil &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="270"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
         <source>Unable to delete profile.</source>
         <translation>Não foi possível excluir o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="312"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
         <source>Choose path</source>
         <translation>Escolher caminho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="331"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Falha ao ler a lista de perfis.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="342"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
         <source>Default</source>
         <translation>Padrão</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="392"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>O perfil está corrompido. Corrija-o ou exclua-o.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="494"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
         <source>Name:</source>
         <translation>Nome:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="505"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
         <source>Name cannot be empty.</source>
         <translation>O nome não pode estar vazio.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="512"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Nome muito longo. O comprimento máximo do nome é de %n caractere.</numerusform>
@@ -6770,12 +6770,12 @@ Substituir a chave salva e conectar?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="530"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
         <source>A profile with this name already exists.</source>
         <translation>Já existe um perfil com este nome.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="561"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
         <source>Unable to save profile.</source>
         <translation>Não foi possível salvar o perfil.</translation>
     </message>
@@ -9947,12 +9947,12 @@ Substituir a chave salva e conectar?</translation>
 <context>
     <name>StatusOverlay</name>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="47"/>
+        <location filename="../client/desktop/status_overlay.cc" line="50"/>
         <source>Reconnect</source>
         <translation>Reconectar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="50"/>
+        <location filename="../client/desktop/status_overlay.cc" line="53"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
@@ -14366,101 +14366,101 @@ Substituir a chave salva e conectar?</translation>
         <translation>Abrir banco de dados</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
         <source>The database is already open.</source>
         <translation>O banco de dados já está aberto.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The master password of this database is not set.</source>
         <translation>A senha mestra deste banco de dados não está definida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="187"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>O banco de dados está aberto em outra janela. Feche-o para renomear o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="196"/>
         <source>Enter the new name of the database.</source>
         <translation>Digite o novo nome do banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="214"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>O banco de dados está aberto em outra janela. Feche-o para excluir o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="219"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>O banco de dados &quot;%1&quot; com todos os seus registros e configurações será excluído.
 Excluir o banco de dados?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="220"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="532"/>
         <source>Unnamed database</source>
         <translation>Banco de dados sem nome</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="227"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>Não foi possível mover o banco de dados para a lixeira. Excluí-lo permanentemente?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="236"/>
         <source>Unable to delete the database.</source>
         <translation>Não foi possível excluir o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (open)</source>
         <translation>%1 (aberto)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="316"/>
         <source>Database #1</source>
         <translation>Banco de dados #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="364"/>
         <source>Unable to open the database.</source>
         <translation>Não foi possível abrir o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="394"/>
         <source>Invalid master password.</source>
         <translation>Senha mestra inválida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="401"/>
         <source>Unable to unlock the database.</source>
         <translation>Não foi possível desbloquear o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="418"/>
         <source>Passwords do not match.</source>
         <translation>As senhas não coincidem.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="437"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="452"/>
         <source>Unable to create the database.</source>
         <translation>Não foi possível criar o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="481"/>
         <source>Unable to rename the database.</source>
         <translation>Não foi possível renomear o banco de dados.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="494"/>
         <source>Name cannot be empty.</source>
         <translation>O nome não pode estar vazio.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="501"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Nome muito longo. O comprimento máximo do nome é de %n caractere.</numerusform>
@@ -14468,17 +14468,17 @@ Excluir o banco de dados?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="509"/>
         <source>A database with this name already exists.</source>
         <translation>Já existe um banco de dados com este nome.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (default, open)</source>
         <translation>%1 (padrão, aberto)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (default)</source>
         <translation>%1 (padrão)</translation>
     </message>

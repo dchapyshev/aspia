@@ -29,127 +29,122 @@
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="114"/>
+        <location filename="../common/desktop/about_dialog.cc" line="132"/>
         <source>Version: %1 (%2)</source>
         <translation>版本：%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="137"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia 是依据 GNU General Public License 3 发布的自由软件。</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="120"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>You can get a copy of license here:</source>
         <translation>您可以在这里获取许可证副本：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="125"/>
+        <location filename="../common/desktop/about_dialog.cc" line="143"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>您也可以在这里获取 GNU GPL 许可证的翻译：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="147"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="148"/>
         <source>Home page:</source>
         <translation>主页：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="131"/>
+        <location filename="../common/desktop/about_dialog.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>GitHub 页面：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="134"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>Developers</source>
         <translation>开发人员</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="136"/>
+        <location filename="../common/desktop/about_dialog.cc" line="154"/>
         <source>Translators</source>
         <translation>翻译人员</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="156"/>
         <source>Third-party components</source>
         <translation>第三方组件</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
-        <source>Graphics and images</source>
-        <translation>图形与图像</translation>
+        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <source>Graphics and fonts</source>
+        <translation>图形与字体</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="141"/>
-        <source>Icons by %1</source>
-        <translation>图标由 %1 提供</translation>
-    </message>
-    <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Path: %1</source>
         <translation>路径：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="170"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Logging directory: %1</source>
         <translation>日志目录：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="172"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Logging file: %1</source>
         <translation>日志文件：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="194"/>
         <source>Build Information</source>
         <translation>构建信息</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="178"/>
+        <location filename="../common/desktop/about_dialog.cc" line="195"/>
         <source>Git branch: %1</source>
         <translation>Git 分支：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="180"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Git commit: %1</source>
         <translation>Git 提交：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="202"/>
         <source>Compilation</source>
         <translation>编译</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="203"/>
         <source>Compilation date: %1</source>
         <translation>编译日期：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
         <source>Compilation time: %1</source>
         <translation>编译时间：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <location filename="../common/desktop/about_dialog.cc" line="217"/>
         <source>No problems detected</source>
         <translation>未检测到问题</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="221"/>
         <source>Detected Problems</source>
         <translation>检测到的问题</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="232"/>
+        <location filename="../common/desktop/about_dialog.cc" line="249"/>
         <source>Version Information</source>
         <translation>版本信息</translation>
     </message>
@@ -157,76 +152,81 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
-        <location filename="../common/android/about_widget.cc" line="128"/>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Logs</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>日志已保存到&quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
         <source>There are no logs to save.</source>
         <translation>没有可保存的日志。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Unable to save the logs.</source>
         <translation>无法保存日志。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="148"/>
         <source>Version: %1 (%2)</source>
         <translation>版本：%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="151"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia 是依据 GNU General Public License 3 发布的自由软件。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>You can get a copy of license here:</source>
         <translation>您可以在这里获取许可证副本：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Home page:</source>
         <translation>主页：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>GitHub page:</source>
         <translation>GitHub 页面：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="150"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Privacy policy:</source>
         <translation>隐私政策：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="164"/>
         <source>Developers</source>
         <translation>开发人员</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Translators</source>
         <translation>翻译人员</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="159"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Third-party components</source>
         <translation>第三方组件</translation>
+    </message>
+    <message>
+        <location filename="../common/android/about_widget.cc" line="167"/>
+        <source>Graphics and fonts</source>
+        <translation>图形与字体</translation>
     </message>
 </context>
 <context>
@@ -6502,246 +6502,246 @@ Replace the saved key and connect?</source>
 <context>
     <name>ProfilesTab</name>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="99"/>
         <source>Desktop Features</source>
         <translation>桌面功能</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="105"/>
         <source>Enable audio</source>
         <translation>启用音频</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>启用剪贴板</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show shape of remote cursor</source>
         <translation>显示远程光标的形状</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Show position of remote cursor</source>
         <translation>显示远程光标的位置</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop effects</source>
         <translation>禁用桌面效果</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Disable desktop wallpaper</source>
         <translation>禁用桌面壁纸</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Lock computer at disconnect</source>
         <translation>断开连接时锁定计算机</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Block remote input</source>
         <translation>阻止远程输入</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
         <source>Send key combinations</source>
         <translation>发送组合键</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
         <source>Desktop Screen</source>
         <translation>桌面屏幕</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
         <source>Preferred resolution:</source>
         <translation>首选分辨率：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
         <source>Quality:</source>
         <translation>画质：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
         <source>Scale image to window size on the host side</source>
         <translation>在主机端将图像缩放至窗口大小</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
         <source>Desktop Recording</source>
         <translation>桌面录制</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>连接时自动开始录制会话</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
         <source>Write path:</source>
         <translation>写入路径：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
         <source>UDP Connections</source>
         <translation>UDP 连接</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
         <source>Allow direct connections</source>
         <translation>允许直接连接</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
         <source>Allow UDP Hole Punching</source>
         <translation>允许 UDP 打洞</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
         <source>Allow PCP protocol</source>
         <translation>允许 PCP 协议</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>允许 NAT-PMP 协议</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Allow UPnP protocol</source>
         <translation>允许 UPnP 协议</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>如果 Aspia 主机或其运行所在的操作系统不支持，某些设置将不起作用。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="357"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
         <source>Add Profile...</source>
         <translation>添加配置文件...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
         <source>Rename Profile...</source>
         <translation>重命名配置文件...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="375"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
         <source>Delete Profile</source>
         <translation>删除配置文件</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="112"/>
         <source>None</source>
         <translation>无</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="107"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="117"/>
         <source>Automatic</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="108"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="118"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="109"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="119"/>
         <source>Medium</source>
         <translation>中</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="110"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
         <source>High</source>
         <translation>高</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="193"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
         <source>Add Profile</source>
         <translation>添加配置文件</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="203"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
         <source>Unable to add profile.</source>
         <translation>无法添加配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="225"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="236"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="394"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
         <source>Failed to read the profile.</source>
         <translation>无法读取配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="229"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
         <source>Rename Profile</source>
         <translation>重命名配置文件</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="244"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
         <source>Unable to rename profile.</source>
         <translation>无法重命名配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>确定要删除配置文件&quot;%1&quot;吗？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="270"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
         <source>Unable to delete profile.</source>
         <translation>无法删除配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="312"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
         <source>Choose path</source>
         <translation>选择路径</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="331"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
         <source>Failed to read the list of profiles.</source>
         <translation>无法读取配置文件列表。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="342"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="392"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>配置文件已损坏。请修复或删除该配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="494"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
         <source>Name:</source>
         <translation>名称：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="505"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
         <source>Name cannot be empty.</source>
         <translation>名称不能为空。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="512"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>名称太长。名称长度上限为 %n 个字符。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="530"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
         <source>A profile with this name already exists.</source>
         <translation>已存在同名的配置文件。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="561"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
         <source>Unable to save profile.</source>
         <translation>无法保存配置文件。</translation>
     </message>
@@ -9889,12 +9889,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>StatusOverlay</name>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="47"/>
+        <location filename="../client/desktop/status_overlay.cc" line="50"/>
         <source>Reconnect</source>
         <translation>重新连接</translation>
     </message>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="50"/>
+        <location filename="../client/desktop/status_overlay.cc" line="53"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -14307,118 +14307,118 @@ Replace the saved key and connect?</source>
         <translation>打开数据库</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
         <source>The database is already open.</source>
         <translation>数据库已打开。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The master password of this database is not set.</source>
         <translation>此数据库尚未设置主密码。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="187"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>数据库已在另一个窗口中打开。请将其关闭后再重命名数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="196"/>
         <source>Enter the new name of the database.</source>
         <translation>输入数据库的新名称。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="214"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>数据库已在另一个窗口中打开。请将其关闭后再删除数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="219"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>数据库&quot;%1&quot;及其所有记录和设置都将被删除。
 要删除数据库吗？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="220"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="532"/>
         <source>Unnamed database</source>
         <translation>未命名数据库</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="227"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>无法将数据库移至回收站。要永久删除吗？</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="236"/>
         <source>Unable to delete the database.</source>
         <translation>无法删除数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (open)</source>
         <translation>%1（已打开）</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="316"/>
         <source>Database #1</source>
         <translation>数据库 #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="364"/>
         <source>Unable to open the database.</source>
         <translation>无法打开数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="394"/>
         <source>Invalid master password.</source>
         <translation>主密码无效。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="401"/>
         <source>Unable to unlock the database.</source>
         <translation>无法解锁数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="418"/>
         <source>Passwords do not match.</source>
         <translation>密码不匹配。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="437"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="452"/>
         <source>Unable to create the database.</source>
         <translation>无法创建数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="481"/>
         <source>Unable to rename the database.</source>
         <translation>无法重命名数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="494"/>
         <source>Name cannot be empty.</source>
         <translation>名称不能为空。</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="501"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>名称太长。名称长度上限为 %n 个字符。</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="509"/>
         <source>A database with this name already exists.</source>
         <translation>已存在同名的数据库。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (default, open)</source>
         <translation>%1（默认，已打开）</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (default)</source>
         <translation>%1（默认）</translation>
     </message>

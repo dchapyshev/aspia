@@ -29,127 +29,122 @@
         <translation>Затваряне</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="114"/>
+        <location filename="../common/desktop/about_dialog.cc" line="132"/>
         <source>Version: %1 (%2)</source>
         <translation>Версия: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="137"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia е свободен софтуер, разпространяван под лиценза GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="120"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>You can get a copy of license here:</source>
         <translation>Можете да получите копие на лиценза тук:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="125"/>
+        <location filename="../common/desktop/about_dialog.cc" line="143"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>Можете да получите и превод на лиценза GNU GPL тук:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="147"/>
         <source>Links</source>
         <translation>Връзки</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="148"/>
         <source>Home page:</source>
         <translation>Начална страница:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="131"/>
+        <location filename="../common/desktop/about_dialog.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>Страница в GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="134"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>Developers</source>
         <translation>Разработчици</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="136"/>
+        <location filename="../common/desktop/about_dialog.cc" line="154"/>
         <source>Translators</source>
         <translation>Преводачи</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="156"/>
         <source>Third-party components</source>
         <translation>Компоненти на трети страни</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
-        <source>Graphics and images</source>
-        <translation>Графики и изображения</translation>
+        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <source>Graphics and fonts</source>
+        <translation>Графики и шрифтове</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="141"/>
-        <source>Icons by %1</source>
-        <translation>Икони от %1</translation>
-    </message>
-    <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Application</source>
         <translation>Приложение</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Path: %1</source>
         <translation>Път: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="170"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Logging directory: %1</source>
         <translation>Папка на регистрационните файлове: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="172"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Logging file: %1</source>
         <translation>Регистрационен файл: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="194"/>
         <source>Build Information</source>
         <translation>Информация за компилацията</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="178"/>
+        <location filename="../common/desktop/about_dialog.cc" line="195"/>
         <source>Git branch: %1</source>
         <translation>Клон на Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="180"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Git commit: %1</source>
         <translation>Къмит на Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="202"/>
         <source>Compilation</source>
         <translation>Компилация</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="203"/>
         <source>Compilation date: %1</source>
         <translation>Дата на компилиране: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
         <source>Compilation time: %1</source>
         <translation>Час на компилиране: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <location filename="../common/desktop/about_dialog.cc" line="217"/>
         <source>No problems detected</source>
         <translation>Не са открити проблеми</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="221"/>
         <source>Detected Problems</source>
         <translation>Открити проблеми</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="232"/>
+        <location filename="../common/desktop/about_dialog.cc" line="249"/>
         <source>Version Information</source>
         <translation>Информация за версиите</translation>
     </message>
@@ -157,76 +152,81 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
-        <location filename="../common/android/about_widget.cc" line="128"/>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Logs</source>
         <translation>Регистрационни файлове</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Регистрационните файлове са запазени в &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
         <source>There are no logs to save.</source>
         <translation>Няма регистрационни файлове за запазване.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Unable to save the logs.</source>
         <translation>Неуспешно запазване на регистрационните файлове.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="148"/>
         <source>Version: %1 (%2)</source>
         <translation>Версия: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="151"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia е свободен софтуер, разпространяван под лиценза GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>You can get a copy of license here:</source>
         <translation>Можете да получите копие на лиценза тук:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Links</source>
         <translation>Връзки</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Home page:</source>
         <translation>Начална страница:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>GitHub page:</source>
         <translation>Страница в GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="150"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Privacy policy:</source>
         <translation>Политика за поверителност:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="164"/>
         <source>Developers</source>
         <translation>Разработчици</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Translators</source>
         <translation>Преводачи</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="159"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Third-party components</source>
         <translation>Компоненти на трети страни</translation>
+    </message>
+    <message>
+        <location filename="../common/android/about_widget.cc" line="167"/>
+        <source>Graphics and fonts</source>
+        <translation>Графики и шрифтове</translation>
     </message>
 </context>
 <context>
@@ -6535,234 +6535,234 @@ Replace the saved key and connect?</source>
 <context>
     <name>ProfilesTab</name>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="99"/>
         <source>Desktop Features</source>
         <translation>Възможности на работния плот</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="105"/>
         <source>Enable audio</source>
         <translation>Включване на звука</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>Включване на клипборда</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show shape of remote cursor</source>
         <translation>Показване на формата на отдалечения курсор</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Show position of remote cursor</source>
         <translation>Показване на позицията на отдалечения курсор</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop effects</source>
         <translation>Изключване на ефектите на работния плот</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Disable desktop wallpaper</source>
         <translation>Изключване на тапета на работния плот</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Lock computer at disconnect</source>
         <translation>Заключване на компютъра при прекъсване на връзката</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Block remote input</source>
         <translation>Блокиране на отдалечения вход</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
         <source>Send key combinations</source>
         <translation>Изпращане на клавишни комбинации</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
         <source>Desktop Screen</source>
         <translation>Екран на работния плот</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
         <source>Preferred resolution:</source>
         <translation>Предпочитана разделителна способност:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
         <source>Quality:</source>
         <translation>Качество:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
         <source>Scale image to window size on the host side</source>
         <translation>Мащабиране на изображението до размера на прозореца от страна на хоста</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
         <source>Desktop Recording</source>
         <translation>Запис на работния плот</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>Автоматично започване на записа на сесиите при свързване</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
         <source>Write path:</source>
         <translation>Път за запис:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
         <source>UDP Connections</source>
         <translation>UDP връзки</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
         <source>Allow direct connections</source>
         <translation>Разрешаване на директни връзки</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Разрешаване на UDP Hole Punching</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
         <source>Allow PCP protocol</source>
         <translation>Разрешаване на протокола PCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Разрешаване на протокола NAT-PMP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Allow UPnP protocol</source>
         <translation>Разрешаване на протокола UPnP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Някои настройки не действат, ако не се поддържат от Хост Aspia или от операционната система, на която работи.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="357"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
         <source>Add Profile...</source>
         <translation>Добавяне на профил...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
         <source>Rename Profile...</source>
         <translation>Преименуване на профил...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="375"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
         <source>Delete Profile</source>
         <translation>Изтриване на профил</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="112"/>
         <source>None</source>
         <translation>Няма</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="107"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="117"/>
         <source>Automatic</source>
         <translation>Автоматично</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="108"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="118"/>
         <source>Low</source>
         <translation>Ниско</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="109"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="119"/>
         <source>Medium</source>
         <translation>Средно</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="110"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
         <source>High</source>
         <translation>Високо</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="193"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
         <source>Add Profile</source>
         <translation>Добавяне на профил</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="203"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
         <source>Unable to add profile.</source>
         <translation>Неуспешно добавяне на профил.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="225"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="236"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="394"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
         <source>Failed to read the profile.</source>
         <translation>Неуспешно четене на профила.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="229"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
         <source>Rename Profile</source>
         <translation>Преименуване на профил</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="244"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
         <source>Unable to rename profile.</source>
         <translation>Неуспешно преименуване на профила.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>Наистина ли искате да изтриете профила &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="270"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
         <source>Unable to delete profile.</source>
         <translation>Неуспешно изтриване на профила.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="312"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
         <source>Choose path</source>
         <translation>Избор на път</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="331"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Неуспешно четене на списъка с профили.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="342"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
         <source>Default</source>
         <translation>По подразбиране</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="392"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Профилът е повреден. Поправете го или го изтрийте.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="494"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
         <source>Name:</source>
         <translation>Име:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="505"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
         <source>Name cannot be empty.</source>
         <translation>Името не може да бъде празно.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="512"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Името е твърде дълго. Максималната дължина на името е %n знак.</numerusform>
@@ -6770,12 +6770,12 @@ Replace the saved key and connect?</source>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="530"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
         <source>A profile with this name already exists.</source>
         <translation>Профил с това име вече съществува.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="561"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
         <source>Unable to save profile.</source>
         <translation>Неуспешно запазване на профила.</translation>
     </message>
@@ -9947,12 +9947,12 @@ Replace the saved key and connect?</source>
 <context>
     <name>StatusOverlay</name>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="47"/>
+        <location filename="../client/desktop/status_overlay.cc" line="50"/>
         <source>Reconnect</source>
         <translation>Повторно свързване</translation>
     </message>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="50"/>
+        <location filename="../client/desktop/status_overlay.cc" line="53"/>
         <source>Close</source>
         <translation>Затваряне</translation>
     </message>
@@ -14366,101 +14366,101 @@ Replace the saved key and connect?</source>
         <translation>Отваряне на база данни</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
         <source>The database is already open.</source>
         <translation>Базата данни вече е отворена.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The master password of this database is not set.</source>
         <translation>Главната парола на тази база данни не е зададена.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="187"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>Базата данни е отворена в друг прозорец. Затворете го, за да преименувате базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="196"/>
         <source>Enter the new name of the database.</source>
         <translation>Въведете новото име на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="214"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>Базата данни е отворена в друг прозорец. Затворете го, за да изтриете базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="219"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>Базата данни &quot;%1&quot; с всички нейни записи и настройки ще бъде изтрита.
 Да се изтрие ли базата данни?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="220"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="532"/>
         <source>Unnamed database</source>
         <translation>База данни без име</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="227"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>Неуспешно преместване на базата данни в кошчето. Да се изтрие ли окончателно?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="236"/>
         <source>Unable to delete the database.</source>
         <translation>Неуспешно изтриване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (open)</source>
         <translation>%1 (отворена)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="316"/>
         <source>Database #1</source>
         <translation>База данни #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="364"/>
         <source>Unable to open the database.</source>
         <translation>Неуспешно отваряне на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="394"/>
         <source>Invalid master password.</source>
         <translation>Невалидна главна парола.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="401"/>
         <source>Unable to unlock the database.</source>
         <translation>Неуспешно отключване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="418"/>
         <source>Passwords do not match.</source>
         <translation>Паролите не съвпадат.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="437"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="452"/>
         <source>Unable to create the database.</source>
         <translation>Неуспешно създаване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="481"/>
         <source>Unable to rename the database.</source>
         <translation>Неуспешно преименуване на базата данни.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="494"/>
         <source>Name cannot be empty.</source>
         <translation>Името не може да бъде празно.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="501"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Името е твърде дълго. Максималната дължина на името е %n знак.</numerusform>
@@ -14468,17 +14468,17 @@ Delete the database?</source>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="509"/>
         <source>A database with this name already exists.</source>
         <translation>База данни с това име вече съществува.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (default, open)</source>
         <translation>%1 (по подразбиране, отворена)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (default)</source>
         <translation>%1 (по подразбиране)</translation>
     </message>

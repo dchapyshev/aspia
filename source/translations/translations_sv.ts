@@ -29,127 +29,122 @@
         <translation>Stäng</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="114"/>
+        <location filename="../common/desktop/about_dialog.cc" line="132"/>
         <source>Version: %1 (%2)</source>
         <translation>Version: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="119"/>
+        <location filename="../common/desktop/about_dialog.cc" line="137"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia är fri programvara som ges ut under GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="120"/>
+        <location filename="../common/desktop/about_dialog.cc" line="138"/>
         <source>You can get a copy of license here:</source>
         <translation>Du kan få en kopia av licensen här:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="125"/>
+        <location filename="../common/desktop/about_dialog.cc" line="143"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>Du kan också få en översättning av GNU GPL-licensen här:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="129"/>
+        <location filename="../common/desktop/about_dialog.cc" line="147"/>
         <source>Links</source>
         <translation>Länkar</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="130"/>
+        <location filename="../common/desktop/about_dialog.cc" line="148"/>
         <source>Home page:</source>
         <translation>Hemsida:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="131"/>
+        <location filename="../common/desktop/about_dialog.cc" line="149"/>
         <source>GitHub page:</source>
         <translation>GitHub-sida:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="134"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>Developers</source>
         <translation>Utvecklare</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="136"/>
+        <location filename="../common/desktop/about_dialog.cc" line="154"/>
         <source>Translators</source>
         <translation>Översättare</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="156"/>
         <source>Third-party components</source>
         <translation>Tredjepartskomponenter</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="140"/>
-        <source>Graphics and images</source>
-        <translation>Grafik och bilder</translation>
+        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <source>Graphics and fonts</source>
+        <translation>Grafik och typsnitt</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="141"/>
-        <source>Icons by %1</source>
-        <translation>Ikoner av %1</translation>
-    </message>
-    <message>
-        <location filename="../common/desktop/about_dialog.cc" line="168"/>
+        <location filename="../common/desktop/about_dialog.cc" line="185"/>
         <source>Application</source>
         <translation>Program</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="169"/>
+        <location filename="../common/desktop/about_dialog.cc" line="186"/>
         <source>Path: %1</source>
         <translation>Sökväg: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="170"/>
+        <location filename="../common/desktop/about_dialog.cc" line="187"/>
         <source>Logging directory: %1</source>
         <translation>Loggkatalog: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="172"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Logging file: %1</source>
         <translation>Loggfil: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="177"/>
+        <location filename="../common/desktop/about_dialog.cc" line="194"/>
         <source>Build Information</source>
         <translation>Bygginformation</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="178"/>
+        <location filename="../common/desktop/about_dialog.cc" line="195"/>
         <source>Git branch: %1</source>
         <translation>Git-gren: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="180"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Git commit: %1</source>
         <translation>Git-commit: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="202"/>
         <source>Compilation</source>
         <translation>Kompilering</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="203"/>
         <source>Compilation date: %1</source>
         <translation>Kompileringsdatum: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="204"/>
         <source>Compilation time: %1</source>
         <translation>Kompileringstid: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="200"/>
+        <location filename="../common/desktop/about_dialog.cc" line="217"/>
         <source>No problems detected</source>
         <translation>Inga problem upptäcktes</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="221"/>
         <source>Detected Problems</source>
         <translation>Upptäckta problem</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="232"/>
+        <location filename="../common/desktop/about_dialog.cc" line="249"/>
         <source>Version Information</source>
         <translation>Versionsinformation</translation>
     </message>
@@ -157,76 +152,81 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
-        <location filename="../common/android/about_widget.cc" line="128"/>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Logs</source>
         <translation>Loggar</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="124"/>
+        <location filename="../common/android/about_widget.cc" line="131"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Loggarna har sparats till &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="128"/>
+        <location filename="../common/android/about_widget.cc" line="135"/>
         <source>There are no logs to save.</source>
         <translation>Det finns inga loggar att spara.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="139"/>
         <source>Unable to save the logs.</source>
         <translation>Det går inte att spara loggarna.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="141"/>
+        <location filename="../common/android/about_widget.cc" line="148"/>
         <source>Version: %1 (%2)</source>
         <translation>Version: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="144"/>
+        <location filename="../common/android/about_widget.cc" line="151"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia är fri programvara som ges ut under GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="145"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>You can get a copy of license here:</source>
         <translation>Du kan få en kopia av licensen här:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Links</source>
         <translation>Länkar</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>Home page:</source>
         <translation>Hemsida:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="149"/>
+        <location filename="../common/android/about_widget.cc" line="156"/>
         <source>GitHub page:</source>
         <translation>GitHub-sida:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="150"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Privacy policy:</source>
         <translation>Integritetspolicy:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="164"/>
         <source>Developers</source>
         <translation>Utvecklare</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="158"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Translators</source>
         <translation>Översättare</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="159"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Third-party components</source>
         <translation>Tredjepartskomponenter</translation>
+    </message>
+    <message>
+        <location filename="../common/android/about_widget.cc" line="167"/>
+        <source>Graphics and fonts</source>
+        <translation>Grafik och typsnitt</translation>
     </message>
 </context>
 <context>
@@ -6535,234 +6535,234 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>ProfilesTab</name>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="74"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="99"/>
         <source>Desktop Features</source>
         <translation>Skrivbordsfunktioner</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="80"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="105"/>
         <source>Enable audio</source>
         <translation>Aktivera ljud</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="87"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>Aktivera urklipp</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="94"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show shape of remote cursor</source>
         <translation>Visa fjärrmarkörens form</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="101"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Show position of remote cursor</source>
         <translation>Visa fjärrmarkörens position</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="108"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop effects</source>
         <translation>Inaktivera skrivbordseffekter</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="115"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Disable desktop wallpaper</source>
         <translation>Inaktivera skrivbordsbakgrund</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="122"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Lock computer at disconnect</source>
         <translation>Lås datorn vid frånkoppling</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="129"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Block remote input</source>
         <translation>Blockera fjärrinmatning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="136"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
         <source>Send key combinations</source>
         <translation>Skicka tangentkombinationer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="152"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
         <source>Desktop Screen</source>
         <translation>Skrivbordsskärm</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="158"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
         <source>Preferred resolution:</source>
         <translation>Önskad upplösning:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="178"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
         <source>Quality:</source>
         <translation>Kvalitet:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="198"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
         <source>Scale image to window size on the host side</source>
         <translation>Skala bilden till fönsterstorleken på värdsidan</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="214"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
         <source>Desktop Recording</source>
         <translation>Skrivbordsinspelning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="220"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>Starta inspelning av sessioner automatiskt vid anslutning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="229"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
         <source>Write path:</source>
         <translation>Skrivsökväg:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="264"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
         <source>UDP Connections</source>
         <translation>UDP-anslutningar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="270"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
         <source>Allow direct connections</source>
         <translation>Tillåt direktanslutningar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="277"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Tillåt UDP hole punching</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="284"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
         <source>Allow PCP protocol</source>
         <translation>Tillåt PCP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="291"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Tillåt NAT-PMP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="298"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Allow UPnP protocol</source>
         <translation>Tillåt UPnP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="341"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Vissa inställningar har ingen effekt om de inte stöds av Aspia Host eller det operativsystem som det körs på.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="357"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
         <source>Add Profile...</source>
         <translation>Lägg till profil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
         <source>Rename Profile...</source>
         <translation>Byt namn på profil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="375"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
         <source>Delete Profile</source>
         <translation>Ta bort profil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="102"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="112"/>
         <source>None</source>
         <translation>Ingen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="107"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="117"/>
         <source>Automatic</source>
         <translation>Automatisk</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="108"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="118"/>
         <source>Low</source>
         <translation>Låg</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="109"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="119"/>
         <source>Medium</source>
         <translation>Medel</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="110"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
         <source>High</source>
         <translation>Hög</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="193"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
         <source>Add Profile</source>
         <translation>Lägg till profil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="203"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
         <source>Unable to add profile.</source>
         <translation>Det går inte att lägga till profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="225"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="236"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="394"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
         <source>Failed to read the profile.</source>
         <translation>Det gick inte att läsa profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="229"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
         <source>Rename Profile</source>
         <translation>Byt namn på profil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="244"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
         <source>Unable to rename profile.</source>
         <translation>Det går inte att byta namn på profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>Är du säker på att du vill ta bort profilen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="270"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
         <source>Unable to delete profile.</source>
         <translation>Det går inte att ta bort profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="312"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
         <source>Choose path</source>
         <translation>Välj sökväg</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="331"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Det gick inte att läsa listan över profiler.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="342"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="392"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Profilen är skadad. Åtgärda eller ta bort den.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="494"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
         <source>Name:</source>
         <translation>Namn:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="505"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
         <source>Name cannot be empty.</source>
         <translation>Namnet får inte vara tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="512"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>För långt namn. Namnets maximala längd är %n tecken.</numerusform>
@@ -6770,12 +6770,12 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="530"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
         <source>A profile with this name already exists.</source>
         <translation>En profil med detta namn finns redan.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="561"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
         <source>Unable to save profile.</source>
         <translation>Det går inte att spara profilen.</translation>
     </message>
@@ -9947,12 +9947,12 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>StatusOverlay</name>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="47"/>
+        <location filename="../client/desktop/status_overlay.cc" line="50"/>
         <source>Reconnect</source>
         <translation>Anslut igen</translation>
     </message>
     <message>
-        <location filename="../client/desktop/status_overlay.cc" line="50"/>
+        <location filename="../client/desktop/status_overlay.cc" line="53"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -14366,101 +14366,101 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         <translation>Öppna databas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="160"/>
         <source>The database is already open.</source>
         <translation>Databasen är redan öppen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="164"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="162"/>
         <source>The master password of this database is not set.</source>
         <translation>Huvudlösenordet för den här databasen har inte angetts.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="189"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="187"/>
         <source>The database is open in another window. Close it to rename the database.</source>
         <translation>Databasen är öppen i ett annat fönster. Stäng den för att byta namn på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="198"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="196"/>
         <source>Enter the new name of the database.</source>
         <translation>Ange det nya namnet på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="216"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="214"/>
         <source>The database is open in another window. Close it to delete the database.</source>
         <translation>Databasen är öppen i ett annat fönster. Stäng den för att ta bort databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="221"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="219"/>
         <source>The database &quot;%1&quot; with all its records and settings will be deleted.
 Delete the database?</source>
         <translation>Databasen &quot;%1&quot; med alla dess poster och inställningar kommer att tas bort.
 Ta bort databasen?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="222"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="534"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="220"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="532"/>
         <source>Unnamed database</source>
         <translation>Namnlös databas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="229"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="227"/>
         <source>Unable to move the database to the trash. Delete it permanently?</source>
         <translation>Det går inte att flytta databasen till papperskorgen. Ta bort den permanent?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="238"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="236"/>
         <source>Unable to delete the database.</source>
         <translation>Det går inte att ta bort databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (open)</source>
         <translation>%1 (öppen)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="318"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="316"/>
         <source>Database #1</source>
         <translation>Databas #1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="366"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="364"/>
         <source>Unable to open the database.</source>
         <translation>Det går inte att öppna databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="396"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="394"/>
         <source>Invalid master password.</source>
         <translation>Ogiltigt huvudlösenord.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="403"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="401"/>
         <source>Unable to unlock the database.</source>
         <translation>Det går inte att låsa upp databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="420"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="418"/>
         <source>Passwords do not match.</source>
         <translation>Lösenorden stämmer inte överens.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="439"/>
-        <location filename="../client/desktop/unlock_dialog.cc" line="454"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="437"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="452"/>
         <source>Unable to create the database.</source>
         <translation>Det går inte att skapa databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="483"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="481"/>
         <source>Unable to rename the database.</source>
         <translation>Det går inte att byta namn på databasen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="496"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="494"/>
         <source>Name cannot be empty.</source>
         <translation>Namnet får inte vara tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/unlock_dialog.cc" line="503"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="501"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>För långt namn. Namnets maximala längd är %n tecken.</numerusform>
@@ -14468,17 +14468,17 @@ Ta bort databasen?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="511"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="509"/>
         <source>A database with this name already exists.</source>
         <translation>En databas med detta namn finns redan.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="536"/>
         <source>%1 (default, open)</source>
         <translation>%1 (standard, öppen)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/unlock_dialog.cc" line="540"/>
+        <location filename="../client/desktop/unlock_dialog.cc" line="538"/>
         <source>%1 (default)</source>
         <translation>%1 (standard)</translation>
     </message>
