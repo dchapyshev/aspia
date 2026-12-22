@@ -24,6 +24,7 @@
 #include <QKeyEvent>
 #include <QMenu>
 #include <QScreen>
+#include <QScrollBar>
 
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
@@ -103,6 +104,10 @@ ProfilesTab::ProfilesTab(QWidget* parent)
     // A scroll area fills the page with the window color, the pane of the tab has the base one.
     ui->scroll_profiles->viewport()->setAutoFillBackground(false);
     ui->scroll_profiles->widget()->setAutoFillBackground(false);
+
+    ui->splitter->setCollapsible(ui->splitter->indexOf(ui->list_profiles), false);
+    ui->splitter->setCollapsible(ui->splitter->indexOf(ui->profile_pane), false);
+    ui->profiles_body->installEventFilter(this);
 
     ui->combo_resolution->addItem(tr("None"), QSize());
     const QList<QSize> resolutions = availableResolutions();
@@ -220,6 +225,13 @@ bool ProfilesTab::eventFilter(QObject* watched, QEvent* event)
             default:
                 break;
         }
+    }
+    else if (watched == ui->profiles_body && event->type() == QEvent::LayoutRequest)
+    {
+        const int content_width = ui->profiles_body->minimumSizeHint().width();
+        ui->scroll_profiles->setMinimumWidth(
+            content_width + ui->scroll_profiles->verticalScrollBar()->sizeHint().width());
+        ui->label_unsupported->setMinimumWidth(content_width);
     }
 
     return Tab::eventFilter(watched, event);

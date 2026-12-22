@@ -35,6 +35,12 @@
         <verstretch>0</verstretch>
        </sizepolicy>
       </property>
+      <property name="minimumSize">
+       <size>
+        <width>140</width>
+        <height>0</height>
+       </size>
+      </property>
      </widget>
      <widget class="QWidget" name="profile_pane" native="true">
       <property name="sizePolicy">
