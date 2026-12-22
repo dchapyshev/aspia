@@ -55,7 +55,6 @@
         <file>folder-downloads.svg</file>
         <file>folder-pictures.svg</file>
         <file>file-explorer.svg</file>
-        <file>language.svg</file>
         <file>door.svg</file>
         <file>info.svg</file>
         <file>system-information.svg</file>
@@ -112,7 +111,6 @@
         <file>cancel.svg</file>
         <file>box-important.svg</file>
         <file>high-importance.svg</file>
-        <file>play.svg</file>
         <file>stop.svg</file>
         <file>love.svg</file>
         <file>pause.svg</file>
@@ -174,11 +172,7 @@
         <file>move.svg</file>
         <file>chat.svg</file>
         <file>browse-page.svg</file>
-        <file>web.svg</file>
-        <file>router-add.svg</file>
         <file>router-connecting.svg</file>
-        <file>router-delete.svg</file>
-        <file>router-edit.svg</file>
         <file>router-offline.svg</file>
         <file>router-lock.svg</file>
         <file>router-online.svg</file>
@@ -196,7 +190,6 @@
         <file>computer-online.svg</file>
         <file>computer-qs.svg</file>
         <file>paste.svg</file>
-        <file>router-status.svg</file>
         <file>arrow-left.svg</file>
         <file>arrow-right.svg</file>
         <file>arrow-green-right.svg</file>
@@ -204,7 +197,6 @@
         <file>arrow-red-left.svg</file>
         <file>arrow-red-right.svg</file>
         <file>clean.svg</file>
-        <file>user-disable.svg</file>
         <file>computer-unknown.svg</file>
         <file>unknown.svg</file>
         <file>disconnect.svg</file>
@@ -217,7 +209,6 @@
         <file>computer-case.svg</file>
         <file>ps-2-male.svg</file>
         <file>temperature.svg</file>
-        <file>temperature-sensitive.svg</file>
         <file>fan.svg</file>
         <file>frequency.svg</file>
         <file>electricity.svg</file>
@@ -227,14 +218,8 @@
         <file>dashboard-layout.svg</file>
         <file>database.svg</file>
         <file>update.svg</file>
-        <file>update-add.svg</file>
-        <file>update-approved.svg</file>
-        <file>update-declined.svg</file>
-        <file>update-locked.svg</file>
         <file>update-modify.svg</file>
-        <file>update-remove.svg</file>
         <file>update-search.svg</file>
-        <file>update-unapproved.svg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file alias="JetBrainsMono-Regular.ttf">fonts/JetBrainsMono-Regular.ttf</file>
