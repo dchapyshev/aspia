@@ -155,6 +155,17 @@ public:
 
     using TaskList = QQueue<Task>;
 
+    struct Metrics
+    {
+        qint64 total_size = 0;
+        qint64 total_transfered_size = 0;
+        int total_percentage = 0;
+        qint64 item_size = 0;
+        qint64 item_transfered_size = 0;
+        int item_percentage = 0;
+        qint64 speed = 0;
+    };
+
     FileTransfer(Type type,
                  const QString& source_path,
                  const QString& target_path,
@@ -172,9 +183,8 @@ public:
 signals:
     void sig_started();
     void sig_finished();
-    void sig_progressChanged(int total, int current);
     void sig_currentItemChanged(const QString& source_path, const QString& target_path);
-    void sig_currentSpeedChanged(qint64 speed);
+    void sig_metrics(const FileTransfer::Metrics& metrics);
     void sig_errorOccurred(const FileTransfer::Error& error);
     void sig_doTask(const FileTask& task);
 
@@ -190,6 +200,7 @@ private:
     void doUpdateSpeed();
     void onError(Error::Type type, proto::file_transfer::ErrorCode code, const QString& path = QString());
     void onFinished(const Location& location);
+    void sendMetrics();
 
     const Type type_;
     const QString source_path_;
@@ -226,5 +237,6 @@ private:
 Q_DECLARE_METATYPE(FileTransfer::Error::Action)
 Q_DECLARE_METATYPE(FileTransfer::Error::Type)
 Q_DECLARE_METATYPE(FileTransfer::Error)
+Q_DECLARE_METATYPE(FileTransfer::Metrics)
 
 #endif // CLIENT_FILE_TRANSFER_H

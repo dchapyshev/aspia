@@ -41,6 +41,8 @@ FileTransferWidget::FileTransferWidget(QWidget* parent)
     ui->label_task->setTextFormat(Qt::PlainText);
     ui->label_source->setTextFormat(Qt::PlainText);
     ui->label_target->setTextFormat(Qt::PlainText);
+    ui->label_total_size->setTextFormat(Qt::PlainText);
+    ui->label_current_size->setTextFormat(Qt::PlainText);
     ui->label_speed->setTextFormat(Qt::PlainText);
     ui->progress_total->setRange(0, 0);
     ui->progress_current->setRange(0, 0);
@@ -78,6 +80,8 @@ void FileTransferWidget::reset()
     ui->label_task->setText(tr("Creating a list of files to copy..."));
     ui->label_source->setText("...");
     ui->label_target->setText("...");
+    ui->label_total_size->setText("...");
+    ui->label_current_size->setText("...");
     ui->label_speed->setText("...");
 
     ui->progress_total->setRange(0, 0);
@@ -188,21 +192,21 @@ void FileTransferWidget::setCurrentItem(const QString& source_path, const QStrin
 }
 
 //--------------------------------------------------------------------------------------------------
-void FileTransferWidget::setCurrentProgress(int total, int current)
+void FileTransferWidget::onMetrics(const FileTransfer::Metrics& metrics)
 {
-    ui->progress_total->setValue(total);
-    ui->progress_current->setValue(current);
+    ui->label_total_size->setText(tr("%1 of %2")
+        .arg(Formatter::sizeToString(metrics.total_transfered_size), Formatter::sizeToString(metrics.total_size)));
+    ui->label_current_size->setText(tr("%1 of %2")
+        .arg(Formatter::sizeToString(metrics.item_transfered_size), Formatter::sizeToString(metrics.item_size)));
+    ui->label_speed->setText(Formatter::transferSpeedToString(metrics.speed));
+
+    ui->progress_total->setValue(metrics.total_percentage);
+    ui->progress_current->setValue(metrics.item_percentage);
 
 #if defined(Q_OS_WINDOWS)
     if (taskbar_progress_)
-        taskbar_progress_->setValue(total);
+        taskbar_progress_->setValue(metrics.total_percentage);
 #endif
-}
-
-//--------------------------------------------------------------------------------------------------
-void FileTransferWidget::setCurrentSpeed(qint64 speed)
-{
-    ui->label_speed->setText(Formatter::transferSpeedToString(speed));
 }
 
 //--------------------------------------------------------------------------------------------------

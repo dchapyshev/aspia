@@ -480,15 +480,16 @@ void FileTransferWindow::sendItems(FilePanelWidget* sender, const QList<FileTran
     FileProgressSheet* progress = new FileProgressSheet(tr("File Transfer"), this);
     progress->setAttribute(Qt::WA_DeleteOnClose);
 
-    connect(transfer, &FileTransfer::sig_progressChanged, progress,
-            [progress](int total, int /* current */) { progress->setProgress(total); }, Qt::QueuedConnection);
     connect(transfer, &FileTransfer::sig_currentItemChanged, progress,
             [progress](const QString& source, const QString& /* target */)
     {
         progress->setCurrentItem(source);
     }, Qt::QueuedConnection);
-    connect(transfer, &FileTransfer::sig_currentSpeedChanged, progress,
-            &FileProgressSheet::setSpeed, Qt::QueuedConnection);
+    connect(transfer, &FileTransfer::sig_metrics, progress, [progress](const FileTransfer::Metrics& metrics)
+    {
+        progress->setProgress(metrics.total_percentage);
+        progress->setSpeed(metrics.speed);
+    }, Qt::QueuedConnection);
     connect(this, &FileTransferWindow::sig_transferAction, transfer, &FileTransfer::setAction,
             Qt::QueuedConnection);
     connect(transfer, &FileTransfer::sig_errorOccurred, this, [this](const FileTransfer::Error& error)

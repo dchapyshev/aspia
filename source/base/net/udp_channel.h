@@ -77,6 +77,8 @@ public:
     };
     Q_ENUM(Mode)
 
+    static QString methodToString(UdpMethod method);
+
     void bind(qintptr socket);
     void bind(quint16* port);
     void connectTo(const QString& address, quint16 port);

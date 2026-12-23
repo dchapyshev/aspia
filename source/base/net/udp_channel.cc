@@ -172,6 +172,20 @@ UdpChannel::~UdpChannel()
 }
 
 //--------------------------------------------------------------------------------------------------
+// static
+QString UdpChannel::methodToString(UdpMethod method)
+{
+    switch (method)
+    {
+        case UdpMethod::DIRECT: return "Direct";
+        case UdpMethod::GATEWAY_HOST: return "Gateway (host)";
+        case UdpMethod::GATEWAY_CLIENT: return "Gateway (client)";
+        case UdpMethod::HOLE_PUNCHING: return "Hole punching";
+        default: return "Disabled";
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 void UdpChannel::bind(qintptr socket)
 {
     if (host_ || mode_ != Mode::UNKNOWN)

@@ -88,6 +88,14 @@ qint64 calculateSpeed(qint64 last_speed, MilliSeconds duration, qint64 bytes)
     return qint64((kAlpha * ((1000.0 / double(ms)) * double(bytes))) + ((1.0 - kAlpha) * double(last_speed)));
 }
 
+//--------------------------------------------------------------------------------------------------
+int calculatePercentage(qint64 transfered_size, qint64 full_size)
+{
+    if (!full_size)
+        return 0;
+    return static_cast<int>(transfered_size * 100 / full_size);
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -214,6 +222,44 @@ void FileTransfer::setActionForErrorType(Error::Type error_type, Error::Action a
 }
 
 //--------------------------------------------------------------------------------------------------
+void FileTransfer::setAction(Error::Type error_type, Error::Action action)
+{
+    LOG(INFO) << "Set action for error" << static_cast<int>(error_type) << ":"
+              << static_cast<int>(action);
+
+    switch (action)
+    {
+        case Error::ACTION_ABORT:
+            onFinished(FROM_HERE);
+            break;
+
+        case Error::ACTION_REPLACE:
+        case Error::ACTION_REPLACE_ALL:
+        {
+            if (action == Error::ACTION_REPLACE_ALL)
+                setActionForErrorType(error_type, action);
+
+            doFrontTask(true);
+        }
+        break;
+
+        case Error::ACTION_SKIP:
+        case Error::ACTION_SKIP_ALL:
+        {
+            if (action == Error::ACTION_SKIP_ALL)
+                setActionForErrorType(error_type, action);
+
+            doNextTask();
+        }
+        break;
+
+        default:
+            NOTREACHED();
+            break;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 void FileTransfer::onTaskDone(const FileTask& task)
 {
     if (type_ == Type::DOWNLOADER)
@@ -303,17 +349,10 @@ void FileTransfer::targetReply(
             total_transfered_size_ += packet_size;
             bytes_per_time_ += packet_size;
 
-            const int task_percentage =
-                static_cast<int>(task_transfered_size_ * 100 / full_task_size);
-            const int total_percentage =
-                static_cast<int>(total_transfered_size_ * 100 / total_size_);
-
-            if (task_percentage != task_percentage_ || total_percentage != total_percentage_)
+            if (calculatePercentage(task_transfered_size_, full_task_size) != task_percentage_ ||
+                calculatePercentage(total_transfered_size_, total_size_) != total_percentage_)
             {
-                task_percentage_ = task_percentage;
-                total_percentage_ = total_percentage;
-
-                emit sig_progressChanged(total_percentage_, task_percentage_);
+                sendMetrics();
             }
         }
 
@@ -374,53 +413,15 @@ void FileTransfer::sourceReply(
 }
 
 //--------------------------------------------------------------------------------------------------
-void FileTransfer::setAction(Error::Type error_type, Error::Action action)
-{
-    LOG(INFO) << "Set action for error" << static_cast<int>(error_type) << ":"
-              << static_cast<int>(action);
-
-    switch (action)
-    {
-        case Error::ACTION_ABORT:
-            onFinished(FROM_HERE);
-            break;
-
-        case Error::ACTION_REPLACE:
-        case Error::ACTION_REPLACE_ALL:
-        {
-            if (action == Error::ACTION_REPLACE_ALL)
-                setActionForErrorType(error_type, action);
-
-            doFrontTask(true);
-        }
-        break;
-
-        case Error::ACTION_SKIP:
-        case Error::ACTION_SKIP_ALL:
-        {
-            if (action == Error::ACTION_SKIP_ALL)
-                setActionForErrorType(error_type, action);
-
-            doNextTask();
-        }
-        break;
-
-        default:
-            NOTREACHED();
-            break;
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
 void FileTransfer::doFrontTask(bool overwrite)
 {
-    task_percentage_ = 0;
     task_transfered_size_ = 0;
 
     Task& front_task = frontTask();
     front_task.setOverwrite(overwrite);
 
     emit sig_currentItemChanged(front_task.sourcePath(), front_task.targetPath());
+    sendMetrics();
 
     if (front_task.isDirectory())
     {
@@ -472,7 +473,7 @@ void FileTransfer::doUpdateSpeed()
     begin_time_ = current_time;
     bytes_per_time_ = 0;
 
-    emit sig_currentSpeedChanged(speed_);
+    sendMetrics();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -494,6 +495,29 @@ void FileTransfer::onFinished(const Location& location)
     LOG(INFO) << "File transfer finished (from" << location << ")";
     speed_update_timer_->stop();
     emit sig_finished();
+}
+
+//--------------------------------------------------------------------------------------------------
+void FileTransfer::sendMetrics()
+{
+    if (tasks_.empty())
+        return;
+
+    const qint64 full_task_size = frontTask().size();
+
+    total_percentage_ = calculatePercentage(total_transfered_size_, total_size_);
+    task_percentage_ = calculatePercentage(task_transfered_size_, full_task_size);
+
+    Metrics metrics;
+    metrics.total_size = total_size_;
+    metrics.total_transfered_size = total_transfered_size_;
+    metrics.total_percentage = total_percentage_;
+    metrics.item_size = full_task_size;
+    metrics.item_transfered_size = task_transfered_size_;
+    metrics.item_percentage = task_percentage_;
+    metrics.speed = speed_;
+
+    emit sig_metrics(metrics);
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -59,19 +59,6 @@ QString encoderToString(quint32 type)
 }
 
 //--------------------------------------------------------------------------------------------------
-QString udpMethodToString(UdpMethod method)
-{
-    switch (method)
-    {
-        case UdpMethod::DIRECT: return "Direct";
-        case UdpMethod::GATEWAY_HOST: return "Gateway (host)";
-        case UdpMethod::GATEWAY_CLIENT: return "Gateway (client)";
-        case UdpMethod::HOLE_PUNCHING: return "Hole punching";
-        default: return "Disabled";
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
 QString sizeToString(const QSize& size)
 {
     return QString("%1x%2").arg(size.width()).arg(size.height());
@@ -125,7 +112,7 @@ void StatisticsDialog::onNetworkMetrics(const NetworkWorker::Metrics& metrics)
         Formatter::sizeToString(metrics.total_udp_tx));
     setValue(4, Formatter::transferSpeedToString(metrics.speed_udp_rx) + " / " +
         Formatter::transferSpeedToString(metrics.speed_udp_tx));
-    setValue(5, udpMethodToString(metrics.udp_method));
+    setValue(5, UdpChannel::methodToString(metrics.udp_method));
     setValue(6, metrics.bandwidth_estimate ?
         Formatter::transferSpeedToString(metrics.bandwidth_estimate) : "-");
 }

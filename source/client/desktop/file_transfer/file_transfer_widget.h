@@ -57,8 +57,7 @@ public slots:
     void start();
     void stop();
     void setCurrentItem(const QString& source_path, const QString& target_path);
-    void setCurrentProgress(int total, int current);
-    void setCurrentSpeed(qint64 speed);
+    void onMetrics(const FileTransfer::Metrics& metrics);
     void errorOccurred(const FileTransfer::Error& error);
 
 signals:

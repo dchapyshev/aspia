@@ -102,6 +102,7 @@ private slots:
     void onPathChanged(FilePanel* sender, const QString& path);
     void onTransferWidgetFinished();
     void onRemoveWidgetFinished();
+    void onNetworkMetrics(const NetworkWorker::Metrics& metrics);
 
 private:
     void transferItems(FileTransfer::Type type,
