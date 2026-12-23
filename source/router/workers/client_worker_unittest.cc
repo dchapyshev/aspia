@@ -584,7 +584,8 @@ TEST_F(ClientWorkerStopTest, SyncChangeIsToldToTheOtherSessionsOfTheUser)
         LoopbackChannel* at_stage_channel = nullptr;
         LoopbackChannel* other_user_channel = nullptr;
 
-        addSession(worker, admin_, now - Totp::kDefaultStepSec, &idle_channel);
+        addSession(worker, admin_, now, &idle_channel);
+        ASSERT_TRUE(execRaw("UPDATE users SET otp_counter=0"));
         addSession(worker, admin_, now, &sender_channel);
         addSession(worker, admin_, now + Totp::kDefaultStepSec, &listener_channel);
         addSession(worker, admin_, -1, &at_stage_channel);
