@@ -29,6 +29,7 @@
 #include <aom/aom_codec.h>
 #include <asio/version.hpp>
 #include <curl/curl.h>
+#include <dav1d/dav1d.h>
 #include <enet/enet.h>
 #include <google/protobuf/stubs/common.h>
 #include <libyuv.h>
@@ -63,6 +64,7 @@ const char* kThirdParty[] =
 {
     "asio &copy; 2003-2018 Christopher M. Kohlhoff; Boost Software License 1.0",
     "curl &copy; 1996-2022 Daniel Stenberg, and many contributors; CURL License",
+    "dav1d &copy; 2018-2025 VideoLAN and dav1d authors; BSD 2-Clause License",
     "enet &copy; 2002-2024 Lee Salzman; MIT License",
     "libaom &copy; 2016, Alliance for Open Media; BSD 2-Clause License",
     "libvpx &copy; 2010, The WebM Project authors; BSD 3-Clause License",
@@ -232,6 +234,7 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
     add_version("asio", QString("%1.%2.%3")
         .arg(ASIO_VERSION / 100000).arg(ASIO_VERSION / 100 % 1000).arg(ASIO_VERSION % 100));
     add_version("curl", curl_version());
+    add_version("dav1d", dav1d_version());
     add_version("enet", QString("%1.%2.%3")
         .arg(ENET_VERSION_MAJOR).arg(ENET_VERSION_MINOR).arg(ENET_VERSION_PATCH));
 

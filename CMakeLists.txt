@@ -79,6 +79,7 @@ find_package(Qt6FbSupportPrivate CONFIG REQUIRED)
 
 find_package(asio CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
+find_package(dav1d REQUIRED)
 find_package(GTest CONFIG REQUIRED)
 find_package(JPEG REQUIRED)
 find_package(libyuv CONFIG REQUIRED)

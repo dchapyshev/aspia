@@ -54,6 +54,7 @@ const char* kThirdParty[] =
 {
     "asio &copy; 2003-2018 Christopher M. Kohlhoff; Boost Software License 1.0",
     "curl &copy; 1996-2022 Daniel Stenberg, and many contributors; CURL License",
+    "dav1d &copy; 2018-2025 VideoLAN and dav1d authors; BSD 2-Clause License",
     "enet &copy; 2002-2024 Lee Salzman; MIT License",
     "libvpx &copy; 2010, The WebM Project authors; BSD 3-Clause License",
     "libwebm &copy; 2010, Google Inc.; BSD 3-Clause License",

@@ -77,6 +77,7 @@ endif()
 
 set(THIRD_PARTY_LIBS
     CURL::libcurl
+    dav1d::dav1d
     protobuf::libprotobuf-lite
     zstd::libzstd_static
     OpenSSL::Crypto
