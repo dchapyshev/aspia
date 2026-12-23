@@ -26,3 +26,23 @@ bool LinuxUtil::isAltLinux()
 {
     return QFile::exists("/etc/altlinux-release");
 }
+
+//--------------------------------------------------------------------------------------------------
+// static
+bool LinuxUtil::isSuse()
+{
+    QFile file("/etc/os-release");
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text))
+        return false;
+
+    static const qint64 kMaxFileSize = 64 * 1024;
+
+    const QList<QByteArray> lines = file.read(kMaxFileSize).split('\n');
+    for (const QByteArray& line : lines)
+    {
+        if ((line.startsWith("ID=") || line.startsWith("ID_LIKE=")) && line.contains("suse"))
+            return true;
+    }
+
+    return false;
+}

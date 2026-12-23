@@ -26,6 +26,7 @@ class LinuxUtil
 public:
     // True on ALT Linux and the distributions based on it.
     static bool isAltLinux();
+    static bool isSuse();
 
 private:
     Q_DISABLE_COPY_MOVE(LinuxUtil)
