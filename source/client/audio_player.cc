@@ -77,6 +77,15 @@ void AudioPlayer::addPacket(std::unique_ptr<proto::audio::Packet> packet)
 }
 
 //--------------------------------------------------------------------------------------------------
+void AudioPlayer::setVolume(int percent)
+{
+    // On a linear scale, only the values near zero cause a large change of the sound. Thus, the
+    // amplitude is the square of the volume.
+    const float volume = static_cast<float>(std::clamp(percent, 0, 100)) / 100.0f;
+    volume_.store(volume * volume, std::memory_order_relaxed);
+}
+
+//--------------------------------------------------------------------------------------------------
 size_t AudioPlayer::onMoreDataRequired(void* data, size_t size)
 {
     if (work_queue_.empty())
@@ -87,7 +96,10 @@ size_t AudioPlayer::onMoreDataRequired(void* data, size_t size)
         }
 
         if (work_queue_.empty())
+        {
+            applied_volume_ = volume_.load(std::memory_order_relaxed);
             return 0;
+        }
     }
 
     size_t target_pos = 0;
@@ -121,7 +133,27 @@ size_t AudioPlayer::onMoreDataRequired(void* data, size_t size)
         }
     }
 
+    applyVolume(reinterpret_cast<qint16*>(data), target_pos / sizeof(qint16));
     return target_pos;
+}
+
+//--------------------------------------------------------------------------------------------------
+void AudioPlayer::applyVolume(qint16* samples, size_t count)
+{
+    const float volume = volume_.load(std::memory_order_relaxed);
+    if (volume == 1.0f && applied_volume_ == 1.0f)
+        return;
+
+    // A sudden change of the volume causes a click. Thus, the volume changes gradually.
+    const float step = (volume - applied_volume_) / static_cast<float>(count);
+
+    for (size_t i = 0; i < count; ++i)
+    {
+        const float sample_volume = applied_volume_ + step * static_cast<float>(i + 1);
+        samples[i] = static_cast<qint16>(static_cast<float>(samples[i]) * sample_volume);
+    }
+
+    applied_volume_ = volume;
 }
 
 //--------------------------------------------------------------------------------------------------
