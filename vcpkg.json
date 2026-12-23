@@ -18,6 +18,7 @@
         }
       ]
     },
+    "dav1d",
     "gtest",
     {
       "name": "harfbuzz",
