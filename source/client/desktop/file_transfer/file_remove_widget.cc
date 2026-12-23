@@ -92,7 +92,7 @@ void FileRemoveWidget::requestStop()
 
     stopping_ = true;
 
-    ui->label_task->setText(tr("Cancel removal of files."));
+    ui->label_task->setText(tr("Cancel removal of files"));
     ui->button_cancel->setEnabled(false);
 
     emit sig_stop();
@@ -154,7 +154,7 @@ void FileRemoveWidget::setCurrentProgress(const QString& name, int percentage)
     if (queue_building_)
     {
         queue_building_ = false;
-        ui->label_task->setText(tr("Deleting items."));
+        ui->label_task->setText(tr("Deleting items"));
     }
 
     ui->label_current_item->setText(label_metrics_->elidedText(

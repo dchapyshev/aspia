@@ -105,7 +105,7 @@ void FileTransferWidget::requestStop()
 
     stopping_ = true;
 
-    ui->label_task->setText(tr("Cancel transfer of files."));
+    ui->label_task->setText(tr("Cancel transfer of files"));
     ui->button_cancel->setEnabled(false);
 
     emit sig_stop();
@@ -170,7 +170,7 @@ void FileTransferWidget::setCurrentItem(const QString& source_path, const QStrin
     if (task_queue_building_)
     {
         task_queue_building_ = false;
-        ui->label_task->setText(tr("Copying items."));
+        ui->label_task->setText(tr("Copying items"));
 
         ui->progress_total->setRange(0, 100);
         ui->progress_current->setRange(0, 100);
