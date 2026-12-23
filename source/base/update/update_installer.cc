@@ -192,7 +192,10 @@ bool UpdateInstaller::isSupported(const QString& format)
 
     // ALT Linux installs rpm packages with apt-get.
     if (format == "rpm")
-        return !QStandardPaths::findExecutable("dnf").isEmpty() || LinuxUtil::isAltLinux();
+    {
+        return !QStandardPaths::findExecutable("dnf").isEmpty() || LinuxUtil::isAltLinux() ||
+            LinuxUtil::isSuse();
+    }
 
     return false;
 #elif defined(Q_OS_MACOS)
@@ -342,11 +345,13 @@ bool UpdateInstaller::startInstaller()
     // The installer of the system puts the package where the package itself says it goes.
     arguments << "installer" << "-pkg" << file_path_ << "-target" << "/";
 #else
-    // Both managers install a local file and pull in what it depends on.
+    // Each manager installs a local file and the packages that are necessary for this file.
     if (update_info_.format() == "deb")
         arguments << "apt-get" << "install" << "-y" << file_path_;
     else if (update_info_.format() == "rpm" && LinuxUtil::isAltLinux())
         arguments << "apt-get" << "install" << "-y" << file_path_;
+    else if (update_info_.format() == "rpm" && LinuxUtil::isSuse())
+        arguments << "zypper" << "--non-interactive" << "install" << "--allow-unsigned-rpm" << file_path_;
     else if (update_info_.format() == "rpm")
         arguments << "dnf" << "install" << "-y" << file_path_;
     else
