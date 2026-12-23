@@ -39,10 +39,10 @@ std::unique_ptr<VideoEncoder> VideoEncoder::create(proto::video::Encoding encodi
         case proto::video::ENCODING_VP9:
             return std::make_unique<VideoEncoderVpx>();
 
-#if !defined(Q_OS_ANDROID)
+#if !defined(Q_OS_ANDROID) && !defined(Q_PROCESSOR_X86_32)
         case proto::video::ENCODING_AV1:
             return std::make_unique<VideoEncoderAom>();
-#endif // !defined(Q_OS_ANDROID)
+#endif // !defined(Q_OS_ANDROID) && !defined(Q_PROCESSOR_X86_32)
 
         default:
             LOG(ERROR) << "Unsupported video encoding:" << encoding;
