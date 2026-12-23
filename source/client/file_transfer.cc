@@ -21,7 +21,6 @@
 #include "base/location.h"
 #include "base/logging.h"
 #include "client/file_transfer_queue_builder.h"
-#include "common/file_packet.h"
 
 namespace {
 
@@ -297,16 +296,10 @@ void FileTransfer::targetReply(
         const qint64 full_task_size = frontTask().size();
         if (full_task_size && total_size_)
         {
-            qint64 packet_size = kMaxFilePacketSize;
+            const qint64 packet_size = std::min(static_cast<qint64>(request.packet().data().size()),
+                                                full_task_size - task_transfered_size_);
 
             task_transfered_size_ += packet_size;
-
-            if (task_transfered_size_ > full_task_size)
-            {
-                packet_size = task_transfered_size_ - full_task_size;
-                task_transfered_size_ = full_task_size;
-            }
-
             total_transfered_size_ += packet_size;
             bytes_per_time_ += packet_size;
 
@@ -450,6 +443,8 @@ void FileTransfer::doNextTask()
 
     if (!tasks_.empty())
     {
+        total_transfered_size_ += frontTask().size() - task_transfered_size_;
+
         // Delete the task only after confirmation of its successful execution.
         tasks_.pop_front();
     }

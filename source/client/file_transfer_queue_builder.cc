@@ -138,6 +138,9 @@ bool FileTransferQueueBuilder::addPendingTask(const QString& source_dir,
         return false;
     }
 
+    if (is_directory)
+        size = 0;
+
     total_size_ += size;
 
     QString source_path = joinPath(source_dir, item_name);
