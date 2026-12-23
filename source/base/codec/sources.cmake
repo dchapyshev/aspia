@@ -40,6 +40,8 @@ collect_sources(SOURCE_BASE_CODEC
     vector_math.h
     video_decoder.cc
     video_decoder.h
+    video_decoder_dav1d.cc
+    video_decoder_dav1d.h
     video_decoder_vpx.cc
     video_decoder_vpx.h
     video_encoder.cc

@@ -19,6 +19,7 @@
 #include "base/codec/video_decoder.h"
 
 #include "base/logging.h"
+#include "base/codec/video_decoder_dav1d.h"
 #include "base/codec/video_decoder_vpx.h"
 #include "proto/desktop_video.h"
 
@@ -31,6 +32,9 @@ std::unique_ptr<VideoDecoder> VideoDecoder::create(proto::video::Encoding encodi
         case proto::video::ENCODING_VP8:
         case proto::video::ENCODING_VP9:
             return VideoDecoderVpx::create(encoding);
+
+        case proto::video::ENCODING_AV1:
+            return VideoDecoderDav1d::create();
 
         default:
             LOG(ERROR) << "Unsupported video encoding:" << encoding;

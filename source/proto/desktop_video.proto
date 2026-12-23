@@ -43,6 +43,7 @@ enum Encoding
     ENCODING_VP8     = 2;
     ENCODING_VP9     = 4;
     // Field 8 (H264) is deprecated.
+    ENCODING_AV1     = 16;
 }
 
 enum ScreenCapturerType

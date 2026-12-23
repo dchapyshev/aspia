@@ -150,6 +150,7 @@ QString encoderToString(quint32 type)
     {
         case proto::video::ENCODING_VP8: return "VP8";
         case proto::video::ENCODING_VP9: return "VP9";
+        case proto::video::ENCODING_AV1: return "AV1";
         default: return "UNKNOWN";
     }
 }

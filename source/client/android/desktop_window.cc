@@ -947,6 +947,7 @@ void DesktopWindow::sendCapabilities()
 
     add_flag(kFlagVideoVP8, true);
     add_flag(kFlagVideoVP9, true);
+    add_flag(kFlagVideoAV1, true);
     add_flag(kFlagAudioOpus, true);
 
     sendMessage(proto::desktop::CHANNEL_ID_CONTROL, serialize(message));
