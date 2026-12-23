@@ -27,6 +27,7 @@ class Button;
 class ComboBox;
 class Label;
 class LineEdit;
+class Slider;
 class Switch;
 
 class ProfileEditor final : public QWidget
@@ -50,6 +51,7 @@ signals:
 
 private slots:
     void onProfilesChanged();
+    void onVolumeChanged(int percent);
     void onSaveClicked();
     void onDeleteClicked();
 
@@ -58,7 +60,8 @@ private:
     void showError(const QString& message);
 
     LineEdit* edit_name_ = nullptr;
-    Switch* switch_audio_ = nullptr;
+    Label* label_volume_ = nullptr;
+    Slider* slider_volume_ = nullptr;
     Switch* switch_clipboard_ = nullptr;
     Switch* switch_cursor_shape_ = nullptr;
     Switch* switch_cursor_position_ = nullptr;

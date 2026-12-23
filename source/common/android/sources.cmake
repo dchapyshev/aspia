@@ -63,6 +63,8 @@ collect_sources(SOURCE_COMMON_ANDROID
     scroll_area.h
     scroll_indicator.cc
     scroll_indicator.h
+    slider.cc
+    slider.h
     switch.cc
     switch.h
     tab_bar.cc

@@ -76,14 +76,11 @@ signals:
     void sig_screenSelected(const proto::screen::Screen& screen);
     void sig_powerControl(proto::power::Control::Action action);
     void sig_switchSession(quint32 session_id);
-
-    // Session control fed to the network worker.
     void sig_startConnection(std::shared_ptr<SessionState> session_state);
     void sig_sessionReady();
     void sig_sendMessage(quint8 channel_id, const QByteArray& buffer);
-
-    // Pushes the cursor configuration to the video worker.
     void sig_cursorConfigChanged(bool shape_enabled, bool position_enabled);
+    void sig_audioVolumeChanged(int percent);
 
 protected:
     // QWidget implementation.

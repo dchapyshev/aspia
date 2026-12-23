@@ -664,6 +664,8 @@ void DesktopWindow::startNewSession()
 
     connect(this, &DesktopWindow::sig_cursorConfigChanged, video_worker_, &VideoWorker::onCursorConfigChanged,
             Qt::QueuedConnection);
+    connect(this, &DesktopWindow::sig_audioVolumeChanged, audio_worker_, &AudioWorker::onVolumeChanged,
+            Qt::QueuedConnection);
 
     connect(video_worker_, &VideoWorker::sig_frameChanged,
             this, &DesktopWindow::onFrameChanged, Qt::QueuedConnection);
@@ -675,6 +677,7 @@ void DesktopWindow::startNewSession()
             this, &DesktopWindow::onCursorPositionChanged, Qt::QueuedConnection);
 
     emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
 
     clipboard_.reset(desktop_config_.clipboard() ? Clipboard::create(this) : nullptr);
     if (clipboard_)

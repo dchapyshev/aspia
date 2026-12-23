@@ -32,6 +32,7 @@
 #include "common/android/line_edit.h"
 #include "common/android/message_dialog.h"
 #include "common/android/scroll_area.h"
+#include "common/android/slider.h"
 #include "common/android/switch.h"
 
 namespace {
@@ -46,7 +47,8 @@ constexpr int kSectionSpacing = 24;
 ProfileEditor::ProfileEditor(QWidget* parent)
     : QWidget(parent),
       edit_name_(new LineEdit()),
-      switch_audio_(new Switch(tr("Enable audio"))),
+      label_volume_(new Label()),
+      slider_volume_(new Slider()),
       switch_clipboard_(new Switch(tr("Enable clipboard"))),
       switch_cursor_shape_(new Switch(tr("Show shape of remote cursor"))),
       switch_cursor_position_(new Switch(tr("Show position of remote cursor"))),
@@ -64,6 +66,8 @@ ProfileEditor::ProfileEditor(QWidget* parent)
 {
     edit_name_->setLabel(tr("Name"));
     edit_name_->setMaxLength(ProfileConfig::kMaxNameLength);
+
+    slider_volume_->setRange(0, 100);
 
     combo_quality_->setLabel(tr("Quality"));
     combo_quality_->addItem(tr("Automatic"), kAutoQuality);
@@ -94,7 +98,6 @@ ProfileEditor::ProfileEditor(QWidget* parent)
 
     form_layout->addSpacing(kSectionSpacing);
     form_layout->addWidget(new Label(tr("Remote Desktop"), Label::Role::CAPTION));
-    form_layout->addWidget(switch_audio_);
     form_layout->addWidget(switch_clipboard_);
     form_layout->addWidget(switch_cursor_shape_);
     form_layout->addWidget(switch_cursor_position_);
@@ -103,6 +106,11 @@ ProfileEditor::ProfileEditor(QWidget* parent)
     form_layout->addWidget(switch_lock_at_disconnect_);
     form_layout->addWidget(switch_block_input_);
     form_layout->addWidget(combo_quality_);
+
+    form_layout->addSpacing(kSectionSpacing);
+    form_layout->addWidget(new Label(tr("Desktop Audio"), Label::Role::CAPTION));
+    form_layout->addWidget(label_volume_);
+    form_layout->addWidget(slider_volume_);
 
     form_layout->addSpacing(kSectionSpacing);
     form_layout->addWidget(new Label(tr("UDP Connections"), Label::Role::CAPTION));
@@ -130,6 +138,7 @@ ProfileEditor::ProfileEditor(QWidget* parent)
 
     connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &ProfileEditor::onProfilesChanged);
+    connect(slider_volume_, &Slider::valueChanged, this, &ProfileEditor::onVolumeChanged);
     connect(save, &Button::clicked, this, &ProfileEditor::onSaveClicked);
     connect(button_delete_, &Button::clicked, this, &ProfileEditor::onDeleteClicked);
 }
@@ -227,6 +236,13 @@ void ProfileEditor::onProfilesChanged()
 }
 
 //--------------------------------------------------------------------------------------------------
+void ProfileEditor::onVolumeChanged(int percent)
+{
+    const QString level = percent > 0 ? QString("%1%").arg(percent) : tr("Disabled");
+    label_volume_->setText(tr("Volume Level: %1").arg(level));
+}
+
+//--------------------------------------------------------------------------------------------------
 void ProfileEditor::onSaveClicked()
 {
     ProfileStore store;
@@ -277,9 +293,7 @@ void ProfileEditor::onSaveClicked()
         profile.setName(name);
     }
 
-    if (switch_audio_->isChecked() != (desktop_config_.audio_volume() > 0))
-        desktop_config_.set_audio_volume(switch_audio_->isChecked() ? 100 : 0);
-
+    desktop_config_.set_audio_volume(static_cast<quint32>(slider_volume_->value()));
     desktop_config_.set_clipboard(switch_clipboard_->isChecked());
     desktop_config_.set_cursor_shape(switch_cursor_shape_->isChecked());
     desktop_config_.set_cursor_position(switch_cursor_position_->isChecked());
@@ -349,7 +363,8 @@ void ProfileEditor::onDeleteClicked()
 //--------------------------------------------------------------------------------------------------
 void ProfileEditor::showParameters(const proto::control::Config& desktop_config, quint32 udp_methods)
 {
-    switch_audio_->setChecked(desktop_config.audio_volume() > 0);
+    slider_volume_->setValue(static_cast<int>(desktop_config.audio_volume()));
+    onVolumeChanged(slider_volume_->value());
     switch_clipboard_->setChecked(desktop_config.clipboard());
     switch_cursor_shape_->setChecked(desktop_config.cursor_shape());
     switch_cursor_position_->setChecked(desktop_config.cursor_position());
