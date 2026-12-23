@@ -134,7 +134,6 @@ ProfilesTab::ProfilesTab(QWidget* parent)
     connect(ui->action_rename, &QAction::triggered, this, &ProfilesTab::onRenameProfile);
     connect(ui->action_delete, &QAction::triggered, this, &ProfilesTab::onDeleteProfile);
 
-    connect(ui->checkbox_audio, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->checkbox_clipboard, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->checkbox_cursor_shape, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->checkbox_enable_cursor_pos, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
@@ -143,6 +142,19 @@ ProfilesTab::ProfilesTab(QWidget* parent)
     connect(ui->checkbox_lock_at_disconnect, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->checkbox_block_remote_input, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->checkbox_send_key_combinations, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
+
+    connect(ui->slider_audio_volume, &QSlider::sliderMoved, this, &ProfilesTab::onAudioVolumeChanged);
+    connect(ui->slider_audio_volume, &QSlider::valueChanged, this, &ProfilesTab::onAudioVolumeChanged);
+    connect(ui->slider_audio_volume, &QSlider::valueChanged, this, &ProfilesTab::onDesktopFeatureChanged);
+    connect(ui->button_audio_min, &QToolButton::clicked, this, [this]()
+    {
+        ui->slider_audio_volume->setValue(ui->slider_audio_volume->minimum());
+    });
+    connect(ui->button_audio_max, &QToolButton::clicked, this, [this]()
+    {
+        ui->slider_audio_volume->setValue(ui->slider_audio_volume->maximum());
+    });
+
     connect(ui->combo_resolution, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->combo_quality, QOverload<int>::of(&QComboBox::currentIndexChanged),
@@ -380,6 +392,13 @@ void ProfilesTab::onDesktopFeatureChanged()
 }
 
 //--------------------------------------------------------------------------------------------------
+void ProfilesTab::onAudioVolumeChanged(int volume)
+{
+    const QString level = volume > 0 ? QString("%1%").arg(volume) : tr("Disabled");
+    ui->label_audio_volume->setText(tr("Volume Level: %1").arg(level));
+}
+
+//--------------------------------------------------------------------------------------------------
 void ProfilesTab::onSelectRecordingPath()
 {
     LOG(INFO) << "[ACTION] Select recording path";
@@ -491,7 +510,8 @@ void ProfilesTab::showProfile(bool warn)
     for (QWidget* control : controls)
         blockers.emplace_back(control);
 
-    ui->checkbox_audio->setChecked(desktop_config.audio());
+    ui->slider_audio_volume->setValue(static_cast<int>(desktop_config.audio_volume()));
+    onAudioVolumeChanged(ui->slider_audio_volume->value());
     ui->checkbox_clipboard->setChecked(desktop_config.clipboard());
     ui->checkbox_cursor_shape->setChecked(desktop_config.cursor_shape());
     ui->checkbox_enable_cursor_pos->setChecked(desktop_config.cursor_position());
@@ -533,7 +553,7 @@ void ProfilesTab::showProfile(bool warn)
 ProfileConfig ProfilesTab::profileFromUi() const
 {
     proto::control::Config desktop_config;
-    desktop_config.set_audio(ui->checkbox_audio->isChecked());
+    desktop_config.set_audio_volume(static_cast<quint32>(ui->slider_audio_volume->value()));
     desktop_config.set_clipboard(ui->checkbox_clipboard->isChecked());
     desktop_config.set_cursor_shape(ui->checkbox_cursor_shape->isChecked());
     desktop_config.set_cursor_position(ui->checkbox_enable_cursor_pos->isChecked());

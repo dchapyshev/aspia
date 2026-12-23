@@ -57,6 +57,7 @@ private slots:
     void onContextMenu(const QPoint& pos);
     void onProfilesChanged();
     void onDesktopFeatureChanged();
+    void onAudioVolumeChanged(int volume);
     void onSelectRecordingPath();
 
 private:

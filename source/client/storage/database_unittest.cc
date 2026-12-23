@@ -1192,7 +1192,7 @@ TEST_F(DatabaseTest, RemovedProfileLeavesItsHostsOnTheDefaultOne)
 TEST_F(DatabaseTest, SessionRunsOnTheProfileOfItsHost)
 {
     proto::control::Config office_desktop = defaultDesktopConfig();
-    office_desktop.set_audio(false);
+    office_desktop.set_audio_volume(0);
 
     ProfileConfig office;
     office.setName("office");

@@ -533,7 +533,7 @@ bool HostConfig::hasPermanentId() const
 proto::control::Config defaultDesktopConfig()
 {
     proto::control::Config config;
-    config.set_audio(true);
+    config.set_audio_volume(100);
     config.set_cursor_shape(true);
     config.set_cursor_position(false);
     config.set_clipboard(true);

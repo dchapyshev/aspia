@@ -248,7 +248,7 @@ void DesktopIpcWorker::onClientConfigured()
         if (!client->isOpusSupported())
             opus_supported = false;
 
-        merged_config.set_audio(merged_config.audio() || config->audio());
+        merged_config.set_audio_volume(std::max(merged_config.audio_volume(), config->audio_volume()));
         merged_config.set_effects(merged_config.effects() && config->effects());
         merged_config.set_wallpaper(merged_config.wallpaper() && config->wallpaper());
         merged_config.set_block_input(merged_config.block_input() || config->block_input());
@@ -278,7 +278,7 @@ void DesktopIpcWorker::onClientConfigured()
     is_lock_at_disconnect_ = merged_config.lock_at_disconnect();
 
     emit sig_configure(merged_config, vp9_supported);
-    emit sig_audioEnabled(merged_config.audio() && opus_supported);
+    emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
     emit sig_blockInput(merged_config.block_input());
 
     onPreferredSizeChanged();

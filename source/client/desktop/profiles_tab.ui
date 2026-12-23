@@ -100,13 +100,6 @@
                 </property>
                 <layout class="QVBoxLayout" name="verticalLayout_2">
                  <item>
-                  <widget class="QCheckBox" name="checkbox_audio">
-                   <property name="text">
-                    <string>Enable audio</string>
-                   </property>
-                  </widget>
-                 </item>
-                 <item>
                   <widget class="QCheckBox" name="checkbox_clipboard">
                    <property name="text">
                     <string>Enable clipboard</string>
@@ -161,6 +154,82 @@
                     <string>Send key combinations</string>
                    </property>
                   </widget>
+                 </item>
+                </layout>
+               </widget>
+              </item>
+              <item>
+               <widget class="QGroupBox" name="groupbox_audio">
+                <property name="sizePolicy">
+                 <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                  <horstretch>0</horstretch>
+                  <verstretch>0</verstretch>
+                 </sizepolicy>
+                </property>
+                <property name="title">
+                 <string>Desktop Audio</string>
+                </property>
+                <layout class="QVBoxLayout" name="layout_audio">
+                 <item>
+                  <widget class="QLabel" name="label_audio_volume">
+                   <property name="text">
+                    <string notr="true"/>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <layout class="QHBoxLayout" name="layout_audio_volume">
+                   <item>
+                    <widget class="QToolButton" name="button_audio_min">
+                     <property name="icon">
+                      <iconset resource="../../common/resources/common.qrc">
+                       <normaloff>:/img/speaker-0.svg</normaloff>:/img/speaker-0.svg</iconset>
+                     </property>
+                     <property name="iconSize">
+                      <size>
+                       <width>24</width>
+                       <height>24</height>
+                      </size>
+                     </property>
+                     <property name="autoRaise">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QSlider" name="slider_audio_volume">
+                     <property name="maximum">
+                      <number>100</number>
+                     </property>
+                     <property name="value">
+                      <number>100</number>
+                     </property>
+                     <property name="tracking">
+                      <bool>false</bool>
+                     </property>
+                     <property name="orientation">
+                      <enum>Qt::Orientation::Horizontal</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QToolButton" name="button_audio_max">
+                     <property name="icon">
+                      <iconset resource="../../common/resources/common.qrc">
+                       <normaloff>:/img/speaker-3.svg</normaloff>:/img/speaker-3.svg</iconset>
+                     </property>
+                     <property name="iconSize">
+                      <size>
+                       <width>24</width>
+                       <height>24</height>
+                      </size>
+                     </property>
+                     <property name="autoRaise">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
                  </item>
                 </layout>
                </widget>

@@ -222,7 +222,7 @@ void PortableDesktopWorker::onClientConfigured()
         if (!entry.client->isOpusSupported())
             opus_supported = false;
 
-        merged_config.set_audio(merged_config.audio() || config->audio());
+        merged_config.set_audio_volume(std::max(merged_config.audio_volume(), config->audio_volume()));
         merged_config.set_effects(merged_config.effects() && config->effects());
         merged_config.set_wallpaper(merged_config.wallpaper() && config->wallpaper());
         merged_config.set_cursor_position(merged_config.cursor_position() || config->cursor_position());
@@ -248,7 +248,7 @@ void PortableDesktopWorker::onClientConfigured()
               << "opus:" << opus_supported;
 
     emit sig_configure(merged_config, vp9_supported);
-    emit sig_audioEnabled(merged_config.audio() && opus_supported);
+    emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
 
     onPreferredSizeChanged();
 }

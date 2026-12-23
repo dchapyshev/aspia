@@ -1334,7 +1334,7 @@ TEST_F(BackupTest, RemovedCredentialsTakeTheirLinksOutOfTheFile)
 TEST_F(BackupTest, ProfileKeepsItsParametersThroughTheFile)
 {
     proto::control::Config desktop_config = defaultDesktopConfig();
-    desktop_config.set_audio(false);
+    desktop_config.set_audio_volume(0);
     desktop_config.set_disable_key_combinations(true);
     desktop_config.set_record_sessions(true);
     desktop_config.set_recording_path("/records");

@@ -74,7 +74,7 @@ TEST_F(ProfileStoreTest, DefaultProfileComesWithTheDatabase)
     EXPECT_EQ(all.back().name(), QString("Aaa"));
 
     proto::control::Config config = defaultDesktopConfig();
-    config.set_audio(false);
+    config.set_audio_volume(0);
     config.set_block_input(true);
     config.set_record_sessions(true);
     config.set_recording_path("/records");
@@ -105,7 +105,7 @@ TEST_F(ProfileStoreTest, DefaultProfileComesWithTheDatabase)
 TEST_F(ProfileStoreTest, ProfileSurvivesARoundTrip)
 {
     proto::control::Config desktop_config = defaultDesktopConfig();
-    desktop_config.set_audio(false);
+    desktop_config.set_audio_volume(0);
     desktop_config.set_quality(kHighQuality);
     desktop_config.set_record_sessions(true);
     desktop_config.set_recording_path("/records");

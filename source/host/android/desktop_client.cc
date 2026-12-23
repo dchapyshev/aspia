@@ -192,7 +192,7 @@ void DesktopClient::handleControl(const QByteArray& buffer)
             preferred_size_.setHeight(config.preferred_size().height());
         }
 
-        audio_enabled_ = config.audio();
+        audio_enabled_ = config.audio_volume() > 0;
         quality_ = config.quality();
         configured_ = true;
         emit sig_configured();

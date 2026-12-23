@@ -20,6 +20,7 @@
 #define CLIENT_AUDIO_PLAYER_H
 
 #include <QtClassHelperMacros>
+#include <QtTypes>
 
 #include <atomic>
 #include <memory>
