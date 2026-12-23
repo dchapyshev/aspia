@@ -26,6 +26,7 @@
 #include "common/desktop/diagnostics.h"
 #include "common/desktop/ui_about_dialog.h"
 
+#include <aom/aom_codec.h>
 #include <asio/version.hpp>
 #include <curl/curl.h>
 #include <enet/enet.h>
@@ -63,6 +64,7 @@ const char* kThirdParty[] =
     "asio &copy; 2003-2018 Christopher M. Kohlhoff; Boost Software License 1.0",
     "curl &copy; 1996-2022 Daniel Stenberg, and many contributors; CURL License",
     "enet &copy; 2002-2024 Lee Salzman; MIT License",
+    "libaom &copy; 2016, Alliance for Open Media; BSD 2-Clause License",
     "libvpx &copy; 2010, The WebM Project authors; BSD 3-Clause License",
     "libvterm &copy; 2008 Paul Evans; MIT License",
     "libwebm &copy; 2010, Google Inc.; BSD 3-Clause License",
@@ -233,6 +235,7 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
     add_version("enet", QString("%1.%2.%3")
         .arg(ENET_VERSION_MAJOR).arg(ENET_VERSION_MINOR).arg(ENET_VERSION_PATCH));
 
+    add_version("libaom", aom_codec_version_str());
     add_version("libvpx", vpx_codec_version_str());
     add_version("libyuv", QString::number(LIBYUV_VERSION));
     add_version("openssl", OpenSSL_version(OPENSSL_VERSION));

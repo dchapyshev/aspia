@@ -91,6 +91,10 @@ set(THIRD_PARTY_LIBS
     vterm
     yuv)
 
+if (NOT ANDROID)
+    list(APPEND THIRD_PARTY_LIBS AOM::aom)
+endif()
+
 if (LINUX OR APPLE)
     list(APPEND THIRD_PARTY_LIBS ICU::uc)
 endif()

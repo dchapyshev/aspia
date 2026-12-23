@@ -92,6 +92,10 @@ find_package(unofficial-nayuki-qr-code-generator CONFIG REQUIRED)
 find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
 
+if (NOT ANDROID)
+    find_package(AOM CONFIG REQUIRED)
+endif()
+
 if (WIN32)
     find_package(Qt6EntryPointPrivate CONFIG REQUIRED)
     find_package(WDK REQUIRED)
