@@ -1208,37 +1208,37 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="102"/>
+        <location filename="../client/desktop/client_window.cc" line="103"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>호스트 다시 연결 대기 시간이 초과되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="357"/>
+        <location filename="../client/desktop/client_window.cc" line="362"/>
         <source>Session started.</source>
         <translation>세션이 시작되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="369"/>
+        <location filename="../client/desktop/client_window.cc" line="374"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="373"/>
+        <location filename="../client/desktop/client_window.cc" line="378"/>
         <source>Connecting to host %1:%2...</source>
         <translation>%1:%2 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="414"/>
+        <location filename="../client/desktop/client_window.cc" line="419"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>호스트를 아직 사용할 수 없습니다. 다시 연결을 기다리는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="429"/>
+        <location filename="../client/desktop/client_window.cc" line="434"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>호스트 버전이 클라이언트 버전보다 최신입니다(%1 &gt; %2). 응용 프로그램을 업데이트하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="672"/>
+        <location filename="../client/desktop/client_window.cc" line="677"/>
         <source>The key of host %1 does not match the key saved at the first connection.
 
 This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
@@ -1251,38 +1251,38 @@ Replace the saved key and connect?</source>
 저장된 키를 바꾸고 연결하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="687"/>
+        <location filename="../client/desktop/client_window.cc" line="692"/>
         <source>Failed to replace the key of the host.</source>
         <translation>호스트의 키를 바꾸지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="182"/>
+        <location filename="../client/desktop/client_window.cc" line="183"/>
         <source>The specified router is unavailable.</source>
         <translation>지정한 라우터를 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="184"/>
+        <location filename="../client/desktop/client_window.cc" line="185"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>라우터의 데이터가 손상되었습니다. 라우터를 편집하여 다시 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="186"/>
+        <location filename="../client/desktop/client_window.cc" line="187"/>
         <source>The specified router is offline.</source>
         <translation>지정한 라우터가 오프라인 상태입니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="173"/>
-        <location filename="../client/desktop/client_window.cc" line="193"/>
+        <location filename="../client/desktop/client_window.cc" line="174"/>
+        <location filename="../client/desktop/client_window.cc" line="194"/>
         <source>Requesting connection to the host...</source>
         <translation>호스트에 연결을 요청하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="203"/>
+        <location filename="../client/desktop/client_window.cc" line="204"/>
         <source>Connection offer received.</source>
         <translation>연결 제안을 받았습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="218"/>
+        <location filename="../client/desktop/client_window.cc" line="219"/>
         <source>Error requesting connection via router.</source>
         <translation>라우터를 통한 연결을 요청하는 동안 오류가 발생했습니다.</translation>
     </message>
@@ -2637,263 +2637,269 @@ Credentials replaced: %2</source>
 <context>
     <name>DesktopToolBar</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="120"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="123"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="121"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="124"/>
         <source>Lock toolbar</source>
         <translation>도구 모음 잠금</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="132"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="133"/>
         <source>Auto size</source>
         <translation>자동 크기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="135"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="136"/>
         <source>Automatic window size</source>
         <translation>자동 창 크기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="147"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="148"/>
         <source>Full screen</source>
         <translation>전체 화면</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="150"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="151"/>
         <source>Switch to full screen mode or back</source>
         <translation>전체 화면 모드로 전환하거나 돌아가기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="161"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="162"/>
         <source>Automatic scrolling</source>
         <translation>자동 스크롤</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="172"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="173"/>
         <source>Send key combinations</source>
         <translation>키 조합 보내기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="184"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="185"/>
         <source>Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="188"/>
         <source>Send Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete 보내기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="199"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="202"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="200"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="203"/>
         <source>Advanced menu</source>
         <translation>고급 메뉴</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="207"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
         <source>Save screenshot...</source>
         <translation>스크린샷 저장...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
         <source>Terminal</source>
         <translation>터미널</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="234"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="237"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
         <source>File transfer</source>
         <translation>파일 전송</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1136"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>배율</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="254"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
         <source>Power control</source>
         <translation>전원 제어</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="269"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
         <source>Shutdown</source>
         <translation>시스템 종료</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="278"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
         <source>Reboot</source>
         <translation>다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="287"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
         <source>Logoff</source>
         <translation>로그오프</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="296"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
         <source>Lock</source>
         <translation>잠금</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
         <source>System Information</source>
         <translation>시스템 정보</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="314"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="317"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
         <source>Close session</source>
         <translation>세션 닫기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
         <source>Fit window</source>
         <translation>창에 맞추기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="385"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
         <source>Minimize</source>
         <translation>최소화</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="388"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
         <source>Minimize window</source>
         <translation>창 최소화</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
         <source>Statistics</source>
         <translation>통계</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="408"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
         <source>Reboot (Safe mode)</source>
         <translation>다시 시작 (안전 모드)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
         <source>Reboot in safe mode</source>
         <translation>안전 모드로 다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>클립보드를 키 입력으로 붙여넣기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <source>Volume</source>
+        <translation>볼륨</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
         <source>Chat</source>
         <translation>채팅</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>녹화 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="459"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
         <source>Task Manager</source>
         <translation>작업 관리자</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="474"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
         <source>Tools</source>
         <translation>도구</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="492"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
         <source>Key combinations</source>
         <translation>키 조합</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
         <source>Send key combination</source>
         <translation>키 조합 보내기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="507"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
         <source>Switch Session</source>
         <translation>세션 전환</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="467"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
         <source>Resolution selection</source>
         <translation>해상도 선택</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="580"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
         <source>Scripts</source>
         <translation>스크립트</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="643"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>원격 컴퓨터에서 &quot;%1&quot; 스크립트를 실행하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="691"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Stop recording</source>
         <translation>녹화 중지</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="944"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>원격 컴퓨터를 종료하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="992"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="974"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1007"/>
         <source>Confirmation</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="960"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="975"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>원격 컴퓨터를 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="968"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1001"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="983"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1016"/>
         <source>Wait for host</source>
         <translation>호스트 대기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="993"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1008"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>원격 컴퓨터를 안전 모드로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1025"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 끝내시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1055"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 잠그시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1</source>
         <translation>세션 %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1 (%2)</source>
         <translation>세션 %1 (%2)</translation>
     </message>
@@ -2969,22 +2975,22 @@ Credentials replaced: %2</source>
         <translation>호스트에 연결을 요청하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="818"/>
+        <location filename="../client/android/desktop_window.cc" line="821"/>
         <source>Connecting to host %1...</source>
         <translation>%1 호스트에 연결하는 중...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="824"/>
+        <location filename="../client/android/desktop_window.cc" line="827"/>
         <source>Connection established.</source>
         <translation>연결되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="847"/>
+        <location filename="../client/android/desktop_window.cc" line="850"/>
         <source>The connection to the host has been lost.</source>
         <translation>호스트와의 연결이 끊어졌습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="861"/>
+        <location filename="../client/android/desktop_window.cc" line="864"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>호스트 버전이 클라이언트보다 최신입니다. 응용 프로그램을 업데이트하십시오.</translation>
     </message>
@@ -3024,118 +3030,118 @@ Credentials replaced: %2</source>
         <translation>연결 끊기</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="697"/>
-        <location filename="../client/android/desktop_window.cc" line="754"/>
+        <location filename="../client/android/desktop_window.cc" line="700"/>
+        <location filename="../client/android/desktop_window.cc" line="757"/>
         <source>Back</source>
         <translation>뒤로</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="698"/>
+        <location filename="../client/android/desktop_window.cc" line="701"/>
         <source>Shutdown</source>
         <translation>시스템 종료</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="699"/>
+        <location filename="../client/android/desktop_window.cc" line="702"/>
         <source>Reboot</source>
         <translation>다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="704"/>
+        <location filename="../client/android/desktop_window.cc" line="707"/>
         <source>Safe Mode</source>
         <translation>안전 모드</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="705"/>
+        <location filename="../client/android/desktop_window.cc" line="708"/>
         <source>Logoff</source>
         <translation>로그오프</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="706"/>
+        <location filename="../client/android/desktop_window.cc" line="709"/>
         <source>Lock</source>
         <translation>잠금</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="722"/>
+        <location filename="../client/android/desktop_window.cc" line="725"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>원격 컴퓨터를 종료하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="726"/>
+        <location filename="../client/android/desktop_window.cc" line="729"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>원격 컴퓨터를 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="730"/>
+        <location filename="../client/android/desktop_window.cc" line="733"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>원격 컴퓨터를 안전 모드로 다시 시작하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="734"/>
+        <location filename="../client/android/desktop_window.cc" line="737"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 끝내시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="738"/>
+        <location filename="../client/android/desktop_window.cc" line="741"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>원격 컴퓨터의 사용자 세션을 잠그시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Confirmation</source>
         <translation>확인</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Yes</source>
         <translation>예</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1222"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1240"/>
         <source>Save File</source>
         <translation>파일 저장</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1241"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>PNG 이미지 (*.png);;BMP 이미지 (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1254"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1272"/>
         <source>Could not save image</source>
         <translation>이미지를 저장할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
         <source>Invalid user name or password.</source>
         <translation>사용자 이름 또는 암호가 잘못되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
         <source>The password has expired.</source>
         <translation>암호가 만료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
         <source>The account is locked out.</source>
         <translation>계정이 잠겨 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
         <source>The account is disabled.</source>
         <translation>계정이 사용 안 함 상태입니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1579"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>원격 컴퓨터에서 스크립트를 실행할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1582"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>원격 컴퓨터에서 다른 스크립트가 이미 실행 중입니다. 완료될 때까지 기다린 후 다시 시도하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1608"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
         <source>Script</source>
         <translation>스크립트</translation>
     </message>
@@ -3878,19 +3884,19 @@ Credentials replaced: %2</source>
         <translation>삭제 중</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
         <source>Local Computer</source>
         <translation>로컬 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="105"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="555"/>
         <source>Remote Computer</source>
         <translation>원격 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="362"/>
         <source>Session error: %1</source>
         <translation>세션 오류: %1</translation>
     </message>
@@ -5223,17 +5229,17 @@ Credentials replaced: %2</source>
         <translation>응용 프로그램을 잠그려면 모든 대화 상자를 닫으십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="923"/>
+        <location filename="../client/desktop/main_window.cc" line="924"/>
         <source>Unknown application</source>
         <translation>알 수 없는 응용 프로그램</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="926"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP 커넥터. 연결됨: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="927"/>
+        <location filename="../client/desktop/main_window.cc" line="928"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - AI 연결됨</translation>
     </message>
@@ -6347,170 +6353,180 @@ Replace the saved key and connect?</source>
 <context>
     <name>ProfileEditor</name>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="49"/>
-        <source>Enable audio</source>
-        <translation>오디오 사용</translation>
-    </message>
-    <message>
-        <location filename="../client/android/profile_editor.cc" line="50"/>
+        <location filename="../client/android/profile_editor.cc" line="52"/>
         <source>Enable clipboard</source>
         <translation>클립보드 사용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="51"/>
+        <location filename="../client/android/profile_editor.cc" line="53"/>
         <source>Show shape of remote cursor</source>
         <translation>원격 커서 모양 표시</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="52"/>
+        <location filename="../client/android/profile_editor.cc" line="54"/>
         <source>Show position of remote cursor</source>
         <translation>원격 커서 위치 표시</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="53"/>
+        <location filename="../client/android/profile_editor.cc" line="55"/>
         <source>Disable desktop effects</source>
         <translation>바탕 화면 효과 사용 안 함</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="54"/>
+        <location filename="../client/android/profile_editor.cc" line="56"/>
         <source>Disable desktop wallpaper</source>
         <translation>바탕 화면 배경 사용 안 함</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="55"/>
+        <location filename="../client/android/profile_editor.cc" line="57"/>
         <source>Lock computer at disconnect</source>
         <translation>연결이 끊길 때 컴퓨터 잠금</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="56"/>
+        <location filename="../client/android/profile_editor.cc" line="58"/>
         <source>Block remote input</source>
         <translation>원격 입력 차단</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="58"/>
+        <location filename="../client/android/profile_editor.cc" line="60"/>
         <source>Allow direct connections</source>
         <translation>직접 연결 허용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="59"/>
+        <location filename="../client/android/profile_editor.cc" line="61"/>
         <source>Allow UDP Hole Punching</source>
         <translation>UDP 홀 펀칭 허용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="60"/>
+        <location filename="../client/android/profile_editor.cc" line="62"/>
         <source>Allow PCP protocol</source>
         <translation>PCP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="61"/>
+        <location filename="../client/android/profile_editor.cc" line="63"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>NAT-PMP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="62"/>
+        <location filename="../client/android/profile_editor.cc" line="64"/>
         <source>Allow UPnP protocol</source>
         <translation>UPnP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="65"/>
+        <location filename="../client/android/profile_editor.cc" line="67"/>
         <source>Name</source>
         <translation>이름</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="68"/>
+        <location filename="../client/android/profile_editor.cc" line="72"/>
         <source>Quality</source>
         <translation>화질</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="69"/>
+        <location filename="../client/android/profile_editor.cc" line="73"/>
         <source>Automatic</source>
         <translation>자동</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="70"/>
+        <location filename="../client/android/profile_editor.cc" line="74"/>
         <source>Low</source>
         <translation>낮음</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="71"/>
+        <location filename="../client/android/profile_editor.cc" line="75"/>
         <source>Medium</source>
         <translation>보통</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="72"/>
+        <location filename="../client/android/profile_editor.cc" line="76"/>
         <source>High</source>
         <translation>높음</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="78"/>
+        <location filename="../client/android/profile_editor.cc" line="82"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Aspia 호스트 또는 호스트가 실행되는 운영 체제에서 지원하지 않는 설정은 적용되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="82"/>
+        <location filename="../client/android/profile_editor.cc" line="86"/>
         <source>Save</source>
         <translation>저장</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="84"/>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="88"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="96"/>
+        <location filename="../client/android/profile_editor.cc" line="100"/>
         <source>Remote Desktop</source>
         <translation>원격 데스크톱</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="108"/>
+        <location filename="../client/android/profile_editor.cc" line="111"/>
+        <source>Desktop Audio</source>
+        <translation>데스크톱 오디오</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="116"/>
         <source>UDP Connections</source>
         <translation>UDP 연결</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="202"/>
+        <location filename="../client/android/profile_editor.cc" line="211"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>프로필이 손상되었습니다. 수정하거나 삭제하십시오.</translation>
     </message>
     <message>
+        <location filename="../client/android/profile_editor.cc" line="241"/>
+        <source>Disabled</source>
+        <translation>사용 안 함</translation>
+    </message>
+    <message>
         <location filename="../client/android/profile_editor.cc" line="242"/>
+        <source>Volume Level: %1</source>
+        <translation>볼륨 수준: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="258"/>
         <source>Name cannot be empty.</source>
         <translation>이름은 비워 둘 수 없습니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/profile_editor.cc" line="249"/>
+        <location filename="../client/android/profile_editor.cc" line="265"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>이름이 너무 깁니다. 이름의 최대 길이는 %n자입니다.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="259"/>
+        <location filename="../client/android/profile_editor.cc" line="275"/>
         <source>Default</source>
         <translation>기본값</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="271"/>
+        <location filename="../client/android/profile_editor.cc" line="287"/>
         <source>A profile with this name already exists.</source>
         <translation>같은 이름의 프로필이 이미 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="320"/>
+        <location filename="../client/android/profile_editor.cc" line="336"/>
         <source>Failed to save the profile.</source>
         <translation>프로필을 저장하지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="331"/>
+        <location filename="../client/android/profile_editor.cc" line="347"/>
         <source>Delete Profile</source>
         <translation>프로필 삭제</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; 프로필을 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="339"/>
+        <location filename="../client/android/profile_editor.cc" line="355"/>
         <source>Failed to delete the profile.</source>
         <translation>프로필을 삭제하지 못했습니다.</translation>
     </message>
@@ -6524,131 +6540,131 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/desktop/profiles_tab.ui" line="105"/>
-        <source>Enable audio</source>
-        <translation>오디오 사용</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>클립보드 사용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Show shape of remote cursor</source>
         <translation>원격 커서 모양 표시</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show position of remote cursor</source>
         <translation>원격 커서 위치 표시</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Disable desktop effects</source>
         <translation>바탕 화면 효과 사용 안 함</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop wallpaper</source>
         <translation>바탕 화면 배경 사용 안 함</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Lock computer at disconnect</source>
         <translation>연결이 끊길 때 컴퓨터 잠금</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Block remote input</source>
         <translation>원격 입력 차단</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Send key combinations</source>
         <translation>키 조합 보내기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="170"/>
+        <source>Desktop Audio</source>
+        <translation>데스크톱 오디오</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="246"/>
         <source>Desktop Screen</source>
         <translation>데스크톱 화면</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="252"/>
         <source>Preferred resolution:</source>
         <translation>기본 해상도:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="272"/>
         <source>Quality:</source>
         <translation>화질:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="292"/>
         <source>Scale image to window size on the host side</source>
         <translation>호스트 측에서 이미지를 창 크기에 맞게 조정</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="308"/>
         <source>Desktop Recording</source>
         <translation>데스크톱 녹화</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="314"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>연결 시 자동으로 세션 녹화 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Write path:</source>
         <translation>저장 경로:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="358"/>
         <source>UDP Connections</source>
         <translation>UDP 연결</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="364"/>
         <source>Allow direct connections</source>
         <translation>직접 연결 허용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="371"/>
         <source>Allow UDP Hole Punching</source>
         <translation>UDP 홀 펀칭 허용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="378"/>
         <source>Allow PCP protocol</source>
         <translation>PCP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="385"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>NAT-PMP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="392"/>
         <source>Allow UPnP protocol</source>
         <translation>UPnP 프로토콜 허용</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="435"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Aspia 호스트 또는 호스트가 실행되는 운영 체제에서 지원하지 않는 설정은 적용되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="455"/>
         <source>Add Profile...</source>
         <translation>프로필 추가...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="464"/>
         <source>Rename Profile...</source>
         <translation>프로필 이름 바꾸기...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="473"/>
         <source>Delete Profile</source>
         <translation>프로필 삭제</translation>
     </message>
@@ -6678,86 +6694,96 @@ Replace the saved key and connect?</source>
         <translation>높음</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="264"/>
         <source>Add Profile</source>
         <translation>프로필 추가</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="274"/>
         <source>Unable to add profile.</source>
         <translation>프로필을 추가할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="296"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
         <source>Failed to read the profile.</source>
         <translation>프로필을 읽지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="300"/>
         <source>Rename Profile</source>
         <translation>프로필 이름 바꾸기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="315"/>
         <source>Unable to rename profile.</source>
         <translation>프로필 이름을 바꿀 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="333"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>&quot;%1&quot; 프로필을 삭제하시겠습니까?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="341"/>
         <source>Unable to delete profile.</source>
         <translation>프로필을 삭제할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="397"/>
+        <source>Disabled</source>
+        <translation>사용 안 함</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="398"/>
+        <source>Volume Level: %1</source>
+        <translation>볼륨 수준: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="407"/>
         <source>Choose path</source>
         <translation>경로 선택</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="433"/>
         <source>Failed to read the list of profiles.</source>
         <translation>프로필 목록을 읽지 못했습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="449"/>
         <source>Default</source>
         <translation>기본값</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="498"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>프로필이 손상되었습니다. 수정하거나 삭제하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="601"/>
         <source>Name:</source>
         <translation>이름:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="612"/>
         <source>Name cannot be empty.</source>
         <translation>이름은 비워 둘 수 없습니다.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="619"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>이름이 너무 깁니다. 이름의 최대 길이는 %n자입니다.</numerusform>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="638"/>
         <source>A profile with this name already exists.</source>
         <translation>같은 이름의 프로필이 이미 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="669"/>
         <source>Unable to save profile.</source>
         <translation>프로필을 저장할 수 없습니다.</translation>
     </message>
@@ -13564,7 +13590,7 @@ Replace the saved key and connect?</source>
 <context>
     <name>SystemInfoWindow</name>
     <message>
-        <location filename="../client/desktop/sys_info/system_info_window.cc" line="47"/>
+        <location filename="../client/desktop/sys_info/system_info_window.cc" line="46"/>
         <location filename="../host/ui/system_info_window.cc" line="51"/>
         <source>System Information</source>
         <translation>시스템 정보</translation>

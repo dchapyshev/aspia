@@ -1211,52 +1211,52 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="357"/>
+        <location filename="../client/desktop/client_window.cc" line="362"/>
         <source>Session started.</source>
         <translation>Sessão iniciada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="182"/>
+        <location filename="../client/desktop/client_window.cc" line="183"/>
         <source>The specified router is unavailable.</source>
         <translation>O roteador especificado está indisponível.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="184"/>
+        <location filename="../client/desktop/client_window.cc" line="185"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Os dados do roteador estão corrompidos. Edite o roteador e digite-os novamente.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="186"/>
+        <location filename="../client/desktop/client_window.cc" line="187"/>
         <source>The specified router is offline.</source>
         <translation>O roteador especificado está offline.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="369"/>
+        <location filename="../client/desktop/client_window.cc" line="374"/>
         <source>Connecting to host %1...</source>
         <translation>Conectando ao host %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="373"/>
+        <location filename="../client/desktop/client_window.cc" line="378"/>
         <source>Connecting to host %1:%2...</source>
         <translation>Conectando ao host %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="414"/>
+        <location filename="../client/desktop/client_window.cc" line="419"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>O host ainda não está disponível. Aguardando reconexão...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="102"/>
+        <location filename="../client/desktop/client_window.cc" line="103"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>Tempo limite ao aguardar a reconexão com o host.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="429"/>
+        <location filename="../client/desktop/client_window.cc" line="434"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>A versão do Host é mais recente que a versão do Client (%1 &gt; %2). Atualize o aplicativo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="672"/>
+        <location filename="../client/desktop/client_window.cc" line="677"/>
         <source>The key of host %1 does not match the key saved at the first connection.
 
 This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
@@ -1269,23 +1269,23 @@ Isso acontece quando o host é reinstalado ou suas chaves são recriadas. Caso c
 Substituir a chave salva e conectar?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="687"/>
+        <location filename="../client/desktop/client_window.cc" line="692"/>
         <source>Failed to replace the key of the host.</source>
         <translation>Falha ao substituir a chave do host.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="173"/>
-        <location filename="../client/desktop/client_window.cc" line="193"/>
+        <location filename="../client/desktop/client_window.cc" line="174"/>
+        <location filename="../client/desktop/client_window.cc" line="194"/>
         <source>Requesting connection to the host...</source>
         <translation>Solicitando conexão ao host...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="203"/>
+        <location filename="../client/desktop/client_window.cc" line="204"/>
         <source>Connection offer received.</source>
         <translation>Oferta de conexão recebida.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="218"/>
+        <location filename="../client/desktop/client_window.cc" line="219"/>
         <source>Error requesting connection via router.</source>
         <translation>Erro ao solicitar conexão via roteador.</translation>
     </message>
@@ -2648,263 +2648,269 @@ Credenciais substituídas: %2</translation>
 <context>
     <name>DesktopToolBar</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="120"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="123"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="121"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="124"/>
         <source>Lock toolbar</source>
         <translation>Bloquear barra de ferramentas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="132"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="133"/>
         <source>Auto size</source>
         <translation>Tamanho automático</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="135"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="136"/>
         <source>Automatic window size</source>
         <translation>Tamanho automático da janela</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="147"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="148"/>
         <source>Full screen</source>
         <translation>Tela cheia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="150"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="151"/>
         <source>Switch to full screen mode or back</source>
         <translation>Alternar para o modo de tela cheia ou voltar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="161"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="162"/>
         <source>Automatic scrolling</source>
         <translation>Rolagem automática</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="172"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="173"/>
         <source>Send key combinations</source>
         <translation>Enviar combinações de teclas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="184"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="185"/>
         <source>Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="188"/>
         <source>Send Ctrl+Alt+Delete</source>
         <translation>Enviar Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="199"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="202"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="200"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="203"/>
         <source>Advanced menu</source>
         <translation>Menu avançado</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="207"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
         <source>Save screenshot...</source>
         <translation>Salvar captura de tela...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="234"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="237"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
         <source>File transfer</source>
         <translation>Transferência de arquivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1136"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>Escala</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="254"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
         <source>Power control</source>
         <translation>Controle de energia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="269"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
         <source>Shutdown</source>
         <translation>Desligar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="278"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
         <source>Reboot</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="287"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
         <source>Logoff</source>
         <translation>Fazer logoff</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="296"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
         <source>Lock</source>
         <translation>Bloquear</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
         <source>System Information</source>
         <translation>Informações do sistema</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="314"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
         <source>Close</source>
         <translation>Fechar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="317"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
         <source>Close session</source>
         <translation>Fechar sessão</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
         <source>Fit window</source>
         <translation>Ajustar à janela</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="385"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
         <source>Minimize</source>
         <translation>Minimizar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="388"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
         <source>Minimize window</source>
         <translation>Minimizar janela</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
         <source>Statistics</source>
         <translation>Estatísticas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="408"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
         <source>Reboot (Safe mode)</source>
         <translation>Reiniciar (modo de segurança)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
         <source>Reboot in safe mode</source>
         <translation>Reiniciar em modo de segurança</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>Colar área de transferência como digitação</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <source>Volume</source>
+        <translation>Volume</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
         <source>Chat</source>
         <translation>Chat</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>Iniciar gravação</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="459"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
         <source>Task Manager</source>
         <translation>Gerenciador de Tarefas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="474"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
         <source>Tools</source>
         <translation>Ferramentas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="492"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
         <source>Key combinations</source>
         <translation>Combinações de teclas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
         <source>Send key combination</source>
         <translation>Enviar combinação de teclas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="507"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
         <source>Switch Session</source>
         <translation>Trocar sessão</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="467"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
         <source>Resolution selection</source>
         <translation>Seleção de resolução</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1</source>
         <translation>Sessão %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1 (%2)</source>
         <translation>Sessão %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="691"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Stop recording</source>
         <translation>Parar gravação</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="580"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
         <source>Scripts</source>
         <translation>Scripts</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="643"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>Tem certeza de que deseja executar o script &quot;%1&quot; no computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="944"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Tem certeza de que deseja desligar o computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="992"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="974"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1007"/>
         <source>Confirmation</source>
         <translation>Confirmação</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="960"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="975"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Tem certeza de que deseja reiniciar o computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="968"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1001"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="983"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1016"/>
         <source>Wait for host</source>
         <translation>Aguardar host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="993"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1008"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Tem certeza de que deseja reiniciar o computador remoto em modo de segurança?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1025"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Tem certeza de que deseja encerrar a sessão do usuário no computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1055"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Tem certeza de que deseja bloquear a sessão do usuário no computador remoto?</translation>
     </message>
@@ -2945,52 +2951,52 @@ Credenciais substituídas: %2</translation>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1222"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1240"/>
         <source>Save File</source>
         <translation>Salvar arquivo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1241"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>Imagem PNG (*.png);;Imagem BMP (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1254"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1272"/>
         <source>Could not save image</source>
         <translation>Não foi possível salvar a imagem</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
         <source>Invalid user name or password.</source>
         <translation>Nome de usuário ou senha incorretos.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
         <source>The password has expired.</source>
         <translation>A senha expirou.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
         <source>The account is locked out.</source>
         <translation>A conta está bloqueada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
         <source>The account is disabled.</source>
         <translation>A conta está desabilitada.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1579"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Falha ao executar o script no computador remoto.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1582"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>Outro script já está em execução no computador remoto. Aguarde a conclusão e tente novamente.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1608"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
         <source>Script</source>
         <translation>Script</translation>
     </message>
@@ -3030,22 +3036,22 @@ Credenciais substituídas: %2</translation>
         <translation>Conectando ao roteador...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="818"/>
+        <location filename="../client/android/desktop_window.cc" line="821"/>
         <source>Connecting to host %1...</source>
         <translation>Conectando ao host %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="824"/>
+        <location filename="../client/android/desktop_window.cc" line="827"/>
         <source>Connection established.</source>
         <translation>Conexão estabelecida.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="847"/>
+        <location filename="../client/android/desktop_window.cc" line="850"/>
         <source>The connection to the host has been lost.</source>
         <translation>A conexão com o host foi perdida.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="861"/>
+        <location filename="../client/android/desktop_window.cc" line="864"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>A versão do host é mais recente que a do cliente. Atualize o aplicativo.</translation>
     </message>
@@ -3085,68 +3091,68 @@ Credenciais substituídas: %2</translation>
         <translation>Desconectar</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="697"/>
-        <location filename="../client/android/desktop_window.cc" line="754"/>
+        <location filename="../client/android/desktop_window.cc" line="700"/>
+        <location filename="../client/android/desktop_window.cc" line="757"/>
         <source>Back</source>
         <translation>Voltar</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="698"/>
+        <location filename="../client/android/desktop_window.cc" line="701"/>
         <source>Shutdown</source>
         <translation>Desligar</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="699"/>
+        <location filename="../client/android/desktop_window.cc" line="702"/>
         <source>Reboot</source>
         <translation>Reiniciar</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="704"/>
+        <location filename="../client/android/desktop_window.cc" line="707"/>
         <source>Safe Mode</source>
         <translation>Modo de segurança</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="705"/>
+        <location filename="../client/android/desktop_window.cc" line="708"/>
         <source>Logoff</source>
         <translation>Fazer logoff</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="706"/>
+        <location filename="../client/android/desktop_window.cc" line="709"/>
         <source>Lock</source>
         <translation>Bloquear</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="722"/>
+        <location filename="../client/android/desktop_window.cc" line="725"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Tem certeza de que deseja desligar o computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="726"/>
+        <location filename="../client/android/desktop_window.cc" line="729"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Tem certeza de que deseja reiniciar o computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="730"/>
+        <location filename="../client/android/desktop_window.cc" line="733"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Tem certeza de que deseja reiniciar o computador remoto em modo de segurança?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="734"/>
+        <location filename="../client/android/desktop_window.cc" line="737"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Tem certeza de que deseja encerrar a sessão do usuário no computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="738"/>
+        <location filename="../client/android/desktop_window.cc" line="741"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Tem certeza de que deseja bloquear a sessão do usuário no computador remoto?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Confirmation</source>
         <translation>Confirmação</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Yes</source>
         <translation>Sim</translation>
     </message>
@@ -3815,19 +3821,19 @@ Credenciais substituídas: %2</translation>
 <context>
     <name>FileTransferWindow</name>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
         <source>Local Computer</source>
         <translation>Computador local</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="105"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="555"/>
         <source>Remote Computer</source>
         <translation>Computador remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="362"/>
         <source>Session error: %1</source>
         <translation>Erro de sessão: %1</translation>
     </message>
@@ -5246,17 +5252,17 @@ Credenciais substituídas: %2</translation>
         <translation>Feche todas as caixas de diálogo para bloquear o aplicativo.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="923"/>
+        <location filename="../client/desktop/main_window.cc" line="924"/>
         <source>Unknown application</source>
         <translation>Aplicativo desconhecido</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="926"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>Conector MCP. Conectados: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="927"/>
+        <location filename="../client/desktop/main_window.cc" line="928"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - IA conectada</translation>
     </message>
@@ -6379,138 +6385,148 @@ Substituir a chave salva e conectar?</translation>
 <context>
     <name>ProfileEditor</name>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="49"/>
-        <source>Enable audio</source>
-        <translation>Habilitar áudio</translation>
-    </message>
-    <message>
-        <location filename="../client/android/profile_editor.cc" line="50"/>
+        <location filename="../client/android/profile_editor.cc" line="52"/>
         <source>Enable clipboard</source>
         <translation>Habilitar área de transferência</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="51"/>
+        <location filename="../client/android/profile_editor.cc" line="53"/>
         <source>Show shape of remote cursor</source>
         <translation>Mostrar forma do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="52"/>
+        <location filename="../client/android/profile_editor.cc" line="54"/>
         <source>Show position of remote cursor</source>
         <translation>Mostrar posição do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="53"/>
+        <location filename="../client/android/profile_editor.cc" line="55"/>
         <source>Disable desktop effects</source>
         <translation>Desabilitar efeitos da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="54"/>
+        <location filename="../client/android/profile_editor.cc" line="56"/>
         <source>Disable desktop wallpaper</source>
         <translation>Desabilitar papel de parede</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="55"/>
+        <location filename="../client/android/profile_editor.cc" line="57"/>
         <source>Lock computer at disconnect</source>
         <translation>Bloquear o computador ao desconectar</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="56"/>
+        <location filename="../client/android/profile_editor.cc" line="58"/>
         <source>Block remote input</source>
         <translation>Bloquear entrada remota</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="58"/>
+        <location filename="../client/android/profile_editor.cc" line="60"/>
         <source>Allow direct connections</source>
         <translation>Permitir conexões diretas</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="59"/>
+        <location filename="../client/android/profile_editor.cc" line="61"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Permitir UDP Hole Punching</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="60"/>
+        <location filename="../client/android/profile_editor.cc" line="62"/>
         <source>Allow PCP protocol</source>
         <translation>Permitir protocolo PCP</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="61"/>
+        <location filename="../client/android/profile_editor.cc" line="63"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Permitir protocolo NAT-PMP</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="62"/>
+        <location filename="../client/android/profile_editor.cc" line="64"/>
         <source>Allow UPnP protocol</source>
         <translation>Permitir protocolo UPnP</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="65"/>
+        <location filename="../client/android/profile_editor.cc" line="67"/>
         <source>Name</source>
         <translation>Nome</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="68"/>
+        <location filename="../client/android/profile_editor.cc" line="72"/>
         <source>Quality</source>
         <translation>Qualidade</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="69"/>
+        <location filename="../client/android/profile_editor.cc" line="73"/>
         <source>Automatic</source>
         <translation>Automática</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="70"/>
+        <location filename="../client/android/profile_editor.cc" line="74"/>
         <source>Low</source>
         <translation>Baixa</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="71"/>
+        <location filename="../client/android/profile_editor.cc" line="75"/>
         <source>Medium</source>
         <translation>Média</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="72"/>
+        <location filename="../client/android/profile_editor.cc" line="76"/>
         <source>High</source>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="78"/>
+        <location filename="../client/android/profile_editor.cc" line="82"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Algumas configurações não têm efeito se o Aspia Host ou o sistema operacional em que ele é executado não oferecer suporte a elas.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="82"/>
+        <location filename="../client/android/profile_editor.cc" line="86"/>
         <source>Save</source>
         <translation>Salvar</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="84"/>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="88"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete</source>
         <translation>Excluir</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="96"/>
+        <location filename="../client/android/profile_editor.cc" line="100"/>
         <source>Remote Desktop</source>
         <translation>Área de trabalho remota</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="108"/>
+        <location filename="../client/android/profile_editor.cc" line="111"/>
+        <source>Desktop Audio</source>
+        <translation>Áudio da área de trabalho</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="116"/>
         <source>UDP Connections</source>
         <translation>Conexões UDP</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="202"/>
+        <location filename="../client/android/profile_editor.cc" line="211"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>O perfil está corrompido. Corrija-o ou exclua-o.</translation>
     </message>
     <message>
+        <location filename="../client/android/profile_editor.cc" line="241"/>
+        <source>Disabled</source>
+        <translation>Desabilitado</translation>
+    </message>
+    <message>
         <location filename="../client/android/profile_editor.cc" line="242"/>
+        <source>Volume Level: %1</source>
+        <translation>Nível de volume: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="258"/>
         <source>Name cannot be empty.</source>
         <translation>O nome não pode estar vazio.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/profile_editor.cc" line="249"/>
+        <location filename="../client/android/profile_editor.cc" line="265"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Nome muito longo. O comprimento máximo do nome é de %n caractere.</numerusform>
@@ -6518,32 +6534,32 @@ Substituir a chave salva e conectar?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="259"/>
+        <location filename="../client/android/profile_editor.cc" line="275"/>
         <source>Default</source>
         <translation>Padrão</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="271"/>
+        <location filename="../client/android/profile_editor.cc" line="287"/>
         <source>A profile with this name already exists.</source>
         <translation>Já existe um perfil com este nome.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="320"/>
+        <location filename="../client/android/profile_editor.cc" line="336"/>
         <source>Failed to save the profile.</source>
         <translation>Falha ao salvar o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="331"/>
+        <location filename="../client/android/profile_editor.cc" line="347"/>
         <source>Delete Profile</source>
         <translation>Excluir perfil</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>Excluir o perfil &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="339"/>
+        <location filename="../client/android/profile_editor.cc" line="355"/>
         <source>Failed to delete the profile.</source>
         <translation>Falha ao excluir o perfil.</translation>
     </message>
@@ -6557,131 +6573,131 @@ Substituir a chave salva e conectar?</translation>
     </message>
     <message>
         <location filename="../client/desktop/profiles_tab.ui" line="105"/>
-        <source>Enable audio</source>
-        <translation>Habilitar áudio</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>Habilitar área de transferência</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Show shape of remote cursor</source>
         <translation>Mostrar forma do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show position of remote cursor</source>
         <translation>Mostrar posição do cursor remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Disable desktop effects</source>
         <translation>Desabilitar efeitos da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop wallpaper</source>
         <translation>Desabilitar papel de parede</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Lock computer at disconnect</source>
         <translation>Bloquear o computador ao desconectar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Block remote input</source>
         <translation>Bloquear entrada remota</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Send key combinations</source>
         <translation>Enviar combinações de teclas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="170"/>
+        <source>Desktop Audio</source>
+        <translation>Áudio da área de trabalho</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="246"/>
         <source>Desktop Screen</source>
         <translation>Tela da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="252"/>
         <source>Preferred resolution:</source>
         <translation>Resolução preferida:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="272"/>
         <source>Quality:</source>
         <translation>Qualidade:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="292"/>
         <source>Scale image to window size on the host side</source>
         <translation>Ajustar a imagem ao tamanho da janela no lado do host</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="308"/>
         <source>Desktop Recording</source>
         <translation>Gravação da área de trabalho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="314"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>Iniciar gravação das sessões automaticamente ao conectar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Write path:</source>
         <translation>Caminho de gravação:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="358"/>
         <source>UDP Connections</source>
         <translation>Conexões UDP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="364"/>
         <source>Allow direct connections</source>
         <translation>Permitir conexões diretas</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="371"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Permitir UDP Hole Punching</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="378"/>
         <source>Allow PCP protocol</source>
         <translation>Permitir protocolo PCP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="385"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Permitir protocolo NAT-PMP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="392"/>
         <source>Allow UPnP protocol</source>
         <translation>Permitir protocolo UPnP</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="435"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Algumas configurações não têm efeito se o Aspia Host ou o sistema operacional em que ele é executado não oferecer suporte a elas.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="455"/>
         <source>Add Profile...</source>
         <translation>Adicionar perfil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="464"/>
         <source>Rename Profile...</source>
         <translation>Renomear perfil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="473"/>
         <source>Delete Profile</source>
         <translation>Excluir perfil</translation>
     </message>
@@ -6711,74 +6727,84 @@ Substituir a chave salva e conectar?</translation>
         <translation>Alta</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="264"/>
         <source>Add Profile</source>
         <translation>Adicionar perfil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="274"/>
         <source>Unable to add profile.</source>
         <translation>Não foi possível adicionar o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="296"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
         <source>Failed to read the profile.</source>
         <translation>Falha ao ler o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="300"/>
         <source>Rename Profile</source>
         <translation>Renomear perfil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="315"/>
         <source>Unable to rename profile.</source>
         <translation>Não foi possível renomear o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="333"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>Tem certeza de que deseja excluir o perfil &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="341"/>
         <source>Unable to delete profile.</source>
         <translation>Não foi possível excluir o perfil.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="397"/>
+        <source>Disabled</source>
+        <translation>Desabilitado</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="398"/>
+        <source>Volume Level: %1</source>
+        <translation>Nível de volume: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="407"/>
         <source>Choose path</source>
         <translation>Escolher caminho</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="433"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Falha ao ler a lista de perfis.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="449"/>
         <source>Default</source>
         <translation>Padrão</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="498"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>O perfil está corrompido. Corrija-o ou exclua-o.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="601"/>
         <source>Name:</source>
         <translation>Nome:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="612"/>
         <source>Name cannot be empty.</source>
         <translation>O nome não pode estar vazio.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="619"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>Nome muito longo. O comprimento máximo do nome é de %n caractere.</numerusform>
@@ -6786,12 +6812,12 @@ Substituir a chave salva e conectar?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="638"/>
         <source>A profile with this name already exists.</source>
         <translation>Já existe um perfil com este nome.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="669"/>
         <source>Unable to save profile.</source>
         <translation>Não foi possível salvar o perfil.</translation>
     </message>
@@ -13622,7 +13648,7 @@ Substituir a chave salva e conectar?</translation>
 <context>
     <name>SystemInfoWindow</name>
     <message>
-        <location filename="../client/desktop/sys_info/system_info_window.cc" line="47"/>
+        <location filename="../client/desktop/sys_info/system_info_window.cc" line="46"/>
         <location filename="../host/ui/system_info_window.cc" line="51"/>
         <source>System Information</source>
         <translation>Informações do sistema</translation>

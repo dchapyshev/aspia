@@ -1211,52 +1211,52 @@
 <context>
     <name>ClientWindow</name>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="357"/>
+        <location filename="../client/desktop/client_window.cc" line="362"/>
         <source>Session started.</source>
         <translation>Sessionen har startat.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="182"/>
+        <location filename="../client/desktop/client_window.cc" line="183"/>
         <source>The specified router is unavailable.</source>
         <translation>Den angivna routern är inte tillgänglig.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="184"/>
+        <location filename="../client/desktop/client_window.cc" line="185"/>
         <source>The data of the router is damaged. Edit the router and enter it again.</source>
         <translation>Uppgifterna om routern är skadade. Redigera routern och ange dem igen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="186"/>
+        <location filename="../client/desktop/client_window.cc" line="187"/>
         <source>The specified router is offline.</source>
         <translation>Den angivna routern är offline.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="369"/>
+        <location filename="../client/desktop/client_window.cc" line="374"/>
         <source>Connecting to host %1...</source>
         <translation>Ansluter till värden %1...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="373"/>
+        <location filename="../client/desktop/client_window.cc" line="378"/>
         <source>Connecting to host %1:%2...</source>
         <translation>Ansluter till värden %1:%2...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="414"/>
+        <location filename="../client/desktop/client_window.cc" line="419"/>
         <source>Host is unavailable yet. Waiting to reconnect...</source>
         <translation>Värden är inte tillgänglig ännu. Väntar på återanslutning...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="102"/>
+        <location filename="../client/desktop/client_window.cc" line="103"/>
         <source>Timeout waiting for reconnection to host.</source>
         <translation>Tidsgränsen för återanslutning till värden överskreds.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="429"/>
+        <location filename="../client/desktop/client_window.cc" line="434"/>
         <source>The Host version is newer than the Client version (%1 &gt; %2). Please update the application.</source>
         <translation>Värdversionen är nyare än klientversionen (%1 &gt; %2). Uppdatera programmet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="672"/>
+        <location filename="../client/desktop/client_window.cc" line="677"/>
         <source>The key of host %1 does not match the key saved at the first connection.
 
 This happens when the host is reinstalled or its keys are recreated. Otherwise someone may be impersonating the host to intercept the connection and your password.
@@ -1269,23 +1269,23 @@ Detta händer när värden installeras om eller dess nycklar skapas på nytt. An
 Ersätta den sparade nyckeln och ansluta?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="687"/>
+        <location filename="../client/desktop/client_window.cc" line="692"/>
         <source>Failed to replace the key of the host.</source>
         <translation>Det gick inte att ersätta värdens nyckel.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="173"/>
-        <location filename="../client/desktop/client_window.cc" line="193"/>
+        <location filename="../client/desktop/client_window.cc" line="174"/>
+        <location filename="../client/desktop/client_window.cc" line="194"/>
         <source>Requesting connection to the host...</source>
         <translation>Begär anslutning till värden...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="203"/>
+        <location filename="../client/desktop/client_window.cc" line="204"/>
         <source>Connection offer received.</source>
         <translation>Anslutningserbjudande mottaget.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/client_window.cc" line="218"/>
+        <location filename="../client/desktop/client_window.cc" line="219"/>
         <source>Error requesting connection via router.</source>
         <translation>Fel vid begäran om anslutning via routern.</translation>
     </message>
@@ -2648,263 +2648,269 @@ Ersatta inloggningsuppgifter: %2</translation>
 <context>
     <name>DesktopToolBar</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="120"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="123"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="121"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="124"/>
         <source>Lock toolbar</source>
         <translation>Lås verktygsfält</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="132"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="133"/>
         <source>Auto size</source>
         <translation>Automatisk storlek</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="135"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="136"/>
         <source>Automatic window size</source>
         <translation>Automatisk fönsterstorlek</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="147"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="148"/>
         <source>Full screen</source>
         <translation>Helskärm</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="150"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="151"/>
         <source>Switch to full screen mode or back</source>
         <translation>Växla till helskärmsläge eller tillbaka</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="161"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="162"/>
         <source>Automatic scrolling</source>
         <translation>Automatisk rullning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="172"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="173"/>
         <source>Send key combinations</source>
         <translation>Skicka tangentkombinationer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="184"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="185"/>
         <source>Ctrl+Alt+Delete</source>
         <translation>Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="187"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="188"/>
         <source>Send Ctrl+Alt+Delete</source>
         <translation>Skicka Ctrl+Alt+Delete</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="199"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="202"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="200"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="203"/>
         <source>Advanced menu</source>
         <translation>Avancerad meny</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="207"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="210"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="213"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
         <source>Save screenshot...</source>
         <translation>Spara skärmbild...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="222"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="225"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
         <source>Terminal</source>
         <translation>Terminal</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="234"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="237"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
         <source>File transfer</source>
         <translation>Filöverföring</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="245"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1136"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>Skala</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="254"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="257"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
         <source>Power control</source>
         <translation>Strömhantering</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="269"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
         <source>Shutdown</source>
         <translation>Stäng av</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="278"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
         <source>Reboot</source>
         <translation>Starta om</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="287"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
         <source>Logoff</source>
         <translation>Logga ut</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="296"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
         <source>Lock</source>
         <translation>Lås</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="305"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
         <source>System Information</source>
         <translation>Systeminformation</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="314"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="317"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
         <source>Close session</source>
         <translation>Stäng session</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="376"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
         <source>Fit window</source>
         <translation>Anpassa till fönstret</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="385"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
         <source>Minimize</source>
         <translation>Minimera</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="388"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
         <source>Minimize window</source>
         <translation>Minimera fönster</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="396"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
         <source>Statistics</source>
         <translation>Statistik</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="408"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
         <source>Reboot (Safe mode)</source>
         <translation>Starta om (felsäkert läge)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="411"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
         <source>Reboot in safe mode</source>
         <translation>Starta om i felsäkert läge</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="423"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>Klistra in urklipp som tangenttryckningar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="435"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <source>Volume</source>
+        <translation>Volym</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
         <source>Chat</source>
         <translation>Chatt</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="447"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="450"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>Starta inspelning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="459"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="462"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
         <source>Task Manager</source>
         <translation>Aktivitetshanteraren</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="474"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="477"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
         <source>Tools</source>
         <translation>Verktyg</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="492"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
         <source>Key combinations</source>
         <translation>Tangentkombinationer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
         <source>Send key combination</source>
         <translation>Skicka tangentkombination</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="507"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
         <source>Switch Session</source>
         <translation>Växla session</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="467"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="472"/>
         <source>Resolution selection</source>
         <translation>Val av upplösning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1</source>
         <translation>Session %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1316"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1408"/>
         <source>Session %1 (%2)</source>
         <translation>Session %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="691"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="696"/>
         <source>Stop recording</source>
         <translation>Stoppa inspelning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="580"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="585"/>
         <source>Scripts</source>
         <translation>Skript</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="643"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="648"/>
         <source>Are you sure you want to run &quot;%1&quot; on the remote computer?</source>
         <translation>Är du säker på att du vill köra skriptet &quot;%1&quot; på fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="944"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Är du säker på att du vill stänga av fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="959"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="992"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="974"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1007"/>
         <source>Confirmation</source>
         <translation>Bekräftelse</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="960"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="975"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Är du säker på att du vill starta om fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="968"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1001"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="983"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1016"/>
         <source>Wait for host</source>
         <translation>Vänta på värden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="993"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1008"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Är du säker på att du vill starta om fjärrdatorn i felsäkert läge?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1025"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Är du säker på att du vill avsluta användarsessionen på fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1040"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1055"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Är du säker på att du vill låsa användarsessionen på fjärrdatorn?</translation>
     </message>
@@ -2945,52 +2951,52 @@ Ersatta inloggningsuppgifter: %2</translation>
 <context>
     <name>DesktopWindow</name>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1222"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1240"/>
         <source>Save File</source>
         <translation>Spara fil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1223"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1241"/>
         <source>PNG Image (*.png);;BMP Image (*.bmp)</source>
         <translation>PNG-bild (*.png);;BMP-bild (*.bmp)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1254"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1272"/>
         <source>Could not save image</source>
         <translation>Kunde inte spara bilden</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1519"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
         <source>Invalid user name or password.</source>
         <translation>Fel användarnamn eller lösenord.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1522"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
         <source>The password has expired.</source>
         <translation>Lösenordet har upphört att gälla.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1525"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
         <source>The account is locked out.</source>
         <translation>Kontot är låst.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1528"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
         <source>The account is disabled.</source>
         <translation>Kontot är inaktiverat.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1579"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Det gick inte att köra skriptet på fjärrdatorn.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1582"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>Ett annat skript körs redan på fjärrdatorn. Vänta tills det är klart och försök igen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1608"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
         <source>Script</source>
         <translation>Skript</translation>
     </message>
@@ -3030,22 +3036,22 @@ Ersatta inloggningsuppgifter: %2</translation>
         <translation>Ansluter till routern...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="818"/>
+        <location filename="../client/android/desktop_window.cc" line="821"/>
         <source>Connecting to host %1...</source>
         <translation>Ansluter till värden %1...</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="824"/>
+        <location filename="../client/android/desktop_window.cc" line="827"/>
         <source>Connection established.</source>
         <translation>Anslutning upprättad.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="847"/>
+        <location filename="../client/android/desktop_window.cc" line="850"/>
         <source>The connection to the host has been lost.</source>
         <translation>Anslutningen till värden har brutits.</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="861"/>
+        <location filename="../client/android/desktop_window.cc" line="864"/>
         <source>The host version is newer than the client. Please update the application.</source>
         <translation>Värdversionen är nyare än klientens. Uppdatera programmet.</translation>
     </message>
@@ -3085,68 +3091,68 @@ Ersatta inloggningsuppgifter: %2</translation>
         <translation>Koppla från</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="697"/>
-        <location filename="../client/android/desktop_window.cc" line="754"/>
+        <location filename="../client/android/desktop_window.cc" line="700"/>
+        <location filename="../client/android/desktop_window.cc" line="757"/>
         <source>Back</source>
         <translation>Tillbaka</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="698"/>
+        <location filename="../client/android/desktop_window.cc" line="701"/>
         <source>Shutdown</source>
         <translation>Stäng av</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="699"/>
+        <location filename="../client/android/desktop_window.cc" line="702"/>
         <source>Reboot</source>
         <translation>Starta om</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="704"/>
+        <location filename="../client/android/desktop_window.cc" line="707"/>
         <source>Safe Mode</source>
         <translation>Felsäkert läge</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="705"/>
+        <location filename="../client/android/desktop_window.cc" line="708"/>
         <source>Logoff</source>
         <translation>Logga ut</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="706"/>
+        <location filename="../client/android/desktop_window.cc" line="709"/>
         <source>Lock</source>
         <translation>Lås</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="722"/>
+        <location filename="../client/android/desktop_window.cc" line="725"/>
         <source>Are you sure you want to shutdown the remote computer?</source>
         <translation>Är du säker på att du vill stänga av fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="726"/>
+        <location filename="../client/android/desktop_window.cc" line="729"/>
         <source>Are you sure you want to reboot the remote computer?</source>
         <translation>Är du säker på att du vill starta om fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="730"/>
+        <location filename="../client/android/desktop_window.cc" line="733"/>
         <source>Are you sure you want to reboot the remote computer in Safe Mode?</source>
         <translation>Är du säker på att du vill starta om fjärrdatorn i felsäkert läge?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="734"/>
+        <location filename="../client/android/desktop_window.cc" line="737"/>
         <source>Are you sure you want to end the user session on the remote computer?</source>
         <translation>Är du säker på att du vill avsluta användarsessionen på fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="738"/>
+        <location filename="../client/android/desktop_window.cc" line="741"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>Är du säker på att du vill låsa användarsessionen på fjärrdatorn?</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Confirmation</source>
         <translation>Bekräftelse</translation>
     </message>
     <message>
-        <location filename="../client/android/desktop_window.cc" line="793"/>
+        <location filename="../client/android/desktop_window.cc" line="796"/>
         <source>Yes</source>
         <translation>Ja</translation>
     </message>
@@ -3815,19 +3821,19 @@ Ersatta inloggningsuppgifter: %2</translation>
 <context>
     <name>FileTransferWindow</name>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
         <source>Local Computer</source>
         <translation>Lokal dator</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="105"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="555"/>
         <source>Remote Computer</source>
         <translation>Fjärrdator</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="362"/>
         <source>Session error: %1</source>
         <translation>Sessionsfel: %1</translation>
     </message>
@@ -5246,17 +5252,17 @@ Ersatta inloggningsuppgifter: %2</translation>
         <translation>Stäng alla dialogrutor för att låsa programmet.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="923"/>
+        <location filename="../client/desktop/main_window.cc" line="924"/>
         <source>Unknown application</source>
         <translation>Okänt program</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="926"/>
+        <location filename="../client/desktop/main_window.cc" line="927"/>
         <source>MCP Connector. Connected: %1</source>
         <translation>MCP-koppling. Anslutna: %1</translation>
     </message>
     <message>
-        <location filename="../client/desktop/main_window.cc" line="927"/>
+        <location filename="../client/desktop/main_window.cc" line="928"/>
         <source>%1 - AI is connected</source>
         <translation>%1 - AI är ansluten</translation>
     </message>
@@ -6379,138 +6385,148 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>ProfileEditor</name>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="49"/>
-        <source>Enable audio</source>
-        <translation>Aktivera ljud</translation>
-    </message>
-    <message>
-        <location filename="../client/android/profile_editor.cc" line="50"/>
+        <location filename="../client/android/profile_editor.cc" line="52"/>
         <source>Enable clipboard</source>
         <translation>Aktivera urklipp</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="51"/>
+        <location filename="../client/android/profile_editor.cc" line="53"/>
         <source>Show shape of remote cursor</source>
         <translation>Visa fjärrmarkörens form</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="52"/>
+        <location filename="../client/android/profile_editor.cc" line="54"/>
         <source>Show position of remote cursor</source>
         <translation>Visa fjärrmarkörens position</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="53"/>
+        <location filename="../client/android/profile_editor.cc" line="55"/>
         <source>Disable desktop effects</source>
         <translation>Inaktivera skrivbordseffekter</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="54"/>
+        <location filename="../client/android/profile_editor.cc" line="56"/>
         <source>Disable desktop wallpaper</source>
         <translation>Inaktivera skrivbordsbakgrund</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="55"/>
+        <location filename="../client/android/profile_editor.cc" line="57"/>
         <source>Lock computer at disconnect</source>
         <translation>Lås datorn vid frånkoppling</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="56"/>
+        <location filename="../client/android/profile_editor.cc" line="58"/>
         <source>Block remote input</source>
         <translation>Blockera fjärrinmatning</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="58"/>
+        <location filename="../client/android/profile_editor.cc" line="60"/>
         <source>Allow direct connections</source>
         <translation>Tillåt direktanslutningar</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="59"/>
+        <location filename="../client/android/profile_editor.cc" line="61"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Tillåt UDP hole punching</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="60"/>
+        <location filename="../client/android/profile_editor.cc" line="62"/>
         <source>Allow PCP protocol</source>
         <translation>Tillåt PCP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="61"/>
+        <location filename="../client/android/profile_editor.cc" line="63"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Tillåt NAT-PMP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="62"/>
+        <location filename="../client/android/profile_editor.cc" line="64"/>
         <source>Allow UPnP protocol</source>
         <translation>Tillåt UPnP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="65"/>
+        <location filename="../client/android/profile_editor.cc" line="67"/>
         <source>Name</source>
         <translation>Namn</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="68"/>
+        <location filename="../client/android/profile_editor.cc" line="72"/>
         <source>Quality</source>
         <translation>Kvalitet</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="69"/>
+        <location filename="../client/android/profile_editor.cc" line="73"/>
         <source>Automatic</source>
         <translation>Automatisk</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="70"/>
+        <location filename="../client/android/profile_editor.cc" line="74"/>
         <source>Low</source>
         <translation>Låg</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="71"/>
+        <location filename="../client/android/profile_editor.cc" line="75"/>
         <source>Medium</source>
         <translation>Medel</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="72"/>
+        <location filename="../client/android/profile_editor.cc" line="76"/>
         <source>High</source>
         <translation>Hög</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="78"/>
+        <location filename="../client/android/profile_editor.cc" line="82"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Vissa inställningar har ingen effekt om de inte stöds av Aspia Host eller det operativsystem som det körs på.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="82"/>
+        <location filename="../client/android/profile_editor.cc" line="86"/>
         <source>Save</source>
         <translation>Spara</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="84"/>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="88"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete</source>
         <translation>Ta bort</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="96"/>
+        <location filename="../client/android/profile_editor.cc" line="100"/>
         <source>Remote Desktop</source>
         <translation>Fjärrskrivbord</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="108"/>
+        <location filename="../client/android/profile_editor.cc" line="111"/>
+        <source>Desktop Audio</source>
+        <translation>Skrivbordsljud</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="116"/>
         <source>UDP Connections</source>
         <translation>UDP-anslutningar</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="202"/>
+        <location filename="../client/android/profile_editor.cc" line="211"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Profilen är skadad. Åtgärda eller ta bort den.</translation>
     </message>
     <message>
+        <location filename="../client/android/profile_editor.cc" line="241"/>
+        <source>Disabled</source>
+        <translation>Inaktiverad</translation>
+    </message>
+    <message>
         <location filename="../client/android/profile_editor.cc" line="242"/>
+        <source>Volume Level: %1</source>
+        <translation>Volymnivå: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/android/profile_editor.cc" line="258"/>
         <source>Name cannot be empty.</source>
         <translation>Namnet får inte vara tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/android/profile_editor.cc" line="249"/>
+        <location filename="../client/android/profile_editor.cc" line="265"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>För långt namn. Namnets maximala längd är %n tecken.</numerusform>
@@ -6518,32 +6534,32 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="259"/>
+        <location filename="../client/android/profile_editor.cc" line="275"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="271"/>
+        <location filename="../client/android/profile_editor.cc" line="287"/>
         <source>A profile with this name already exists.</source>
         <translation>En profil med detta namn finns redan.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="320"/>
+        <location filename="../client/android/profile_editor.cc" line="336"/>
         <source>Failed to save the profile.</source>
         <translation>Det gick inte att spara profilen.</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="331"/>
+        <location filename="../client/android/profile_editor.cc" line="347"/>
         <source>Delete Profile</source>
         <translation>Ta bort profil</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="332"/>
+        <location filename="../client/android/profile_editor.cc" line="348"/>
         <source>Delete the profile &quot;%1&quot;?</source>
         <translation>Ta bort profilen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/android/profile_editor.cc" line="339"/>
+        <location filename="../client/android/profile_editor.cc" line="355"/>
         <source>Failed to delete the profile.</source>
         <translation>Det gick inte att ta bort profilen.</translation>
     </message>
@@ -6557,131 +6573,131 @@ Ersätta den sparade nyckeln och ansluta?</translation>
     </message>
     <message>
         <location filename="../client/desktop/profiles_tab.ui" line="105"/>
-        <source>Enable audio</source>
-        <translation>Aktivera ljud</translation>
-    </message>
-    <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Enable clipboard</source>
         <translation>Aktivera urklipp</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="112"/>
         <source>Show shape of remote cursor</source>
         <translation>Visa fjärrmarkörens form</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="119"/>
         <source>Show position of remote cursor</source>
         <translation>Visa fjärrmarkörens position</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="126"/>
         <source>Disable desktop effects</source>
         <translation>Inaktivera skrivbordseffekter</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="133"/>
         <source>Disable desktop wallpaper</source>
         <translation>Inaktivera skrivbordsbakgrund</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="140"/>
         <source>Lock computer at disconnect</source>
         <translation>Lås datorn vid frånkoppling</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="147"/>
         <source>Block remote input</source>
         <translation>Blockera fjärrinmatning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="161"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="154"/>
         <source>Send key combinations</source>
         <translation>Skicka tangentkombinationer</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="177"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="170"/>
+        <source>Desktop Audio</source>
+        <translation>Skrivbordsljud</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.ui" line="246"/>
         <source>Desktop Screen</source>
         <translation>Skrivbordsskärm</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="183"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="252"/>
         <source>Preferred resolution:</source>
         <translation>Önskad upplösning:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="203"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="272"/>
         <source>Quality:</source>
         <translation>Kvalitet:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="223"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="292"/>
         <source>Scale image to window size on the host side</source>
         <translation>Skala bilden till fönsterstorleken på värdsidan</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="239"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="308"/>
         <source>Desktop Recording</source>
         <translation>Skrivbordsinspelning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="245"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="314"/>
         <source>Automatically start recording sessions on connection</source>
         <translation>Starta inspelning av sessioner automatiskt vid anslutning</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="254"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
         <source>Write path:</source>
         <translation>Skrivsökväg:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="289"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="358"/>
         <source>UDP Connections</source>
         <translation>UDP-anslutningar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="295"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="364"/>
         <source>Allow direct connections</source>
         <translation>Tillåt direktanslutningar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="302"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="371"/>
         <source>Allow UDP Hole Punching</source>
         <translation>Tillåt UDP hole punching</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="309"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="378"/>
         <source>Allow PCP protocol</source>
         <translation>Tillåt PCP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="316"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="385"/>
         <source>Allow NAT-PMP protocol</source>
         <translation>Tillåt NAT-PMP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="323"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="392"/>
         <source>Allow UPnP protocol</source>
         <translation>Tillåt UPnP-protokoll</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="366"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="435"/>
         <source>Some settings have no effect if Aspia Host or the operating system it runs on does not support them.</source>
         <translation>Vissa inställningar har ingen effekt om de inte stöds av Aspia Host eller det operativsystem som det körs på.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="386"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="455"/>
         <source>Add Profile...</source>
         <translation>Lägg till profil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="395"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="464"/>
         <source>Rename Profile...</source>
         <translation>Byt namn på profil...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.ui" line="404"/>
+        <location filename="../client/desktop/profiles_tab.ui" line="473"/>
         <source>Delete Profile</source>
         <translation>Ta bort profil</translation>
     </message>
@@ -6711,74 +6727,84 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         <translation>Hög</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="252"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="264"/>
         <source>Add Profile</source>
         <translation>Lägg till profil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="262"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="274"/>
         <source>Unable to add profile.</source>
         <translation>Det går inte att lägga till profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="284"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="295"/>
-        <location filename="../client/desktop/profiles_tab.cc" line="481"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="296"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="307"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="500"/>
         <source>Failed to read the profile.</source>
         <translation>Det gick inte att läsa profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="288"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="300"/>
         <source>Rename Profile</source>
         <translation>Byt namn på profil</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="303"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="315"/>
         <source>Unable to rename profile.</source>
         <translation>Det går inte att byta namn på profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="321"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="333"/>
         <source>Are you sure you want to delete profile &quot;%1&quot;?</source>
         <translation>Är du säker på att du vill ta bort profilen &quot;%1&quot;?</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="329"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="341"/>
         <source>Unable to delete profile.</source>
         <translation>Det går inte att ta bort profilen.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="388"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="397"/>
+        <source>Disabled</source>
+        <translation>Inaktiverad</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="398"/>
+        <source>Volume Level: %1</source>
+        <translation>Volymnivå: %1</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/profiles_tab.cc" line="407"/>
         <source>Choose path</source>
         <translation>Välj sökväg</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="414"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="433"/>
         <source>Failed to read the list of profiles.</source>
         <translation>Det gick inte att läsa listan över profiler.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="430"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="449"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="479"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="498"/>
         <source>The profile is damaged. Fix or delete it.</source>
         <translation>Profilen är skadad. Åtgärda eller ta bort den.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="581"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="601"/>
         <source>Name:</source>
         <translation>Namn:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="592"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="612"/>
         <source>Name cannot be empty.</source>
         <translation>Namnet får inte vara tomt.</translation>
     </message>
     <message numerus="yes">
-        <location filename="../client/desktop/profiles_tab.cc" line="599"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="619"/>
         <source>Too long name. The maximum length of the name is %n characters.</source>
         <translation>
             <numerusform>För långt namn. Namnets maximala längd är %n tecken.</numerusform>
@@ -6786,12 +6812,12 @@ Ersätta den sparade nyckeln och ansluta?</translation>
         </translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="618"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="638"/>
         <source>A profile with this name already exists.</source>
         <translation>En profil med detta namn finns redan.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="649"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="669"/>
         <source>Unable to save profile.</source>
         <translation>Det går inte att spara profilen.</translation>
     </message>
@@ -13622,7 +13648,7 @@ Ersätta den sparade nyckeln och ansluta?</translation>
 <context>
     <name>SystemInfoWindow</name>
     <message>
-        <location filename="../client/desktop/sys_info/system_info_window.cc" line="47"/>
+        <location filename="../client/desktop/sys_info/system_info_window.cc" line="46"/>
         <location filename="../host/ui/system_info_window.cc" line="51"/>
         <source>System Information</source>
         <translation>Systeminformation</translation>
