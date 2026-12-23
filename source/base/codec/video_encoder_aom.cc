@@ -1,0 +1,547 @@
+//
+// Aspia Project
+// Copyright (C) 2016-2026 Dmitry Chapyshev <dmitry@aspia.ru>
+//
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program. If not, see <https://www.gnu.org/licenses/>.
+//
+
+#include "base/codec/video_encoder_aom.h"
+
+#include <QThread>
+
+#include <libyuv/convert.h>
+
+#include "base/logging.h"
+#include "base/desktop/frame.h"
+#include "proto/desktop_video.h"
+
+namespace {
+
+const int kMacroBlockSize = 16;
+
+const quint32 kAutoQuality = 0;
+const quint32 kMaxQuality = 10;
+const quint32 kMinQualityQuantizer = 50;
+const quint32 kMaxQualityQuantizer = 8;
+
+// The screen is not busy if the changes are on less than 5% of the picture.
+const qint64 kBusyAreaDivisor = 20;
+
+struct CodecControl
+{
+    int id;
+    int value;
+};
+
+// These are the default values of a libaom build with CONFIG_REALTIME_ONLY.
+const CodecControl kRealTimeControls[] =
+{
+    { AOME_SET_MAX_INTRA_BITRATE_PCT, 300 },
+    { AV1E_SET_AQ_MODE, 3 },
+    { AV1E_SET_DELTAQ_MODE, 0 },
+    { AV1E_SET_ENABLE_TPL_MODEL, 0 },
+    { AV1E_SET_ENABLE_ORDER_HINT, 0 },
+    { AV1E_SET_MAX_REFERENCE_FRAMES, 3 },
+    { AV1E_SET_COEFF_COST_UPD_FREQ, 3 },
+    { AV1E_SET_MODE_COST_UPD_FREQ, 3 },
+    { AV1E_SET_MV_COST_UPD_FREQ, 3 },
+    { AV1E_SET_ENABLE_RECT_PARTITIONS, 0 },
+    { AV1E_SET_ENABLE_TX64, 0 },
+    { AV1E_SET_ENABLE_OBMC, 0 },
+    { AV1E_SET_ENABLE_WARPED_MOTION, 0 },
+    { AV1E_SET_ENABLE_DUAL_FILTER, 0 },
+    { AV1E_SET_ENABLE_INTERINTRA_COMP, 0 },
+    { AV1E_SET_ENABLE_INTRABC, 0 },
+    { AV1E_SET_ENABLE_INTRA_EDGE_FILTER, 0 },
+    { AV1E_SET_ENABLE_FILTER_INTRA, 0 },
+    { AV1E_SET_ENABLE_SMOOTH_INTRA, 0 },
+    { AV1E_SET_ENABLE_PAETH_INTRA, 0 },
+    { AV1E_SET_ENABLE_CFL_INTRA, 0 },
+    { AV1E_SET_ENABLE_ANGLE_DELTA, 0 },
+    { AV1E_SET_INTRA_DEFAULT_TX_ONLY, 1 }
+};
+
+//--------------------------------------------------------------------------------------------------
+quint32 qualityToQuantizer(quint32 quality)
+{
+    return kMinQualityQuantizer -
+        (quality - 1) * (kMinQualityQuantizer - kMaxQualityQuantizer) / (kMaxQuality - 1);
+}
+
+//--------------------------------------------------------------------------------------------------
+int threadCount(const QSize& size)
+{
+    const int max_side = std::max(size.width(), size.height());
+    int thread_count = 1;
+
+    if (max_side >= 5120)
+        thread_count = 32;
+    else if (max_side >= 3840)
+        thread_count = 16;
+    else if (max_side >= 2560)
+        thread_count = 8;
+    else if (max_side >= 1280)
+        thread_count = 4;
+    else if (max_side >= 720)
+        thread_count = 2;
+
+    return std::min(thread_count, (QThread::idealThreadCount() + 1) / 2);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool setControl(aom_codec_ctx_t* codec, int id, int value)
+{
+    aom_codec_err_t ret = aom_codec_control(codec, id, value);
+    if (ret != AOM_CODEC_OK)
+    {
+        LOG(ERROR) << "aom_codec_control failed (id=" << id << "value=" << value << "):"
+                   << aom_codec_err_to_string(ret);
+        return false;
+    }
+
+    return true;
+}
+
+} // namespace
+
+//--------------------------------------------------------------------------------------------------
+VideoEncoderAom::VideoEncoderAom()
+    : VideoEncoder(proto::video::ENCODING_AV1)
+{
+    memset(&config_, 0, sizeof(config_));
+    memset(&active_map_, 0, sizeof(active_map_));
+}
+
+//--------------------------------------------------------------------------------------------------
+VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::Packet* packet)
+{
+    packet->set_encoding(encoding_);
+
+    bool is_key_frame = isKeyFrameRequired();
+
+    if (last_size_ != frame->size())
+    {
+        last_size_ = frame->size();
+
+        if (!createImage(last_size_) || !createCodec(last_size_))
+        {
+            LOG(ERROR) << "Unable to create AV1 codec for" << last_size_;
+            return Result::PERMANENT_ERROR;
+        }
+
+        createActiveMap(last_size_);
+
+        is_key_frame = true;
+        pts_ = 0;
+    }
+
+    if (is_key_frame)
+    {
+        proto::video::Rect* video_rect = packet->mutable_format()->mutable_video_rect();
+        video_rect->set_width(last_size_.width());
+        video_rect->set_height(last_size_.height());
+
+        packet->set_flags(proto::video::PACKET_FLAG_IS_KEY_FRAME);
+    }
+
+    const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
+
+    // The codec does not use the active map for key frames.
+    if (!is_key_frame)
+    {
+        aom_codec_err_t ret = aom_codec_control(codec_.get(), AOME_SET_ACTIVEMAP, &active_map_);
+        if (ret != AOM_CODEC_OK)
+        {
+            LOG(ERROR) << "aom_codec_control(AOME_SET_ACTIVEMAP) failed:" << aom_codec_err_to_string(ret);
+            last_size_ = QSize();
+            return Result::TEMPORARY_ERROR;
+        }
+    }
+
+    aom_codec_err_t ret = aom_codec_encode(codec_.get(), image_.get(), pts_,
+        static_cast<unsigned long>(frame_duration_ms_), is_key_frame ? AOM_EFLAG_FORCE_KF : 0);
+    pts_ += frame_duration_ms_;
+
+    if (ret != AOM_CODEC_OK)
+    {
+        const char* error_detail = aom_codec_error_detail(codec_.get());
+
+        LOG(ERROR) << "aom_codec_encode failed:" << aom_codec_err_to_string(ret) << "\n"
+                   << "Details:" << (error_detail ? error_detail : "(NULL)");
+        last_size_ = QSize();
+        return Result::TEMPORARY_ERROR;
+    }
+
+    aom_codec_iter_t iter = nullptr;
+
+    while (const aom_codec_cx_pkt_t* pkt = aom_codec_get_cx_data(codec_.get(), &iter))
+    {
+        if (pkt->kind == AOM_CODEC_CX_FRAME_PKT)
+        {
+            encode_buffer_.assign(static_cast<const char*>(pkt->data.frame.buf), pkt->data.frame.sz);
+            packet->set_data(std::move(encode_buffer_));
+            break;
+        }
+    }
+
+    if (packet->data().empty())
+    {
+        LOG(ERROR) << "No encoded data";
+        last_size_ = QSize();
+        return Result::TEMPORARY_ERROR;
+    }
+
+    int quantizer = 0;
+    ret = aom_codec_control(codec_.get(), AOME_GET_LAST_QUANTIZER_64, &quantizer);
+    if (ret != AOM_CODEC_OK)
+    {
+        LOG(ERROR) << "aom_codec_control(AOME_GET_LAST_QUANTIZER_64) failed:" << aom_codec_err_to_string(ret);
+        top_off_region_.clear();
+    }
+    else if (is_top_off_frame)
+    {
+        checkTopOff(static_cast<quint32>(quantizer), is_key_frame);
+    }
+
+    setKeyFrameRequired(false);
+    return Result::SUCCESS;
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::setBandwidth(qint64 bandwidth)
+{
+    const quint32 previous_min_quantizer = min_quantizer_;
+
+    if (bandwidth <= 0)
+    {
+        min_quantizer_ = 10;
+        max_quantizer_ = 30;
+        target_bitrate_kbps_ = 1000;
+    }
+    else
+    {
+        const quint64 budget_kbps = static_cast<quint64>(bandwidth) * 8 / 1000;
+        target_bitrate_kbps_ = static_cast<quint32>(std::clamp<quint64>(budget_kbps, 100, 16000));
+
+        if (bandwidth < 300 * 1024)
+        {
+            min_quantizer_ = 16;
+            max_quantizer_ = 50;
+        }
+        else if (bandwidth < 1024 * 1024)
+        {
+            min_quantizer_ = 12;
+            max_quantizer_ = 40;
+        }
+        else if (bandwidth < 2 * 1024 * 1024)
+        {
+            min_quantizer_ = 10;
+            max_quantizer_ = 32;
+        }
+        else
+        {
+            min_quantizer_ = 8;
+            max_quantizer_ = 25;
+        }
+    }
+
+    if (quality_ != kAutoQuality)
+    {
+        min_quantizer_ = qualityToQuantizer(quality_);
+        max_quantizer_ = min_quantizer_;
+    }
+
+    if (!codec_)
+        return;
+
+    // The quantizer of the picture is larger than the new minimum.
+    if (min_quantizer_ < previous_min_quantizer)
+    {
+        top_off_region_ = QRect(QPoint(0, 0), last_size_);
+        top_off_quantizer_ = max_quantizer_;
+        top_off_stalled_frames_ = 0;
+    }
+
+    config_.rc_min_quantizer = min_quantizer_;
+    config_.rc_max_quantizer = max_quantizer_;
+    config_.rc_target_bitrate = target_bitrate_kbps_;
+
+    aom_codec_err_t ret = aom_codec_enc_config_set(codec_.get(), &config_);
+    if (ret != AOM_CODEC_OK)
+        LOG(ERROR) << "aom_codec_enc_config_set failed:" << aom_codec_err_to_string(ret);
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::setFrameRate(int fps)
+{
+    if (fps <= 0)
+    {
+        LOG(ERROR) << "Invalid frame rate:" << fps;
+        return;
+    }
+
+    frame_duration_ms_ = std::max(1000 / fps, 1);
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::setQuality(quint32 quality)
+{
+    quality_ = std::min(quality, kMaxQuality);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoEncoderAom::isTopOffRequired() const
+{
+    return !top_off_region_.isEmpty();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoEncoderAom::createImage(const QSize& size)
+{
+    static const unsigned int kAlignment = 32;
+
+    image_.reset(aom_img_alloc(nullptr, AOM_IMG_FMT_I420, static_cast<unsigned int>(size.width()),
+                               static_cast<unsigned int>(size.height()), kAlignment));
+    if (!image_)
+    {
+        LOG(ERROR) << "aom_img_alloc failed";
+        return false;
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::createActiveMap(const QSize& size)
+{
+    active_map_.cols = static_cast<unsigned int>((size.width() + kMacroBlockSize - 1) / kMacroBlockSize);
+    active_map_.rows = static_cast<unsigned int>((size.height() + kMacroBlockSize - 1) / kMacroBlockSize);
+
+    active_map_buffer_.resize(active_map_.cols * active_map_.rows);
+    active_map_.active_map = reinterpret_cast<quint8*>(active_map_buffer_.data());
+
+    clearActiveMap();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoEncoderAom::createCodec(const QSize& size)
+{
+    static const int kSpeed = 11;
+
+    codec_.reset();
+
+    aom_codec_iface_t* algo = aom_codec_av1_cx();
+
+    aom_codec_err_t ret = aom_codec_enc_config_default(algo, &config_, AOM_USAGE_REALTIME);
+    if (ret != AOM_CODEC_OK)
+    {
+        LOG(ERROR) << "aom_codec_enc_config_default failed:" << aom_codec_err_to_string(ret);
+        return false;
+    }
+
+    const int thread_count = threadCount(size);
+
+    config_.g_w = static_cast<unsigned int>(size.width());
+    config_.g_h = static_cast<unsigned int>(size.height());
+    config_.g_threads = static_cast<unsigned int>(thread_count);
+    config_.g_timebase.num = 1;
+    config_.g_timebase.den = 1000;
+    config_.kf_mode = AOM_KF_DISABLED;
+    config_.rc_min_quantizer = min_quantizer_;
+    config_.rc_max_quantizer = max_quantizer_;
+    config_.rc_target_bitrate = target_bitrate_kbps_;
+
+    LOG(INFO) << "AV1 Init (size=" << size << "thread_count=" << thread_count << ")";
+
+    // If there is an error, aom_codec_enc_init() releases the context.
+    std::unique_ptr<aom_codec_ctx_t> codec = std::make_unique<aom_codec_ctx_t>();
+
+    ret = aom_codec_enc_init(codec.get(), algo, &config_, 0);
+    if (ret != AOM_CODEC_OK)
+    {
+        LOG(ERROR) << "aom_codec_enc_init failed:" << aom_codec_err_to_string(ret);
+        return false;
+    }
+
+    codec_.reset(codec.release());
+
+    for (const CodecControl& control : kRealTimeControls)
+    {
+        if (!setControl(codec_.get(), control.id, control.value))
+            return false;
+    }
+
+    const int log2_threads = std::bit_width(static_cast<quint32>(thread_count)) - 1;
+    int log2_columns = (log2_threads + 1) / 2;
+    int log2_rows = log2_threads - log2_columns;
+
+    if (size.height() > size.width())
+        std::swap(log2_columns, log2_rows);
+
+    return setControl(codec_.get(), AOME_SET_CPUUSED, kSpeed) &&
+           setControl(codec_.get(), AV1E_SET_TUNE_CONTENT, AOM_CONTENT_SCREEN) &&
+           setControl(codec_.get(), AV1E_SET_CDF_UPDATE_MODE, 2) &&
+           setControl(codec_.get(), AV1E_SET_TILE_COLUMNS, log2_columns) &&
+           setControl(codec_.get(), AV1E_SET_TILE_ROWS, log2_rows);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoEncoderAom::prepareImageAndActiveMap(
+    bool is_key_frame, const Frame* frame, proto::video::Packet* packet)
+{
+    const QRect image_rect(QPoint(0, 0), last_size_);
+    Region updated_region;
+
+    if (!is_key_frame)
+    {
+        // The deblocking filter changes a maximum of 6 pixels on each side of a block edge.
+        static const int kPadding = 8;
+
+        for (const auto& rect : frame->constUpdatedRegion())
+        {
+            // One chroma sample of I420 is for 2x2 pixels.
+            updated_region += QRect(QPoint((rect.left() - kPadding) & ~1, (rect.top() - kPadding) & ~1),
+                                    QPoint((rect.right() + kPadding) | 1, (rect.bottom() + kPadding) | 1));
+        }
+
+        updated_region.intersect(image_rect);
+    }
+    else
+    {
+        updated_region = image_rect;
+    }
+
+    const int y_stride = image_->stride[AOM_PLANE_Y];
+    const int uv_stride = image_->stride[AOM_PLANE_U];
+    quint8* y_data = image_->planes[AOM_PLANE_Y];
+    quint8* u_data = image_->planes[AOM_PLANE_U];
+    quint8* v_data = image_->planes[AOM_PLANE_V];
+    qint64 updated_area = 0;
+
+    for (const auto& rect : updated_region)
+    {
+        const int y_offset = y_stride * rect.y() + rect.x();
+        const int uv_offset = uv_stride * (rect.y() / 2) + rect.x() / 2;
+        const int width = rect.width();
+        const int height = rect.height();
+
+        libyuv::ARGBToI420(frame->frameDataAtPos(rect.topLeft()),
+                           frame->stride(),
+                           y_data + y_offset, y_stride,
+                           u_data + uv_offset, uv_stride,
+                           v_data + uv_offset, uv_stride,
+                           width,
+                           height);
+
+        updated_area += static_cast<qint64>(width) * height;
+    }
+
+    const qint64 image_area = static_cast<qint64>(image_rect.width()) * image_rect.height();
+    const bool is_top_off_frame = is_key_frame || updated_area * kBusyAreaDivisor < image_area;
+
+    // Small changes do not clear the count, because some screens always have small changes.
+    if (is_key_frame || !is_top_off_frame || top_off_region_.isEmpty())
+    {
+        top_off_quantizer_ = max_quantizer_;
+        top_off_stalled_frames_ = 0;
+    }
+
+    if (is_key_frame)
+        top_off_region_ = image_rect;
+    else
+        top_off_region_ += updated_region;
+
+    const Region& active_region = is_top_off_frame ? top_off_region_ : updated_region;
+
+    clearActiveMap();
+
+    for (const auto& rect : active_region)
+    {
+        addRectToActiveMap(rect);
+
+        proto::video::Rect* dirty_rect = packet->add_dirty_rect();
+        dirty_rect->set_x(rect.x());
+        dirty_rect->set_y(rect.y());
+        dirty_rect->set_width(rect.width());
+        dirty_rect->set_height(rect.height());
+    }
+
+    return is_top_off_frame;
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::checkTopOff(quint32 quantizer, bool is_key_frame)
+{
+    if (quantizer <= min_quantizer_)
+    {
+        top_off_region_.clear();
+        return;
+    }
+
+    // A key frame is not counted, because the quantizer of the subsequent frames is larger.
+    if (is_key_frame)
+        return;
+
+    const qint64 stalled_frames_limit = 1000 / frame_duration_ms_;
+
+    if (quantizer < top_off_quantizer_)
+    {
+        top_off_quantizer_ = quantizer;
+        top_off_stalled_frames_ = 0;
+    }
+    else if (quantizer < max_quantizer_ && ++top_off_stalled_frames_ >= stalled_frames_limit)
+    {
+        LOG(INFO) << "Top-off stopped at quantizer" << quantizer;
+        top_off_region_.clear();
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::addRectToActiveMap(const QRect& rect)
+{
+    int left = rect.left() / kMacroBlockSize;
+    int top = rect.top() / kMacroBlockSize;
+    int right = rect.right() / kMacroBlockSize;
+    int bottom = rect.bottom() / kMacroBlockSize;
+
+    quint8* map = active_map_.active_map + static_cast<quint32>(top) * active_map_.cols;
+
+    for (int y = top; y <= bottom; ++y)
+    {
+        for (int x = left; x <= right; ++x)
+            map[x] = 1;
+
+        map += active_map_.cols;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::clearActiveMap()
+{
+    memset(active_map_buffer_.data(), 0, active_map_buffer_.size());
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::CodecDeleter::operator()(aom_codec_ctx_t* codec) const
+{
+    aom_codec_err_t ret = aom_codec_destroy(codec);
+    DCHECK_EQ(ret, AOM_CODEC_OK);
+    delete codec;
+}
+
+//--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::ImageDeleter::operator()(aom_image_t* image) const
+{
+    aom_img_free(image);
+}

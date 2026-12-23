@@ -22,6 +22,10 @@
 #include "base/codec/video_encoder_vpx.h"
 #include "proto/desktop_video.h"
 
+#if !defined(Q_OS_ANDROID)
+#include "base/codec/video_encoder_aom.h"
+#endif // !defined(Q_OS_ANDROID)
+
 //--------------------------------------------------------------------------------------------------
 // static
 const size_t VideoEncoder::kInitialEncodeBufferSize = 1 * 1024 * 1024; // 1 MB
@@ -34,6 +38,11 @@ std::unique_ptr<VideoEncoder> VideoEncoder::create(proto::video::Encoding encodi
     {
         case proto::video::ENCODING_VP9:
             return std::make_unique<VideoEncoderVpx>();
+
+#if !defined(Q_OS_ANDROID)
+        case proto::video::ENCODING_AV1:
+            return std::make_unique<VideoEncoderAom>();
+#endif // !defined(Q_OS_ANDROID)
 
         default:
             LOG(ERROR) << "Unsupported video encoding:" << encoding;

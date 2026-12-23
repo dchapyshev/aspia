@@ -57,6 +57,12 @@ collect_sources(SOURCE_BASE_CODEC
     zstd_stream_decompressor.cc
     zstd_stream_decompressor.h)
 
+if (NOT ANDROID)
+    collect_sources(SOURCE_BASE_CODEC
+        video_encoder_aom.cc
+        video_encoder_aom.h)
+endif()
+
 collect_sources(SOURCE_BASE_CODEC_TESTS
     cursor_codec_unittest.cc
     video_encoder_vpx_benchmark_unittest.cc
