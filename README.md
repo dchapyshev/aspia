@@ -48,6 +48,8 @@ Project code is available under the GNU General Public License 3.
 
 For more information, see [license agreement](LICENSE.md).
 
+There are [additional terms](TRADEMARKS.md) for the Aspia name and logo.
+
 See also
 --------
 - [Documentation](https://aspia.org/documentation.html)
