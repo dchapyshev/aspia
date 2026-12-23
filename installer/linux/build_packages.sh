@@ -140,13 +140,15 @@ stage_payload()
             install -D -m 644 "$SCRIPT_DIR/host/org.aspia.host.policy" \
                 "$root/usr/share/polkit-1/actions/org.aspia.host.policy"
 
-            # The aggregate PAM stack is named differently across families, so both variants are
-            # shipped and the maintainer script installs the one its distribution reads. This picks
-            # the policy per package instead of by the distribution of the build machine.
+            # The PAM policies that these files include have different names on different operating
+            # systems. Thus, each package contains all the files, and its script installs the correct
+            # file. The operating system of the build machine has no effect on this.
             install -D -m 644 "$SCRIPT_DIR/host/aspia-terminal.pam" \
                 "$root/usr/share/aspia/aspia-terminal.pam"
             install -D -m 644 "$SCRIPT_DIR/host/aspia-terminal-rhel.pam" \
                 "$root/usr/share/aspia/aspia-terminal-rhel.pam"
+            install -D -m 644 "$SCRIPT_DIR/host/aspia-terminal-suse.pam" \
+                "$root/usr/share/aspia/aspia-terminal-suse.pam"
             ;;
         client)
             install -D -m 644 "$SCRIPT_DIR/client/aspia-client.desktop" \

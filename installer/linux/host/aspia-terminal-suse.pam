@@ -1,0 +1,4 @@
+# This is the PAM policy for Aspia terminal sessions on SUSE. The host uses this policy to do a check
+# of the user name and the password before it starts the terminal agent.
+auth    include  common-auth
+account include  common-account

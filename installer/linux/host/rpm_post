@@ -1,5 +1,9 @@
-# Install the RHEL/Fedora PAM policy (system-auth) for terminal sessions.
-install -m 0644 /usr/share/aspia/aspia-terminal-rhel.pam /etc/pam.d/aspia-terminal
+# Install the PAM policy for terminal sessions. SUSE does not have the system-auth policy.
+if grep -qsE '^ID(_LIKE)?=.*suse' /etc/os-release; then
+    install -m 0644 /usr/share/aspia/aspia-terminal-suse.pam /etc/pam.d/aspia-terminal
+else
+    install -m 0644 /usr/share/aspia/aspia-terminal-rhel.pam /etc/pam.d/aspia-terminal
+fi
 
 # Enable and (re)start the host service. The host needs no prior configuration, so it starts right
 # away; %post also runs on upgrade ($1=2), refreshing the service.
