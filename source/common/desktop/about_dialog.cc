@@ -29,7 +29,6 @@
 #include <aom/aom_codec.h>
 #include <asio/version.hpp>
 #include <curl/curl.h>
-#include <dav1d/dav1d.h>
 #include <enet/enet.h>
 #include <google/protobuf/stubs/common.h>
 #include <libyuv.h>
@@ -234,7 +233,6 @@ AboutDialog::AboutDialog(const QString& application_name, QWidget* parent)
     add_version("asio", QString("%1.%2.%3")
         .arg(ASIO_VERSION / 100000).arg(ASIO_VERSION / 100 % 1000).arg(ASIO_VERSION % 100));
     add_version("curl", curl_version());
-    add_version("dav1d", dav1d_version());
     add_version("enet", QString("%1.%2.%3")
         .arg(ENET_VERSION_MAJOR).arg(ENET_VERSION_MINOR).arg(ENET_VERSION_PATCH));
 

@@ -38,40 +38,6 @@ const quint32 kMaxQualityQuantizer = 8;
 // The screen is not busy if the changes are on less than 5% of the picture.
 const qint64 kBusyAreaDivisor = 20;
 
-struct CodecControl
-{
-    int id;
-    int value;
-};
-
-// These are the default values of a libaom build with CONFIG_REALTIME_ONLY.
-const CodecControl kRealTimeControls[] =
-{
-    { AOME_SET_MAX_INTRA_BITRATE_PCT, 300 },
-    { AV1E_SET_AQ_MODE, 3 },
-    { AV1E_SET_DELTAQ_MODE, 0 },
-    { AV1E_SET_ENABLE_TPL_MODEL, 0 },
-    { AV1E_SET_ENABLE_ORDER_HINT, 0 },
-    { AV1E_SET_MAX_REFERENCE_FRAMES, 3 },
-    { AV1E_SET_COEFF_COST_UPD_FREQ, 3 },
-    { AV1E_SET_MODE_COST_UPD_FREQ, 3 },
-    { AV1E_SET_MV_COST_UPD_FREQ, 3 },
-    { AV1E_SET_ENABLE_RECT_PARTITIONS, 0 },
-    { AV1E_SET_ENABLE_TX64, 0 },
-    { AV1E_SET_ENABLE_OBMC, 0 },
-    { AV1E_SET_ENABLE_WARPED_MOTION, 0 },
-    { AV1E_SET_ENABLE_DUAL_FILTER, 0 },
-    { AV1E_SET_ENABLE_INTERINTRA_COMP, 0 },
-    { AV1E_SET_ENABLE_INTRABC, 0 },
-    { AV1E_SET_ENABLE_INTRA_EDGE_FILTER, 0 },
-    { AV1E_SET_ENABLE_FILTER_INTRA, 0 },
-    { AV1E_SET_ENABLE_SMOOTH_INTRA, 0 },
-    { AV1E_SET_ENABLE_PAETH_INTRA, 0 },
-    { AV1E_SET_ENABLE_CFL_INTRA, 0 },
-    { AV1E_SET_ENABLE_ANGLE_DELTA, 0 },
-    { AV1E_SET_INTRA_DEFAULT_TX_ONLY, 1 }
-};
-
 //--------------------------------------------------------------------------------------------------
 quint32 qualityToQuantizer(quint32 quality)
 {
@@ -375,12 +341,6 @@ bool VideoEncoderAom::createCodec(const QSize& size)
     }
 
     codec_.reset(codec.release());
-
-    for (const CodecControl& control : kRealTimeControls)
-    {
-        if (!setControl(codec_.get(), control.id, control.value))
-            return false;
-    }
 
     const int log2_threads = std::bit_width(static_cast<quint32>(thread_count)) - 1;
     int log2_columns = (log2_threads + 1) / 2;
