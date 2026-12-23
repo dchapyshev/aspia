@@ -252,18 +252,28 @@ void ScreenWorker::releaseAllInput()
 }
 
 //--------------------------------------------------------------------------------------------------
-void ScreenWorker::onConfigure(const proto::control::Config& config, bool vp9_supported)
+void ScreenWorker::onConfigure(const proto::control::Config& config, quint32 video_encodings)
 {
-    if (!vp9_supported)
+    proto::video::Encoding encoding = proto::video::ENCODING_UNKNOWN;
+    if (video_encodings & proto::video::ENCODING_VP9)
+        encoding = proto::video::ENCODING_VP9;
+
+#if !defined(Q_PROCESSOR_X86_32)
+    if (video_encodings & proto::video::ENCODING_AV1)
+        encoding = proto::video::ENCODING_AV1;
+#endif // !defined(Q_PROCESSOR_X86_32)
+
+    if (encoding == proto::video::ENCODING_UNKNOWN)
     {
         LOG(ERROR) << "No supported video encodings";
         CoreApplication::quit();
         return;
     }
 
+    video_encoding_ = encoding;
     quality_ = config.quality();
 
-    LOG(INFO) << "Configuration:" << config;
+    LOG(INFO) << "Configuration:" << config << "encoding:" << video_encoding_;
 
     // The first client that requested a preferred resolution wins. It is applied to the monitors
     // in onCaptureScreen.
@@ -1332,7 +1342,7 @@ void ScreenWorker::encodeCursor(const MouseCursor* cursor)
 //--------------------------------------------------------------------------------------------------
 void ScreenWorker::createVideoEncoder()
 {
-    video_encoder_ = VideoEncoder::create(proto::video::ENCODING_VP9);
+    video_encoder_ = VideoEncoder::create(video_encoding_);
 
     // Seed the fresh encoder with the last measured bandwidth so it starts at the right quality
     // tier immediately. Without this it would come up at its built-in defaults and only correct on

@@ -319,7 +319,12 @@ void DesktopAgentClient::readCapabilities(const proto::control::Capabilities& ca
         return false;
     };
 
-    vp9_supported_ = has_flag(capabilities, kFlagVideoVP9);
+    video_encodings_ = 0;
+    if (has_flag(capabilities, kFlagVideoVP9))
+        video_encodings_ |= proto::video::ENCODING_VP9;
+    if (has_flag(capabilities, kFlagVideoAV1))
+        video_encodings_ |= proto::video::ENCODING_AV1;
+
     opus_supported_ = has_flag(capabilities, kFlagAudioOpus);
     file_clipboard_supported_ = has_flag(capabilities, kFlagFileClipboard);
 

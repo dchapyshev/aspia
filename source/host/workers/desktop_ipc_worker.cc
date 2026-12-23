@@ -232,7 +232,7 @@ void DesktopIpcWorker::onClientConfigured()
 
     bool has_configured = false;
     bool opus_supported = true;
-    bool vp9_supported = true;
+    quint32 video_encodings = std::numeric_limits<quint32>::max();
 
     for (auto* client : std::as_const(clients_))
     {
@@ -243,8 +243,7 @@ void DesktopIpcWorker::onClientConfigured()
         has_configured = true;
 
         // If at least one client does not support a codec, it must be disabled.
-        if (!client->isVp9Supported())
-            vp9_supported = false;
+        video_encodings &= client->videoEncodings();
         if (!client->isOpusSupported())
             opus_supported = false;
 
@@ -272,12 +271,12 @@ void DesktopIpcWorker::onClientConfigured()
     if (!has_configured)
         return;
 
-    LOG(INFO) << "Merged configuration:" << merged_config << "vp9:" << vp9_supported
+    LOG(INFO) << "Merged configuration:" << merged_config << "video encodings:" << video_encodings
               << "opus:" << opus_supported;
 
     is_lock_at_disconnect_ = merged_config.lock_at_disconnect();
 
-    emit sig_configure(merged_config, vp9_supported);
+    emit sig_configure(merged_config, video_encodings);
     emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
     emit sig_blockInput(merged_config.block_input());
 
