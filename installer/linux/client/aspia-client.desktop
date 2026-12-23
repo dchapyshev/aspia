@@ -6,4 +6,4 @@ Icon=aspia-client
 Type=Application
 Categories=Utility;
 Terminal=false
-StartupWMClass=aspia_client
+StartupWMClass=Client
