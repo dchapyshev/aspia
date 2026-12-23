@@ -3617,13 +3617,13 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="95"/>
-        <source>Cancel removal of files.</source>
-        <translation>파일 삭제를 취소합니다.</translation>
+        <source>Canceling file removal</source>
+        <translation>파일 삭제를 취소하고 있습니다</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="157"/>
-        <source>Deleting items.</source>
-        <translation>항목을 삭제하고 있습니다.</translation>
+        <source>Deleting items</source>
+        <translation>항목을 삭제하고 있습니다</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="184"/>
@@ -3670,119 +3670,133 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="56"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="78"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="80"/>
         <source>Creating a list of files to copy...</source>
         <translation>복사할 파일 목록을 만드는 중...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="63"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="99"/>
         <source>From:</source>
         <translation>원본:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="76"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="96"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="116"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="92"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="112"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="132"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="152"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="172"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="83"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="119"/>
+        <source>Current:</source>
+        <translation>현재 항목:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="139"/>
         <source>To:</source>
         <translation>대상:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="103"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="159"/>
         <source>Speed:</source>
         <translation>속도:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="129"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="79"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="185"/>
         <source>Total:</source>
         <translation>전체:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="136"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="192"/>
         <source>Item:</source>
         <translation>항목:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="180"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="236"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="108"/>
-        <source>Cancel transfer of files.</source>
-        <translation>파일 전송을 취소합니다.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="112"/>
+        <source>Canceling file transfer</source>
+        <translation>파일 전송을 취소하고 있습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="173"/>
-        <source>Copying items.</source>
-        <translation>항목을 복사하고 있습니다.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="177"/>
+        <source>Copying items</source>
+        <translation>항목을 복사하고 있습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="221"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="197"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="199"/>
+        <source>%1 of %2</source>
+        <translation>%1 / %2</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="225"/>
         <source>Warning</source>
         <translation>경고</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="234"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="238"/>
         <source>Skip</source>
         <translation>건너뛰기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="239"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="243"/>
         <source>Skip All</source>
         <translation>모두 건너뛰기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="242"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="246"/>
         <source>Replace</source>
         <translation>바꾸기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="245"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="249"/>
         <source>Replace All</source>
         <translation>모두 바꾸기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="248"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="252"/>
         <source>Abort</source>
         <translation>중단</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="304"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="308"/>
         <source>An error occurred while building the file queue for copying</source>
         <translation>복사할 파일 대기열을 만드는 동안 오류가 발생했습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="309"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="313"/>
         <source>Failed to create directory &quot;%1&quot;: %2</source>
         <translation>&quot;%1&quot; 디렉터리를 만들지 못했습니다: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="316"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="320"/>
         <source>Failed to create file &quot;%1&quot;: %2</source>
         <translation>&quot;%1&quot; 파일을 만들지 못했습니다: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="322"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="326"/>
         <source>Failed to open file &quot;%1&quot;: %2</source>
         <translation>&quot;%1&quot; 파일을 열지 못했습니다: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="328"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="332"/>
         <source>Failed to write file &quot;%1&quot;: %2</source>
         <translation>&quot;%1&quot; 파일을 쓰지 못했습니다: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="334"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="338"/>
         <source>Failed to read file &quot;%1&quot;: %2</source>
         <translation>&quot;%1&quot; 파일을 읽지 못했습니다: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="340"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="344"/>
         <source>Unknown error type while copying files</source>
         <translation>파일을 복사하는 동안 알 수 없는 오류 유형이 발생했습니다</translation>
     </message>
@@ -3859,22 +3873,24 @@ Credentials replaced: %2</source>
         <translation>먼저 반대쪽에서 대상 폴더를 여십시오.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="523"/>
+        <location filename="../client/android/file_transfer_window.cc" line="524"/>
         <source>Deleting</source>
         <translation>삭제 중</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
         <source>Local Computer</source>
         <translation>로컬 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
         <source>Remote Computer</source>
         <translation>원격 컴퓨터</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="359"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
         <source>Session error: %1</source>
         <translation>세션 오류: %1</translation>
     </message>
@@ -9866,7 +9882,7 @@ Replace the saved key and connect?</source>
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="192"/>
+        <location filename="../client/android/statistics_dialog.cc" line="179"/>
         <source>Statistics</source>
         <translation>통계</translation>
     </message>
@@ -9881,7 +9897,7 @@ Replace the saved key and connect?</source>
         <translation>값</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="229"/>
+        <location filename="../client/android/statistics_dialog.cc" line="216"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>

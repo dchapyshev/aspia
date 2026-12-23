@@ -3628,13 +3628,13 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="95"/>
-        <source>Cancel removal of files.</source>
-        <translation>ביטול מחיקת קבצים.</translation>
+        <source>Canceling file removal</source>
+        <translation>מבטל מחיקת קבצים</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="157"/>
-        <source>Deleting items.</source>
-        <translation>מוחק פריטים.</translation>
+        <source>Deleting items</source>
+        <translation>מוחק פריטים</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="184"/>
@@ -3681,119 +3681,133 @@ Credentials replaced: %2</source>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="56"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="78"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="80"/>
         <source>Creating a list of files to copy...</source>
         <translation>יוצר רשימת קבצים להעתקה...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="63"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="99"/>
         <source>From:</source>
         <translation>מקור:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="76"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="96"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="116"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="92"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="112"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="132"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="152"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="172"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="83"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="119"/>
+        <source>Current:</source>
+        <translation>נוכחי:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="139"/>
         <source>To:</source>
         <translation>יעד:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="103"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="159"/>
         <source>Speed:</source>
         <translation>מהירות:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="129"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="79"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="185"/>
         <source>Total:</source>
         <translation>סה&quot;כ:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="136"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="192"/>
         <source>Item:</source>
         <translation>פריט:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="180"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="236"/>
         <source>Cancel</source>
         <translation>ביטול</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="108"/>
-        <source>Cancel transfer of files.</source>
-        <translation>ביטול העברת קבצים.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="112"/>
+        <source>Canceling file transfer</source>
+        <translation>מבטל העברת קבצים</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="173"/>
-        <source>Copying items.</source>
-        <translation>מעתיק פריטים.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="177"/>
+        <source>Copying items</source>
+        <translation>מעתיק פריטים</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="221"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="197"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="199"/>
+        <source>%1 of %2</source>
+        <translation>%1 מתוך %2</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="225"/>
         <source>Warning</source>
         <translation>אזהרה</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="234"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="238"/>
         <source>Skip</source>
         <translation>דלג</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="239"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="243"/>
         <source>Skip All</source>
         <translation>דלג על הכול</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="242"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="246"/>
         <source>Replace</source>
         <translation>החלף</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="245"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="249"/>
         <source>Replace All</source>
         <translation>החלף הכול</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="248"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="252"/>
         <source>Abort</source>
         <translation>בטל</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="304"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="308"/>
         <source>An error occurred while building the file queue for copying</source>
         <translation>אירעה שגיאה בעת בניית תור הקבצים להעתקה</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="309"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="313"/>
         <source>Failed to create directory &quot;%1&quot;: %2</source>
         <translation>יצירת התיקייה &quot;%1&quot; נכשלה: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="316"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="320"/>
         <source>Failed to create file &quot;%1&quot;: %2</source>
         <translation>יצירת הקובץ &quot;%1&quot; נכשלה: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="322"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="326"/>
         <source>Failed to open file &quot;%1&quot;: %2</source>
         <translation>פתיחת הקובץ &quot;%1&quot; נכשלה: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="328"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="332"/>
         <source>Failed to write file &quot;%1&quot;: %2</source>
         <translation>כתיבת הקובץ &quot;%1&quot; נכשלה: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="334"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="338"/>
         <source>Failed to read file &quot;%1&quot;: %2</source>
         <translation>קריאת הקובץ &quot;%1&quot; נכשלה: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="340"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="344"/>
         <source>Unknown error type while copying files</source>
         <translation>סוג שגיאה לא ידוע בעת העתקת קבצים</translation>
     </message>
@@ -3801,17 +3815,19 @@ Credentials replaced: %2</source>
 <context>
     <name>FileTransferWindow</name>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
         <source>Local Computer</source>
         <translation>מחשב מקומי</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
         <source>Remote Computer</source>
         <translation>מחשב מרוחק</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="359"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
         <source>Session error: %1</source>
         <translation>שגיאת הפעלה: %1</translation>
     </message>
@@ -3885,7 +3901,7 @@ Credentials replaced: %2</source>
         <translation>פתח תחילה תיקיית יעד בצד השני.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="523"/>
+        <location filename="../client/android/file_transfer_window.cc" line="524"/>
         <source>Deleting</source>
         <translation>מוחק</translation>
     </message>
@@ -9924,7 +9940,7 @@ Replace the saved key and connect?</source>
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="192"/>
+        <location filename="../client/android/statistics_dialog.cc" line="179"/>
         <source>Statistics</source>
         <translation>סטטיסטיקה</translation>
     </message>
@@ -9939,7 +9955,7 @@ Replace the saved key and connect?</source>
         <translation>ערך</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="229"/>
+        <location filename="../client/android/statistics_dialog.cc" line="216"/>
         <source>Close</source>
         <translation>סגור</translation>
     </message>

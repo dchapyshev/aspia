@@ -109,7 +109,7 @@ void FileTransferWidget::requestStop()
 
     stopping_ = true;
 
-    ui->label_task->setText(tr("Cancel transfer of files"));
+    ui->label_task->setText(tr("Canceling file transfer"));
     ui->button_cancel->setEnabled(false);
 
     emit sig_stop();

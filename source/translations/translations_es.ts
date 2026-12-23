@@ -3628,13 +3628,13 @@ Credenciales reemplazadas: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="95"/>
-        <source>Cancel removal of files.</source>
-        <translation>Cancelar la eliminación de archivos.</translation>
+        <source>Canceling file removal</source>
+        <translation>Cancelando la eliminación de archivos</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="157"/>
-        <source>Deleting items.</source>
-        <translation>Eliminando elementos.</translation>
+        <source>Deleting items</source>
+        <translation>Eliminando elementos</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_remove_widget.cc" line="184"/>
@@ -3681,119 +3681,133 @@ Credenciales reemplazadas: %2</translation>
     </message>
     <message>
         <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="56"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="78"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="80"/>
         <source>Creating a list of files to copy...</source>
         <translation>Creando la lista de archivos para copiar...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="63"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="99"/>
         <source>From:</source>
         <translation>De:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="76"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="96"/>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="116"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="92"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="112"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="132"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="152"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="172"/>
         <source>...</source>
         <translation>...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="83"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="119"/>
+        <source>Current:</source>
+        <translation>Actual:</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="139"/>
         <source>To:</source>
         <translation>A:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="103"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="159"/>
         <source>Speed:</source>
         <translation>Velocidad:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="129"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="79"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="185"/>
         <source>Total:</source>
         <translation>Total:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="136"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="192"/>
         <source>Item:</source>
         <translation>Elemento:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="180"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.ui" line="236"/>
         <source>Cancel</source>
         <translation>Cancelar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="108"/>
-        <source>Cancel transfer of files.</source>
-        <translation>Cancelar la transferencia de archivos.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="112"/>
+        <source>Canceling file transfer</source>
+        <translation>Cancelando la transferencia de archivos</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="173"/>
-        <source>Copying items.</source>
-        <translation>Copiando elementos.</translation>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="177"/>
+        <source>Copying items</source>
+        <translation>Copiando elementos</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="221"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="197"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="199"/>
+        <source>%1 of %2</source>
+        <translation>%1 de %2</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="225"/>
         <source>Warning</source>
         <translation>Advertencia</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="234"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="238"/>
         <source>Skip</source>
         <translation>Omitir</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="239"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="243"/>
         <source>Skip All</source>
         <translation>Omitir todo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="242"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="246"/>
         <source>Replace</source>
         <translation>Reemplazar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="245"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="249"/>
         <source>Replace All</source>
         <translation>Reemplazar todo</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="248"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="252"/>
         <source>Abort</source>
         <translation>Abortar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="304"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="308"/>
         <source>An error occurred while building the file queue for copying</source>
         <translation>Se produjo un error al crear la cola de archivos para copiar</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="309"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="313"/>
         <source>Failed to create directory &quot;%1&quot;: %2</source>
         <translation>No se pudo crear el directorio &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="316"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="320"/>
         <source>Failed to create file &quot;%1&quot;: %2</source>
         <translation>No se pudo crear el archivo &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="322"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="326"/>
         <source>Failed to open file &quot;%1&quot;: %2</source>
         <translation>No se pudo abrir el archivo &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="328"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="332"/>
         <source>Failed to write file &quot;%1&quot;: %2</source>
         <translation>No se pudo escribir el archivo &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="334"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="338"/>
         <source>Failed to read file &quot;%1&quot;: %2</source>
         <translation>No se pudo leer el archivo &quot;%1&quot;: %2</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="340"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_widget.cc" line="344"/>
         <source>Unknown error type while copying files</source>
         <translation>Tipo de error desconocido al copiar archivos</translation>
     </message>
@@ -3801,17 +3815,19 @@ Credenciales reemplazadas: %2</translation>
 <context>
     <name>FileTransferWindow</name>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="53"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
         <source>Local Computer</source>
         <translation>Equipo local</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="54"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="55"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="108"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="558"/>
         <source>Remote Computer</source>
         <translation>Equipo remoto</translation>
     </message>
     <message>
-        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="359"/>
+        <location filename="../client/desktop/file_transfer/file_transfer_window.cc" line="365"/>
         <source>Session error: %1</source>
         <translation>Error de sesión: %1</translation>
     </message>
@@ -3885,7 +3901,7 @@ Credenciales reemplazadas: %2</translation>
         <translation>Primero abra una carpeta de destino en el otro lado.</translation>
     </message>
     <message>
-        <location filename="../client/android/file_transfer_window.cc" line="523"/>
+        <location filename="../client/android/file_transfer_window.cc" line="524"/>
         <source>Deleting</source>
         <translation>Eliminando</translation>
     </message>
@@ -9924,7 +9940,7 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="192"/>
+        <location filename="../client/android/statistics_dialog.cc" line="179"/>
         <source>Statistics</source>
         <translation>Estadísticas</translation>
     </message>
@@ -9939,7 +9955,7 @@ Esto ocurre cuando el router se reinstala o sus claves se vuelven a crear. De lo
         <translation>Valor</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="229"/>
+        <location filename="../client/android/statistics_dialog.cc" line="216"/>
         <source>Close</source>
         <translation>Cerrar</translation>
     </message>
