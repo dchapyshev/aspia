@@ -226,6 +226,7 @@
         <file>speaker-1.svg</file>
         <file>speaker-2.svg</file>
         <file>speaker-3.svg</file>
+        <file>graph.svg</file>
     </qresource>
     <qresource prefix="/fonts">
         <file alias="JetBrainsMono-Regular.ttf">fonts/JetBrainsMono-Regular.ttf</file>

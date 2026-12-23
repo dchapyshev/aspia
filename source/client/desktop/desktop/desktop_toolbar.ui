@@ -204,6 +204,10 @@
    </property>
   </action>
   <action name="action_screenshot">
+   <property name="icon">
+    <iconset resource="../../../common/resources/common.qrc">
+     <normaloff>:/img/save.svg</normaloff>:/img/save.svg</iconset>
+   </property>
    <property name="text">
     <string>Save screenshot...</string>
    </property>
@@ -390,6 +394,10 @@
    </property>
   </action>
   <action name="action_statistics">
+   <property name="icon">
+    <iconset resource="../../../common/resources/common.qrc">
+     <normaloff>:/img/graph.svg</normaloff>:/img/graph.svg</iconset>
+   </property>
    <property name="text">
     <string>Statistics</string>
    </property>
