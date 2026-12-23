@@ -30,7 +30,6 @@
 
 namespace {
 
-const char kGeometryKey[] = "geometry";
 const char kViewKey[] = "view";
 
 } // namespace
@@ -80,8 +79,7 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> SystemInfoWindow::tabActionGroups
 //--------------------------------------------------------------------------------------------------
 QVariantMap SystemInfoWindow::saveState() const
 {
-    QVariantMap state;
-    state.insert(kGeometryKey, isWindow() ? saveGeometry() : window_geometry_);
+    QVariantMap state = ClientWindow::saveState();
     state.insert(kViewKey, view_->saveState());
     return state;
 }
@@ -89,9 +87,7 @@ QVariantMap SystemInfoWindow::saveState() const
 //--------------------------------------------------------------------------------------------------
 void SystemInfoWindow::restoreState(const QVariantMap& state)
 {
-    window_geometry_ = state.value(kGeometryKey).toByteArray();
-    if (!window_geometry_.isEmpty())
-        restoreGeometry(window_geometry_);
+    ClientWindow::restoreState(state);
 
     const QVariantMap view_state = state.value(kViewKey).toMap();
     if (!view_state.isEmpty())

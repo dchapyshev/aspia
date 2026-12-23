@@ -67,7 +67,6 @@ private slots:
 private:
     SysInfoView* view_ = nullptr;
     SysInfoWidgetEventLogs* event_logs_ = nullptr;
-    QByteArray window_geometry_;
 
     Q_DISABLE_COPY_MOVE(SystemInfoWindow)
 };

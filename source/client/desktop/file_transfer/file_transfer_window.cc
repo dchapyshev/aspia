@@ -33,7 +33,6 @@
 
 namespace {
 
-const char kGeometryKey[] = "geometry";
 const char kSplitterKey[] = "splitter";
 const char kLocalPanelKey[] = "local_panel";
 const char kRemotePanelKey[] = "remote_panel";
@@ -71,8 +70,7 @@ FileTransferWindow::~FileTransferWindow()
 //--------------------------------------------------------------------------------------------------
 QVariantMap FileTransferWindow::saveState() const
 {
-    QVariantMap state;
-    state.insert(kGeometryKey, isWindow() ? saveGeometry() : window_geometry_);
+    QVariantMap state = ClientWindow::saveState();
     state.insert(kSplitterKey, ui->splitter->saveState());
     state.insert(kLocalPanelKey, ui->local_panel->saveState());
     state.insert(kRemotePanelKey, ui->remote_panel->saveState());
@@ -82,8 +80,7 @@ QVariantMap FileTransferWindow::saveState() const
 //--------------------------------------------------------------------------------------------------
 void FileTransferWindow::restoreState(const QVariantMap& state)
 {
-    window_geometry_ = state.value(kGeometryKey).toByteArray();
-    restoreGeometry(window_geometry_);
+    ClientWindow::restoreState(state);
     ui->splitter->restoreState(state.value(kSplitterKey).toByteArray());
     ui->local_panel->restoreState(state.value(kLocalPanelKey).toMap());
     ui->remote_panel->restoreState(state.value(kRemotePanelKey).toMap());
