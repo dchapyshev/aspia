@@ -79,8 +79,8 @@ void AudioPlayer::addPacket(std::unique_ptr<proto::audio::Packet> packet)
 //--------------------------------------------------------------------------------------------------
 void AudioPlayer::setVolume(int percent)
 {
-    // On a linear scale, only the values near zero cause a large change of the sound. Thus, the
-    // amplitude is the square of the volume.
+    // The amplitude is the square of the volume, because on a linear scale only the values near
+    // zero make a clear difference.
     const float volume = static_cast<float>(std::clamp(percent, 0, 100)) / 100.0f;
     volume_.store(volume * volume, std::memory_order_relaxed);
 }
@@ -144,7 +144,7 @@ void AudioPlayer::applyVolume(qint16* samples, size_t count)
     if (volume == 1.0f && applied_volume_ == 1.0f)
         return;
 
-    // A sudden change of the volume causes a click. Thus, the volume changes gradually.
+    // The volume changes gradually, because a sudden change causes a click.
     const float step = (volume - applied_volume_) / static_cast<float>(count);
 
     for (size_t i = 0; i < count; ++i)

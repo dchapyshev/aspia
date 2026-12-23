@@ -129,6 +129,7 @@ private slots:
     void onRecordingChanged(bool enable, const QString& file_path);
     void onPowerControl(proto::power::Control::Action action);
     void onSwitchSession(quint32 session_id);
+    void onVolumeChanged(int percent);
     void onSendCredentials(const SecureString& username, const SecureString& password);
     void onClipboardEvent(const proto::clipboard::Event& event);
     void onClipboardLocalFileListChanged(const QVector<LocalFileEntry>& files);

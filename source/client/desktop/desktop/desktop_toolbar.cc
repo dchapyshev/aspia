@@ -21,10 +21,14 @@
 #include <QActionGroup>
 #include <QBuffer>
 #include <QCheckBox>
+#include <QHBoxLayout>
 #include <QImageReader>
+#include <QLabel>
 #include <QMenu>
+#include <QSlider>
 #include <QTimer>
 #include <QToolButton>
+#include <QWidgetAction>
 
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
@@ -223,6 +227,7 @@ DesktopToolBar::DesktopToolBar(QWidget* parent)
     });
 
     createAdditionalMenu();
+    createVolumeMenu();
 
     connect(ui->action_cad, &QAction::triggered, this, &DesktopToolBar::onCtrlAltDel);
     connect(ui->action_send_key_combinations, &QAction::triggered, this, [this](bool checked)
@@ -708,6 +713,15 @@ void DesktopToolBar::setSendKeyCombinations(bool enable)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopToolBar::setVolume(int percent)
+{
+    const QSignalBlocker blocker(volume_slider_);
+    volume_slider_->setValue(percent);
+    volume_ = volume_slider_->value();
+    updateVolumeLevel();
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::setHostOs(HostOs os)
 {
     LOG(INFO) << "setHostOs:" << static_cast<int>(os);
@@ -778,6 +792,7 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> DesktopToolBar::tabActionGroups()
     actions.append(ui->action_switch_session);
     actions.append(ui->action_power_control);
     actions.append(ui->action_tools);
+    actions.append(ui->action_volume);
     actions.append(ui->action_key_combinations);
     actions.append(ui->action_cad);
     actions.append(ui->action_paste_clipboard_as_keystrokes);
@@ -1094,6 +1109,51 @@ void DesktopToolBar::onKeyCombinationAction(QAction* action)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopToolBar::onVolumeMenuShow()
+{
+    // The widget is new each time the menu opens, because the native menu of macOS removes it from
+    // QMenu.
+    volume_menu_->clear();
+
+    // A click on the margins of the slider must not get to the menu, because it closes the menu.
+    QWidget* volume_widget = new QWidget(volume_menu_);
+    volume_widget->setAttribute(Qt::WA_NoMousePropagation);
+
+    // In the native menu of macOS, the widget has its own window. If this window becomes active,
+    // the menu closes.
+    volume_widget->setAttribute(Qt::WA_ShowWithoutActivating);
+
+    volume_slider_ = new QSlider(Qt::Horizontal, volume_widget);
+    volume_slider_->setRange(0, 100);
+    volume_slider_->setMinimumWidth(200);
+    volume_slider_->setValue(volume_);
+
+    volume_label_ = new QLabel(volume_widget);
+    volume_label_->setAlignment(Qt::AlignRight | Qt::AlignVCenter);
+    volume_label_->setMinimumWidth(volume_label_->fontMetrics().horizontalAdvance("100%"));
+
+    QHBoxLayout* layout = new QHBoxLayout(volume_widget);
+    layout->addWidget(volume_slider_);
+    layout->addWidget(volume_label_);
+
+    QWidgetAction* volume_action = new QWidgetAction(volume_menu_);
+    volume_action->setDefaultWidget(volume_widget);
+    volume_menu_->addAction(volume_action);
+
+    updateVolumeLevel();
+
+    connect(volume_slider_, &QSlider::valueChanged, this, &DesktopToolBar::onVolumeChanged);
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::onVolumeChanged(int percent)
+{
+    volume_ = percent;
+    updateVolumeLevel();
+    emit sig_volumeChanged(percent);
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::onMenuShow()
 {
     allow_hide_ = false;
@@ -1225,6 +1285,22 @@ void DesktopToolBar::createAdditionalMenu()
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopToolBar::createVolumeMenu()
+{
+    volume_menu_ = new QMenu(this);
+    onVolumeMenuShow();
+
+    ui->action_volume->setMenu(volume_menu_);
+
+    QToolButton* button = qobject_cast<QToolButton*>(ui->toolbar->widgetForAction(ui->action_volume));
+    button->setPopupMode(QToolButton::InstantPopup);
+
+    connect(volume_menu_, &QMenu::aboutToShow, this, &DesktopToolBar::onVolumeMenuShow);
+    connect(volume_menu_, &QMenu::aboutToShow, this, &DesktopToolBar::onMenuShow);
+    connect(volume_menu_, &QMenu::aboutToHide, this, &DesktopToolBar::onMenuHide);
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::showFullScreenButtons(bool show)
 {
     LOG(INFO) << "Show full screen buttons:" << show;
@@ -1300,6 +1376,22 @@ void DesktopToolBar::updateKeyCombinationsVisibility()
     ui->action_key_combinations->setVisible(visible);
     ui->action_key_combinations->setEnabled(visible);
     updateSize();
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::updateVolumeLevel()
+{
+    int level = 3;
+
+    if (volume_ == 0)
+        level = 0;
+    else if (volume_ <= 33)
+        level = 1;
+    else if (volume_ <= 66)
+        level = 2;
+
+    ui->action_volume->setIcon(QIcon(QString(":/img/speaker-%1.svg").arg(level)));
+    volume_label_->setText(QString("%1%").arg(volume_));
 }
 
 //--------------------------------------------------------------------------------------------------

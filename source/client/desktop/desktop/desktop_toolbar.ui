@@ -66,6 +66,7 @@
      <addaction name="action_switch_session"/>
      <addaction name="action_power_control"/>
      <addaction name="action_tools"/>
+     <addaction name="action_volume"/>
      <addaction name="action_key_combinations"/>
      <addaction name="action_cad"/>
      <addaction name="action_paste_clipboard_as_keystrokes"/>
@@ -421,6 +422,18 @@
    </property>
    <property name="text">
     <string>Paste clipboard as keystrokes</string>
+   </property>
+  </action>
+  <action name="action_volume">
+   <property name="icon">
+    <iconset resource="../../../common/resources/common.qrc">
+     <normaloff>:/img/speaker-3.svg</normaloff>:/img/speaker-3.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Volume</string>
+   </property>
+   <property name="toolTip">
+    <string>Volume</string>
    </property>
   </action>
   <action name="action_text_chat">

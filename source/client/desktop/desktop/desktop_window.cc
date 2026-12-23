@@ -144,10 +144,12 @@ DesktopWindow::DesktopWindow(const proto::control::Config& desktop_config, QWidg
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
     toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
+    toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
     desktop_->enableRemoteCursorPosition(desktop_config_.cursor_position());
 
     connect(toolbar_, &DesktopToolBar::sig_keyCombination, desktop_, &DesktopWidget::executeKeyCombination);
     connect(toolbar_, &DesktopToolBar::sig_sendKeyCombinationsChanged, desktop_, &DesktopWidget::enableKeyCombinations);
+    connect(toolbar_, &DesktopToolBar::sig_volumeChanged, this, &DesktopWindow::onVolumeChanged);
     connect(toolbar_, &DesktopToolBar::sig_switchToAutosize, this, &DesktopWindow::onAutosizeWindow);
     connect(toolbar_, &DesktopToolBar::sig_takeScreenshot, this, &DesktopWindow::onTakeScreenshot);
     connect(toolbar_, &DesktopToolBar::sig_scaleChanged, this, &DesktopWindow::onScaleDesktop);
@@ -283,6 +285,7 @@ void DesktopWindow::applySettings()
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
     toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
+    toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
 
     if (desktop_config_.disable_preferred_size())
         resize_timer_->stop();
@@ -934,6 +937,18 @@ void DesktopWindow::onSwitchSession(quint32 session_id)
 
     LOG(INFO) << "Send:" << *switch_session;
     sendMessage(proto::desktop::CHANNEL_ID_CONTROL, serialize(message));
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWindow::onVolumeChanged(int percent)
+{
+    const bool is_audio_enabled = desktop_config_.audio_volume() > 0;
+
+    desktop_config_.set_audio_volume(static_cast<quint32>(percent));
+    emit sig_audioVolumeChanged(percent);
+
+    if (!is_audio_enabled && percent > 0)
+        sendConfig(desktop_config_);
 }
 
 //--------------------------------------------------------------------------------------------------
