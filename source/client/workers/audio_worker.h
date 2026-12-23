@@ -42,6 +42,9 @@ public:
         size_t avg_packet = 0;
     };
 
+public slots:
+    void onVolumeChanged(int percent);
+
 signals:
     // Emitted once a second with the current audio statistics.
     void sig_metrics(const AudioWorker::Metrics& metrics);

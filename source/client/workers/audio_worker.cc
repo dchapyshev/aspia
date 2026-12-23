@@ -49,6 +49,13 @@ AudioWorker::~AudioWorker()
 }
 
 //--------------------------------------------------------------------------------------------------
+void AudioWorker::onVolumeChanged(int percent)
+{
+    if (player_)
+        player_->setVolume(percent);
+}
+
+//--------------------------------------------------------------------------------------------------
 void AudioWorker::onPrepare()
 {
     NetworkWorker* network_worker = findWorker<NetworkWorker>();

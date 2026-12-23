@@ -662,7 +662,7 @@ void DesktopWindow::startNewSession()
     connect(network_worker_, &NetworkWorker::sig_channel_6, this, &DesktopWindow::onClipboardMessage,
             Qt::QueuedConnection);
 
-    connect(this, &DesktopWindow::sig_cursorConfig, video_worker_, &VideoWorker::onCursorConfig,
+    connect(this, &DesktopWindow::sig_cursorConfigChanged, video_worker_, &VideoWorker::onCursorConfigChanged,
             Qt::QueuedConnection);
 
     connect(video_worker_, &VideoWorker::sig_frameChanged,
@@ -674,7 +674,7 @@ void DesktopWindow::startNewSession()
     connect(video_worker_, &VideoWorker::sig_cursorPositionChanged,
             this, &DesktopWindow::onCursorPositionChanged, Qt::QueuedConnection);
 
-    emit sig_cursorConfig(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
 
     clipboard_.reset(desktop_config_.clipboard() ? Clipboard::create(this) : nullptr);
     if (clipboard_)

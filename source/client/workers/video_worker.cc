@@ -82,7 +82,7 @@ VideoWorker::~VideoWorker()
 }
 
 //--------------------------------------------------------------------------------------------------
-void VideoWorker::onCursorConfig(bool shape_enabled, bool position_enabled)
+void VideoWorker::onCursorConfigChanged(bool shape_enabled, bool position_enabled)
 {
     cursor_shape_enabled_ = shape_enabled;
     cursor_position_enabled_ = position_enabled;

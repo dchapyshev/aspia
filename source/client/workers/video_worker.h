@@ -68,7 +68,7 @@ public:
     };
 
 public slots:
-    void onCursorConfig(bool shape_enabled, bool position_enabled);
+    void onCursorConfigChanged(bool shape_enabled, bool position_enabled);
     void onSetRecording(bool enable, const QString& file_path, const QString& computer_name);
 
 signals:

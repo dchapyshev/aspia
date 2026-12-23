@@ -83,7 +83,7 @@ signals:
     void sig_sendMessage(quint8 channel_id, const QByteArray& buffer);
 
     // Pushes the cursor configuration to the video worker.
-    void sig_cursorConfig(bool shape_enabled, bool position_enabled);
+    void sig_cursorConfigChanged(bool shape_enabled, bool position_enabled);
 
 protected:
     // QWidget implementation.

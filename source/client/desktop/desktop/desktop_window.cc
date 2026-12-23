@@ -382,7 +382,9 @@ void DesktopWindow::onRegisterWorkers()
     connect(network_worker, &NetworkWorker::sig_channel_12, this, &DesktopWindow::onToolsMessage,
             Qt::QueuedConnection);
 
-    connect(this, &DesktopWindow::sig_cursorConfig, video_worker_, &VideoWorker::onCursorConfig,
+    connect(this, &DesktopWindow::sig_cursorConfigChanged, video_worker_, &VideoWorker::onCursorConfigChanged,
+            Qt::QueuedConnection);
+    connect(this, &DesktopWindow::sig_audioVolumeChanged, audio_worker_, &AudioWorker::onVolumeChanged,
             Qt::QueuedConnection);
 
     connect(video_worker_, &VideoWorker::sig_frameError, this, &DesktopWindow::onFrameError,
@@ -406,7 +408,8 @@ void DesktopWindow::onRegisterWorkers()
             Qt::UniqueConnection);
 
     // Push the initial cursor configuration; refreshed later on every onDesktopConfigChanged.
-    emit sig_cursorConfig(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
 
     // Created only when enabled to avoid monitoring the local clipboard.
     clipboard_.reset(desktop_config_.clipboard() ? Clipboard::create(this) : nullptr);
@@ -1465,7 +1468,8 @@ void DesktopWindow::sendMouseEvent(const proto::input::MouseEvent& event)
 void DesktopWindow::onDesktopConfigChanged(const proto::control::Config& config)
 {
     desktop_config_ = config;
-    emit sig_cursorConfig(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
+    emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
     sendConfig(desktop_config_);
 }
 
@@ -1704,4 +1708,3 @@ void DesktopWindow::onSessionListChanged(const proto::control::SessionList& sess
 {
     toolbar_->setSessionList(sessions);
 }
-
