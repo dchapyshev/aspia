@@ -253,6 +253,8 @@ public:
     static int processorThreads();
     static quint32 processorTemperature();
 
+    static bool isLowEndSystem();
+
     static QByteArray smbiosDump();
     static QByteArray hardwareId();
 

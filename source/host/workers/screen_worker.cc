@@ -24,6 +24,7 @@
 #include "base/core_application.h"
 #include "base/logging.h"
 #include "base/power_save_blocker.h"
+#include "base/sys_info.h"
 #include "base/codec/cursor_encoder.h"
 #include "base/codec/video_encoder.h"
 #include "base/desktop/frame.h"
@@ -258,10 +259,8 @@ void ScreenWorker::onConfigure(const proto::control::Config& config, quint32 vid
     if (video_encodings & proto::video::ENCODING_VP9)
         encoding = proto::video::ENCODING_VP9;
 
-#if !defined(Q_PROCESSOR_X86_32)
-    if (video_encodings & proto::video::ENCODING_AV1)
+    if ((video_encodings & proto::video::ENCODING_AV1) && !SysInfo::isLowEndSystem())
         encoding = proto::video::ENCODING_AV1;
-#endif // !defined(Q_PROCESSOR_X86_32)
 
     if (encoding == proto::video::ENCODING_UNKNOWN)
     {
