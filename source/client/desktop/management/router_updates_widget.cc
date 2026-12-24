@@ -287,18 +287,18 @@ void RouterUpdatesWidget::onChangeApproval()
     if (!revoked_channel.isEmpty())
     {
         const QStringList covered_channels = UpdateChannel::sameAndMoreStable(revoked_channel);
-        const QVersionNumber revoked_version = QVersionNumber::fromString(version);
         QStringList revoked_channels;
 
         for (const QString& covered_channel : covered_channels)
         {
-            if (approvedVersion(ui->tree_versions, covered_channel) >= revoked_version)
+            if (approved_channels.contains(covered_channel))
                 revoked_channels.emplaceBack(covered_channel);
         }
 
-        if (MsgBox::question(this, tr("Version %1 and newer versions will no longer be installed on the "
-                                      "hosts of the channels: %2. The hosts already updated or being "
-                                      "updated to them stay on them. Continue?")
+        if (MsgBox::question(this, tr("Version %1 will no longer be installed on the hosts of the channels: %2. "
+                                      "The hosts already updated or being updated to it stay on it. The other "
+                                      "hosts get the newest version that stays approved for their channel, if "
+                                      "there is one. Continue?")
                              .arg(version, channelNames(revoked_channels))) != MsgBox::Yes)
         {
             return;

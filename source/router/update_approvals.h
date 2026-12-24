@@ -21,7 +21,8 @@
 
 #include <QHash>
 
-#include "proto/router_admin.h"
+#include <string_view>
+
 #include "router/storage/update_storage.h"
 
 // The versions approved for the hosts of the update channels.
@@ -47,19 +48,15 @@ public:
 
     bool isOffered(const QVersionNumber& version, const QString& channel) const;
 
-    // Whether the hosts of |channel| may be updated to |version|.
+    // The result is |true| if |version| has an approval for |channel|.
     bool isApproved(const QVersionNumber& version, const QString& channel) const;
 
     // Approves |version| for |channel| and the less stable channels. Returns a proto::router error code.
     std::string_view approve(const QVersionNumber& version, const QString& channel);
 
-    // Revokes |version| and the newer versions for |channel| and the more stable channels. Returns a
-    // proto::router error code.
+    // This function removes the approval of |version| for |channel| and for the more stable
+    // channels. The other approvals do not change. The result is a proto::router error code.
     std::string_view revoke(const QVersionNumber& version, const QString& channel);
-
-    // Whether |approval| is still the approved version of a channel or the version of one of |hosts|.
-    bool isApprovalUsed(const Approval& approval, const proto::router::HostList& hosts) const;
-    bool removeUnusedApprovals(const proto::router::HostList& hosts);
 
 private:
     void setApproval(const QVersionNumber& version, const QString& channel);

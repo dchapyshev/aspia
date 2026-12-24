@@ -78,12 +78,6 @@ bool UpdateApprovals::isOffered(const QVersionNumber& version, const QString& ch
 //--------------------------------------------------------------------------------------------------
 bool UpdateApprovals::isApproved(const QVersionNumber& version, const QString& channel) const
 {
-    if (version.isNull() || version > approvedVersion(channel))
-        return false;
-
-    if (ready_versions_.value(channel).contains(version))
-        return true;
-
     return std::any_of(approvals_.cbegin(), approvals_.cend(),
         [&version, &channel](const Approval& approval)
     {
@@ -114,10 +108,10 @@ std::string_view UpdateApprovals::approve(const QVersionNumber& version, const Q
         return proto::router::kErrorInvalidData;
     }
 
-    // Versions only grow, so a version not newer than the approved one is approved already.
+    // The hosts of a channel get only the newest approved version of the channel.
     if (version <= approvedVersion(channel))
     {
-        LOG(ERROR) << "Version" << version << "is approved for channel" << channel << "already";
+        LOG(ERROR) << "Version" << version << "is not newer than the version approved for channel" << channel;
         return proto::router::kErrorInvalidData;
     }
 
@@ -128,6 +122,23 @@ std::string_view UpdateApprovals::approve(const QVersionNumber& version, const Q
     }
 
     setApproval(version, channel);
+
+    // The rules of a channel can give other versions that a host must install before |version|.
+    // These versions get the approval at the same time.
+    const QStringList approved_channels = UpdateChannel::sameAndLessStable(channel);
+    for (const QString& approved_channel : approved_channels)
+    {
+        const QList<QVersionNumber> ready_versions = ready_versions_.value(approved_channel);
+        for (const QVersionNumber& ready_version : ready_versions)
+        {
+            if (ready_version >= version || isApproved(ready_version, approved_channel))
+                continue;
+
+            setApproval(ready_version, approved_channel);
+            LOG(INFO) << "Version" << ready_version << "approved for channel" << approved_channel
+                      << "together with version" << version;
+        }
+    }
 
     LOG(INFO) << "Version" << version << "approved for channel" << channel;
     return proto::router::kErrorOk;
@@ -148,110 +159,27 @@ std::string_view UpdateApprovals::revoke(const QVersionNumber& version, const QS
         return proto::router::kErrorInvalidData;
     }
 
-    if (version > approvedVersion(channel))
+    auto revoked_approval = std::find_if(approvals_.begin(), approvals_.end(),
+        [&version, &channel](const Approval& approval)
+    {
+        return approval.version == version && UpdateChannel::isSameOrMoreStable(approval.channel, channel);
+    });
+
+    if (revoked_approval == approvals_.end())
     {
         LOG(ERROR) << "Version" << version << "is not approved for channel" << channel;
         return proto::router::kErrorInvalidData;
     }
 
-    const QStringList revoked_channels = UpdateChannel::sameAndMoreStable(channel);
-
-    QList<QVersionNumber> approved_versions;
-    for (const QString& revoked_channel : revoked_channels)
-        approved_versions.emplaceBack(approvedVersion(revoked_channel));
-
     const QString less_stable_channel = UpdateChannel::nextLessStable(channel);
 
-    for (auto it = approvals_.begin(); it != approvals_.end();)
-    {
-        if (it->version < version || !UpdateChannel::isSameOrMoreStable(it->channel, channel))
-        {
-            ++it;
-        }
-        else if (less_stable_channel.isEmpty())
-        {
-            it = approvals_.erase(it);
-        }
-        else
-        {
-            it->channel = less_stable_channel;
-            ++it;
-        }
-    }
+    if (less_stable_channel.isEmpty())
+        approvals_.erase(revoked_approval);
+    else
+        revoked_approval->channel = less_stable_channel;
 
-    // A version a channel offers before |version| was approved together with it and stays approved.
-    for (qsizetype i = 0; i < revoked_channels.size(); ++i)
-    {
-        const QString& revoked_channel = revoked_channels[i];
-        const QList<QVersionNumber> ready_versions = ready_versions_.value(revoked_channel);
-
-        QVersionNumber previous_version;
-        for (const QVersionNumber& ready_version : ready_versions)
-        {
-            if (ready_version < version && ready_version > previous_version)
-                previous_version = ready_version;
-        }
-
-        if (approved_versions[i] < version || previous_version.isNull())
-            continue;
-
-        if (approvedVersion(revoked_channel) >= previous_version)
-            continue;
-
-        setApproval(previous_version, revoked_channel);
-    }
-
-    LOG(INFO) << "Version" << version << "and the newer ones revoked for channel" << channel;
+    LOG(INFO) << "Version" << version << "revoked for channel" << channel;
     return proto::router::kErrorOk;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool UpdateApprovals::isApprovalUsed(
-    const Approval& approval, const proto::router::HostList& hosts) const
-{
-    const QStringList approved_channels = UpdateChannel::sameAndLessStable(approval.channel);
-
-    for (const QString& approved_channel : approved_channels)
-    {
-        if (approvedVersion(approved_channel) == approval.version)
-            return true;
-    }
-
-    for (const proto::router::Host& host : hosts.host())
-    {
-        if (!approved_channels.contains(QString::fromStdString(host.update_channel())))
-            continue;
-
-        const QVersionNumber host_version(
-            QVersionNumber::fromString(QString::fromStdString(host.version())));
-        const QVersionNumber release_version(
-            host_version.majorVersion(), host_version.minorVersion(), host_version.microVersion());
-
-        if (release_version == approval.version)
-            return true;
-    }
-
-    return false;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool UpdateApprovals::removeUnusedApprovals(const proto::router::HostList& hosts)
-{
-    QList<Approval> used_approvals;
-
-    for (const Approval& approval : std::as_const(approvals_))
-    {
-        if (isApprovalUsed(approval, hosts))
-            used_approvals.emplaceBack(approval);
-        else
-            LOG(INFO) << "Approval of version" << approval.version << "removed";
-    }
-
-    if (used_approvals.size() == approvals_.size())
-        return false;
-
-    approvals_ = used_approvals;
-    return true;
 }
 
 //--------------------------------------------------------------------------------------------------

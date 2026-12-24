@@ -114,7 +114,7 @@ TEST(UpdateApprovalsTest, ChannelOfVersionIsReplaced)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Versions only grow, so the approved version and the ones before it are approved already.
+// The hosts of a channel get only the newest approved version of the channel.
 TEST(UpdateApprovalsTest, VersionNotNewerThanApprovedIsRefused)
 {
     UpdateApprovals approvals = makeApprovals({ { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) } },
@@ -206,37 +206,66 @@ TEST(UpdateApprovalsTest, RevocationForAlphaRemovesApproval)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(UpdateApprovalsTest, RevocationOfCoveredVersionRevokesNewerOnes)
+TEST(UpdateApprovalsTest, RevocationLeavesOtherVersions)
 {
     UpdateApprovals approvals = makeApprovals({
         { QVersionNumber(3, 5, 0), QString(kStableUpdateChannel) },
         { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) },
         { QVersionNumber(3, 7, 0), QString(kBetaUpdateChannel) } }, readyVersions({}));
 
-    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 6, 0), kStableUpdateChannel), proto::router::kErrorOk);
+    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 6, 1), kAlphaUpdateChannel), proto::router::kErrorOk);
 
+    ASSERT_EQ(approvals.approvals().size(), 2);
     EXPECT_EQ(approvals.approvedVersion(kStableUpdateChannel), QVersionNumber(3, 5, 0));
     EXPECT_EQ(approvals.approvedVersion(kBetaUpdateChannel), QVersionNumber(3, 7, 0));
-    EXPECT_EQ(approvals.approvedVersion(kAlphaUpdateChannel), QVersionNumber(3, 7, 0));
-
-    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 6, 0), kBetaUpdateChannel), proto::router::kErrorOk);
-
-    EXPECT_EQ(approvals.approvedVersion(kStableUpdateChannel), QVersionNumber(3, 5, 0));
-    EXPECT_EQ(approvals.approvedVersion(kBetaUpdateChannel), QVersionNumber(3, 5, 0));
     EXPECT_EQ(approvals.approvedVersion(kAlphaUpdateChannel), QVersionNumber(3, 7, 0));
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(UpdateApprovalsTest, PreviousVersionOfChannelStaysApproved)
+TEST(UpdateApprovalsTest, RevocationReturnsChannelToOlderApprovedVersion)
 {
-    UpdateApprovals approvals = makeApprovals({ { QVersionNumber(3, 7, 0), QString(kStableUpdateChannel) } },
-                              readyVersions({ QVersionNumber(3, 3, 5), QVersionNumber(3, 7, 0) }));
+    UpdateApprovals approvals = makeApprovals({
+        { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) },
+        { QVersionNumber(3, 7, 0), QString(kAlphaUpdateChannel) } },
+        readyVersions({ QVersionNumber(3, 6, 1) }, { QVersionNumber(3, 7, 1) }, { QVersionNumber(3, 7, 1) }));
 
-    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 7, 0), kBetaUpdateChannel), proto::router::kErrorOk);
+    ASSERT_EQ(approvals.approve(QVersionNumber(3, 7, 1), kBetaUpdateChannel), proto::router::kErrorOk);
 
-    EXPECT_EQ(approvals.approvedVersion(kStableUpdateChannel), QVersionNumber(3, 3, 5));
-    EXPECT_EQ(approvals.approvedVersion(kBetaUpdateChannel), QVersionNumber(3, 3, 5));
+    ASSERT_EQ(approvals.approvals().size(), 3);
+    EXPECT_EQ(approvals.approvedVersion(kBetaUpdateChannel), QVersionNumber(3, 7, 1));
+    EXPECT_EQ(approvals.approvedVersion(kAlphaUpdateChannel), QVersionNumber(3, 7, 1));
+
+    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 7, 1), kAlphaUpdateChannel), proto::router::kErrorOk);
+
+    EXPECT_EQ(approvals.approvedVersion(kStableUpdateChannel), QVersionNumber(3, 6, 1));
+    EXPECT_EQ(approvals.approvedVersion(kBetaUpdateChannel), QVersionNumber(3, 6, 1));
     EXPECT_EQ(approvals.approvedVersion(kAlphaUpdateChannel), QVersionNumber(3, 7, 0));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(UpdateApprovalsTest, OlderVersionsOfRulesAreApprovedWithVersion)
+{
+    UpdateApprovals approvals = makeApprovals({}, readyVersions(
+        { QVersionNumber(3, 3, 5), QVersionNumber(3, 6, 1) }, { QVersionNumber(3, 3, 5), QVersionNumber(3, 7, 0) },
+        { QVersionNumber(3, 3, 5), QVersionNumber(3, 7, 0) }));
+
+    ASSERT_EQ(approvals.approve(QVersionNumber(3, 7, 0), kBetaUpdateChannel), proto::router::kErrorOk);
+
+    ASSERT_EQ(approvals.approvals().size(), 2);
+    EXPECT_FALSE(approvals.isApproved(QVersionNumber(3, 3, 5), kStableUpdateChannel));
+    EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 3, 5), kBetaUpdateChannel));
+    EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 3, 5), kAlphaUpdateChannel));
+    EXPECT_FALSE(approvals.isApproved(QVersionNumber(3, 6, 1), kBetaUpdateChannel));
+
+    ASSERT_EQ(approvals.approve(QVersionNumber(3, 6, 1), kStableUpdateChannel), proto::router::kErrorOk);
+
+    ASSERT_EQ(approvals.approvals().size(), 3);
+    EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 3, 5), kStableUpdateChannel));
+
+    ASSERT_EQ(approvals.revoke(QVersionNumber(3, 7, 0), kAlphaUpdateChannel), proto::router::kErrorOk);
+
+    ASSERT_EQ(approvals.approvals().size(), 2);
+    EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 3, 5), kAlphaUpdateChannel));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -263,6 +292,7 @@ TEST(UpdateApprovalsTest, InvalidRevocationIsRefused)
         { QVersionNumber(3, 7, 0), QString(kAlphaUpdateChannel) } }, readyVersions({}));
 
     EXPECT_EQ(approvals.revoke(QVersionNumber(3, 7, 0), kBetaUpdateChannel), proto::router::kErrorInvalidData);
+    EXPECT_EQ(approvals.revoke(QVersionNumber(3, 6, 0), kAlphaUpdateChannel), proto::router::kErrorInvalidData);
     EXPECT_EQ(approvals.revoke(QVersionNumber(3, 6, 1), QString()), proto::router::kErrorInvalidData);
     EXPECT_EQ(approvals.revoke(QVersionNumber(3, 6, 1), "nightly"), proto::router::kErrorInvalidData);
     EXPECT_EQ(approvals.revoke(QVersionNumber(), kAlphaUpdateChannel), proto::router::kErrorInvalidData);
@@ -273,7 +303,7 @@ TEST(UpdateApprovalsTest, InvalidRevocationIsRefused)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(UpdateApprovalsTest, VersionIsApprovedForChannelThatOffersIt)
+TEST(UpdateApprovalsTest, VersionIsApprovedForItsChannelAndLessStableOnes)
 {
     const UpdateApprovals approvals = makeApprovals({
         { QVersionNumber(3, 7, 1), QString(kStableUpdateChannel) },
@@ -281,9 +311,10 @@ TEST(UpdateApprovalsTest, VersionIsApprovedForChannelThatOffersIt)
         { QVersionNumber(3, 3, 5), QVersionNumber(3, 7, 1) }, { QVersionNumber(3, 3, 5), QVersionNumber(3, 7, 1) },
         { QVersionNumber(3, 3, 5), QVersionNumber(3, 8, 0) }));
 
-    EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 3, 5), kStableUpdateChannel));
+    EXPECT_FALSE(approvals.isApproved(QVersionNumber(3, 3, 5), kStableUpdateChannel));
     EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 7, 1), kStableUpdateChannel));
     EXPECT_FALSE(approvals.isApproved(QVersionNumber(3, 8, 0), kStableUpdateChannel));
+    EXPECT_FALSE(approvals.isApproved(QVersionNumber(3, 8, 0), kBetaUpdateChannel));
 
     EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 7, 1), kAlphaUpdateChannel));
     EXPECT_TRUE(approvals.isApproved(QVersionNumber(3, 8, 0), kAlphaUpdateChannel));
@@ -323,46 +354,4 @@ TEST(UpdateApprovalsTest, VersionStaysOfferedAfterRulesGoPastIt)
 
     EXPECT_EQ(approvals.offeredAndApprovedVersions(), (QList<QVersionNumber>{
         QVersionNumber(3, 7, 1), QVersionNumber(3, 6, 1), QVersionNumber(3, 3, 5) }));
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST(UpdateApprovalsTest, ApprovalInUseIsUsed)
-{
-    UpdateApprovals approvals = makeApprovals({
-        { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) },
-        { QVersionNumber(3, 7, 0), QString(kStableUpdateChannel) },
-        { QVersionNumber(3, 7, 1), QString(kStableUpdateChannel) },
-        { QVersionNumber(3, 8, 0), QString(kBetaUpdateChannel) } }, readyVersions({}));
-
-    proto::router::HostList hosts;
-    proto::router::Host* host = hosts.add_host();
-    host->set_update_channel(QString(kAlphaUpdateChannel).toStdString());
-    host->set_version("3.7.0.8002");
-
-    EXPECT_TRUE(approvals.isApprovalUsed(approvals.approvals()[1], hosts));
-    EXPECT_TRUE(approvals.isApprovalUsed(approvals.approvals()[2], hosts));
-    EXPECT_TRUE(approvals.isApprovalUsed(approvals.approvals()[3], hosts));
-    EXPECT_FALSE(approvals.isApprovalUsed(approvals.approvals()[0], hosts));
-
-    EXPECT_TRUE(approvals.removeUnusedApprovals(hosts));
-    ASSERT_EQ(approvals.approvals().size(), 3);
-    EXPECT_EQ(approvals.approvals().constFirst().version, QVersionNumber(3, 7, 0));
-    EXPECT_FALSE(approvals.removeUnusedApprovals(hosts));
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST(UpdateApprovalsTest, ApprovalOfAnotherChannelIsNotUsed)
-{
-    const UpdateApprovals approvals = makeApprovals({
-        { QVersionNumber(3, 7, 0), QString(kBetaUpdateChannel) },
-        { QVersionNumber(3, 8, 0), QString(kBetaUpdateChannel) } }, readyVersions({}));
-
-    proto::router::HostList hosts;
-    proto::router::Host* stable_host = hosts.add_host();
-    stable_host->set_update_channel(QString(kStableUpdateChannel).toStdString());
-    stable_host->set_version("3.7.0");
-    proto::router::Host* manual_host = hosts.add_host();
-    manual_host->set_version("3.7.0");
-
-    EXPECT_FALSE(approvals.isApprovalUsed(approvals.approvals().constFirst(), hosts));
 }

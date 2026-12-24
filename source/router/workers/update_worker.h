@@ -93,7 +93,6 @@ private:
     std::string_view doCheckUpdates();
     std::optional<UpdateApprovals> readApprovals() const;
     std::optional<proto::router::HostList> readUpdatableHosts() const;
-    void removeUnusedApprovals();
     void removeUnusedReleases();
     void removeInstance(UpdateInstance* instance);
     QMap<HostId, UpdatingHost>::iterator findUpdatingHost(const QString& update_guid);

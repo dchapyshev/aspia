@@ -312,7 +312,6 @@ void UpdateWorker::onUpdateMirror()
     if (Settings::instance().isUpdateMirrorOffline())
     {
         LOG(INFO) << "Updates are offline, the mirror is only read from its directory";
-        removeUnusedApprovals();
         mirror_->findReadyReleases();
         emit sig_updateStateChanged();
         return;
@@ -325,9 +324,6 @@ void UpdateWorker::onUpdateMirror()
 proto::router::UpdateState UpdateWorker::doRequestUpdateState()
 {
     proto::router::UpdateState state;
-
-    // The list shows no approval that nothing uses any more, whenever the mirror was updated last.
-    removeUnusedApprovals();
 
     std::optional<UpdateApprovals> approvals = readApprovals();
     if (!approvals.has_value())
@@ -410,9 +406,6 @@ std::string_view UpdateWorker::doApproveVersion(const QString& version, const QS
 //--------------------------------------------------------------------------------------------------
 std::string_view UpdateWorker::doRevokeVersion(const QString& version, const QString& channel)
 {
-    // What a revocation leaves approved does not depend on when the mirror was updated last.
-    removeUnusedApprovals();
-
     std::optional<UpdateApprovals> approvals = readApprovals();
     if (!approvals.has_value())
         return proto::router::kErrorInternalError;
@@ -485,36 +478,8 @@ std::optional<proto::router::HostList> UpdateWorker::readUpdatableHosts() const
 }
 
 //--------------------------------------------------------------------------------------------------
-void UpdateWorker::removeUnusedApprovals()
-{
-    std::optional<UpdateApprovals> approvals = readApprovals();
-    if (!approvals.has_value())
-        return;
-
-    std::optional<proto::router::HostList> host_list = readUpdatableHosts();
-    if (!host_list.has_value())
-    {
-        LOG(ERROR) << "Unable to read the hosts, no approval is removed";
-        return;
-    }
-
-    if (!approvals->removeUnusedApprovals(*host_list))
-        return;
-
-    if (!storage_.setApprovals(approvals->approvals()))
-    {
-        LOG(ERROR) << "Unable to write the approvals";
-        return;
-    }
-
-    emit sig_updateStateChanged();
-}
-
-//--------------------------------------------------------------------------------------------------
 void UpdateWorker::removeUnusedReleases()
 {
-    removeUnusedApprovals();
-
     QList<QVersionNumber> used_versions;
 
     for (QLatin1StringView channel : kUpdateChannels)

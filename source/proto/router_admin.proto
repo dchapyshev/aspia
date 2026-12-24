@@ -373,8 +373,8 @@ message UpdateRequest
     // "approve" - Hand |version| out to the hosts of |channel| and of the channels less stable than it.
     //             The version must be ready in the channel, not newer than the router and newer than
     //             the version approved for the channel, because versions only grow.
-    // "revoke"  - Stop handing |version| and the newer versions out to the hosts of |channel| and of the
-    //             channels more stable than it.
+    // "revoke"  - Remove the approval of |version| for |channel| and for the more stable channels.
+    //             The approvals of the other versions do not change.
     // "check"   - Check the update source now instead of waiting for the next check. |version| and
     //             |channel| are not read.
     int64 request_id    = 1;

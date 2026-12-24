@@ -386,9 +386,16 @@ alpha hosts alone. It can be approved for a channel when it was released into th
 more stable one, which is what `channel` of its manifest says, when it and every older version the
 rules of the channel lead to are ready, and when it is newer than what the channel already has. The
 rules do not have to lead to the version itself: a release they have gone past can still be
-approved while the router has it. A host is then updated to where the rules of its channel lead its
-version, but not past the version approved for the channel. Revoking a version stops handing it and
-the newer ones out, and the hosts that have it keep it.
+approved while the router has it.
+
+A host gets the newest approved version of its channel. The rules of the channel give the newest
+version that a host can get. Some hosts must install other versions before the approved version.
+These versions get the approval for the same channels at the same time. The router does not change
+an approval, and the router does not remove an approval.
+
+An administrator can remove the approval of a version for a channel and for the more stable
+channels. The approvals of the other versions do not change. The hosts that have this version keep
+it.
 
 **Delivery.** The router tells a host which version to take, a few hosts at a time. The host
 connects to the update port of the router at the address it reaches the router by, and asks for the
