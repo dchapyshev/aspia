@@ -53,7 +53,8 @@ private:
     void createActiveMap(const QSize& size);
     bool createCodec(const QSize& size);
     bool prepareImageAndActiveMap(bool is_key_frame, const Frame* frame, proto::video::Packet* packet);
-    void updateQuantizerRange(bool is_key_frame, bool is_top_off_frame, const Frame* frame);
+    void updateConfig(bool is_key_frame, bool is_top_off_frame, const Frame* frame,
+                      const proto::video::Packet& packet);
     void checkTopOff(quint32 quantizer, bool is_key_frame);
     void addRectToActiveMap(const QRect& rect);
     void clearActiveMap();

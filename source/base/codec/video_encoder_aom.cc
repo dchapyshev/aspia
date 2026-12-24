@@ -122,7 +122,7 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
     }
 
     const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
-    updateQuantizerRange(is_key_frame, is_top_off_frame, frame);
+    updateConfig(is_key_frame, is_top_off_frame, frame, *packet);
 
     // The codec does not use the active map for key frames.
     if (!is_key_frame)
@@ -443,11 +443,16 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
 }
 
 //--------------------------------------------------------------------------------------------------
-void VideoEncoderAom::updateQuantizerRange(bool is_key_frame, bool is_top_off_frame, const Frame* frame)
+void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, const Frame* frame,
+                                   const proto::video::Packet& packet)
 {
     // The time between two frames of a video is less than this.
     static const qint64 kStillTimeMs = 100;
     static const quint32 kTopOffStep = 10;
+
+    // Small changes do not have sufficient work for more threads.
+    static const qint64 kSmallArea = 640 * 360;
+    static const int kSmallAreaThreads = 4;
 
     const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
     still_frames_ = is_top_off_frame ? still_frames_ + 1 : 0;
@@ -469,11 +474,23 @@ void VideoEncoderAom::updateQuantizerRange(bool is_key_frame, bool is_top_off_fr
         max_quantizer = min_quantizer;
     }
 
-    if (config_.rc_min_quantizer == min_quantizer && config_.rc_max_quantizer == max_quantizer)
+    qint64 active_area = 0;
+    for (const auto& rect : packet.dirty_rect())
+        active_area += static_cast<qint64>(rect.width()) * rect.height();
+
+    int thread_count = threadCount(last_size_);
+    if (active_area < kSmallArea)
+        thread_count = std::min(thread_count, kSmallAreaThreads);
+
+    if (config_.rc_min_quantizer == min_quantizer && config_.rc_max_quantizer == max_quantizer &&
+        config_.g_threads == static_cast<unsigned int>(thread_count))
+    {
         return;
+    }
 
     config_.rc_min_quantizer = min_quantizer;
     config_.rc_max_quantizer = max_quantizer;
+    config_.g_threads = static_cast<unsigned int>(thread_count);
 
     aom_codec_err_t ret = aom_codec_enc_config_set(codec_.get(), &config_);
     if (ret != AOM_CODEC_OK)
