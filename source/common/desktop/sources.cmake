@@ -17,9 +17,6 @@
 #
 
 collect_sources(SOURCE_COMMON_DESKTOP
-    about_dialog.cc
-    about_dialog.h
-    about_dialog.ui
     chat_status_message.cc
     chat_status_message.h
     chat_status_message.ui
@@ -68,6 +65,9 @@ collect_sources(SOURCE_COMMON_DESKTOP
 
 if (NOT ANDROID)
     collect_sources(SOURCE_COMMON_DESKTOP
+        about_dialog.cc
+        about_dialog.h
+        about_dialog.ui
         update_dialog.cc
         update_dialog.h
         update_dialog.ui)

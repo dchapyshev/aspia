@@ -55,7 +55,7 @@ int threadCount(const QSize& size)
         thread_count = 32;
     else if (max_side >= 3840)
         thread_count = 16;
-    else if (max_side >= 2560)
+    else if (max_side >= 1920)
         thread_count = 8;
     else if (max_side >= 1280)
         thread_count = 4;
@@ -122,6 +122,7 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
     }
 
     const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
+    updateQuantizerRange(is_key_frame, is_top_off_frame, frame);
 
     // The codec does not use the active map for key frames.
     if (!is_key_frame)
@@ -351,6 +352,7 @@ bool VideoEncoderAom::createCodec(const QSize& size)
 
     return setControl(codec_.get(), AOME_SET_CPUUSED, kSpeed) &&
            setControl(codec_.get(), AV1E_SET_TUNE_CONTENT, AOM_CONTENT_SCREEN) &&
+           setControl(codec_.get(), AV1E_SET_ENABLE_INTRABC, 1) &&
            setControl(codec_.get(), AV1E_SET_CDF_UPDATE_MODE, 2) &&
            setControl(codec_.get(), AV1E_SET_TILE_COLUMNS, log2_columns) &&
            setControl(codec_.get(), AV1E_SET_TILE_ROWS, log2_rows);
@@ -441,6 +443,44 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
 }
 
 //--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::updateQuantizerRange(bool is_key_frame, bool is_top_off_frame, const Frame* frame)
+{
+    // The time between two frames of a video is less than this.
+    static const qint64 kStillTimeMs = 100;
+    static const quint32 kTopOffStep = 10;
+
+    const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
+    still_frames_ = is_top_off_frame ? still_frames_ + 1 : 0;
+    const bool is_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
+
+    quint32 min_quantizer = min_quantizer_;
+    quint32 max_quantizer = max_quantizer_;
+
+    if (!is_top_off_frame && was_still)
+    {
+        // The codec does not find a change that is on less than half of the picture. Thus the codec
+        // keeps the small quantizer of the still screen, and the frame is too large for the
+        // bandwidth.
+        min_quantizer = max_quantizer_;
+    }
+    else if (is_still && !is_key_frame && isTopOffRequired() && frame->constUpdatedRegion().isEmpty())
+    {
+        min_quantizer = std::max(top_off_quantizer_, min_quantizer_ + kTopOffStep) - kTopOffStep;
+        max_quantizer = min_quantizer;
+    }
+
+    if (config_.rc_min_quantizer == min_quantizer && config_.rc_max_quantizer == max_quantizer)
+        return;
+
+    config_.rc_min_quantizer = min_quantizer;
+    config_.rc_max_quantizer = max_quantizer;
+
+    aom_codec_err_t ret = aom_codec_enc_config_set(codec_.get(), &config_);
+    if (ret != AOM_CODEC_OK)
+        LOG(ERROR) << "aom_codec_enc_config_set failed:" << aom_codec_err_to_string(ret);
+}
+
+//--------------------------------------------------------------------------------------------------
 void VideoEncoderAom::checkTopOff(quint32 quantizer, bool is_key_frame)
 {
     if (quantizer <= min_quantizer_)
@@ -455,12 +495,12 @@ void VideoEncoderAom::checkTopOff(quint32 quantizer, bool is_key_frame)
 
     const qint64 stalled_frames_limit = 1000 / frame_duration_ms_;
 
-    if (quantizer < top_off_quantizer_)
+    if (quantizer < top_off_quantizer_ || quantizer >= max_quantizer_)
     {
         top_off_quantizer_ = quantizer;
         top_off_stalled_frames_ = 0;
     }
-    else if (quantizer < max_quantizer_ && ++top_off_stalled_frames_ >= stalled_frames_limit)
+    else if (++top_off_stalled_frames_ >= stalled_frames_limit)
     {
         LOG(INFO) << "Top-off stopped at quantizer" << quantizer;
         top_off_region_.clear();

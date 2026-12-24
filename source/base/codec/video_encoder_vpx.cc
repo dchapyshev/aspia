@@ -629,12 +629,12 @@ void VideoEncoderVpx::checkTopOff(quint32 quantizer, bool is_key_frame)
 
     const qint64 stalled_frames_limit = MicroSeconds(Seconds(1)).count() / frame_duration_us_;
 
-    if (quantizer < top_off_quantizer_)
+    if (quantizer < top_off_quantizer_ || quantizer >= max_quantizer_)
     {
         top_off_quantizer_ = quantizer;
         top_off_stalled_frames_ = 0;
     }
-    else if (quantizer < max_quantizer_ && ++top_off_stalled_frames_ >= stalled_frames_limit)
+    else if (++top_off_stalled_frames_ >= stalled_frames_limit)
     {
         LOG(INFO) << "Top-off stopped at quantizer" << quantizer;
         top_off_region_.clear();
