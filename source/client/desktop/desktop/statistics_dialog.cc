@@ -123,10 +123,11 @@ void StatisticsDialog::onVideoMetrics(const VideoWorker::Metrics& metrics)
 {
     setValue(7, QString::number(metrics.packet_count));
     setValue(8, Formatter::sizeToString(metrics.min_packet) + " / " +
-        Formatter::sizeToString(metrics.max_packet) + " / " + Formatter::sizeToString(metrics.avg_packet));
+        Formatter::sizeToString(metrics.max_packet) + " / " +
+        Formatter::sizeToString(qRound64(metrics.avg_packet)));
     setValue(11, capturerToString(metrics.capturer_type) + " / " +
         encoderToString(metrics.encoder_type));
-    setValue(12, QString::number(metrics.received_fps));
+    setValue(12, QString::number(qRound(metrics.received_fps)));
     setValue(13, metrics.capture_fps ? QString::number(metrics.capture_fps) : "-");
     setValue(14, preferredSizeToString(metrics.preferred_size, metrics.frame_size));
     setValue(15, metrics.quality ? QString::number(metrics.quality) : "Auto");
@@ -141,7 +142,8 @@ void StatisticsDialog::onAudioMetrics(const AudioWorker::Metrics& metrics)
 {
     setValue(9, QString::number(metrics.packet_count));
     setValue(10, Formatter::sizeToString(metrics.min_packet) + " / " +
-        Formatter::sizeToString(metrics.max_packet) + " / " + Formatter::sizeToString(metrics.avg_packet));
+        Formatter::sizeToString(metrics.max_packet) + " / " +
+        Formatter::sizeToString(qRound64(metrics.avg_packet)));
 }
 
 //--------------------------------------------------------------------------------------------------

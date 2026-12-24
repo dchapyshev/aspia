@@ -93,7 +93,7 @@
      </item>
      <item>
       <property name="text">
-       <string notr="true">Audio Packet MIN/MAC/AVG</string>
+       <string notr="true">Audio Packet MIN/MAX/AVG</string>
       </property>
      </item>
      <item>

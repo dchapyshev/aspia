@@ -50,20 +50,20 @@ QString recordingErrorText(WebmFileWriter::Error error)
 }
 
 //--------------------------------------------------------------------------------------------------
-int calculateFps(int last_fps, MilliSeconds duration, qint64 count)
+double calculateFps(double last_fps, MilliSeconds duration, qint64 count)
 {
     static const double kAlpha = 0.1;
     const qint64 ms = duration.count();
     if (ms <= 0)
         return last_fps;
-    return int((kAlpha * ((1000.0 / double(ms)) * double(count))) + ((1.0 - kAlpha) * double(last_fps)));
+    return (kAlpha * ((1000.0 / double(ms)) * double(count))) + ((1.0 - kAlpha) * last_fps);
 }
 
 //--------------------------------------------------------------------------------------------------
-size_t calculateAvgSize(size_t last_avg_size, size_t bytes)
+double calculateAvgSize(double last_avg_size, size_t bytes)
 {
     static const double kAlpha = 0.1;
-    return size_t((kAlpha * double(bytes)) + ((1.0 - kAlpha) * double(last_avg_size)));
+    return (kAlpha * double(bytes)) + ((1.0 - kAlpha) * last_avg_size);
 }
 
 } // namespace
@@ -402,7 +402,8 @@ void VideoWorker::decodePacket(const proto::video::Packet& packet)
     metrics_.min_packet = (metrics_.packet_count == 0) ?
         packet_size : std::min(metrics_.min_packet, packet_size);
     metrics_.max_packet = std::max(metrics_.max_packet, packet_size);
-    metrics_.avg_packet = calculateAvgSize(metrics_.avg_packet, packet_size);
+    metrics_.avg_packet = (metrics_.packet_count == 0) ?
+        double(packet_size) : calculateAvgSize(metrics_.avg_packet, packet_size);
     ++metrics_.packet_count;
 
     emit sig_drawFrame(dirty_rects_);

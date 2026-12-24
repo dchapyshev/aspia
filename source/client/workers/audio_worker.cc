@@ -27,10 +27,10 @@
 namespace {
 
 //--------------------------------------------------------------------------------------------------
-size_t calculateAvgSize(size_t last_avg_size, size_t bytes)
+double calculateAvgSize(double last_avg_size, size_t bytes)
 {
     static const double kAlpha = 0.1;
-    return size_t((kAlpha * double(bytes)) + ((1.0 - kAlpha) * double(last_avg_size)));
+    return (kAlpha * double(bytes)) + ((1.0 - kAlpha) * last_avg_size);
 }
 
 } // namespace
@@ -118,7 +118,8 @@ void AudioWorker::decodePacket(const proto::audio::Packet& packet)
     metrics_.min_packet = (metrics_.packet_count == 0) ?
         packet_size : std::min(metrics_.min_packet, packet_size);
     metrics_.max_packet = std::max(metrics_.max_packet, packet_size);
-    metrics_.avg_packet = calculateAvgSize(metrics_.avg_packet, packet_size);
+    metrics_.avg_packet = (metrics_.packet_count == 0) ?
+        double(packet_size) : calculateAvgSize(metrics_.avg_packet, packet_size);
     ++metrics_.packet_count;
 
     if (!player_)
