@@ -29,122 +29,122 @@
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="132"/>
+        <location filename="../common/desktop/about_dialog.cc" line="135"/>
         <source>Version: %1 (%2)</source>
         <translation>버전: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="137"/>
+        <location filename="../common/desktop/about_dialog.cc" line="140"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia는 GNU General Public License 3에 따라 배포되는 자유 소프트웨어입니다.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="141"/>
         <source>You can get a copy of license here:</source>
         <translation>라이선스 사본은 여기에서 받을 수 있습니다:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="143"/>
+        <location filename="../common/desktop/about_dialog.cc" line="146"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>GNU GPL 라이선스의 번역본도 여기에서 받을 수 있습니다:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="147"/>
+        <location filename="../common/desktop/about_dialog.cc" line="150"/>
         <source>Links</source>
         <translation>링크</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="148"/>
+        <location filename="../common/desktop/about_dialog.cc" line="151"/>
         <source>Home page:</source>
         <translation>홈 페이지:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="149"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>GitHub page:</source>
         <translation>GitHub 페이지:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="152"/>
+        <location filename="../common/desktop/about_dialog.cc" line="155"/>
         <source>Developers</source>
         <translation>개발자</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="154"/>
+        <location filename="../common/desktop/about_dialog.cc" line="157"/>
         <source>Translators</source>
         <translation>번역가</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="156"/>
+        <location filename="../common/desktop/about_dialog.cc" line="159"/>
         <source>Third-party components</source>
         <translation>타사 구성 요소</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <location filename="../common/desktop/about_dialog.cc" line="161"/>
         <source>Graphics and fonts</source>
         <translation>그래픽 및 글꼴</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="188"/>
         <source>Application</source>
         <translation>응용 프로그램</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Path: %1</source>
         <translation>경로: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="190"/>
         <source>Logging directory: %1</source>
         <translation>로그 디렉터리: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="189"/>
+        <location filename="../common/desktop/about_dialog.cc" line="192"/>
         <source>Logging file: %1</source>
         <translation>로그 파일: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="194"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Build Information</source>
         <translation>빌드 정보</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="195"/>
+        <location filename="../common/desktop/about_dialog.cc" line="198"/>
         <source>Git branch: %1</source>
         <translation>Git 브랜치: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="197"/>
+        <location filename="../common/desktop/about_dialog.cc" line="200"/>
         <source>Git commit: %1</source>
         <translation>Git 커밋: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="202"/>
+        <location filename="../common/desktop/about_dialog.cc" line="205"/>
         <source>Compilation</source>
         <translation>컴파일</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="203"/>
+        <location filename="../common/desktop/about_dialog.cc" line="206"/>
         <source>Compilation date: %1</source>
         <translation>컴파일 날짜: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="207"/>
         <source>Compilation time: %1</source>
         <translation>컴파일 시간: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="217"/>
+        <location filename="../common/desktop/about_dialog.cc" line="220"/>
         <source>No problems detected</source>
         <translation>감지된 문제 없음</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="221"/>
+        <location filename="../common/desktop/about_dialog.cc" line="224"/>
         <source>Detected Problems</source>
         <translation>감지된 문제</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="249"/>
+        <location filename="../common/desktop/about_dialog.cc" line="253"/>
         <source>Version Information</source>
         <translation>버전 정보</translation>
     </message>
@@ -152,79 +152,79 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
-        <location filename="../common/android/about_widget.cc" line="135"/>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Logs</source>
         <translation>로그</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>로그가 &quot;%1&quot;에 저장되었습니다.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
         <source>There are no logs to save.</source>
         <translation>저장할 로그가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Unable to save the logs.</source>
         <translation>로그를 저장할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="148"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Version: %1 (%2)</source>
         <translation>버전: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="151"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia는 GNU General Public License 3에 따라 배포되는 자유 소프트웨어입니다.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="152"/>
+        <location filename="../common/android/about_widget.cc" line="153"/>
         <source>You can get a copy of license here:</source>
         <translation>라이선스 사본은 여기에서 받을 수 있습니다:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Links</source>
         <translation>링크</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Home page:</source>
         <translation>홈 페이지:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>GitHub page:</source>
         <translation>GitHub 페이지:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Privacy policy:</source>
         <translation>개인정보처리방침:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="164"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Developers</source>
         <translation>개발자</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="165"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Translators</source>
         <translation>번역가</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="166"/>
+        <location filename="../common/android/about_widget.cc" line="167"/>
         <source>Third-party components</source>
         <translation>타사 구성 요소</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="167"/>
+        <location filename="../common/android/about_widget.cc" line="168"/>
         <source>Graphics and fonts</source>
         <translation>그래픽 및 글꼴</translation>
     </message>
@@ -2689,150 +2689,150 @@ Credentials replaced: %2</source>
         <translation>고급 메뉴</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="212"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="215"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="218"/>
         <source>Save screenshot...</source>
         <translation>스크린샷 저장...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="227"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="230"/>
         <source>Terminal</source>
         <translation>터미널</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="239"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="242"/>
         <source>File transfer</source>
         <translation>파일 전송</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="250"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>배율</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="259"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="262"/>
         <source>Power control</source>
         <translation>전원 제어</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="274"/>
         <source>Shutdown</source>
         <translation>시스템 종료</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="283"/>
         <source>Reboot</source>
         <translation>다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="292"/>
         <source>Logoff</source>
         <translation>로그오프</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="301"/>
         <source>Lock</source>
         <translation>잠금</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="310"/>
         <source>System Information</source>
         <translation>시스템 정보</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="319"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="322"/>
         <source>Close session</source>
         <translation>세션 닫기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="381"/>
         <source>Fit window</source>
         <translation>창에 맞추기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="390"/>
         <source>Minimize</source>
         <translation>최소화</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
         <source>Minimize window</source>
         <translation>창 최소화</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="402"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="405"/>
         <source>Statistics</source>
         <translation>통계</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="417"/>
         <source>Reboot (Safe mode)</source>
         <translation>다시 시작 (안전 모드)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="420"/>
         <source>Reboot in safe mode</source>
         <translation>안전 모드로 다시 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>클립보드를 키 입력으로 붙여넣기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="441"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="444"/>
         <source>Volume</source>
         <translation>볼륨</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="453"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="456"/>
         <source>Chat</source>
         <translation>채팅</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="468"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="471"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>녹화 시작</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="480"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="483"/>
         <source>Task Manager</source>
         <translation>작업 관리자</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="498"/>
         <source>Tools</source>
         <translation>도구</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="513"/>
         <source>Key combinations</source>
         <translation>키 조합</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="516"/>
         <source>Send key combination</source>
         <translation>키 조합 보내기</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="528"/>
         <source>Switch Session</source>
         <translation>세션 전환</translation>
     </message>
@@ -3111,37 +3111,37 @@ Credentials replaced: %2</source>
         <translation>이미지를 저장할 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1539"/>
         <source>Invalid user name or password.</source>
         <translation>사용자 이름 또는 암호가 잘못되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1542"/>
         <source>The password has expired.</source>
         <translation>암호가 만료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1545"/>
         <source>The account is locked out.</source>
         <translation>계정이 잠겨 있습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
         <source>The account is disabled.</source>
         <translation>계정이 사용 안 함 상태입니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1599"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>원격 컴퓨터에서 스크립트를 실행할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1602"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>원격 컴퓨터에서 다른 스크립트가 이미 실행 중입니다. 완료될 때까지 기다린 후 다시 시도하십시오.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1628"/>
         <source>Script</source>
         <translation>스크립트</translation>
     </message>
@@ -8180,9 +8180,9 @@ Replace the saved key and connect?</source>
         <translation>%1 버전을 설치할 호스트의 채널:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="299"/>
-        <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
-        <translation>%1 버전 및 이후 버전은 다음 채널의 호스트에 더 이상 설치되지 않습니다: %2. 이미 해당 버전으로 업데이트되었거나 업데이트 중인 호스트는 그 버전을 유지합니다. 계속하시겠습니까?</translation>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="298"/>
+        <source>Version %1 will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to it stay on it. The other hosts get the newest version that stays approved for their channel, if there is one. Continue?</source>
+        <translation>%1 버전은 다음 채널의 호스트에 더 이상 설치되지 않습니다: %2. 이미 해당 버전으로 업데이트되었거나 업데이트 중인 호스트는 그 버전을 유지합니다. 나머지 호스트에는 소속 채널에 대해 승인이 유지되는 버전이 있으면 그중 최신 버전이 설치됩니다. 계속하시겠습니까?</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/router_updates_widget.cc" line="327"/>
@@ -9908,7 +9908,7 @@ Replace the saved key and connect?</source>
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="179"/>
+        <location filename="../client/android/statistics_dialog.cc" line="180"/>
         <source>Statistics</source>
         <translation>통계</translation>
     </message>
@@ -9923,7 +9923,7 @@ Replace the saved key and connect?</source>
         <translation>값</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="216"/>
+        <location filename="../client/android/statistics_dialog.cc" line="217"/>
         <source>Close</source>
         <translation>닫기</translation>
     </message>

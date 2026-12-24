@@ -29,122 +29,122 @@
         <translation>Κλείσιμο</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="132"/>
+        <location filename="../common/desktop/about_dialog.cc" line="135"/>
         <source>Version: %1 (%2)</source>
         <translation>Έκδοση: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="137"/>
+        <location filename="../common/desktop/about_dialog.cc" line="140"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Το Aspia είναι ελεύθερο λογισμικό που διατίθεται υπό την άδεια GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="141"/>
         <source>You can get a copy of license here:</source>
         <translation>Μπορείτε να βρείτε αντίγραφο της άδειας εδώ:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="143"/>
+        <location filename="../common/desktop/about_dialog.cc" line="146"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>Μπορείτε επίσης να βρείτε μετάφραση της άδειας GNU GPL εδώ:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="147"/>
+        <location filename="../common/desktop/about_dialog.cc" line="150"/>
         <source>Links</source>
         <translation>Σύνδεσμοι</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="148"/>
+        <location filename="../common/desktop/about_dialog.cc" line="151"/>
         <source>Home page:</source>
         <translation>Αρχική σελίδα:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="149"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>GitHub page:</source>
         <translation>Σελίδα GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="152"/>
+        <location filename="../common/desktop/about_dialog.cc" line="155"/>
         <source>Developers</source>
         <translation>Προγραμματιστές</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="154"/>
+        <location filename="../common/desktop/about_dialog.cc" line="157"/>
         <source>Translators</source>
         <translation>Μεταφραστές</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="156"/>
+        <location filename="../common/desktop/about_dialog.cc" line="159"/>
         <source>Third-party components</source>
         <translation>Στοιχεία τρίτων</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <location filename="../common/desktop/about_dialog.cc" line="161"/>
         <source>Graphics and fonts</source>
         <translation>Γραφικά και γραμματοσειρές</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="188"/>
         <source>Application</source>
         <translation>Εφαρμογή</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Path: %1</source>
         <translation>Διαδρομή: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="190"/>
         <source>Logging directory: %1</source>
         <translation>Κατάλογος καταγραφής: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="189"/>
+        <location filename="../common/desktop/about_dialog.cc" line="192"/>
         <source>Logging file: %1</source>
         <translation>Αρχείο καταγραφής: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="194"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Build Information</source>
         <translation>Πληροφορίες δόμησης</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="195"/>
+        <location filename="../common/desktop/about_dialog.cc" line="198"/>
         <source>Git branch: %1</source>
         <translation>Κλάδος Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="197"/>
+        <location filename="../common/desktop/about_dialog.cc" line="200"/>
         <source>Git commit: %1</source>
         <translation>Commit Git: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="202"/>
+        <location filename="../common/desktop/about_dialog.cc" line="205"/>
         <source>Compilation</source>
         <translation>Μεταγλώττιση</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="203"/>
+        <location filename="../common/desktop/about_dialog.cc" line="206"/>
         <source>Compilation date: %1</source>
         <translation>Ημερομηνία μεταγλώττισης: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="207"/>
         <source>Compilation time: %1</source>
         <translation>Ώρα μεταγλώττισης: %1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="217"/>
+        <location filename="../common/desktop/about_dialog.cc" line="220"/>
         <source>No problems detected</source>
         <translation>Δεν εντοπίστηκαν προβλήματα</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="221"/>
+        <location filename="../common/desktop/about_dialog.cc" line="224"/>
         <source>Detected Problems</source>
         <translation>Προβλήματα που εντοπίστηκαν</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="249"/>
+        <location filename="../common/desktop/about_dialog.cc" line="253"/>
         <source>Version Information</source>
         <translation>Πληροφορίες έκδοσης</translation>
     </message>
@@ -152,79 +152,79 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
-        <location filename="../common/android/about_widget.cc" line="135"/>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Logs</source>
         <translation>Αρχεία καταγραφής</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>Τα αρχεία καταγραφής αποθηκεύτηκαν στο &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
         <source>There are no logs to save.</source>
         <translation>Δεν υπάρχουν αρχεία καταγραφής για αποθήκευση.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Unable to save the logs.</source>
         <translation>Δεν είναι δυνατή η αποθήκευση των αρχείων καταγραφής.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="148"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Version: %1 (%2)</source>
         <translation>Έκδοση: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="151"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Το Aspia είναι ελεύθερο λογισμικό που διατίθεται υπό την άδεια GNU General Public License 3.</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="152"/>
+        <location filename="../common/android/about_widget.cc" line="153"/>
         <source>You can get a copy of license here:</source>
         <translation>Μπορείτε να βρείτε αντίγραφο της άδειας εδώ:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Links</source>
         <translation>Σύνδεσμοι</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Home page:</source>
         <translation>Αρχική σελίδα:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>GitHub page:</source>
         <translation>Σελίδα GitHub:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Privacy policy:</source>
         <translation>Πολιτική απορρήτου:</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="164"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Developers</source>
         <translation>Προγραμματιστές</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="165"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Translators</source>
         <translation>Μεταφραστές</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="166"/>
+        <location filename="../common/android/about_widget.cc" line="167"/>
         <source>Third-party components</source>
         <translation>Στοιχεία τρίτων</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="167"/>
+        <location filename="../common/android/about_widget.cc" line="168"/>
         <source>Graphics and fonts</source>
         <translation>Γραφικά και γραμματοσειρές</translation>
     </message>
@@ -2700,150 +2700,150 @@ Credentials replaced: %2</source>
         <translation>Μενού για προχωρημένους</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="212"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="215"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="218"/>
         <source>Save screenshot...</source>
         <translation>Αποθήκευση στιγμιότυπου οθόνης...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="227"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="230"/>
         <source>Terminal</source>
         <translation>Τερματικό</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="239"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="242"/>
         <source>File transfer</source>
         <translation>Μεταφορά αρχείων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="250"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>Κλίμακα</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="259"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="262"/>
         <source>Power control</source>
         <translation>Έλεγχος τροφοδοσίας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="274"/>
         <source>Shutdown</source>
         <translation>Τερματισμός λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="283"/>
         <source>Reboot</source>
         <translation>Επανεκκίνηση</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="292"/>
         <source>Logoff</source>
         <translation>Αποσύνδεση χρήστη</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="301"/>
         <source>Lock</source>
         <translation>Κλείδωμα</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="310"/>
         <source>System Information</source>
         <translation>Πληροφορίες συστήματος</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="319"/>
         <source>Close</source>
         <translation>Κλείσιμο</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="322"/>
         <source>Close session</source>
         <translation>Κλείσιμο περιόδου λειτουργίας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="381"/>
         <source>Fit window</source>
         <translation>Προσαρμογή στο παράθυρο</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="390"/>
         <source>Minimize</source>
         <translation>Ελαχιστοποίηση</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
         <source>Minimize window</source>
         <translation>Ελαχιστοποίηση παραθύρου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="402"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="405"/>
         <source>Statistics</source>
         <translation>Στατιστικά</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="417"/>
         <source>Reboot (Safe mode)</source>
         <translation>Επανεκκίνηση (ασφαλής λειτουργία)</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="420"/>
         <source>Reboot in safe mode</source>
         <translation>Επανεκκίνηση σε ασφαλή λειτουργία</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>Επικόλληση προχείρου ως πατήματα πλήκτρων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="441"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="444"/>
         <source>Volume</source>
         <translation>Ένταση ήχου</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="453"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="456"/>
         <source>Chat</source>
         <translation>Συνομιλία</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="468"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="471"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>Έναρξη εγγραφής</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="480"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="483"/>
         <source>Task Manager</source>
         <translation>Διαχείριση Εργασιών</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="498"/>
         <source>Tools</source>
         <translation>Εργαλεία</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="513"/>
         <source>Key combinations</source>
         <translation>Συνδυασμοί πλήκτρων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="516"/>
         <source>Send key combination</source>
         <translation>Αποστολή συνδυασμού πλήκτρων</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="528"/>
         <source>Switch Session</source>
         <translation>Εναλλαγή περιόδου λειτουργίας</translation>
     </message>
@@ -2966,37 +2966,37 @@ Credentials replaced: %2</source>
         <translation>Δεν ήταν δυνατή η αποθήκευση της εικόνας</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1539"/>
         <source>Invalid user name or password.</source>
         <translation>Εσφαλμένο όνομα χρήστη ή κωδικός πρόσβασης.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1542"/>
         <source>The password has expired.</source>
         <translation>Ο κωδικός πρόσβασης έχει λήξει.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1545"/>
         <source>The account is locked out.</source>
         <translation>Ο λογαριασμός έχει κλειδωθεί.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
         <source>The account is disabled.</source>
         <translation>Ο λογαριασμός είναι απενεργοποιημένος.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1599"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>Δεν ήταν δυνατή η εκτέλεση της δέσμης ενεργειών στον απομακρυσμένο υπολογιστή.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1602"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>Εκτελείται ήδη άλλη δέσμη ενεργειών στον απομακρυσμένο υπολογιστή. Περιμένετε να ολοκληρωθεί και δοκιμάστε ξανά.</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1628"/>
         <source>Script</source>
         <translation>Δέσμη ενεργειών</translation>
     </message>
@@ -8226,9 +8226,9 @@ Replace the saved key and connect?</source>
         <translation>Εγκατάσταση της έκδοσης %1 στους κεντρικούς υπολογιστές των καναλιών:</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="299"/>
-        <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
-        <translation>Η έκδοση %1 και οι νεότερες εκδόσεις δεν θα εγκαθίστανται πλέον στους κεντρικούς υπολογιστές των καναλιών: %2. Οι κεντρικοί υπολογιστές που έχουν ήδη ενημερωθεί ή ενημερώνονται σε αυτές τις εκδόσεις θα παραμείνουν σε αυτές. Συνέχεια;</translation>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="298"/>
+        <source>Version %1 will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to it stay on it. The other hosts get the newest version that stays approved for their channel, if there is one. Continue?</source>
+        <translation>Η έκδοση %1 δεν θα εγκαθίσταται πλέον στους κεντρικούς υπολογιστές των καναλιών: %2. Οι κεντρικοί υπολογιστές που έχουν ήδη ενημερωθεί ή ενημερώνονται σε αυτήν την έκδοση θα παραμείνουν σε αυτήν. Οι υπόλοιποι κεντρικοί υπολογιστές θα λάβουν την πιο πρόσφατη έκδοση που παραμένει εγκεκριμένη για το κανάλι τους, εφόσον υπάρχει. Συνέχεια;</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/router_updates_widget.cc" line="327"/>
@@ -9966,7 +9966,7 @@ Replace the saved key and connect?</source>
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="179"/>
+        <location filename="../client/android/statistics_dialog.cc" line="180"/>
         <source>Statistics</source>
         <translation>Στατιστικά</translation>
     </message>
@@ -9981,7 +9981,7 @@ Replace the saved key and connect?</source>
         <translation>Τιμή</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="216"/>
+        <location filename="../client/android/statistics_dialog.cc" line="217"/>
         <source>Close</source>
         <translation>Κλείσιμο</translation>
     </message>

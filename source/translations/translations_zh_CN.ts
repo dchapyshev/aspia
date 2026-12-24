@@ -29,122 +29,122 @@
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="132"/>
+        <location filename="../common/desktop/about_dialog.cc" line="135"/>
         <source>Version: %1 (%2)</source>
         <translation>版本：%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="137"/>
+        <location filename="../common/desktop/about_dialog.cc" line="140"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia 是依据 GNU General Public License 3 发布的自由软件。</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="138"/>
+        <location filename="../common/desktop/about_dialog.cc" line="141"/>
         <source>You can get a copy of license here:</source>
         <translation>您可以在这里获取许可证副本：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="143"/>
+        <location filename="../common/desktop/about_dialog.cc" line="146"/>
         <source>You can also get a translation of GNU GPL license here:</source>
         <translation>您也可以在这里获取 GNU GPL 许可证的翻译：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="147"/>
+        <location filename="../common/desktop/about_dialog.cc" line="150"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="148"/>
+        <location filename="../common/desktop/about_dialog.cc" line="151"/>
         <source>Home page:</source>
         <translation>主页：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="149"/>
+        <location filename="../common/desktop/about_dialog.cc" line="152"/>
         <source>GitHub page:</source>
         <translation>GitHub 页面：</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="152"/>
+        <location filename="../common/desktop/about_dialog.cc" line="155"/>
         <source>Developers</source>
         <translation>开发人员</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="154"/>
+        <location filename="../common/desktop/about_dialog.cc" line="157"/>
         <source>Translators</source>
         <translation>翻译人员</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="156"/>
+        <location filename="../common/desktop/about_dialog.cc" line="159"/>
         <source>Third-party components</source>
         <translation>第三方组件</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="158"/>
+        <location filename="../common/desktop/about_dialog.cc" line="161"/>
         <source>Graphics and fonts</source>
         <translation>图形与字体</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="185"/>
+        <location filename="../common/desktop/about_dialog.cc" line="188"/>
         <source>Application</source>
         <translation>应用程序</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="186"/>
+        <location filename="../common/desktop/about_dialog.cc" line="189"/>
         <source>Path: %1</source>
         <translation>路径：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="187"/>
+        <location filename="../common/desktop/about_dialog.cc" line="190"/>
         <source>Logging directory: %1</source>
         <translation>日志目录：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="189"/>
+        <location filename="../common/desktop/about_dialog.cc" line="192"/>
         <source>Logging file: %1</source>
         <translation>日志文件：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="194"/>
+        <location filename="../common/desktop/about_dialog.cc" line="197"/>
         <source>Build Information</source>
         <translation>构建信息</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="195"/>
+        <location filename="../common/desktop/about_dialog.cc" line="198"/>
         <source>Git branch: %1</source>
         <translation>Git 分支：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="197"/>
+        <location filename="../common/desktop/about_dialog.cc" line="200"/>
         <source>Git commit: %1</source>
         <translation>Git 提交：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="202"/>
+        <location filename="../common/desktop/about_dialog.cc" line="205"/>
         <source>Compilation</source>
         <translation>编译</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="203"/>
+        <location filename="../common/desktop/about_dialog.cc" line="206"/>
         <source>Compilation date: %1</source>
         <translation>编译日期：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="204"/>
+        <location filename="../common/desktop/about_dialog.cc" line="207"/>
         <source>Compilation time: %1</source>
         <translation>编译时间：%1</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="217"/>
+        <location filename="../common/desktop/about_dialog.cc" line="220"/>
         <source>No problems detected</source>
         <translation>未检测到问题</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="221"/>
+        <location filename="../common/desktop/about_dialog.cc" line="224"/>
         <source>Detected Problems</source>
         <translation>检测到的问题</translation>
     </message>
     <message>
-        <location filename="../common/desktop/about_dialog.cc" line="249"/>
+        <location filename="../common/desktop/about_dialog.cc" line="253"/>
         <source>Version Information</source>
         <translation>版本信息</translation>
     </message>
@@ -152,79 +152,79 @@
 <context>
     <name>AboutWidget</name>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
-        <location filename="../common/android/about_widget.cc" line="135"/>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Logs</source>
         <translation>日志</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="131"/>
+        <location filename="../common/android/about_widget.cc" line="132"/>
         <source>The logs are saved to &quot;%1&quot;.</source>
         <translation>日志已保存到&quot;%1&quot;。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="135"/>
+        <location filename="../common/android/about_widget.cc" line="136"/>
         <source>There are no logs to save.</source>
         <translation>没有可保存的日志。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="139"/>
+        <location filename="../common/android/about_widget.cc" line="140"/>
         <source>Unable to save the logs.</source>
         <translation>无法保存日志。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="148"/>
+        <location filename="../common/android/about_widget.cc" line="149"/>
         <source>Version: %1 (%2)</source>
         <translation>版本：%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="151"/>
+        <location filename="../common/android/about_widget.cc" line="152"/>
         <source>Aspia is free software released under GNU General Public License 3.</source>
         <translation>Aspia 是依据 GNU General Public License 3 发布的自由软件。</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="152"/>
+        <location filename="../common/android/about_widget.cc" line="153"/>
         <source>You can get a copy of license here:</source>
         <translation>您可以在这里获取许可证副本：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Links</source>
         <translation>链接</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>Home page:</source>
         <translation>主页：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="156"/>
+        <location filename="../common/android/about_widget.cc" line="157"/>
         <source>GitHub page:</source>
         <translation>GitHub 页面：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="157"/>
+        <location filename="../common/android/about_widget.cc" line="158"/>
         <source>Privacy policy:</source>
         <translation>隐私政策：</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="164"/>
+        <location filename="../common/android/about_widget.cc" line="165"/>
         <source>Developers</source>
         <translation>开发人员</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="165"/>
+        <location filename="../common/android/about_widget.cc" line="166"/>
         <source>Translators</source>
         <translation>翻译人员</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="166"/>
+        <location filename="../common/android/about_widget.cc" line="167"/>
         <source>Third-party components</source>
         <translation>第三方组件</translation>
     </message>
     <message>
-        <location filename="../common/android/about_widget.cc" line="167"/>
+        <location filename="../common/android/about_widget.cc" line="168"/>
         <source>Graphics and fonts</source>
         <translation>图形与字体</translation>
     </message>
@@ -2689,150 +2689,150 @@ Credentials replaced: %2</source>
         <translation>高级菜单</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="208"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="211"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="214"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="212"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="215"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="218"/>
         <source>Save screenshot...</source>
         <translation>保存屏幕截图...</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="223"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="226"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="227"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="230"/>
         <source>Terminal</source>
         <translation>终端</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="235"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="238"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="239"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="242"/>
         <source>File transfer</source>
         <translation>文件传输</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="246"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="250"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1196"/>
         <source>Scale</source>
         <translation>缩放</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="255"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="258"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="259"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="262"/>
         <source>Power control</source>
         <translation>电源控制</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="270"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="274"/>
         <source>Shutdown</source>
         <translation>关机</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="279"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="283"/>
         <source>Reboot</source>
         <translation>重新启动</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="288"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="292"/>
         <source>Logoff</source>
         <translation>注销</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="297"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="301"/>
         <source>Lock</source>
         <translation>锁定</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="306"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="310"/>
         <source>System Information</source>
         <translation>系统信息</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="315"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="319"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="318"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="322"/>
         <source>Close session</source>
         <translation>关闭会话</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="377"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="381"/>
         <source>Fit window</source>
         <translation>适应窗口</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="386"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="390"/>
         <source>Minimize</source>
         <translation>最小化</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="389"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="393"/>
         <source>Minimize window</source>
         <translation>最小化窗口</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="394"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="397"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="402"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="405"/>
         <source>Statistics</source>
         <translation>统计</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="409"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="417"/>
         <source>Reboot (Safe mode)</source>
         <translation>重新启动（安全模式）</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="412"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="420"/>
         <source>Reboot in safe mode</source>
         <translation>以安全模式重新启动</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="424"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="432"/>
         <source>Paste clipboard as keystrokes</source>
         <translation>将剪贴板内容以按键输入方式粘贴</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="433"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="436"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="441"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="444"/>
         <source>Volume</source>
         <translation>音量</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="445"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="448"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="453"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="456"/>
         <source>Chat</source>
         <translation>聊天</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="460"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="463"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="468"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="471"/>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="701"/>
         <source>Start recording</source>
         <translation>开始录制</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="472"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="475"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="480"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="483"/>
         <source>Task Manager</source>
         <translation>任务管理器</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="487"/>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="490"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="495"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="498"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="505"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="513"/>
         <source>Key combinations</source>
         <translation>组合键</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="508"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="516"/>
         <source>Send key combination</source>
         <translation>发送组合键</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="520"/>
+        <location filename="../client/desktop/desktop/desktop_toolbar.ui" line="528"/>
         <source>Switch Session</source>
         <translation>切换会话</translation>
     </message>
@@ -2955,37 +2955,37 @@ Credentials replaced: %2</source>
         <translation>无法保存图像</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1538"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1539"/>
         <source>Invalid user name or password.</source>
         <translation>用户名或密码错误。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1541"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1542"/>
         <source>The password has expired.</source>
         <translation>密码已过期。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1544"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1545"/>
         <source>The account is locked out.</source>
         <translation>帐户已被锁定。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1547"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1548"/>
         <source>The account is disabled.</source>
         <translation>帐户已被禁用。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1598"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1599"/>
         <source>Unable to run the script on the remote computer.</source>
         <translation>无法在远程计算机上运行脚本。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1601"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1602"/>
         <source>Another script is running on the remote computer. Wait for it to finish and try again.</source>
         <translation>远程计算机上正在运行另一个脚本。请等待其完成后重试。</translation>
     </message>
     <message>
-        <location filename="../client/desktop/desktop/desktop_window.cc" line="1627"/>
+        <location filename="../client/desktop/desktop/desktop_window.cc" line="1628"/>
         <source>Script</source>
         <translation>脚本</translation>
     </message>
@@ -8180,9 +8180,9 @@ Replace the saved key and connect?</source>
         <translation>将版本 %1 安装到以下通道的主机上：</translation>
     </message>
     <message>
-        <location filename="../client/desktop/management/router_updates_widget.cc" line="299"/>
-        <source>Version %1 and newer versions will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to them stay on them. Continue?</source>
-        <translation>版本 %1 及更高版本将不再安装到以下通道的主机上：%2。已更新或正在更新到这些版本的主机将保留这些版本。要继续吗？</translation>
+        <location filename="../client/desktop/management/router_updates_widget.cc" line="298"/>
+        <source>Version %1 will no longer be installed on the hosts of the channels: %2. The hosts already updated or being updated to it stay on it. The other hosts get the newest version that stays approved for their channel, if there is one. Continue?</source>
+        <translation>版本 %1 将不再安装到以下通道的主机上：%2。已更新或正在更新到该版本的主机将保留该版本。其他主机将获得其通道中仍获批准的最新版本（如果有）。要继续吗？</translation>
     </message>
     <message>
         <location filename="../client/desktop/management/router_updates_widget.cc" line="327"/>
@@ -9908,7 +9908,7 @@ Replace the saved key and connect?</source>
     <name>StatisticsDialog</name>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
-        <location filename="../client/android/statistics_dialog.cc" line="179"/>
+        <location filename="../client/android/statistics_dialog.cc" line="180"/>
         <source>Statistics</source>
         <translation>统计</translation>
     </message>
@@ -9923,7 +9923,7 @@ Replace the saved key and connect?</source>
         <translation>值</translation>
     </message>
     <message>
-        <location filename="../client/android/statistics_dialog.cc" line="216"/>
+        <location filename="../client/android/statistics_dialog.cc" line="217"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
