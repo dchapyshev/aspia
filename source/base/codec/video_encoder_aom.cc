@@ -20,6 +20,7 @@
 
 #include <QThread>
 
+#include <libyuv/compare.h>
 #include <libyuv/convert.h>
 
 #include "base/logging.h"
@@ -79,6 +80,25 @@ bool setControl(aom_codec_ctx_t* codec, int id, int value)
     return true;
 }
 
+//--------------------------------------------------------------------------------------------------
+quint32 blockHash(const aom_image_t& image, int column, int row)
+{
+    static const quint32 kHashingSeed = 5381;
+
+    const int left = column * kMacroBlockSize;
+    const int top = row * kMacroBlockSize;
+    const int width = std::min(kMacroBlockSize, static_cast<int>(image.d_w) - left);
+    const int height = std::min(kMacroBlockSize, static_cast<int>(image.d_h) - top);
+    const int stride = image.stride[AOM_PLANE_Y];
+    const quint8* source = image.planes[AOM_PLANE_Y] + top * stride + left;
+    quint8 block[kMacroBlockSize * kMacroBlockSize] = {};
+
+    for (int y = 0; y < height; ++y)
+        memcpy(block + y * kMacroBlockSize, source + y * stride, static_cast<size_t>(width));
+
+    return libyuv::HashDjb2(block, sizeof(block), kHashingSeed);
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -122,6 +142,13 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
     }
 
     const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
+
+    if (!updateReferences(is_key_frame, is_top_off_frame, frame))
+    {
+        last_size_ = QSize();
+        return Result::TEMPORARY_ERROR;
+    }
+
     updateConfig(is_key_frame, is_top_off_frame, frame, *packet);
 
     // The codec does not use the active map for key frames.
@@ -440,6 +467,121 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
     }
 
     return is_top_off_frame;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame, const Frame* frame)
+{
+    static const size_t kLastReference = 0;
+    static const size_t kGoldenReference = 3;
+    static const size_t kMinMatchDivisor = 4;
+
+    const QRect image_rect(QPoint(0, 0), last_size_);
+
+    if (is_key_frame)
+    {
+        reference_slots_.fill(ReferenceSlot());
+        reference_slots_[0].block_hashes.resize(active_map_.cols * active_map_.rows);
+        last_slot_ = 0;
+    }
+
+    std::vector<quint32> hashes = reference_slots_[last_slot_].block_hashes;
+    std::vector<size_t> changed_blocks;
+
+    for (const auto& rect : is_key_frame ? Region(image_rect) : frame->constUpdatedRegion().intersected(image_rect))
+    {
+        for (int row = rect.top() / kMacroBlockSize; row <= rect.bottom() / kMacroBlockSize; ++row)
+        {
+            for (int column = rect.left() / kMacroBlockSize; column <= rect.right() / kMacroBlockSize; ++column)
+            {
+                const size_t block = static_cast<size_t>(row) * active_map_.cols + static_cast<size_t>(column);
+                const quint32 hash = blockHash(*image_, column, row);
+
+                if (hashes[block] != hash)
+                {
+                    hashes[block] = hash;
+                    changed_blocks.emplace_back(block);
+                }
+            }
+        }
+    }
+
+    if (is_key_frame)
+    {
+        reference_slots_[0].block_hashes = std::move(hashes);
+        return true;
+    }
+
+    size_t golden_slot = last_slot_;
+    size_t new_slot = last_slot_;
+
+    if (!is_top_off_frame)
+    {
+        size_t max_matches = changed_blocks.size() / kMinMatchDivisor;
+
+        for (size_t i = 0; i < reference_slots_.size(); ++i)
+        {
+            const std::vector<quint32>& slot_hashes = reference_slots_[i].block_hashes;
+            if (slot_hashes.empty())
+                continue;
+
+            const size_t matches = static_cast<size_t>(std::count_if(changed_blocks.cbegin(), changed_blocks.cend(),
+                [&](size_t block) { return slot_hashes[block] == hashes[block]; }));
+            if (matches > max_matches)
+            {
+                max_matches = matches;
+                golden_slot = i;
+            }
+        }
+
+        reference_slots_[golden_slot].last_use = pts_;
+        reference_slots_[last_slot_].last_use = pts_;
+
+        // The slot keeps the picture, because the user can show the same picture again.
+        if (still_frames_ > 0)
+        {
+            const auto oldest = std::min_element(reference_slots_.cbegin(), reference_slots_.cend(),
+                [](const ReferenceSlot& a, const ReferenceSlot& b) { return a.last_use < b.last_use; });
+            new_slot = static_cast<size_t>(std::distance(reference_slots_.cbegin(), oldest));
+        }
+    }
+
+    aom_svc_ref_frame_config_t config;
+    memset(&config, 0, sizeof(config));
+
+    std::fill(std::begin(config.ref_idx), std::end(config.ref_idx), static_cast<int>(last_slot_));
+    config.reference[kLastReference] = 1;
+    config.refresh[new_slot] = 1;
+
+    if (golden_slot != last_slot_)
+    {
+        config.reference[kGoldenReference] = 1;
+        config.ref_idx[kGoldenReference] = static_cast<int>(golden_slot);
+
+        const std::vector<quint32>& golden_hashes = reference_slots_[golden_slot].block_hashes;
+        size_t different_blocks = 0;
+
+        for (size_t i = 0; i < hashes.size(); ++i)
+        {
+            if (hashes[i] != golden_hashes[i])
+                ++different_blocks;
+        }
+
+        if (different_blocks * kBusyAreaDivisor < hashes.size())
+            reference_slots_[golden_slot] = ReferenceSlot();
+    }
+
+    reference_slots_[new_slot].block_hashes = std::move(hashes);
+    last_slot_ = new_slot;
+
+    aom_codec_err_t ret = aom_codec_control(codec_.get(), AV1E_SET_SVC_REF_FRAME_CONFIG, &config);
+    if (ret != AOM_CODEC_OK)
+    {
+        LOG(ERROR) << "aom_codec_control(AV1E_SET_SVC_REF_FRAME_CONFIG) failed:" << aom_codec_err_to_string(ret);
+        return false;
+    }
+
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------

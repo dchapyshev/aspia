@@ -22,6 +22,8 @@
 #include <aom/aom_encoder.h>
 #include <aom/aomcx.h>
 
+#include <array>
+
 #include "base/codec/video_encoder.h"
 #include "base/desktop/region.h"
 
@@ -49,10 +51,17 @@ private:
         void operator()(aom_image_t* image) const;
     };
 
+    struct ReferenceSlot
+    {
+        std::vector<quint32> block_hashes;
+        qint64 last_use = -1;
+    };
+
     bool createImage(const QSize& size);
     void createActiveMap(const QSize& size);
     bool createCodec(const QSize& size);
     bool prepareImageAndActiveMap(bool is_key_frame, const Frame* frame, proto::video::Packet* packet);
+    bool updateReferences(bool is_key_frame, bool is_top_off_frame, const Frame* frame);
     void updateConfig(bool is_key_frame, bool is_top_off_frame, const Frame* frame,
                       const proto::video::Packet& packet);
     void checkTopOff(quint32 quantizer, bool is_key_frame);
@@ -74,6 +83,9 @@ private:
 
     QByteArray active_map_buffer_;
     aom_active_map_t active_map_;
+
+    std::array<ReferenceSlot, 8> reference_slots_;
+    size_t last_slot_ = 0;
 
     qint64 still_frames_ = 0;
 
