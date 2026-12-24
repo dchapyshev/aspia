@@ -475,6 +475,7 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame,
     static const size_t kLastReference = 0;
     static const size_t kGoldenReference = 3;
     static const size_t kMinMatchDivisor = 4;
+    static const size_t kMinChangeDivisor = 50;
 
     const QRect image_rect(QPoint(0, 0), last_size_);
 
@@ -537,12 +538,16 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame,
         reference_slots_[golden_slot].last_use = pts_;
         reference_slots_[last_slot_].last_use = pts_;
 
-        // The slot keeps the picture, because the user can show the same picture again.
         if (still_frames_ > 0)
+            is_new_slot_required_ = true;
+
+        // The slot keeps the picture, because the user can show the same picture again.
+        if (is_new_slot_required_ && changed_blocks.size() * kMinChangeDivisor >= hashes.size())
         {
             const auto oldest = std::min_element(reference_slots_.cbegin(), reference_slots_.cend(),
                 [](const ReferenceSlot& a, const ReferenceSlot& b) { return a.last_use < b.last_use; });
             new_slot = static_cast<size_t>(std::distance(reference_slots_.cbegin(), oldest));
+            is_new_slot_required_ = false;
         }
     }
 

@@ -76,6 +76,7 @@ const int kGlyphHeight = 16;
 const int kGlyphCount = 64;
 const int kTextureSize = 256;
 const quint32 kDragWindowSeed = 5;
+const quint32 kDialogSeed = 7;
 
 const quint32 kDesktopColor = 0xFF2D5A88;
 const quint32 kTaskbarColor = 0xFF1E1E1E;
@@ -85,6 +86,7 @@ const quint32 kTextColor = 0xFF202020;
 
 const QRect kTaskbarRect(0, 1040, 1920, 40);
 const QRect kEditorRect(60, 40, 1100, 960);
+const QRect kDialogRect(260, 240, 700, 500);
 const QRect kDragArea(1200, 40, 700, 540);
 const QSize kDragWindowSize(360, 240);
 const QRect kVideoRect(1240, 620, 640, 360);
@@ -116,6 +118,15 @@ private:
     quint32 state_;
 };
 
+struct WindowStep
+{
+    quint32 window_seed;
+    int edit_count;
+    bool has_dialog;
+
+    bool operator==(const WindowStep& other) const = default;
+};
+
 // Synthetic desktop with a text editor, a window that is dragged around and a video player.
 class Screen
 {
@@ -129,6 +140,7 @@ public:
     void switchEditorPage();
     void dragWindow();
     void playVideo();
+    void showWindow(const WindowStep& step);
 
 private:
     quint32* pixels(int x, int y) const;
@@ -243,6 +255,17 @@ struct SessionStartResult
     double last_frame_psnr = 0;
     size_t pause_bytes = 0;
     size_t bytes = 0;
+};
+
+struct WindowSwitchResult
+{
+    int count = 0;
+    double first_frame_bytes = 0;
+    double first_frame_psnr = 0;
+    double first_frame_ms = 0;
+    double sharp_ms = 0;
+    double bytes = 0;
+    double cycles = 0;
 };
 
 struct RateCurve
@@ -402,6 +425,21 @@ void Screen::playVideo()
     ++video_frame_;
     drawVideo();
     *frame_->updatedRegion() += kVideoRect;
+}
+
+//--------------------------------------------------------------------------------------------------
+void Screen::showWindow(const WindowStep& step)
+{
+    drawWindow(kEditorRect, step.window_seed);
+
+    const QPoint text_pos = textArea(kEditorRect).topLeft();
+    for (int i = 0; i < step.edit_count; ++i)
+        drawGlyph(text_pos + QPoint(i * kCellWidth, i * kCellHeight), i % kGlyphCount);
+
+    if (step.has_dialog)
+        drawWindow(kDialogRect, kDialogSeed);
+
+    *frame_->updatedRegion() += kEditorRect;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -990,6 +1028,86 @@ void runKeyFrames(proto::video::Encoding encoding, qint64 start_bandwidth, bool 
 }
 
 //--------------------------------------------------------------------------------------------------
+// Only the steps that show a known picture again go into |result|.
+void runWindowSwitch(proto::video::Encoding encoding, qint64 bandwidth, const std::vector<WindowStep>& steps,
+                     WindowSwitchResult* result)
+{
+    const double kSharpPsnr = 40;
+    const double kFrameMs = 1000.0 / kFrameRate;
+    const int kMaxFramesPerStep = 5 * kFrameRate;
+
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    ASSERT_NE(encoder, nullptr);
+
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(encoding);
+    ASSERT_NE(decoder, nullptr);
+
+    encoder->setFrameRate(kFrameRate);
+    encoder->setBandwidth(bandwidth);
+
+    Screen screen;
+    std::vector<quint8> reference;
+
+    for (auto step = steps.cbegin(); step != steps.cend(); ++step)
+    {
+        const bool is_known = std::find(steps.cbegin(), step, *step) != step;
+
+        WindowSwitchResult current;
+        double now_ms = 0;
+        bool is_sharp = false;
+
+        screen.showWindow(*step);
+
+        for (int i = 0; i < kMaxFramesPerStep && (i == 0 || encoder->isTopOffRequired()); ++i)
+        {
+            proto::video::Packet packet;
+
+            const CpuUsage cpu_before = processCpuUsage();
+            const TimePoint start_time = Clock::now();
+            ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+            const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
+            current.cycles += static_cast<double>((processCpuUsage() - cpu_before).cycles);
+
+            ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
+
+            const double psnr = framePsnr(*screen.frame(), decoder->frame(), &reference);
+            const double bytes = static_cast<double>(packet.data().size());
+            const double frame_ms = encode_ms + bytes * 1000.0 / static_cast<double>(bandwidth);
+
+            if (i == 0)
+            {
+                current.first_frame_bytes = bytes;
+                current.first_frame_psnr = psnr;
+                current.first_frame_ms = encode_ms;
+            }
+
+            if (!is_sharp)
+            {
+                is_sharp = psnr >= kSharpPsnr;
+                current.sharp_ms = now_ms + frame_ms;
+            }
+
+            now_ms += std::max(frame_ms, kFrameMs);
+            current.bytes += bytes;
+
+            encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
+            *screen.frame()->updatedRegion() = Region();
+        }
+
+        if (!is_known)
+            continue;
+
+        ++result->count;
+        result->first_frame_bytes += current.first_frame_bytes;
+        result->first_frame_psnr += current.first_frame_psnr;
+        result->first_frame_ms += current.first_frame_ms;
+        result->sharp_ms += current.sharp_ms;
+        result->bytes += current.bytes;
+        result->cycles += current.cycles;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 // Copies a plane into a buffer with a border and fills the border from the edge pixels, the way
 // VP9 puts every source frame into its lookahead (vp9_copy_and_extend_frame).
 void copyAndExtendPlane(const quint8* src, int width, int height, int border, std::vector<quint8>* dst)
@@ -1537,6 +1655,78 @@ TEST(VideoEncoderVpxTest, DISABLED_KeyFrameRequestBenchmark)
     }
 
     std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderVpxTest, DISABLED_WindowSwitchBenchmark)
+{
+    std::vector<WindowStep> switch_steps;
+    std::vector<WindowStep> dialog_steps;
+    for (int i = 0; i < 4; ++i)
+    {
+        switch_steps.emplace_back(WindowStep { 11, 0, false });
+        switch_steps.emplace_back(WindowStep { 12, 0, false });
+        dialog_steps.emplace_back(WindowStep { 11, 0, false });
+        dialog_steps.emplace_back(WindowStep { 11, 0, true });
+    }
+
+    std::vector<WindowStep> edit_steps;
+    for (int i = 0; i <= 30; ++i)
+    {
+        if (i % 10 == 0)
+        {
+            edit_steps.emplace_back(WindowStep { 11, 0, false });
+            edit_steps.emplace_back(WindowStep { 12, 0, false });
+        }
+
+        edit_steps.emplace_back(WindowStep { 13, i, false });
+    }
+
+    const std::pair<const char*, const std::vector<WindowStep>&> scenarios[] =
+    {
+        { "switch", switch_steps },
+        { "dialog", dialog_steps },
+        { "after_edits", edit_steps }
+    };
+
+    std::cout << std::endl
+              << "=== Window switch: " << kScreenSize.width() << "x" << kScreenSize.height() << ", " << kFrameRate
+              << " fps, the average of the steps that show a known picture again ===" << std::endl
+              << "switch: two windows in turn. dialog: a dialog opens and closes. after_edits: two windows after ten"
+              << std::endl
+              << "small edits in the third one. KB, dB, ms: the first frame. 40dB ms: the time until 40 dB with the"
+              << std::endl
+              << "encoding and the channel. all KB, Mc: up to the end of the top-off. PSNR (dB) of the whole screen."
+              << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        std::cout << "=== Bandwidth " << bandwidth / 1024 << " KB/s ===" << std::endl << std::endl;
+        printHeader({ "codec", "KB", "dB", "ms", "40dB ms", "all KB", "Mc" });
+
+        for (const auto& [name, steps] : scenarios)
+        {
+            for (proto::video::Encoding encoding : kEncodings)
+            {
+                WindowSwitchResult result;
+                ASSERT_NO_FATAL_FAILURE(runWindowSwitch(encoding, bandwidth, steps, &result));
+                ASSERT_GT(result.count, 0);
+
+                std::cout << std::left << std::setw(13) << name << std::right << std::setw(8)
+                          << encodingName(encoding);
+
+                printValue(result.first_frame_bytes / 1024.0 / result.count, 1);
+                printValue(result.first_frame_psnr / result.count, 2);
+                printValue(result.first_frame_ms / result.count, 2);
+                printValue(result.sharp_ms / result.count, 0);
+                printValue(result.bytes / 1024.0 / result.count, 1);
+                printCycles(result.cycles / result.count, 0);
+                std::cout << std::endl;
+            }
+        }
+
+        std::cout << std::endl;
+    }
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -86,6 +86,7 @@ private:
 
     std::array<ReferenceSlot, 8> reference_slots_;
     size_t last_slot_ = 0;
+    bool is_new_slot_required_ = false;
 
     qint64 still_frames_ = 0;
 
