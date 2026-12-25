@@ -154,6 +154,46 @@ TEST_F(UserSettingsTest, McpIsOffUntilChosen)
 }
 
 //--------------------------------------------------------------------------------------------------
+TEST_F(UserSettingsTest, ExistingMcpPermissionDoesNotSelectADatabase)
+{
+    UserSettings().setDefaultDatabase("first");
+    UserSettings().setLastDatabase("second");
+    UserSettings().setMcpEnabled(true);
+    EXPECT_TRUE(UserSettings().mcpStartupDatabase().isEmpty());
+    EXPECT_FALSE(UserSettings().isMcpAutoConfirmEnabled());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(UserSettingsTest, McpStartupRequiresPermissionAndIsClearedOnRevocation)
+{
+    UserSettings().setMcpStartupDatabase("first");
+    UserSettings().setMcpEnabled(true);
+    EXPECT_TRUE(UserSettings().mcpStartupDatabase().isEmpty());
+
+    UserSettings().setMcpStartupDatabase("second");
+    EXPECT_EQ(UserSettings().mcpStartupDatabase(), QString("second"));
+    UserSettings().setMcpEnabled(false);
+    EXPECT_TRUE(UserSettings().mcpStartupDatabase().isEmpty());
+
+    UserSettings().setMcpEnabled(true);
+    EXPECT_TRUE(UserSettings().mcpStartupDatabase().isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(UserSettingsTest, McpStartupRemembersTheDatabaseAndExplicitStop)
+{
+    UserSettings().setDefaultDatabase("first");
+    UserSettings().setMcpEnabled(true);
+    UserSettings().setMcpStartupDatabase("second");
+    UserSettings().setDefaultDatabase("third");
+    EXPECT_EQ(UserSettings().mcpStartupDatabase(), QString("second"));
+
+    UserSettings().setMcpStartupDatabase(QString());
+    EXPECT_TRUE(UserSettings().isMcpEnabled());
+    EXPECT_TRUE(UserSettings().mcpStartupDatabase().isEmpty());
+}
+
+//--------------------------------------------------------------------------------------------------
 // The user confirms the actions of the MCP connector until automatic confirmation is turned on.
 TEST_F(UserSettingsTest, McpAutoConfirmIsOffUntilChosen)
 {

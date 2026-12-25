@@ -48,6 +48,7 @@ const QString kOnlineCheckParam = "online_check";
 const QString kLastDirectoryParam = "last_directory";
 const QString kConfirmCloseParam = "confirm_close";
 const QString kMcpEnabledParam = "mcp_enabled";
+const QString kMcpStartupDatabaseParam = "mcp_startup_database";
 const QString kMcpAutoConfirmParam = "mcp_auto_confirm";
 const QString kMcpSignInParam = "mcp_sign_in";
 const QString kMcpSessionTypesParam = "mcp_session_types";
@@ -297,6 +298,25 @@ bool UserSettings::isMcpEnabled() const
 void UserSettings::setMcpEnabled(bool enable)
 {
     settings_.setValue(kMcpEnabledParam, enable);
+    if (!enable)
+        settings_.setValue(kMcpStartupDatabaseParam, QString());
+}
+
+//--------------------------------------------------------------------------------------------------
+QString UserSettings::mcpStartupDatabase() const
+{
+    if (!isMcpEnabled())
+        return QString();
+
+    // Older clients stored permission to use MCP, but no choice to start a listener.
+    return settings_.value(kMcpStartupDatabaseParam).toString();
+}
+
+//--------------------------------------------------------------------------------------------------
+void UserSettings::setMcpStartupDatabase(const QString& id)
+{
+    if (isMcpEnabled())
+        settings_.setValue(kMcpStartupDatabaseParam, id);
 }
 
 //--------------------------------------------------------------------------------------------------

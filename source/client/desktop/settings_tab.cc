@@ -49,6 +49,7 @@
 #include "client/desktop/ui_settings_tab.h"
 #include "client/desktop/update_settings_dialog.h"
 #include "client/router/router_controller.h"
+#include "client/storage/database.h"
 #include "client/storage/master_password.h"
 #include "client/storage/router_store.h"
 #include "client/storage/settings_store.h"
@@ -215,9 +216,12 @@ SettingsTab::SettingsTab(QWidget* parent)
     updateProxyFields();
 
     // MCP page.
-    ui->checkbox_mcp_enabled->setChecked(settings.isMcpEnabled());
-    ui->checkbox_mcp_auto_confirm->setChecked(settings.isMcpAutoConfirmEnabled());
-    ui->checkbox_mcp_sign_in->setChecked(settings.isMcpSignInEnabled());
+    mcp_enabled_ = settings.isMcpEnabled();
+    mcp_auto_confirm_ = settings.isMcpAutoConfirmEnabled();
+    mcp_sign_in_ = settings.isMcpSignInEnabled();
+    ui->checkbox_mcp_enabled->setChecked(mcp_enabled_);
+    ui->checkbox_mcp_auto_confirm->setChecked(mcp_auto_confirm_);
+    ui->checkbox_mcp_sign_in->setChecked(mcp_sign_in_);
 
     mcp_session_types_ = new QButtonGroup(this);
     mcp_session_types_->setExclusive(false);
@@ -231,6 +235,8 @@ SettingsTab::SettingsTab(QWidget* parent)
     {
         QCheckBox* checkbox = new QCheckBox(sessionName(session_type), ui->groupbox_mcp_session_types);
         checkbox->setChecked(mcp_session_types & session_type);
+        if (checkbox->isChecked())
+            mcp_session_mask_ |= session_type;
         ui->layout_mcp_session_types->addWidget(checkbox);
         mcp_session_types_->addButton(checkbox, session_type);
     }
@@ -238,6 +244,7 @@ SettingsTab::SettingsTab(QWidget* parent)
     ui->edit_mcp_command->setText(
         QString("\"%1\" --mcp").arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath())));
 
+    ui->label_mcp_startup->setEnabled(ui->checkbox_mcp_enabled->isChecked());
     ui->label_mcp_command->setEnabled(ui->checkbox_mcp_enabled->isChecked());
     ui->edit_mcp_command->setEnabled(ui->checkbox_mcp_enabled->isChecked());
     ui->button_copy_mcp_command->setEnabled(ui->checkbox_mcp_enabled->isChecked());
@@ -545,8 +552,22 @@ void SettingsTab::onSaveSettings()
         emit sig_lockTimeoutChanged();
     }
 
+    // Other instances share these permissions. Save only edits made in this tab so that
+    // saving an unrelated setting cannot restore a permission revoked in another window.
     const bool mcp_enabled = ui->checkbox_mcp_enabled->isChecked();
-    const bool mcp_enabled_changed = mcp_enabled != settings.isMcpEnabled();
+    const bool mcp_enabled_changed = mcp_enabled != mcp_enabled_;
+
+    if (mcp_auto_confirm_ != ui->checkbox_mcp_auto_confirm->isChecked())
+    {
+        mcp_auto_confirm_ = ui->checkbox_mcp_auto_confirm->isChecked();
+        settings.setMcpAutoConfirmEnabled(mcp_auto_confirm_);
+    }
+
+    if (mcp_sign_in_ != ui->checkbox_mcp_sign_in->isChecked())
+    {
+        mcp_sign_in_ = ui->checkbox_mcp_sign_in->isChecked();
+        settings.setMcpSignInEnabled(mcp_sign_in_);
+    }
 
     quint32 mcp_session_types = 0;
     const QList<QAbstractButton*> buttons = mcp_session_types_->buttons();
@@ -556,13 +577,23 @@ void SettingsTab::onSaveSettings()
             mcp_session_types |= static_cast<quint32>(mcp_session_types_->id(button));
     }
 
-    if (mcp_enabled_changed)
-        LOG(INFO) << "MCP enabled changed:" << mcp_enabled;
+    const quint32 changed_types = mcp_session_types ^ mcp_session_mask_;
+    if (changed_types)
+    {
+        settings.setMcpSessionTypes((settings.mcpSessionTypes() & ~changed_types) |
+                                    (mcp_session_types & changed_types));
+        mcp_session_mask_ = mcp_session_types;
+    }
 
-    settings.setMcpEnabled(mcp_enabled);
-    settings.setMcpAutoConfirmEnabled(ui->checkbox_mcp_auto_confirm->isChecked());
-    settings.setMcpSignInEnabled(ui->checkbox_mcp_sign_in->isChecked());
-    settings.setMcpSessionTypes(mcp_session_types);
+    if (mcp_enabled_changed)
+    {
+        LOG(INFO) << "MCP enabled changed:" << mcp_enabled;
+        mcp_enabled_ = mcp_enabled;
+        settings.setMcpEnabled(mcp_enabled);
+        if (mcp_enabled)
+            settings.setMcpStartupDatabase(Database::instance().guid());
+        emit sig_mcpEnabledChanged();
+    }
 
     if (!written)
         MsgBox::warning(this, tr("Failed to save the settings."));
@@ -584,7 +615,7 @@ void SettingsTab::onSaveSettings()
     if (locale_changed)
         MsgBox::information(this, tr("The new language will be applied after the application is restarted."));
 
-    if (mcp_enabled_changed && mcp_enabled != (GuiApplication::findWorker<McpWorker>() != nullptr))
+    if (mcp_enabled_changed && mcp_enabled && !GuiApplication::findWorker<McpWorker>())
         MsgBox::information(this, tr("The settings will be applied after the application is restarted."));
 }
 
@@ -593,6 +624,7 @@ void SettingsTab::onMcpEnabledChanged()
 {
     const bool enable = ui->checkbox_mcp_enabled->isChecked();
 
+    ui->label_mcp_startup->setEnabled(enable);
     ui->label_mcp_command->setEnabled(enable);
     ui->edit_mcp_command->setEnabled(enable);
     ui->button_copy_mcp_command->setEnabled(enable);

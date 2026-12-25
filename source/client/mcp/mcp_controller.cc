@@ -87,6 +87,8 @@ McpController::McpController(MainWindow* main_window, QObject* parent)
         return;
     }
 
+    connect(mcp_worker_, &McpWorker::sig_enabled,
+            this, &McpController::sig_enabled, Qt::QueuedConnection);
     connect(mcp_worker_, &McpWorker::sig_enableFailed,
             this, &McpController::sig_enableFailed, Qt::QueuedConnection);
     connect(mcp_worker_, &McpWorker::sig_clientsChanged,

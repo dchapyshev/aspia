@@ -49,6 +49,7 @@ public:
 
 signals:
     void sig_lockTimeoutChanged();
+    void sig_mcpEnabledChanged();
     void sig_routerChanged();
 
 protected:
@@ -87,6 +88,10 @@ private:
     std::unique_ptr<Ui::SettingsTab> ui;
     QButtonGroup* category_group_ = nullptr;
     QButtonGroup* mcp_session_types_ = nullptr;
+    bool mcp_enabled_ = false;
+    bool mcp_auto_confirm_ = false;
+    bool mcp_sign_in_ = false;
+    quint32 mcp_session_mask_ = 0;
     bool router_changed_ = false;
 
     Q_DISABLE_COPY_MOVE(SettingsTab)
