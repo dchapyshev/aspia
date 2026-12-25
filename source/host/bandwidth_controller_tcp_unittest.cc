@@ -565,3 +565,38 @@ TEST(BandwidthControllerTcpTest, BandwidthStaysWithinBounds)
         probe(&controller, &now, kBaseDelay + MilliSeconds(1000 + i * 100), Traffic::FULL);
     EXPECT_EQ(controller.bandwidth(), kMinBandwidth);
 }
+
+//--------------------------------------------------------------------------------------------------
+TEST(BandwidthControllerTcpTest, OnlyNegotiatedAdvancedQualityRaisesTheProbeLimit)
+{
+    BandwidthControllerTcp controller;
+    TimePoint now = TimePoint() + Hours(1);
+    controller.start();
+    EXPECT_FALSE(controller.setVideoQuality(VideoQuality::kLossless, false));
+    EXPECT_FALSE(controller.setVideoQuality(VideoQuality::kHigh, true));
+    EXPECT_FALSE(controller.setVideoQuality(VideoQuality::kLossless + 1, true));
+    for (int i = 0; i < 30; ++i)
+        probe(&controller, &now, kBaseDelay);
+    ASSERT_EQ(controller.bandwidth(), kMaxBandwidth);
+
+    EXPECT_TRUE(controller.setVideoQuality(VideoQuality::kUltra, true));
+    EXPECT_EQ(controller.bandwidth(), kMaxBandwidth); // A higher rate still has to be measured.
+    for (int i = 0; i < 10; ++i)
+        probe(&controller, &now, kBaseDelay);
+    EXPECT_EQ(controller.bandwidth(), 12'500'000);
+    EXPECT_EQ(controller.paddingDue(now), 0);
+    EXPECT_FALSE(controller.setVideoQuality(VideoQuality::kNative, true));
+    EXPECT_FALSE(controller.setVideoQuality(VideoQuality::kLossless, true));
+    EXPECT_TRUE(controller.setVideoQuality(VideoQuality::kHigh, true));
+    EXPECT_EQ(controller.bandwidth(), kMaxBandwidth);
+
+    // Drop the capability while a higher-rate test is awaiting its acknowledgement.
+    EXPECT_TRUE(controller.setVideoQuality(VideoQuality::kNative, true));
+    probe(&controller, &now, kBaseDelay);
+    sendTraffic(&controller, now, Traffic::PADDED);
+    ASSERT_TRUE(controller.startProbe(now));
+    EXPECT_TRUE(controller.setVideoQuality(VideoQuality::kNative, false));
+    controller.finishProbe(now + kBaseDelay);
+    EXPECT_EQ(controller.bandwidth(), kMaxBandwidth);
+    EXPECT_EQ(controller.paddingDue(now + Seconds(1)), 0);
+}

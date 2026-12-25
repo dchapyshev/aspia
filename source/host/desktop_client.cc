@@ -186,6 +186,7 @@ void DesktopClient::onMessage(quint8 net_channel_id, const QByteArray& buffer)
             return;
         }
 
+        updateDesktopBandwidth(message);
         if (message.has_config())
         {
             config_ = message.config();

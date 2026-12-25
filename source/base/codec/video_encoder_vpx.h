@@ -55,6 +55,7 @@ private:
 
     QSize last_size_;
     quint32 quality_ = 0;
+    qint64 bandwidth_ = 0;
 
     quint32 min_quantizer_ = 10;
     quint32 max_quantizer_ = 30;

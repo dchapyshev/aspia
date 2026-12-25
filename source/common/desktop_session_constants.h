@@ -24,6 +24,7 @@
 extern const char kFlagVideoVP8[];
 extern const char kFlagVideoVP9[];
 extern const char kFlagVideoAV1[];
+extern const char kFlagAdvancedVideoQuality[];
 extern const char kFlagAudioOpus[];
 extern const char kFlagOSWindows[];
 extern const char kFlagOSMacOS[];

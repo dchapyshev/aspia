@@ -38,10 +38,10 @@ PortableDesktopWorker::~PortableDesktopWorker()
 }
 
 //--------------------------------------------------------------------------------------------------
-void PortableDesktopWorker::onVideoData(const QByteArray& buffer)
+void PortableDesktopWorker::onVideoData(const QByteArray& buffer, bool advanced)
 {
     for (const ClientEntry& entry : std::as_const(clients_))
-        entry.client->onVideoData(buffer);
+        entry.client->onVideoData(buffer, advanced);
 }
 
 //--------------------------------------------------------------------------------------------------

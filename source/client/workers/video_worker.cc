@@ -158,6 +158,7 @@ void VideoWorker::onStop()
     encoder_.reset();
     writer_.reset();
     decoder_.reset();
+    packet_stream_.reset();
     cursor_decoder_.reset();
 }
 
@@ -190,8 +191,24 @@ void VideoWorker::onVideoMessage(const QByteArray& buffer)
         return;
     }
 
+    if (message->has_fragment())
+    {
+        const auto result = packet_stream_.append(*message);
+        if (result == VideoPacketStream::Result::INVALID)
+        {
+            key_frame_received_ = false;
+            sendKeyFrameRequest();
+            return;
+        }
+        if (result == VideoPacketStream::Result::WAITING)
+            return;
+    }
+
     if (message->has_packet())
+    {
+        packet_stream_.reset();
         decodePacket(message->packet());
+    }
     else if (message->has_metrics())
     {
         const proto::video::Metrics& metrics = message->metrics();
@@ -333,7 +350,6 @@ void VideoWorker::decodePacket(const proto::video::Packet& packet)
         }
 
         metrics_.capturer_type = static_cast<quint32>(format.capturer_type());
-        metrics_.frame_size = video_size;
         screen_size_ = screen_size;
 
         metrics_.encoder_type = static_cast<quint32>(encoding_);
@@ -394,6 +410,9 @@ void VideoWorker::decodePacket(const proto::video::Packet& packet)
         emit sig_frameChanged(screen_size_, yuv_converter_.frame());
     }
 
+    metrics_.screen_size = screen_size_;
+    metrics_.frame_size = decoder_->frame().size();
+    metrics_.full_color = decoder_->frame().format() == VideoDecoder::YuvView::Format::GBR444;
     ++fps_frame_count_;
 
     const size_t packet_size = packet.ByteSizeLong();

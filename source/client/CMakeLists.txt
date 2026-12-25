@@ -61,6 +61,7 @@ list(APPEND SOURCE_CLIENT_TESTS
     config_unittest.cc
     desktop/authorization_dialog_unittest.cc
     desktop/credentials/credential_combo_box_unittest.cc
+    desktop/desktop/desktop_quality_unittest.cc
     desktop/credentials/credential_list_model_unittest.cc
     desktop/management/access_log_list_model_unittest.cc
     desktop/management/client_list_model_unittest.cc
@@ -111,7 +112,8 @@ list(APPEND SOURCE_CLIENT_TESTS
     tests_main.cc
     workers/sync_exchange_unittest.cc
     workers/sync_worker_unittest.cc
-    workers/video_worker_unittest.cc)
+    workers/video_worker_unittest.cc
+    yuv_converter_unittest.cc)
 
 if (WIN32)
     list(APPEND SOURCE_CLIENT_CORE

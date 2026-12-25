@@ -22,6 +22,7 @@
 
 #include "base/logging.h"
 #include "base/serialization.h"
+#include "base/codec/video_quality.h"
 #include "common/desktop_session_constants.h"
 #include "proto/desktop_channel.h"
 #include "proto/desktop_clipboard.h"
@@ -193,7 +194,8 @@ void DesktopClient::handleControl(const QByteArray& buffer)
         }
 
         audio_enabled_ = config.audio_volume() > 0;
-        quality_ = config.quality();
+        // Android does not advertise the advanced presets or support fragmented frames.
+        quality_ = VideoQuality::negotiated(config.quality(), false);
         configured_ = true;
         emit sig_configured();
     }

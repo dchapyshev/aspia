@@ -19,6 +19,7 @@
 #include "client/workers/video_worker.h"
 
 #include "base/codec/video_encoder_vpx.h"
+#include "base/codec/video_quality.h"
 #include "base/desktop/frame_aligned.h"
 
 #include <gtest/gtest.h>
@@ -36,6 +37,16 @@ public:
     static void decodePacket(VideoWorker& worker, const proto::video::Packet& packet)
     {
         worker.decodePacket(packet);
+    }
+
+    static void receive(VideoWorker& worker, const proto::video::HostToClient& message)
+    {
+        worker.onVideoMessage(serialize(message));
+    }
+
+    static const VideoWorker::Metrics& metrics(const VideoWorker& worker)
+    {
+        return worker.metrics_;
     }
 };
 
@@ -138,6 +149,40 @@ protected:
 };
 
 } // namespace
+
+//--------------------------------------------------------------------------------------------------
+TEST_F(VideoWorkerTest, ReportsDecodedPixelsAndRecoversFromBrokenFragments)
+{
+    const EncodedStream stream = encodeStream();
+    const auto& metrics = VideoWorkerTestPeer::metrics(worker_);
+    decode(withScreenSize(stream.key_frame, kFrameSize * 2));
+    ASSERT_EQ(draw_count_, 1);
+    EXPECT_FALSE(metrics.full_color);
+    EXPECT_EQ(metrics.screen_size, kFrameSize * 2);
+    EXPECT_EQ(metrics.frame_size, kFrameSize);
+
+    proto::video::HostToClient broken;
+    broken.mutable_fragment()->set_offset(1);
+    VideoWorkerTestPeer::receive(worker_, broken);
+    EXPECT_EQ(send_count_, 1);
+    decode(stream.delta_frame);
+    EXPECT_EQ(draw_count_, 1);
+
+    VideoEncoderVpx encoder;
+    encoder.setQuality(VideoQuality::kLossless);
+    proto::video::Packet packet;
+    auto input = makeFrame(0x60);
+    ASSERT_EQ(encoder.encode(input.get(), &packet), VideoEncoder::Result::SUCCESS);
+    ASSERT_TRUE(VideoPacketStream::split(packet, 2, [&](const auto& message)
+    {
+        VideoWorkerTestPeer::receive(worker_, message);
+    }));
+    EXPECT_EQ(draw_count_, 2);
+    EXPECT_TRUE(metrics.full_color);
+    EXPECT_EQ(metrics.screen_size, kFrameSize);
+    EXPECT_EQ(metrics.frame_size, kFrameSize);
+    EXPECT_EQ(metrics.packet_count, 2);
+}
 
 //--------------------------------------------------------------------------------------------------
 TEST_F(VideoWorkerTest, LatePacketOfPreviousEncoderIsIgnored)

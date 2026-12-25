@@ -39,7 +39,7 @@ public:
         MilliSeconds round_trip{ 0 };
     };
 
-    explicit BandwidthControllerUdp(qint64 bandwidth);
+    explicit BandwidthControllerUdp(qint64 bandwidth, qint64 max_bandwidth = kDefaultMaxBandwidth);
     ~BandwidthControllerUdp() final;
 
     // BandwidthController implementation.
@@ -75,6 +75,7 @@ private:
     static constexpr int kPeriodSlices = 10;
     static constexpr int kQueueHistorySize = 5;
 
+    void onBandwidthLimitChanged() final;
     void addSnapshot(TimePoint now, const Counters& counters);
     const Snapshot& snapshot(int index) const;
     void updateRoundTrip(TimePoint now, MilliSeconds round_trip);

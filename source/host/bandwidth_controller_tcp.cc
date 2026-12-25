@@ -28,7 +28,6 @@ namespace {
 
 const qint64 kStartBandwidth = 128 * 1024;
 const qint64 kMinBandwidth = 8 * 1024;
-const qint64 kMaxBandwidth = 4800 * 1024;
 
 // A probe later than expected by this much is given up.
 const MilliSeconds kProbeExpireTime{ 10000 };
@@ -295,12 +294,24 @@ proto::desktop::Overflow::State BandwidthControllerTcp::overflowState(TimePoint 
 }
 
 //--------------------------------------------------------------------------------------------------
+void BandwidthControllerTcp::onBandwidthLimitChanged()
+{
+    // An outstanding acknowledgement must not restart a test above a newly lowered limit.
+    if (probe_rate_ > maxBandwidth())
+        probe_rate_ = 0;
+    if (test_rate_ > maxBandwidth())
+        test_rate_ = 0;
+    if (bandwidth_ > maxBandwidth())
+        setBandwidth(maxBandwidth());
+}
+
+//--------------------------------------------------------------------------------------------------
 // The test of the interval that starts with the probe. The result of the last test is not in yet,
 // so the next one is the step above it, taken back within a round trip when the probe finds the
 // queue. On a held capacity a test is made now and then.
 void BandwidthControllerTcp::startTest(TimePoint now)
 {
-    if (last_excess_ >= kClearExcess || bandwidth_ >= kMaxBandwidth)
+    if (last_excess_ >= kClearExcess || bandwidth_ >= maxBandwidth())
         return;
 
     if (test_rate_)
@@ -312,7 +323,7 @@ void BandwidthControllerTcp::startTest(TimePoint now)
     else
         return;
 
-    test_rate_ = std::min(test_rate_, kMaxBandwidth);
+    test_rate_ = std::min(test_rate_, maxBandwidth());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -358,7 +369,7 @@ void BandwidthControllerTcp::finishTest(double interval, bool steady)
         if (steady && probe_bytes_ >= kPassedFraction * probe_rate_ * interval)
         {
             setBandwidth(probe_rate_);
-            if (bandwidth_ >= kMaxBandwidth)
+            if (bandwidth_ >= maxBandwidth())
                 test_rate_ = 0;
         }
         else
@@ -376,7 +387,7 @@ void BandwidthControllerTcp::setBandwidth(double bandwidth)
 {
     const qint64 before = bandwidth_;
     bandwidth_ = std::clamp(static_cast<qint64>(std::llround(bandwidth)), kMinBandwidth,
-                            kMaxBandwidth);
+                            maxBandwidth());
 
     if (bandwidth_ / 1024 != before / 1024)
         LOG(INFO) << "Bandwidth:" << (before / 1024) << "->" << (bandwidth_ / 1024) << "kB/s";

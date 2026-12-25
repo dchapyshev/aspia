@@ -21,6 +21,7 @@
 const char kFlagVideoVP8[] = "vp8";
 const char kFlagVideoVP9[] = "vp9";
 const char kFlagVideoAV1[] = "av1";
+const char kFlagAdvancedVideoQuality[] = "advanced_video_quality_v1";
 const char kFlagAudioOpus[] = "opus";
 const char kFlagOSWindows[] = "windows";
 const char kFlagOSMacOS[] = "macos";

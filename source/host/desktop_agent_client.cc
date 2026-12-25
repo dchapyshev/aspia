@@ -23,6 +23,7 @@
 #include "base/numeric_utils.h"
 #include "base/power_controller.h"
 #include "base/serialization.h"
+#include "base/codec/video_quality.h"
 #include "common/desktop_session_constants.h"
 #include "proto/desktop_audio.h"
 #include "proto/desktop_channel.h"
@@ -72,9 +73,10 @@ void DesktopAgentClient::releaseKeyboardKeys()
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopAgentClient::onVideoData(const QByteArray& buffer)
+void DesktopAgentClient::onVideoData(const QByteArray& buffer, bool advanced)
 {
-    if (!is_video_paused_)
+    // A new viewer can join while the encoder is still sending frames for the previous group.
+    if (!is_video_paused_ && (!advanced || advanced_video_quality_))
         sendSessionMessage(proto::desktop::CHANNEL_ID_VIDEO, buffer);
 }
 
@@ -325,6 +327,11 @@ void DesktopAgentClient::readCapabilities(const proto::control::Capabilities& ca
     if (has_flag(capabilities, kFlagVideoAV1))
         video_encodings_ |= proto::video::ENCODING_AV1;
 
+    advanced_video_quality_ = has_flag(capabilities, kFlagAdvancedVideoQuality) &&
+                              has_flag(capabilities, kFlagVideoVP9);
+    if (config_)
+        config_->set_quality(VideoQuality::negotiated(config_->quality(), advanced_video_quality_));
+
     opus_supported_ = has_flag(capabilities, kFlagAudioOpus);
     file_clipboard_supported_ = has_flag(capabilities, kFlagFileClipboard);
 
@@ -340,9 +347,12 @@ void DesktopAgentClient::readCapabilities(const proto::control::Capabilities& ca
 void DesktopAgentClient::readConfig(const proto::control::Config& config)
 {
     config_ = config;
-    CLOG(INFO) << "Config changed:" << config;
+    config_->set_quality(VideoQuality::negotiated(config.quality(), advanced_video_quality_));
+    if (VideoQuality::usesNativeSize(config_->quality()) && advanced_video_quality_)
+        config_->set_disable_preferred_size(true);
+    CLOG(INFO) << "Config changed:" << *config_;
 
-    if (config.disable_preferred_size() && !preferred_size_.isEmpty())
+    if (config_->disable_preferred_size() && !preferred_size_.isEmpty())
     {
         preferred_size_ = QSize();
         emit sig_preferredSizeChanged(preferred_size_);
@@ -351,7 +361,7 @@ void DesktopAgentClient::readConfig(const proto::control::Config& config)
     // The client sends the initial preferred size in the config only when the session opens in a
     // tab. Apply it once, before the first resize event arrives. Later PreferredSize messages
     // (window resize) take over, so an already known size must not be overwritten.
-    if (preferred_size_.isEmpty() && config.has_preferred_size() &&
+    if (!config_->disable_preferred_size() && preferred_size_.isEmpty() && config.has_preferred_size() &&
         config.preferred_size().width() > 0 && config.preferred_size().width() <= kMaxScreenSize &&
         config.preferred_size().height() > 0 && config.preferred_size().height() <= kMaxScreenSize)
     {
@@ -419,6 +429,7 @@ void DesktopAgentClient::sendCapabilities()
 #endif // defined(Q_OS_WINDOWS)
 
     // Capabilities implemented by the agent on every platform.
+    add_flag(kFlagAdvancedVideoQuality, advanced_video_quality_);
     add_flag(kFlagClipboard, true);
     add_flag(kFlagCursorPosition, true);
     add_flag(kFlagCursorShape, true);

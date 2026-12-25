@@ -44,14 +44,18 @@ public:
     class YuvView
     {
     public:
+        // VP9 sRGB stores full-resolution G, B, R in the Y, U, V planes respectively.
+        enum class Format { I420, GBR444 };
+
         YuvView() = default;
 
         // Re-points the view at a new frame of |size| and clears the plane pointers. The decoder
         // fills the view through its (non-const) frame_; outside VideoDecoder only the const getters
         // below are reachable (frame() hands out a const reference).
-        void reset(const QSize& size)
+        void reset(const QSize& size, Format format = Format::I420)
         {
             size_ = size;
+            format_ = format;
             plane_[0] = plane_[1] = plane_[2] = nullptr;
             stride_[0] = stride_[1] = stride_[2] = 0;
         }
@@ -62,19 +66,39 @@ public:
             stride_[index] = stride;
         }
 
-        bool isValid() const { return plane_[0] != nullptr; }
+        bool isValid() const
+        {
+            if (size_.isEmpty() || !plane_[0] || !plane_[1] || !plane_[2])
+                return false;
+
+            const int width = size_.width();
+            const int uv_width = format_ == Format::I420 ? width / 2 + width % 2 : width;
+            return stride_[0] >= width && stride_[1] >= uv_width && stride_[2] >= uv_width;
+        }
 
         const QSize& size() const { return size_; }
+        Format format() const { return format_; }
 
-        // Plane layout: 0=Y, 1=U, 2=V.
         const quint8* planeData(int index) const { return plane_[index]; }
         int planeStride(int index) const { return stride_[index]; }
+
+        // Coordinates are in pixels of the full-resolution image.
+        const quint8* planeDataAt(int index, int x, int y) const
+        {
+            if (index != 0 && format_ == Format::I420)
+            {
+                x /= 2;
+                y /= 2;
+            }
+            return plane_[index] + static_cast<qint64>(y) * stride_[index] + x;
+        }
 
     private:
         QSize size_;
 
         const quint8* plane_[3] = { nullptr, nullptr, nullptr };
         int stride_[3] = { 0, 0, 0 };
+        Format format_ = Format::I420;
 
         Q_DISABLE_COPY_MOVE(YuvView)
     };

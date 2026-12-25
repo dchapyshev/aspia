@@ -32,6 +32,10 @@
 #include "base/scoped_qpointer.h"
 #include "host/bandwidth_controller.h"
 
+namespace proto::control {
+class ClientToHost;
+} // namespace proto::control
+
 namespace proto::peer {
 enum SessionType : int;
 class BandwidthProbeAck;
@@ -89,6 +93,7 @@ protected:
     LOG_DECLARE_CONTEXT(Client);
 
     void send(quint8 channel_id, const QByteArray& buffer);
+    void updateDesktopBandwidth(const proto::control::ClientToHost& message);
 
     virtual void onStart() = 0;
     virtual void onMessage(quint8 channel_id, const QByteArray& buffer) = 0;
@@ -145,6 +150,7 @@ private:
     quint32 next_train_id_ = 0;
     quint32 delay_probe_train_id_ = 0;
     std::unique_ptr<BandwidthController> bandwidth_controller_;
+    bool advanced_video_quality_ = false;
     QTimer* slice_timer_ = nullptr; // Sends the probes and the padding.
     qint64 published_bandwidth_ = 0; // Last estimate handed to onBandwidthChanged().
 

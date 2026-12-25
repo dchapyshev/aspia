@@ -19,6 +19,7 @@
 #include "base/codec/video_encoder_vpx.h"
 
 #include "base/codec/video_decoder.h"
+#include "base/codec/video_quality.h"
 #include "base/codec/webm_video_encoder.h"
 #include "base/desktop/frame_aligned.h"
 #include "proto/desktop_video.h"
@@ -38,6 +39,7 @@ public:
     static void dropCodec(VideoEncoderVpx& encoder) { encoder.codec_.reset(); }
     static quint32 minQuantizer(const VideoEncoderVpx& encoder) { return encoder.min_quantizer_; }
     static quint32 maxQuantizer(const VideoEncoderVpx& encoder) { return encoder.max_quantizer_; }
+    static quint32 targetBitrate(const VideoEncoderVpx& encoder) { return encoder.target_bitrate_kbps_; }
     static void setTopOffQuantizer(VideoEncoderVpx& encoder, quint32 quantizer)
     {
         encoder.top_off_quantizer_ = quantizer;
@@ -159,6 +161,34 @@ TEST(VideoEncoderVpxTest, QualityEndsMatchTheBandwidthRange)
 
     encoder.setQuality(11);
     encoder.setBandwidth(0);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 4u);
+    encoder.setQuality(12);
+    encoder.setBandwidth(0);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 4u);
+    encoder.setQuality(13);
+    encoder.setBandwidth(0);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 0u);
+    encoder.setQuality(14);
+    encoder.setBandwidth(0);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 8u);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderVpxTest, UltraUsesMeasuredCapacityAboveTheHighQualityLimit)
+{
+    VideoEncoderVpx encoder;
+    encoder.setQuality(VideoQuality::kUltra);
+    encoder.setBandwidth(1'000'000);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::targetBitrate(encoder), 8'000u);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 4u);
+    encoder.setBandwidth(5'000'000);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::targetBitrate(encoder), 40'000u);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 2u);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::maxQuantizer(encoder), 4u);
+    encoder.setBandwidth(16'000'000);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::targetBitrate(encoder), 100'000u);
+    encoder.setQuality(VideoQuality::kHigh);
+    EXPECT_EQ(VideoEncoderVpxTestPeer::targetBitrate(encoder), 16'000u);
     EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 8u);
 }
 

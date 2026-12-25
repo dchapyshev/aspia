@@ -22,11 +22,13 @@
 
 #include <libyuv/convert.h>
 #include <libyuv/cpu_id.h>
+#include <libyuv/planar_functions.h>
 
 #include <algorithm>
 
 #include "base/logging.h"
 #include "base/time_types.h"
+#include "base/codec/video_quality.h"
 #include "base/desktop/frame.h"
 #include "proto/desktop_video.h"
 
@@ -35,14 +37,14 @@ namespace {
 // Defines the dimension of a macro block. This is used to compute the active map for the encoder.
 const int kMacroBlockSize = 16;
 
-// Magic encoder profile numbers for I420 input formats.
+// VP9 8-bit profiles for subsampled YUV and full-resolution RGB respectively.
 const int kVp9I420ProfileNumber = 0;
+const int kVp9I444ProfileNumber = 1;
 
 const int kVp9Speed = 9;
 const int kVp9KeyFrameSpeed = 7;
 
 const quint32 kAutoQuality = 0;
-const quint32 kMaxQuality = 10;
 const quint32 kMinQualityQuantizer = 50;
 const quint32 kMaxQualityQuantizer = 8;
 
@@ -52,8 +54,13 @@ const qint64 kBusyAreaDivisor = 20;
 //--------------------------------------------------------------------------------------------------
 quint32 qualityToQuantizer(quint32 quality)
 {
+    if (quality == VideoQuality::kLossless)
+        return 0;
+    if (quality >= VideoQuality::kUltra)
+        return VideoQuality::kUltraQuantizer;
+
     return kMinQualityQuantizer -
-        (quality - 1) * (kMinQualityQuantizer - kMaxQualityQuantizer) / (kMaxQuality - 1);
+        (quality - 1) * (kMinQualityQuantizer - kMaxQualityQuantizer) / (VideoQuality::kHigh - 1);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -87,6 +94,7 @@ void setCodecParameters(vpx_codec_enc_cfg_t* config, const QSize& size)
 
 //--------------------------------------------------------------------------------------------------
 void createImage(const QSize& size,
+                 bool full_color,
                  std::unique_ptr<vpx_image_t>* out_image,
                  QByteArray* out_image_buffer)
 {
@@ -97,9 +105,14 @@ void createImage(const QSize& size,
     image->d_w = image->w = static_cast<unsigned int>(size.width());
     image->d_h = image->h = static_cast<unsigned int>(size.height());
 
-    image->fmt = VPX_IMG_FMT_YV12;
-    image->x_chroma_shift = 1;
-    image->y_chroma_shift = 1;
+    image->fmt = full_color ? VPX_IMG_FMT_I444 : VPX_IMG_FMT_YV12;
+    image->x_chroma_shift = image->y_chroma_shift = full_color ? 0 : 1;
+    if (full_color)
+    {
+        image->cs = VPX_CS_SRGB;
+        image->range = VPX_CR_FULL_RANGE;
+        image->bit_depth = 8;
+    }
 
     // libyuv's fast-path requires 16-byte aligned pointers and strides, so pad the Y, U and V
     // planes' strides to multiples of 16 bytes.
@@ -118,7 +131,8 @@ void createImage(const QSize& size,
     QByteArray image_buffer;
 
     // Allocate a YUV buffer large enough for the aligned data & padding.
-    image_buffer.resize(static_cast<size_t>(y_stride * y_rows + (2 * uv_stride) * uv_rows));
+    image_buffer.resize(static_cast<qsizetype>(y_stride) * y_rows +
+                        2 * static_cast<qsizetype>(uv_stride) * uv_rows);
 
     // Reset image value to 128 so we just need to fill in the y plane.
     memset(image_buffer.data(), 128, image_buffer.size());
@@ -173,12 +187,13 @@ VideoEncoder::Result VideoEncoderVpx::encode(const Frame* frame, proto::video::P
     {
         last_size_ = frame->size();
 
-        createImage(last_size_, &image_, &image_buffer_);
+        createImage(last_size_, VideoQuality::isFullColor(quality_), &image_, &image_buffer_);
         createActiveMap(last_size_);
 
         if (!createVp9Codec(last_size_))
         {
             LOG(ERROR) << "Unable to create VP9 codec";
+            last_size_ = QSize();
             return Result::PERMANENT_ERROR;
         }
 
@@ -315,6 +330,7 @@ VideoEncoder::Result VideoEncoderVpx::encode(const Frame* frame, proto::video::P
 //--------------------------------------------------------------------------------------------------
 void VideoEncoderVpx::setBandwidth(qint64 bandwidth)
 {
+    bandwidth_ = bandwidth;
     const quint32 previous_min_quantizer = min_quantizer_;
 
     if (bandwidth <= 0)
@@ -328,7 +344,8 @@ void VideoEncoderVpx::setBandwidth(qint64 bandwidth)
     else
     {
         const quint64 budget_kbps = static_cast<quint64>(bandwidth) * 8 / 1000;
-        target_bitrate_kbps_ = static_cast<quint32>(std::clamp<quint64>(budget_kbps, 100, 16000));
+        target_bitrate_kbps_ = static_cast<quint32>(
+            std::clamp<quint64>(budget_kbps, 100, VideoQuality::maxBitrateKbps(quality_)));
 
         // Without the golden reference VP9 spends ~10% less CPU, but its frames grow by 1-3%. Below
         // 2 MB/s sending the extra bytes takes longer than the CPU saves.
@@ -360,7 +377,14 @@ void VideoEncoderVpx::setBandwidth(qint64 bandwidth)
         }
     }
 
-    if (quality_ != kAutoQuality)
+    if (quality_ == VideoQuality::kUltra &&
+        target_bitrate_kbps_ > VideoQuality::maxBitrateKbps(VideoQuality::kHigh))
+    {
+        // Let rate control spend the additional measured capacity on fine detail.
+        min_quantizer_ = 2;
+        max_quantizer_ = VideoQuality::kUltraQuantizer;
+    }
+    else if (quality_ != kAutoQuality)
     {
         min_quantizer_ = qualityToQuantizer(quality_);
         max_quantizer_ = min_quantizer_;
@@ -415,7 +439,22 @@ void VideoEncoderVpx::setFrameRate(int fps)
 //--------------------------------------------------------------------------------------------------
 void VideoEncoderVpx::setQuality(quint32 quality)
 {
-    quality_ = std::min(quality, kMaxQuality);
+    quality = VideoQuality::negotiated(quality, true);
+    if (quality == quality_)
+        return;
+
+    // Recreate the codec and image together when the profile or lossless mode changes.
+    // The next key frame must repopulate every plane, even on a stationary desktop.
+    if (VideoQuality::isFullColor(quality_) || VideoQuality::isFullColor(quality))
+    {
+        codec_.reset();
+        last_size_ = QSize();
+        top_off_region_.clear();
+    }
+
+    quality_ = quality;
+    setBandwidth(bandwidth_);
+    setKeyFrameRequired(true);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -452,9 +491,8 @@ bool VideoEncoderVpx::createVp9Codec(const QSize& size)
 
     config_.g_threads = thread_count;
 
-    // Configure VP9 for I420 source frames. Quantizer bounds and target bitrate are owned by
-    // setBandwidth() - read whatever it last computed (or the unknown-bandwidth defaults).
-    config_.g_profile = kVp9I420ProfileNumber;
+    const bool full_color = VideoQuality::isFullColor(quality_);
+    config_.g_profile = full_color ? kVp9I444ProfileNumber : kVp9I420ProfileNumber;
     config_.rc_min_quantizer = min_quantizer_;
     config_.rc_max_quantizer = max_quantizer_;
     config_.rc_target_bitrate = target_bitrate_kbps_;
@@ -464,6 +502,23 @@ bool VideoEncoderVpx::createVp9Codec(const QSize& size)
     {
         LOG(ERROR) << "vpx_codec_enc_init failed:" << ret;
         return false;
+    }
+
+    if (full_color)
+    {
+        if (vpx_codec_control(codec_.get(), VP9E_SET_COLOR_SPACE, VPX_CS_SRGB) != VPX_CODEC_OK ||
+            vpx_codec_control(codec_.get(), VP9E_SET_COLOR_RANGE, VPX_CR_FULL_RANGE) != VPX_CODEC_OK)
+        {
+            LOG(ERROR) << "Unable to signal full-range VP9 RGB";
+            return false;
+        }
+
+        if (quality_ == VideoQuality::kLossless &&
+            vpx_codec_control(codec_.get(), VP9E_SET_LOSSLESS, 1u) != VPX_CODEC_OK)
+        {
+            LOG(ERROR) << "Unable to enable lossless VP9";
+            return false;
+        }
     }
 
     // Set tile columns to match thread count: log2(thread_count).
@@ -566,17 +621,25 @@ bool VideoEncoderVpx::prepareImageAndActiveMap(
     for (const auto& rect : updated_region)
     {
         const int y_offset = y_stride * rect.y() + rect.x();
-        const int uv_offset = uv_stride * rect.y() / 2 + rect.x() / 2;
         const int width = rect.width();
         const int height = rect.height();
 
-        libyuv::ARGBToI420(frame->frameDataAtPos(rect.topLeft()),
-                           frame->stride(),
-                           y_data + y_offset, y_stride,
-                           u_data + uv_offset, uv_stride,
-                           v_data + uv_offset, uv_stride,
-                           width,
-                           height);
+        if (image_->fmt == VPX_IMG_FMT_I444)
+        {
+            // VP9 sRGB maps Y/U/V to G/B/R. Keep the original 8-bit values, without a
+            // YUV matrix conversion or chroma subsampling. Desktop alpha is not transmitted.
+            const int uv_offset = uv_stride * rect.y() + rect.x();
+            libyuv::SplitARGBPlane(frame->frameDataAtPos(rect.topLeft()), frame->stride(),
+                                   v_data + uv_offset, uv_stride, y_data + y_offset, y_stride,
+                                   u_data + uv_offset, uv_stride, nullptr, 0, width, height);
+        }
+        else
+        {
+            const int uv_offset = uv_stride * rect.y() / 2 + rect.x() / 2;
+            libyuv::ARGBToI420(frame->frameDataAtPos(rect.topLeft()), frame->stride(),
+                               y_data + y_offset, y_stride, u_data + uv_offset, uv_stride,
+                               v_data + uv_offset, uv_stride, width, height);
+        }
 
         updated_area += static_cast<qint64>(width) * height;
     }

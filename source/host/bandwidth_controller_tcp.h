@@ -42,6 +42,7 @@ public:
     proto::desktop::Overflow::State overflowState(TimePoint now) const final;
 
 private:
+    void onBandwidthLimitChanged() final;
     void startTest(TimePoint now);
     void measureCapacity(double capacity, MilliSeconds queue, TimePoint now);
     void drainQueue(MilliSeconds queue, TimePoint now);

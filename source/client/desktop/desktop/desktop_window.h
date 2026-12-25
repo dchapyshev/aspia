@@ -136,7 +136,7 @@ private slots:
     void onClipboardFileDataRequest(int file_index);
     void onMetricsRequest();
 
-    void onMouseEvent(const QPoint& pos, quint32 mask);
+    void onMouseEvent(const QPointF& pos, quint32 mask);
     void onMouseFlushTimer();
     void onKeyEvent(quint32 usb_keycode, quint32 flags);
     void onTextEvent(const QString& text);
@@ -150,6 +150,9 @@ private slots:
     void onSwitchToFullscreen(bool fullscreen);
 
 private:
+    quint32 videoQuality() const;
+    bool nativeResolution() const;
+    void updateVideoConfig(bool was_native);
     void sendConfig(const proto::control::Config& config);
     void sendCapabilities();
     void sendSessionListRequest();
@@ -207,6 +210,7 @@ private:
     int send_clipboard_count_ = 0;
 
     bool file_clipboard_supported_ = false;
+    bool advanced_video_quality_ = false;
 
     bool is_minimized_from_full_screen_ = false;
 

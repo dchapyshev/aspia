@@ -43,7 +43,7 @@ public:
     ~PortableDesktopWorker() final;
 
 public slots:
-    void onVideoData(const QByteArray& buffer);
+    void onVideoData(const QByteArray& buffer, bool advanced = false);
     void onCursorShapeData(const QByteArray& buffer);
     void onCursorPositionData(const QByteArray& buffer);
     void onScreenListData(const QByteArray& buffer);

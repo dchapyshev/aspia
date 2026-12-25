@@ -80,6 +80,7 @@ void PortableDesktopClient::onMessage(quint8 net_channel_id, const QByteArray& b
             return;
         }
 
+        updateDesktopBandwidth(message);
         if (message.has_config())
         {
             config_ = message.config();
