@@ -24,6 +24,10 @@
 #include "base/scoped_qpointer.h"
 #include "host/client.h"
 
+#if defined(Q_OS_WINDOWS)
+#include "base/win/scoped_object.h"
+#endif
+
 #include "proto/terminal.h"
 
 class IpcChannel;
@@ -55,7 +59,9 @@ protected:
 
 private:
     bool startIpcServer(const QString& ipc_channel_name, const QString& target_user_sid);
-    bool launchAgent(const QString& user_name, const QString& password, const QString& ipc_channel_id);
+    proto::terminal::Result::Code launchAgent(const proto::terminal::Credentials& credentials);
+    bool administratorAllowed() const;
+    void rejectLogin(proto::terminal::Result::Code code);
     void sendResult(proto::terminal::Result::Code code);
     void onError(const Location& location);
 
@@ -65,6 +71,15 @@ private:
     TimePoint attach_deadline_;
     bool agent_launched_ = false;
     int auth_failure_count_ = 0;
+    const qint64 user_id_;
+    bool administrator_requested_ = false;
+    bool administrator_ = false;
+#if defined(Q_OS_WINDOWS)
+    QString target_sid_;
+    ScopedHandle consent_process_;
+    DWORD consent_session_ = 0;
+    bool consent_confirmed_ = false;
+#endif
 
     // Client messages that arrived after the agent was launched but before its IPC channel connected.
     QList<QByteArray> pending_to_agent_;

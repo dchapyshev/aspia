@@ -148,6 +148,8 @@ QString screenText(
     QJsonObject content{ { "columns", grid_size.width() },
                          { "rows", grid_size.height() },
                          { "login_prompt", window.mcpHasLoginPrompt() },
+                         { "login_pending", window.mcpLoginPending() },
+                         { "administrator", window.mcpAdministrator() },
                          { "cursor_line", cursor_line },
                          { "cursor_column", cursor.x() },
                          { "lines", QJsonArray::fromStringList(lines) } };
@@ -219,7 +221,10 @@ QJsonObject TerminalClientTool::definition() const
                          "list_clients. The window asks for the user name and password of the host first, and "
                          "type and key work only after sign_in or after the user signed in. read returns the "
                          "lines of the terminal with the position of the cursor, login_prompt is true while the "
-                         "window asks for credentials. sign_in, type and key return no text, so read or take a "
+                         "window asks for credentials. login_pending indicates a pending sign-in or Windows "
+                         "consent prompt. administrator is true only when confirmed by the host. "
+                         "sign_in always requests a standard terminal. "
+                         "sign_in, type and key return no text, so read or take a "
                          "screenshot to see the result. The user sees every action in the window." },
         { "inputSchema", QJsonObject{ { "type", "object" },
                                       { "properties", QJsonObject{ { "client_id", client_id },
@@ -395,6 +400,12 @@ void TerminalClientTool::call(const QJsonObject& arguments, Reply reply)
 
         reply(true, QString("The picture of the terminal of the client %1 is %2x%3 pixels.")
             .arg(*client_id).arg(image.width()).arg(image.height()), png);
+        return;
+    }
+
+    if (window->mcpLoginPending())
+    {
+        reply(false, "Terminal sign-in is pending. Wait for Windows approval or the sign-in result.");
         return;
     }
 

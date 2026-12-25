@@ -165,6 +165,16 @@
     </layout>
    </item>
    <item>
+    <widget class="QCheckBox" name="checkbox_admin_terminal">
+     <property name="toolTip">
+      <string>Allow future requests from this Aspia user. Windows administrator credentials and any required Windows approval are still needed.</string>
+     </property>
+     <property name="text">
+      <string>Trust this user to request administrator terminals</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="DialogButtonBox" name="button_box">
      <property name="standardButtons">
       <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::Ok</set>

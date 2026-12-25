@@ -26,6 +26,8 @@
 #include "client/mcp/mcp_controller.h"
 
 class CredentialPanel;
+class QCheckBox;
+class QLabel;
 class TerminalWidget;
 class ZstdStreamDecompressor;
 
@@ -51,6 +53,8 @@ protected:
     // McpController::TerminalWindow implementation.
     McpController::SignInResult mcpSignIn() final;
     bool mcpHasLoginPrompt() const final;
+    bool mcpLoginPending() const final;
+    bool mcpAdministrator() const final { return administrator_; }
     void mcpSendText(const QString& text) final;
     void mcpSendKey(int key, Qt::KeyboardModifiers modifiers) final;
     QSize mcpGridSize() const final;
@@ -69,6 +73,11 @@ private slots:
 private:
     TerminalWidget* terminal_widget_ = nullptr;
     CredentialPanel* credential_panel_ = nullptr;
+    QCheckBox* request_admin_ = nullptr;
+    QLabel* access_status_ = nullptr;
+    bool administrator_ = false;
+    bool policy_received_ = false;
+    bool mcp_sign_in_ = false;
 
     std::unique_ptr<ZstdStreamDecompressor> output_decompressor_;
     TimePoint last_input_time_;

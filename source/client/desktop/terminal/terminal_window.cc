@@ -18,14 +18,18 @@
 
 #include "client/desktop/terminal/terminal_window.h"
 
+#include <QCheckBox>
 #include <QImage>
 #include <QKeyEvent>
+#include <QLabel>
 #include <QPixmap>
+#include <QScopedValueRollback>
 #include <QVBoxLayout>
 
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/codec/zstd_stream_decompressor.h"
+#include "base/crypto/secure_memory.h"
 #include "client/desktop/credentials/credential_panel.h"
 #include "client/desktop/terminal/terminal_widget.h"
 #include "client/workers/network_worker.h"
@@ -49,6 +53,13 @@ TerminalWindow::TerminalWindow(QWidget* parent)
 
     QVBoxLayout* layout = new QVBoxLayout(this);
     layout->setContentsMargins(0, 0, 0, 0);
+    request_admin_ = new QCheckBox(tr("Request administrator access"), this);
+    request_admin_->hide();
+    layout->addWidget(request_admin_);
+    access_status_ = new QLabel(this);
+    access_status_->setWordWrap(true);
+    access_status_->hide();
+    layout->addWidget(access_status_);
     layout->addWidget(terminal_widget_);
 
     setFocusProxy(terminal_widget_);
@@ -87,7 +98,13 @@ bool TerminalWindow::eventFilter(QObject* object, QEvent* event)
 //--------------------------------------------------------------------------------------------------
 void TerminalWindow::onInternalReset()
 {
-    // Nothing.
+    administrator_ = false;
+    policy_received_ = false;
+    request_admin_->setChecked(false);
+    request_admin_->hide();
+    access_status_->hide();
+    credential_panel_->onDismiss();
+    terminal_widget_->resetLogin();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -108,9 +125,12 @@ void TerminalWindow::onSessionStarted()
 //--------------------------------------------------------------------------------------------------
 McpController::SignInResult TerminalWindow::mcpSignIn()
 {
-    if (!terminal_widget_->hasLoginPrompt())
+    if (mcp_sign_in_ || !terminal_widget_->hasLoginPrompt())
         return McpController::SignInResult::NOT_REQUESTED;
 
+    // A saved-credential request never inherits a manual administrator selection.
+    QScopedValueRollback<bool> guard(mcp_sign_in_, true);
+    request_admin_->setChecked(false);
     return credential_panel_->signIn() ? McpController::SignInResult::STARTED :
                                          McpController::SignInResult::NOT_SELECTED;
 }
@@ -119,6 +139,12 @@ McpController::SignInResult TerminalWindow::mcpSignIn()
 bool TerminalWindow::mcpHasLoginPrompt() const
 {
     return terminal_widget_->hasLoginPrompt();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool TerminalWindow::mcpLoginPending() const
+{
+    return terminal_widget_->loginPending();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -181,6 +207,17 @@ void TerminalWindow::onChannelMessage(const QByteArray& buffer)
         return;
     }
 
+    if (message.has_access_policy() && !policy_received_ && terminal_widget_->hasLoginPrompt())
+    {
+        policy_received_ = true;
+        const bool allowed = message.access_policy().administrator_allowed();
+        request_admin_->setEnabled(allowed);
+        request_admin_->setChecked(false);
+        request_admin_->setToolTip(allowed ? tr("Windows may ask for approval on the remote computer.") :
+            tr("The host administrator must first allow administrator terminals for this Aspia user."));
+        request_admin_->show();
+    }
+
     if (message.has_data())
     {
         last_output_time_ = Clock::now();
@@ -188,12 +225,26 @@ void TerminalWindow::onChannelMessage(const QByteArray& buffer)
             output_decompressor_->decompress(message.data().data(), kMaxTerminalOutputSize));
     }
 
-    if (message.has_result())
+    if (message.has_result() && terminal_widget_->loginPending())
     {
-        terminal_widget_->onResult(message.result().code());
-
-        if (message.result().code() == proto::terminal::Result::CODE_AUTHENTICATION_ERROR)
-            credential_panel_->popup(osCredentialId(), tr("Invalid user name or password."));
+        const auto code = message.result().code();
+        terminal_widget_->onResult(code);
+        if (code == proto::terminal::Result::CODE_SUCCESS)
+        {
+            administrator_ = message.result().administrator();
+            request_admin_->hide();
+            access_status_->setText(administrator_ ? tr("Administrator terminal") : tr("Standard terminal"));
+            access_status_->setVisible(policy_received_ || administrator_);
+        }
+        else
+        {
+            access_status_->hide();
+            request_admin_->setVisible(policy_received_);
+            if (code == proto::terminal::Result::CODE_AUTHENTICATION_ERROR)
+                credential_panel_->popup(osCredentialId(), tr("Invalid user name or password."));
+            else
+                credential_panel_->popup(osCredentialId());
+        }
     }
 }
 
@@ -206,7 +257,19 @@ void TerminalWindow::onCredentials(const QString& user_name, const QString& pass
     proto::terminal::Credentials* credentials = message.mutable_credentials();
     credentials->set_user_name(user_name.toStdString());
     credentials->set_password(password.toStdString());
+    const bool request_admin = !mcp_sign_in_ && policy_received_ &&
+        request_admin_->isEnabled() && request_admin_->isChecked();
+    // Consume the choice once, including when the host denies the request.
+    request_admin_->setChecked(false);
+    if (request_admin)
+    {
+        credentials->set_request_administrator(true);
+        access_status_->setText(tr("Requesting administrator access. Check the remote computer for a Windows prompt."));
+        access_status_->show();
+    }
+    request_admin_->hide();
     sendMessage(proto::peer::CHANNEL_ID_0, serialize(message));
+    memZero(credentials->mutable_password());
 }
 
 //--------------------------------------------------------------------------------------------------

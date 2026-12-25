@@ -27,6 +27,9 @@
 #include "base/win/registry.h"
 #include "base/win/scoped_object.h"
 #include "base/win/security_helpers.h"
+#include "base/win/scoped_wts_memory.h"
+#include "host/database.h"
+#include "host/terminal_access.h"
 
 #include <vector>
 
@@ -36,6 +39,7 @@
 #include <lmapibuf.h>
 #include <lmjoin.h>
 #include <UserEnv.h>
+#include <WtsApi32.h>
 #endif // defined(Q_OS_WINDOWS)
 
 #if defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
@@ -352,7 +356,8 @@ std::wstring createEnvironment(HANDLE token, const QString& name, const QString&
 }
 
 //--------------------------------------------------------------------------------------------------
-bool startProcessWithToken(HANDLE token, const QString& command_line, const QString& channel_id)
+bool startProcessWithToken(HANDLE token, const QString& command_line, const QString& channel_id,
+                           ScopedHandle* consent_process)
 {
     STARTUPINFOW startup_info;
     memset(&startup_info, 0, sizeof(startup_info));
@@ -370,7 +375,9 @@ bool startProcessWithToken(HANDLE token, const QString& command_line, const QStr
     PROCESS_INFORMATION process_info;
     memset(&process_info, 0, sizeof(process_info));
 
-    if (!CreateProcessAsUserW(token, nullptr, const_cast<wchar_t*>(qUtf16Printable(command_line)),
+    const QString program = QDir::toNativeSeparators(QCoreApplication::applicationFilePath());
+    std::wstring command = command_line.toStdWString();
+    if (!CreateProcessAsUserW(token, qUtf16Printable(program), command.data(),
         nullptr, nullptr, FALSE, CREATE_UNICODE_ENVIRONMENT | CREATE_NO_WINDOW, environment.data(),
         nullptr, &startup_info, &process_info))
     {
@@ -384,8 +391,71 @@ bool startProcessWithToken(HANDLE token, const QString& command_line, const QStr
     // Harden process: only SYSTEM/Administrators may terminate, suspend, inject into or patch this
     // terminal agent.
     if (!setProtectiveProcessDacl(process_info.hProcess, token))
+    {
         LOG(ERROR) << "setProtectiveProcessDacl failed";
+        if (consent_process)
+            return false;
+    }
 
+    if (consent_process)
+        consent_process->reset(process_handle.release());
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+// An unknown lock state cannot establish consent. Check the active console again at attach.
+bool unlockedConsole(DWORD session)
+{
+    if (session == 0 || session == 0xFFFFFFFF || WTSGetActiveConsoleSessionId() != session)
+        return false;
+
+    ScopedWtsMemory<WTSINFOEXW> info;
+    DWORD size = 0;
+    if (!WTSQuerySessionInformationW(WTS_CURRENT_SERVER_HANDLE, session, WTSSessionInfoEx,
+                                    reinterpret_cast<LPWSTR*>(info.receive()), &size) ||
+        !info.isValid() || size < sizeof(WTSINFOEXW) || info->Level != 1)
+    {
+        return false;
+    }
+    const auto& state = info->Data.WTSInfoExLevel1;
+    return state.SessionId == session && state.SessionState == WTSActive &&
+           state.SessionFlags == WTS_SESSIONSTATE_UNLOCK;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Check the actual process that attached to the pipe. A filtered administrator has a deny-only
+// Administrators SID, so looking for the group name alone is insufficient.
+bool verifyAgent(quint32 pid, const QString& expected_sid, bool administrator_requested,
+                 DWORD consent_session, bool consent_confirmed)
+{
+    ScopedHandle process(OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION, FALSE, pid));
+    ScopedHandle token;
+    if (!process.isValid() || !OpenProcessToken(process, TOKEN_QUERY | TOKEN_DUPLICATE, token.recieve()))
+        return false;
+
+    QString sid;
+    if (!tokenUserSidString(token, &sid) || sid != expected_sid ||
+        !TerminalAccess::allowsAgent(TerminalAccess::tokenState(token),
+                                     administrator_requested, consent_confirmed))
+        return false;
+    if (!administrator_requested)
+        return true;
+
+    DWORD session = 0;
+    DWORD length = 0;
+    if (!GetTokenInformation(token, TokenSessionId, &session, sizeof(session), &length) ||
+        length != sizeof(session) || session != consent_session || !unlockedConsole(session))
+        return false;
+
+    BYTE admins[SECURITY_MAX_SID_SIZE];
+    DWORD size = sizeof(admins);
+    ScopedHandle check_token;
+    BOOL member = FALSE;
+    if (!CreateWellKnownSid(WinBuiltinAdministratorsSid, nullptr, admins, &size) ||
+        !DuplicateToken(token, SecurityIdentification, check_token.recieve()) ||
+        !CheckTokenMembership(check_token, admins, &member) || !member)
+        return false;
     return true;
 }
 #endif // defined(Q_OS_WINDOWS)
@@ -394,7 +464,8 @@ bool startProcessWithToken(HANDLE token, const QString& command_line, const QStr
 
 //--------------------------------------------------------------------------------------------------
 TerminalClient::TerminalClient(TcpChannel* tcp_channel, QObject* parent)
-    : Client(tcp_channel, parent)
+    : Client(tcp_channel, parent),
+      user_id_(tcp_channel->peerUserId())
 {
     CLOG(INFO) << "Ctor";
 }
@@ -424,6 +495,21 @@ void TerminalClient::onIpcNewConnection()
         return;
     }
 
+#if defined(Q_OS_WINDOWS)
+    if (administrator_requested_)
+    {
+        if (attach_deadline_ == TimePoint() || Clock::now() >= attach_deadline_)
+        {
+            rejectLogin(proto::terminal::Result::CODE_ADMINISTRATOR_DENIED);
+            return;
+        }
+        // The agent can connect before the consent helper has returned. Keep the
+        // channel paused in the server until onTimer verifies the helper's result.
+        if (!consent_confirmed_)
+            return;
+    }
+#endif
+
     ipc_channel_ = ipc_server_->nextPendingConnection();
     ipc_channel_->setParent(this);
 
@@ -442,6 +528,20 @@ void TerminalClient::onIpcNewConnection()
         onError(FROM_HERE);
         return;
     }
+
+#if defined(Q_OS_WINDOWS)
+    if (!verifyAgent(client_pid, target_sid_, administrator_requested_, consent_session_, consent_confirmed_) ||
+        (administrator_requested_ && !administratorAllowed()))
+    {
+        CLOG(WARNING) << "Administrator terminal refused at attach";
+        ipc_channel_.reset();
+        rejectLogin(proto::terminal::Result::CODE_ADMINISTRATOR_DENIED);
+        return;
+    }
+    administrator_ = administrator_requested_;
+    consent_confirmed_ = false;
+    consent_session_ = 0;
+#endif
 
     ipc_server_->disconnect(this);
     ipc_server_.reset();
@@ -486,6 +586,47 @@ void TerminalClient::onStart()
     // The session is established. The agent process is launched only after the client supplies the
     // operating system credentials (see onMessage).
     emit sig_started();
+#if defined(Q_OS_WINDOWS)
+    proto::terminal::HostToClient message;
+    message.mutable_access_policy()->set_administrator_allowed(administratorAllowed());
+    send(proto::peer::CHANNEL_ID_0, serialize(message));
+#endif
+}
+
+//--------------------------------------------------------------------------------------------------
+bool TerminalClient::administratorAllowed() const
+{
+#if defined(Q_OS_WINDOWS)
+    if (user_id_ > 0)
+        return allowsAdministratorTerminal(Database::instance().findUser(user_id_), user_id_, userName()) &&
+               TerminalAccess::securePromptEnabled();
+#endif
+    return false;
+}
+
+//--------------------------------------------------------------------------------------------------
+void TerminalClient::rejectLogin(proto::terminal::Result::Code code)
+{
+    if (ipc_server_)
+        ipc_server_->disconnect(this);
+    ipc_server_.reset();
+    attach_deadline_ = TimePoint();
+    agent_launched_ = false;
+    administrator_requested_ = false;
+    administrator_ = false;
+    pending_to_agent_.clear();
+#if defined(Q_OS_WINDOWS)
+    consent_process_.reset();
+    consent_confirmed_ = false;
+    consent_session_ = 0;
+    target_sid_.clear();
+#endif
+    sendResult(code);
+    if (++auth_failure_count_ >= kMaxAuthFailures)
+    {
+        CLOG(WARNING) << "Maximum authentication attempts reached, closing session";
+        onError(FROM_HERE);
+    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -507,37 +648,43 @@ void TerminalClient::onMessage(quint8 /* tcp_channel_id */, const QByteArray& bu
             return;
         }
 
-        const proto::terminal::Credentials& credentials = message.credentials();
-
-        QString ipc_channel_id = IpcServer::createUniqueId();
-        if (!launchAgent(QString::fromStdString(credentials.user_name()),
-                         QString::fromStdString(credentials.password()), ipc_channel_id))
+        administrator_requested_ = message.credentials().request_administrator();
+        if (administrator_requested_ && !administratorAllowed())
         {
-            ++auth_failure_count_;
-            CLOG(WARNING) << "Authentication failed (attempt" << auth_failure_count_ << "of"
-                          << kMaxAuthFailures << ")";
+            CLOG(WARNING) << "Administrator terminal not approved for this user";
+            rejectLogin(proto::terminal::Result::CODE_ADMINISTRATOR_DENIED);
+            return;
+        }
 
-            sendResult(proto::terminal::Result::CODE_AUTHENTICATION_ERROR);
-            ipc_server_.reset();
-
-            // Allow another attempt until the limit is reached, then close the session.
-            if (auth_failure_count_ >= kMaxAuthFailures)
-            {
-                CLOG(WARNING) << "Maximum authentication attempts reached, closing session";
-                onError(FROM_HERE);
-            }
+        const auto result = launchAgent(message.credentials());
+        if (result != proto::terminal::Result::CODE_SUCCESS)
+        {
+            rejectLogin(result);
             return;
         }
 
         agent_launched_ = true;
 
         CLOG(INFO) << "Wait for starting agent process";
-        attach_deadline_ = Clock::now() + Seconds(10);
+        attach_deadline_ = Clock::now() + Seconds(administrator_requested_ ? 90 : 10);
         return;
     }
 
     if (!ipc_channel_)
     {
+        // Never replay keystrokes typed while the operator is waiting for UAC approval.
+        if (administrator_requested_)
+        {
+            proto::terminal::ClientToHost message;
+            if (parse(buffer, &message) && message.has_resize() && !message.has_data() &&
+                !message.has_credentials())
+            {
+                pending_to_agent_.clear();
+                pending_to_agent_.append(buffer);
+            }
+            return;
+        }
+
         // The agent is still starting up; queue the message until its IPC channel connects.
         pending_to_agent_.append(buffer);
         return;
@@ -554,18 +701,49 @@ void TerminalClient::onTimer(TimePoint now)
     if (attach_deadline_ != TimePoint() && now >= attach_deadline_)
     {
         CLOG(ERROR) << "Timeout at the start of the agent process";
+        if (administrator_requested_)
+        {
+            rejectLogin(proto::terminal::Result::CODE_ADMINISTRATOR_DENIED);
+            return;
+        }
         onError(FROM_HERE);
+        return;
     }
+
+#if defined(Q_OS_WINDOWS)
+    if (administrator_requested_ && agent_launched_ && !ipc_channel_ && !consent_confirmed_)
+    {
+        const DWORD wait = consent_process_.isValid() ?
+            WaitForSingleObject(consent_process_, 0) : WAIT_FAILED;
+        if (wait == WAIT_TIMEOUT)
+            return;
+
+        DWORD code = 0;
+        const bool have_code = wait == WAIT_OBJECT_0 && GetExitCodeProcess(consent_process_, &code);
+        if (!TerminalAccess::consentSucceeded(wait, have_code, code))
+        {
+            rejectLogin(proto::terminal::Result::CODE_ADMINISTRATOR_DENIED);
+            return;
+        }
+        consent_process_.reset();
+        consent_confirmed_ = true;
+        if (ipc_server_ && ipc_server_->hasPendingConnections())
+            onIpcNewConnection();
+    }
+#endif
 }
 
 //--------------------------------------------------------------------------------------------------
-bool TerminalClient::launchAgent(
-    const QString& user_name, const QString& password, const QString& ipc_channel_id)
+proto::terminal::Result::Code TerminalClient::launchAgent(const proto::terminal::Credentials& credentials)
 {
+    using Result = proto::terminal::Result;
+    const QString user_name = QString::fromStdString(credentials.user_name());
+    const QString password = QString::fromStdString(credentials.password());
+    const QString ipc_channel_id = IpcServer::createUniqueId();
     if (user_name.isEmpty())
     {
         CLOG(ERROR) << "Empty user name";
-        return false;
+        return Result::CODE_AUTHENTICATION_ERROR;
     }
 
 #if defined(Q_OS_WINDOWS)
@@ -588,57 +766,83 @@ bool TerminalClient::launchAgent(
         qUtf16Printable(password), LOGON32_LOGON_INTERACTIVE, LOGON32_PROVIDER_DEFAULT, user_token.recieve()))
     {
         PLOG(WARNING) << "LogonUserW failed";
-        return false;
+        return Result::CODE_AUTHENTICATION_ERROR;
     }
 
-    QString target_user_sid;
-    if (!tokenUserSidString(user_token, &target_user_sid))
+    if (!tokenUserSidString(user_token, &target_sid_))
     {
         CLOG(ERROR) << "Failed to query target user SID from token";
-        return false;
+        return Result::CODE_LAUNCH_ERROR;
     }
 
-    if (!startIpcServer(ipc_channel_id, target_user_sid))
+    using TerminalAccess::Token;
+    const auto token = TerminalAccess::tokenState(user_token);
+    if (administrator_requested_)
+    {
+        if (token != Token::LIMITED && token != Token::FULL)
+            return Result::CODE_ADMINISTRATOR_DENIED;
+
+        // Never launch an administrator agent directly from the logon token.
+        // Consent must start with the same user's limited, unlocked console token.
+        ScopedHandle console;
+        QString console_sid;
+        const DWORD session = WTSGetActiveConsoleSessionId();
+        if (!unlockedConsole(session) || !WTSQueryUserToken(session, console.recieve()) ||
+            !tokenUserSidString(console, &console_sid) || console_sid != target_sid_ ||
+            TerminalAccess::tokenState(console) != Token::LIMITED)
+        {
+            return Result::CODE_CONSENT_REQUIRED;
+        }
+        consent_session_ = session;
+        user_token.reset(console.release());
+    }
+    else if (!TerminalAccess::allowsAgent(token, false, false))
+    {
+        return Result::CODE_ADMINISTRATOR_DENIED;
+    }
+
+    if (!startIpcServer(ipc_channel_id, target_sid_))
     {
         CLOG(ERROR) << "Unable to start IPC server";
-        return false;
+        return Result::CODE_LAUNCH_ERROR;
     }
 
-    if (!grantWindowStationAccess(user_token))
+    if (!administrator_requested_ && !grantWindowStationAccess(user_token))
         CLOG(WARNING) << "Unable to grant window station access; the agent may fail to start";
 
     CLOG(INFO) << "Starting terminal agent process";
     const QString command_line =
-        QString("\"%1\" --agent terminal").arg(
-            QDir::toNativeSeparators(QCoreApplication::applicationFilePath()));
-    if (!startProcessWithToken(user_token, command_line, ipc_channel_id))
+        QString("\"%1\" --agent %2").arg(QDir::toNativeSeparators(QCoreApplication::applicationFilePath()),
+                                       administrator_requested_ ? "terminal-consent" : "terminal");
+    if (!startProcessWithToken(user_token, command_line, ipc_channel_id,
+                               administrator_requested_ ? &consent_process_ : nullptr))
     {
         CLOG(ERROR) << "startProcessWithToken failed";
-        return false;
+        return Result::CODE_LAUNCH_ERROR;
     }
 
-    return true;
+    return Result::CODE_SUCCESS;
 #elif defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
     if (!pamAuthenticate(user_name, password))
-        return false;
+        return Result::CODE_AUTHENTICATION_ERROR;
 
     if (!startIpcServer(ipc_channel_id, QString()))
     {
         CLOG(ERROR) << "Unable to start IPC server";
-        return false;
+        return Result::CODE_LAUNCH_ERROR;
     }
 
     CLOG(INFO) << "Starting terminal agent process for user:" << user_name;
     if (!launchAgentAsUser(user_name, QCoreApplication::applicationFilePath(), ipc_channel_id))
     {
         CLOG(ERROR) << "Unable to launch agent process";
-        return false;
+        return Result::CODE_LAUNCH_ERROR;
     }
 
-    return true;
+    return Result::CODE_SUCCESS;
 #else
     NOTIMPLEMENTED();
-    return false;
+    return Result::CODE_LAUNCH_ERROR;
 #endif
 }
 
@@ -678,6 +882,7 @@ void TerminalClient::sendResult(proto::terminal::Result::Code code)
 {
     proto::terminal::HostToClient message;
     message.mutable_result()->set_code(code);
+    message.mutable_result()->set_administrator(code == proto::terminal::Result::CODE_SUCCESS && administrator_);
     send(proto::peer::CHANNEL_ID_0, serialize(message));
 }
 
