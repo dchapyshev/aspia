@@ -27,6 +27,7 @@
 
 #include "base/crypto/data_cryptor.h"
 #include "base/crypto/random.h"
+#include "base/peer/host_id.h"
 #include "base/serialization.h"
 #include "client/desktop/credentials/credential_panel.h"
 #include "client/desktop/terminal/terminal_window.h"
@@ -138,6 +139,59 @@ TEST(TerminalWindowTest, SendsOnlyApprovedRequestsAndWaitsForHostConfirmation)
         EXPECT_FALSE(state.mcpLoginPending());
         EXPECT_FALSE(state.mcpHasLoginPrompt());
         EXPECT_EQ(state.mcpAdministrator(), administrator);
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(TerminalWindowTest, RetainsPolicyReceivedDuringPendingSignInForRetry)
+{
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    DataCryptor::instance().setKey(SecureByteArray(Random::byteArray(32)));
+    DatabaseTestPeer::setFilePath(dir.filePath("client.db3"));
+    ASSERT_TRUE(Database::instance().isValid());
+
+    RouterController controller;
+    CredentialConfig credential;
+    credential.setType(CredentialConfig::Type::OS);
+    credential.setDisplayName("test");
+    credential.setUsername("alice");
+    credential.setPassword(SecureString(QString("example")));
+    ASSERT_TRUE(CredentialStore().add(credential));
+
+    // A temporary ID and an offline router give the retry path a session without a network worker.
+    HostConfig host = HostConfig::forRouterHost(kMinTempHostId, "test");
+    host.setUsername("alice");
+    host.setPassword(SecureString(QString("example")));
+
+    QWidget parent;
+    for (bool allowed : { true, false })
+    {
+        TerminalWindow window(&parent);
+        ASSERT_TRUE(window.connectToHost(host, ProfileConfig(), "test"));
+        McpController::TerminalWindow& state = window;
+        auto* panel = window.findChild<CredentialPanel*>();
+        auto* request = window.findChild<QCheckBox*>();
+        ASSERT_NE(panel, nullptr);
+        ASSERT_NE(request, nullptr);
+        panel->popup(credential.id());
+        ASSERT_EQ(state.mcpSignIn(), McpController::SignInResult::STARTED);
+        ASSERT_TRUE(state.mcpLoginPending());
+
+        proto::terminal::HostToClient policy;
+        policy.mutable_access_policy()->set_administrator_allowed(allowed);
+        ASSERT_TRUE(QMetaObject::invokeMethod(&window, "onChannelMessage",
+                                             Q_ARG(QByteArray, serialize(policy))));
+        EXPECT_TRUE(request->isHidden());
+
+        proto::terminal::HostToClient result;
+        result.mutable_result()->set_code(proto::terminal::Result::CODE_AUTHENTICATION_ERROR);
+        ASSERT_TRUE(QMetaObject::invokeMethod(&window, "onChannelMessage",
+                                             Q_ARG(QByteArray, serialize(result))));
+        EXPECT_TRUE(state.mcpHasLoginPrompt());
+        EXPECT_FALSE(request->isHidden());
+        EXPECT_EQ(request->isEnabled(), allowed);
+        EXPECT_FALSE(request->isChecked());
     }
 }
 

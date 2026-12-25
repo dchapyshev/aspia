@@ -207,7 +207,7 @@ void TerminalWindow::onChannelMessage(const QByteArray& buffer)
         return;
     }
 
-    if (message.has_access_policy() && !policy_received_ && terminal_widget_->hasLoginPrompt())
+    if (message.has_access_policy() && !policy_received_)
     {
         policy_received_ = true;
         const bool allowed = message.access_policy().administrator_allowed();
@@ -215,7 +215,7 @@ void TerminalWindow::onChannelMessage(const QByteArray& buffer)
         request_admin_->setChecked(false);
         request_admin_->setToolTip(allowed ? tr("Windows may ask for approval on the remote computer.") :
             tr("The host administrator must first allow administrator terminals for this Aspia user."));
-        request_admin_->show();
+        request_admin_->setVisible(terminal_widget_->hasLoginPrompt());
     }
 
     if (message.has_data())
