@@ -2903,6 +2903,11 @@ Credentials replaced: %2</source>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>确定要锁定远程计算机上的用户会话吗？</translation>
     </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1305"/>
+        <source>Receive remote audio</source>
+        <translation>接收远程音频</translation>
+    </message>
 </context>
 <context>
     <name>DesktopWidget</name>

@@ -37,6 +37,9 @@ namespace {
 
 const int kBytesPerSample = 2;
 const int kBitsPerSample = kBytesPerSample * 8;
+const auto kChannels = proto::audio::Packet::CHANNELS_STEREO;
+const auto kSamplingRate = proto::audio::Packet::SAMPLING_RATE_48000;
+const MilliSeconds kRetryInterval { 5000 };
 
 // Conversion factor from 100ns to 1ms.
 const int k100nsPerMillisecond = 10000;
@@ -59,10 +62,8 @@ const int kMaxExpectedTimerLag = 30;
 //--------------------------------------------------------------------------------------------------
 AudioCapturerWin::AudioCapturerWin(QObject* parent)
     : AudioCapturer(parent),
-      sampling_rate_(proto::audio::Packet::SAMPLING_RATE_INVALID),
       capture_timer_(new QTimer(this)),
-      volume_filter_(kSilenceThreshold),
-      last_capture_error_(S_OK)
+      volume_filter_(kSilenceThreshold)
 {
     LOG(INFO) << "Ctor";
 
@@ -82,17 +83,10 @@ bool AudioCapturerWin::start(const PacketCapturedCallback& callback)
     LOG(INFO) << "Starting audio capturer";
     callback_ = callback;
 
-    if (!initialize())
-    {
-        LOG(ERROR) << "initialize failed";
-        return false;
-    }
-
-    // Initialize the capture timer and start capturing. Note, this timer won't be reset or
-    // restarted in resetAndInitialize() function. Which means we expect the audio_device_period_
-    // is a system wide configuration, it would not be changed with the default audio device.
-    capture_timer_->start(audio_device_period_);
-    return true;
+    // A display or headset may be the only output device and still be disconnected at login.
+    // Keep the timer alive so that plugging it in does not require a new desktop session.
+    onCaptureTimeout();
+    return capture_timer_->isActive();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -113,7 +107,6 @@ void AudioCapturerWin::deinitialize()
 {
     LOG(INFO) << "Deinitialize audio capturer";
 
-    wave_format_ex_.reset(nullptr);
     default_device_detector_.reset();
     audio_capture_client_.Reset();
     if (audio_client_)
@@ -129,7 +122,6 @@ bool AudioCapturerWin::initialize()
     DCHECK(!audio_capture_client_.Get());
     DCHECK(!audio_client_.Get());
     DCHECK(!mm_device_.Get());
-    DCHECK(static_cast<PWAVEFORMATEX>(wave_format_ex_) == nullptr);
 
     _com_error hr = S_OK;
     Microsoft::WRL::ComPtr<IMMDeviceEnumerator> mm_device_enumerator;
@@ -172,78 +164,24 @@ bool AudioCapturerWin::initialize()
 
     audio_device_period_ = std::max(device_period_in_milliseconds, kMinTimerInterval);
 
-    // Get the wave format.
-    hr = audio_client_->GetMixFormat(&wave_format_ex_);
-    if (FAILED(hr.Error()))
-    {
-        LOG(ERROR) << "Failed to get WAVEFORMATEX:" << hr;
-        return false;
-    }
+    // Request the encoder's native format. Using the device channel count directly would
+    // hand 5.1 or 7.1 packets to an Opus encoder which only accepts mono or stereo.
+    WAVEFORMATEX format = {};
+    format.wFormatTag = WAVE_FORMAT_PCM;
+    format.nChannels = kChannels;
+    format.nSamplesPerSec = kSamplingRate;
+    format.wBitsPerSample = kBitsPerSample;
+    format.nBlockAlign = kChannels * kBytesPerSample;
+    format.nAvgBytesPerSec = kSamplingRate * format.nBlockAlign;
 
-    if (wave_format_ex_->wFormatTag != WAVE_FORMAT_IEEE_FLOAT &&
-        wave_format_ex_->wFormatTag != WAVE_FORMAT_PCM &&
-        wave_format_ex_->wFormatTag != WAVE_FORMAT_EXTENSIBLE)
-    {
-        LOG(ERROR) << "Failed to force 16-bit PCM";
-        return false;
-    }
-
-    if (!AudioCapturer::isValidSampleRate(wave_format_ex_->nSamplesPerSec))
-    {
-        LOG(ERROR) << "Host sampling rate is neither 44.1 kHz nor 48 kHz" << wave_format_ex_->nSamplesPerSec;
-        return false;
-    }
-
-    // We support from mono to 7.1. This check should be consistent with AudioPacket::Channels.
-    if (wave_format_ex_->nChannels > 8 || wave_format_ex_->nChannels <= 0)
-    {
-        LOG(ERROR) << "Unsupported channels" << wave_format_ex_->nChannels;
-        return false;
-    }
-
-    LOG(INFO) << "Audio device period:" << audio_device_period_.count();
-    LOG(INFO) << "Audio device sample rate:" << wave_format_ex_->nSamplesPerSec;
-    LOG(INFO) << "Audio device channels:" << wave_format_ex_->nChannels;
-
-    sampling_rate_ = static_cast<proto::audio::Packet::SamplingRate>(
-        wave_format_ex_->nSamplesPerSec);
-
-    wave_format_ex_->wBitsPerSample = kBitsPerSample;
-    wave_format_ex_->nBlockAlign = wave_format_ex_->nChannels * kBytesPerSample;
-    wave_format_ex_->nAvgBytesPerSec = sampling_rate_ * wave_format_ex_->nBlockAlign;
-
-    if (wave_format_ex_->wFormatTag == WAVE_FORMAT_EXTENSIBLE)
-    {
-        PWAVEFORMATEXTENSIBLE wave_format_extensible = reinterpret_cast<WAVEFORMATEXTENSIBLE*>(
-            static_cast<WAVEFORMATEX*>(wave_format_ex_));
-        if (!IsEqualGUID(KSDATAFORMAT_SUBTYPE_IEEE_FLOAT, wave_format_extensible->SubFormat) &&
-            !IsEqualGUID(KSDATAFORMAT_SUBTYPE_PCM, wave_format_extensible->SubFormat))
-        {
-            LOG(ERROR) << "Failed to force 16-bit samples";
-            return false;
-        }
-
-        wave_format_extensible->SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
-        wave_format_extensible->Samples.wValidBitsPerSample = kBitsPerSample;
-    }
-    else
-    {
-        wave_format_ex_->wFormatTag = WAVE_FORMAT_PCM;
-    }
-
-    // Initialize the IAudioClient.
-    hr = audio_client_->Initialize(AUDCLNT_SHAREMODE_SHARED, AUDCLNT_STREAMFLAGS_LOOPBACK,
+    const DWORD flags = AUDCLNT_STREAMFLAGS_LOOPBACK | AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM |
+                        AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY;
+    hr = audio_client_->Initialize(AUDCLNT_SHAREMODE_SHARED, flags,
         (kMaxExpectedTimerLag + audio_device_period_.count()) * k100nsPerMillisecond,
-        0, wave_format_ex_, nullptr);
+        0, &format, nullptr);
     if (FAILED(hr.Error()))
     {
         LOG(ERROR) << "Failed to initialize IAudioClient:" << hr;
-
-        if (hr.Error() == E_INVALIDARG)
-        {
-            LOG(ERROR) << "Audio capture may be blocked by your antivirus. Try disabling your "
-                          "antivirus or adding the application to the whitelist";
-        }
         return false;
     }
 
@@ -264,7 +202,7 @@ bool AudioCapturerWin::initialize()
     }
 
     volume_filter_.activateBy(mm_device_.Get());
-    volume_filter_.initialize(sampling_rate_, wave_format_ex_->nChannels);
+    volume_filter_.initialize(kSamplingRate, kChannels);
 
     LOG(INFO) << "Audio capturer initialized";
     return true;
@@ -280,8 +218,6 @@ bool AudioCapturerWin::isInitialized() const
 //--------------------------------------------------------------------------------------------------
 void AudioCapturerWin::doCapture()
 {
-    DCHECK(AudioCapturer::isValidSampleRate(sampling_rate_));
-
     if (!isInitialized() || default_device_detector_->getAndReset())
     {
         if (!resetAndInitialize())
@@ -310,22 +246,21 @@ void AudioCapturerWin::doCapture()
         if (FAILED(hr.Error()))
             break;
 
-        if (data && volume_filter_.apply(reinterpret_cast<qint16*>(data), frames))
+        if (data && frames && !(flags & AUDCLNT_BUFFERFLAGS_SILENT))
         {
-            std::unique_ptr<proto::audio::Packet> packet(new proto::audio::Packet());
-            packet->add_data(data, frames * wave_format_ex_->nBlockAlign);
-            packet->set_encoding(proto::audio::ENCODING_RAW);
-            packet->set_sampling_rate(sampling_rate_);
-            packet->set_bytes_per_sample(proto::audio::Packet::BYTES_PER_SAMPLE_2);
-            // Only the count of channels is taken into account now, we should also
-            // consider dwChannelMask.
-            // TODO(zijiehe): Convert dwChannelMask to layout and pass it to
-            // AudioPump. So the stream can be downmixed properly with both number and
-            // layouts of speakers.
-            packet->set_channels(static_cast<proto::audio::Packet::Channels>(
-                wave_format_ex_->nChannels));
+            auto packet = std::make_unique<proto::audio::Packet>();
+            packet->add_data(data, frames * kChannels * kBytesPerSample);
 
-            callback_(std::move(packet));
+            // Apply the host volume to our own copy, leaving the WASAPI buffer untouched.
+            auto* samples = reinterpret_cast<qint16*>(packet->mutable_data(0)->data());
+            if (volume_filter_.apply(samples, frames))
+            {
+                packet->set_encoding(proto::audio::ENCODING_RAW);
+                packet->set_sampling_rate(kSamplingRate);
+                packet->set_bytes_per_sample(proto::audio::Packet::BYTES_PER_SAMPLE_2);
+                packet->set_channels(kChannels);
+                callback_(std::move(packet));
+            }
         }
 
         hr = audio_capture_client_->ReleaseBuffer(frames);
@@ -333,23 +268,17 @@ void AudioCapturerWin::doCapture()
             break;
     }
 
-    // There is nothing to capture if the audio endpoint device has been unplugged or disabled.
-    if (hr.Error() == AUDCLNT_E_DEVICE_INVALIDATED)
-        return;
-
-    // Avoid reporting the same error multiple times.
-    if (FAILED(hr.Error()) && hr.Error() != last_capture_error_)
-    {
-        last_capture_error_ = hr.Error();
+    // Reopen the default endpoint even if no device-change notification arrived.
+    if (hr.Error() != AUDCLNT_E_DEVICE_INVALIDATED)
         LOG(ERROR) << "Failed to capture an audio packet:" << hr;
-    }
+    deinitialize();
 }
 
 //--------------------------------------------------------------------------------------------------
 void AudioCapturerWin::onCaptureTimeout()
 {
     doCapture();
-    capture_timer_->start(audio_device_period_);
+    capture_timer_->start(isInitialized() ? audio_device_period_ : kRetryInterval);
 }
 
 //--------------------------------------------------------------------------------------------------

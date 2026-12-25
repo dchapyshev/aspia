@@ -21,7 +21,6 @@
 #include <comdef.h>
 
 #include "base/logging.h"
-#include "base/win/scoped_co_mem.h"
 
 //--------------------------------------------------------------------------------------------------
 Microsoft::WRL::ComPtr<IMMDeviceEnumerator> createDeviceEnumerator()
@@ -167,9 +166,7 @@ bool sharedModeInitialize(IAudioClient* client,
     // Check if sample-rate conversion is requested.
     if (auto_convert_pcm)
     {
-        // Add channel matrixer (not utilized here) and rate converter to convert from our (the
-        // client's) format to the audio engine mix format. Currently only supported for testing,
-        // i.e., not possible to enable using public APIs.
+        // Let the audio engine convert the channel layout and sample rate to the device mix format.
         LOG(INFO) << "The stream is initialized to support rate conversion";
         stream_flags |= AUDCLNT_STREAMFLAGS_AUTOCONVERTPCM;
         stream_flags |= AUDCLNT_STREAMFLAGS_SRC_DEFAULT_QUALITY;
@@ -214,46 +211,6 @@ bool sharedModeInitialize(IAudioClient* client,
 
     *endpoint_buffer_size = buffer_size_in_frames;
     return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool isFormatSupported(IAudioClient* client,
-                       AUDCLNT_SHAREMODE share_mode,
-                       const WAVEFORMATEXTENSIBLE* format)
-{
-    DCHECK(client);
-
-    ScopedCoMem<WAVEFORMATEX> closest_match;
-    // This method provides a way for a client to determine, before calling
-    // IAudioClient::Initialize, whether the audio engine supports a particular
-    // stream format or not. In shared mode, the audio engine always supports
-    // the mix format (see GetSharedModeMixFormat).
-    // TODO(henrika): verify support for exclusive mode as well?
-    _com_error error = client->IsFormatSupported(share_mode,
-                                                 reinterpret_cast<const WAVEFORMATEX*>(format),
-                                                 &closest_match);
-    if ((error.Error() == S_OK) && (closest_match == nullptr))
-    {
-        LOG(INFO) << "Audio device does not support specified format";
-    }
-    else if ((error.Error() == S_FALSE) && (closest_match != nullptr))
-    {
-        // Call succeeded with a closest match to the specified format. This log can
-        // only be triggered for shared mode.
-        LOG(ERROR) << "Exact format is not supported, but a closest match exists";
-    }
-    else if ((error.Error() == AUDCLNT_E_UNSUPPORTED_FORMAT) && (closest_match == nullptr))
-    {
-        // The audio engine does not support the caller-specified format or any
-        // similar format.
-        LOG(INFO) << "Audio device does not support specified format";
-    }
-    else
-    {
-        LOG(ERROR) << "IAudioClient::IsFormatSupported failed:" << error;
-    }
-
-    return (error.Error() == S_OK);
 }
 
 //--------------------------------------------------------------------------------------------------

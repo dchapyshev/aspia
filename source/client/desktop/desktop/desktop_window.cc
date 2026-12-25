@@ -274,9 +274,18 @@ void DesktopWindow::applySettings()
     const bool had_preferred_size = !desktop_config_.disable_preferred_size();
 
     const ProfileConfig profile = ProfileStore().hostProfile(sessionState()->host());
+    const bool volume_changed = profile.desktopConfig().audio_volume() !=
+                                sessionState()->profile().desktopConfig().audio_volume();
     sessionState()->setProfile(profile);
 
+    // Saving another profile also refreshes this session. Preserve its subscription
+    // and local mute unless the volume in its own profile changed.
+    const quint32 session_volume = desktop_config_.audio_volume();
     desktop_config_ = profile.desktopConfig();
+    if (volume_changed)
+        toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
+    else
+        desktop_config_.set_audio_volume(session_volume);
     onDesktopConfigChanged(desktop_config_);
 
     desktop_->enableRemoteCursorPosition(desktop_config_.cursor_position());
@@ -285,7 +294,6 @@ void DesktopWindow::applySettings()
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
     toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
-    toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
 
     if (desktop_config_.disable_preferred_size())
         resize_timer_->stop();
@@ -412,7 +420,7 @@ void DesktopWindow::onRegisterWorkers()
 
     // Push the initial cursor configuration; refreshed later on every onDesktopConfigChanged.
     emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
-    emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
+    emit sig_audioVolumeChanged(toolbar_->playbackVolume());
 
     // Created only when enabled to avoid monitoring the local clipboard.
     clipboard_.reset(desktop_config_.clipboard() ? Clipboard::create(this) : nullptr);
@@ -942,12 +950,16 @@ void DesktopWindow::onSwitchSession(quint32 session_id)
 //--------------------------------------------------------------------------------------------------
 void DesktopWindow::onVolumeChanged(int percent)
 {
-    const bool is_audio_enabled = desktop_config_.audio_volume() > 0;
+    const bool was_enabled = desktop_config_.audio_volume() > 0;
+    const bool receive_audio = toolbar_->isAudioEnabled();
 
-    desktop_config_.set_audio_volume(static_cast<quint32>(percent));
+    // Muting local playback leaves audio available to the recorder. Only the menu switch
+    // unsubscribes this session from audio on the host, including across config refreshes.
+    if (!receive_audio || percent > 0)
+        desktop_config_.set_audio_volume(static_cast<quint32>(percent));
     emit sig_audioVolumeChanged(percent);
 
-    if (!is_audio_enabled && percent > 0)
+    if (was_enabled != receive_audio)
         sendConfig(desktop_config_);
 }
 
@@ -1485,7 +1497,7 @@ void DesktopWindow::onDesktopConfigChanged(const proto::control::Config& config)
 {
     desktop_config_ = config;
     emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
-    emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
+    emit sig_audioVolumeChanged(toolbar_->playbackVolume());
     sendConfig(desktop_config_);
 }
 

@@ -24,7 +24,6 @@
 #include <wrl/client.h>
 
 #include "base/time_types.h"
-#include "base/win/scoped_co_mem.h"
 #include "host/audio_capturer.h"
 #include "host/win/audio_volume_filter.h"
 #include "proto/desktop_audio.h"
@@ -32,9 +31,7 @@
 class DefaultAudioDeviceChangeDetector;
 class QTimer;
 
-// An AudioCapturer implementation for Windows by using Windows Audio Session API, a.k.a. WASAPI.
-// It supports up to 8 channels, but treats all layouts as a most commonly used one. E.g. 3.1 and
-// surround layouts will both be marked as surround layout.
+// WASAPI loopback capture of the default render endpoint, converted to 48 kHz stereo PCM.
 class AudioCapturerWin final : public AudioCapturer
 {
     Q_OBJECT
@@ -69,18 +66,15 @@ private:
 
     PacketCapturedCallback callback_;
 
-    proto::audio::Packet::SamplingRate sampling_rate_;
     QTimer* capture_timer_ = nullptr;
     MilliSeconds audio_device_period_;
     AudioVolumeFilter volume_filter_;
 
-    ScopedCoMem<WAVEFORMATEX> wave_format_ex_;
     Microsoft::WRL::ComPtr<IAudioCaptureClient> audio_capture_client_;
     Microsoft::WRL::ComPtr<IAudioClient> audio_client_;
     Microsoft::WRL::ComPtr<IMMDevice> mm_device_;
 
     std::unique_ptr<DefaultAudioDeviceChangeDetector> default_device_detector_;
-    HRESULT last_capture_error_;
 
     Q_DISABLE_COPY_MOVE(AudioCapturerWin)
 };
