@@ -61,6 +61,7 @@ private:
 
     // Receives all packets from the audio capture endpoint buffer and pushes them to the network.
     void doCapture();
+    void processBuffer(const BYTE* data, UINT32 frames, DWORD flags);
 
     void onCaptureTimeout();
 
@@ -76,6 +77,7 @@ private:
 
     std::unique_ptr<DefaultAudioDeviceChangeDetector> default_device_detector_;
 
+    friend class AudioCapturerWinTest;
     Q_DISABLE_COPY_MOVE(AudioCapturerWin)
 };
 

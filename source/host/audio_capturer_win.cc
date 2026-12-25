@@ -239,29 +239,16 @@ void AudioCapturerWin::doCapture()
         if (next_packet_size <= 0)
             return;
 
-        BYTE* data;
-        UINT32 frames;
-        DWORD flags;
+        BYTE* data = nullptr;
+        UINT32 frames = 0;
+        DWORD flags = 0;
         hr = audio_capture_client_->GetBuffer(&data, &frames, &flags, nullptr, nullptr);
         if (FAILED(hr.Error()))
             break;
+        if (hr.Error() == AUDCLNT_S_BUFFER_EMPTY)
+            return;
 
-        if (data && frames && !(flags & AUDCLNT_BUFFERFLAGS_SILENT))
-        {
-            auto packet = std::make_unique<proto::audio::Packet>();
-            packet->add_data(data, frames * kChannels * kBytesPerSample);
-
-            // Apply the host volume to our own copy, leaving the WASAPI buffer untouched.
-            auto* samples = reinterpret_cast<qint16*>(packet->mutable_data(0)->data());
-            if (volume_filter_.apply(samples, frames))
-            {
-                packet->set_encoding(proto::audio::ENCODING_RAW);
-                packet->set_sampling_rate(kSamplingRate);
-                packet->set_bytes_per_sample(proto::audio::Packet::BYTES_PER_SAMPLE_2);
-                packet->set_channels(kChannels);
-                callback_(std::move(packet));
-            }
-        }
+        processBuffer(data, frames, flags);
 
         hr = audio_capture_client_->ReleaseBuffer(frames);
         if (FAILED(hr.Error()))
@@ -272,6 +259,34 @@ void AudioCapturerWin::doCapture()
     if (hr.Error() != AUDCLNT_E_DEVICE_INVALIDATED)
         LOG(ERROR) << "Failed to capture an audio packet:" << hr;
     deinitialize();
+}
+
+//--------------------------------------------------------------------------------------------------
+void AudioCapturerWin::processBuffer(const BYTE* data, UINT32 frames, DWORD flags)
+{
+    const bool silent = (flags & AUDCLNT_BUFFERFLAGS_SILENT) != 0;
+    if (!frames || (!silent && !data))
+        return;
+
+    // A silent packet still occupies time. Ignore its data and let the silence detector
+    // decide when to stop forwarding a long pause.
+    const size_t bytes = static_cast<size_t>(frames) * kChannels * kBytesPerSample;
+    auto packet = std::make_unique<proto::audio::Packet>();
+    if (silent)
+        packet->add_data()->resize(bytes, '\0');
+    else
+        packet->add_data(data, bytes);
+
+    // Apply the host volume to our own copy, leaving the WASAPI buffer untouched.
+    auto* samples = reinterpret_cast<qint16*>(packet->mutable_data(0)->data());
+    if (!volume_filter_.apply(samples, frames))
+        return;
+
+    packet->set_encoding(proto::audio::ENCODING_RAW);
+    packet->set_sampling_rate(kSamplingRate);
+    packet->set_bytes_per_sample(proto::audio::Packet::BYTES_PER_SAMPLE_2);
+    packet->set_channels(kChannels);
+    callback_(std::move(packet));
 }
 
 //--------------------------------------------------------------------------------------------------
