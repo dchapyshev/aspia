@@ -19,6 +19,7 @@
 #include "client/yuv_converter.h"
 
 #include <libyuv/convert_argb.h>
+#include <libyuv/planar_functions.h>
 
 #include "base/desktop/frame.h"
 #include "base/desktop/frame_aligned.h"
@@ -40,6 +41,9 @@ YuvConverter::~YuvConverter() = default;
 YuvConverter::Result YuvConverter::convert(
     const VideoDecoder::YuvView& src, const QList<QRect>& dirty_rects)
 {
+    if (!src.isValid())
+        return Result::FAILED;
+
     Result result = Result::LAST_FRAME;
 
     if (!frame_.isValid() || frame_.size() != src.size())
@@ -56,9 +60,6 @@ YuvConverter::Result YuvConverter::convert(
     const SharedFrame::WriteAccess access = frame_.write();
     Frame& dst = access.get();
 
-    const int y_stride = src.planeStride(0);
-    const int u_stride = src.planeStride(1);
-    const int v_stride = src.planeStride(2);
     const QRect frame_rect(QPoint(0, 0), src.size());
 
     for (const QRect& rect : dirty_rects)
@@ -67,15 +68,36 @@ YuvConverter::Result YuvConverter::convert(
         if (clipped.isEmpty())
             continue;
 
-        const int y_offset = clipped.y() * y_stride + clipped.x();
-        const int u_offset = (clipped.y() / 2) * u_stride + (clipped.x() / 2);
-        const int v_offset = (clipped.y() / 2) * v_stride + (clipped.x() / 2);
+        if (src.format() == VideoDecoder::YuvView::Format::GBR444)
+        {
+            // Merge straight to the display's B,G,R,A byte order, with opaque alpha.
+            const int x = clipped.x();
+            const int y = clipped.y();
+            libyuv::MergeARGBPlane(src.planeDataAt(2, x, y), src.planeStride(2),
+                                   src.planeDataAt(0, x, y), src.planeStride(0),
+                                   src.planeDataAt(1, x, y), src.planeStride(1),
+                                   nullptr, 0, dst.frameDataAtPos(x, y), dst.stride(),
+                                   clipped.width(), clipped.height());
+            continue;
+        }
 
-        libyuv::I420ToARGB(src.planeData(0) + y_offset, y_stride,
-                           src.planeData(1) + u_offset, u_stride,
-                           src.planeData(2) + v_offset, v_stride,
-                           dst.frameDataAtPos(clipped.topLeft()), dst.stride(),
-                           clipped.width(), clipped.height());
+        // I420ToARGB shares a chroma sample across each 2x2 block from its origin.
+        // Convert any leading odd row/column separately to keep the chroma grid aligned.
+        for (int y = clipped.top(), h; y <= clipped.bottom(); y += h)
+        {
+            h = y % 2 ? 1 : clipped.bottom() - y + 1;
+            for (int x = clipped.left(), w; x <= clipped.right(); x += w)
+            {
+                w = x % 2 ? 1 : clipped.right() - x + 1;
+                if (libyuv::I420ToARGB(src.planeDataAt(0, x, y), src.planeStride(0),
+                                       src.planeDataAt(1, x, y), src.planeStride(1),
+                                       src.planeDataAt(2, x, y), src.planeStride(2),
+                                       dst.frameDataAtPos(x, y), dst.stride(), w, h) != 0)
+                {
+                    return Result::FAILED;
+                }
+            }
+        }
     }
 
     return result;

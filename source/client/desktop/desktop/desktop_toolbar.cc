@@ -33,6 +33,8 @@
 #include "base/auto_qpointer.h"
 #include "base/logging.h"
 #include "base/time_types.h"
+#include "base/codec/video_quality.h"
+#include "client/config.h"
 #include "client/desktop/desktop/select_screen_action.h"
 #include "client/desktop/desktop/ui_desktop_toolbar.h"
 #include "common/desktop_session_constants.h"
@@ -51,6 +53,7 @@ const int kMaxToolNameLength = 128;
 const int kMaxIconSize = 256;
 
 const char kScaleKey[] = "scale";
+const char kPixelPerfectKey[] = "pixel_perfect";
 const char kAutoScrollKey[] = "autoscroll";
 const char kPinnedKey[] = "pinned";
 const char kWaitForHostKey[] = "wait_for_host";
@@ -706,6 +709,34 @@ void DesktopToolBar::startRecording(bool enable)
 }
 
 //--------------------------------------------------------------------------------------------------
+// static
+QString DesktopToolBar::qualityName(quint32 quality)
+{
+    switch (quality)
+    {
+        case kAutoQuality: return tr("Automatic (adapt to network)");
+        case kLowQuality: return tr("Low");
+        case kMediumQuality: return tr("Medium");
+        case kHighQuality: return tr("High");
+        case VideoQuality::kUltra: return tr("Ultra HD");
+        case VideoQuality::kNative: return tr("Native color (4:4:4)");
+        case VideoQuality::kLossless: return tr("Lossless (RGB)");
+        default: return QString::number(quality);
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::setVideoQuality(quint32 quality, bool advanced)
+{
+    for (QAction* action : quality_group_->actions())
+    {
+        const quint32 preset = action->data().toUInt();
+        action->setEnabled(advanced || preset <= VideoQuality::kHigh);
+        action->setChecked(preset == quality);
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopToolBar::setSendKeyCombinations(bool enable)
 {
     ui->action_send_key_combinations->setChecked(enable);
@@ -785,6 +816,7 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> DesktopToolBar::tabActionGroups()
     ui->action_autoscroll->setProperty(Tab::kMenuOnlyProperty, true);
     ui->action_send_key_combinations->setProperty(Tab::kMenuOnlyProperty, true);
     scale_menu_->menuAction()->setProperty(Tab::kMenuOnlyProperty, true);
+    quality_menu_->menuAction()->setProperty(Tab::kMenuOnlyProperty, true);
 
     QList<QPair<Tab::ActionRole, QList<QAction*>>> groups;
 
@@ -800,7 +832,8 @@ QList<QPair<Tab::ActionRole, QList<QAction*>>> DesktopToolBar::tabActionGroups()
     groups.append({ Tab::ActionRole::ACTION, actions});
     groups.append({ Tab::ActionRole::VIEW,
     {
-        ui->action_fullscreen, scale_menu_->menuAction(), ui->action_autoscroll, ui->action_send_key_combinations,
+        ui->action_fullscreen, scale_menu_->menuAction(), quality_menu_->menuAction(),
+        ui->action_autoscroll, ui->action_send_key_combinations,
     }});
     groups.append({ Tab::ActionRole::ACTION,
     {
@@ -820,6 +853,7 @@ QVariantMap DesktopToolBar::saveState() const
 {
     QVariantMap state;
     state.insert(kScaleKey, scale_);
+    state.insert(kPixelPerfectKey, pixelPerfect());
     state.insert(kAutoScrollKey, ui->action_autoscroll->isChecked());
     state.insert(kPinnedKey, ui->action_pin->isChecked());
     state.insert(kWaitForHostKey, wait_for_host_);
@@ -834,6 +868,7 @@ void DesktopToolBar::restoreState(const QVariantMap& state)
 
     const qint64 scale = state.value(kScaleKey, -1).toLongLong();
     scale_ = isValidScale(scale) ? scale : -1;
+    pixel_perfect_->setChecked(state.value(kPixelPerfectKey, false).toBool());
     ui->action_autoscroll->setChecked(state.value(kAutoScrollKey, true).toBool());
     wait_for_host_ = state.value(kWaitForHostKey, true).toBool();
 
@@ -853,6 +888,12 @@ void DesktopToolBar::restoreState(const QVariantMap& state)
 
     if (scale_menu_)
         updateScaleMenu();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DesktopToolBar::pixelPerfect() const
+{
+    return pixel_perfect_->isChecked();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1195,11 +1236,14 @@ void DesktopToolBar::createAdditionalMenu()
 
     scale_menu_ = additional_menu_->addMenu(tr("Scale"));
     scale_menu_->addAction(ui->action_fit_window);
+    pixel_perfect_ = scale_menu_->addAction(tr("1:1 pixels"));
+    pixel_perfect_->setCheckable(true);
     scale_menu_->addSeparator();
     scale_menu_->addActions(scale_group_->actions());
 
     updateScaleMenu();
 
+    createQualityMenu();
     additional_menu_->addAction(ui->action_autoscroll);
     additional_menu_->addSeparator();
     additional_menu_->addAction(ui->action_send_key_combinations);
@@ -1240,11 +1284,16 @@ void DesktopToolBar::createAdditionalMenu()
         emit sig_scaleChanged();
     });
 
-    connect(ui->action_fit_window, &QAction::toggled, this, [this](bool checked)
+    connect(pixel_perfect_, &QAction::triggered, this, [this]()
     {
-        ui->action_autoscroll->setEnabled(!checked);
-        scale_group_->setEnabled(!checked);
+        // Keep the user's fit/manual setting so turning 1:1 off restores the previous view.
+        updateScaleMenu();
+        emit sig_scaleChanged();
+    });
 
+    connect(ui->action_fit_window, &QAction::triggered, this, [this](bool checked)
+    {
+        pixel_perfect_->setChecked(false);
         if (checked)
         {
             scale_ = -1;
@@ -1267,6 +1316,7 @@ void DesktopToolBar::createAdditionalMenu()
 
         LOG(INFO) << "[ACTION] Fit window changed (checked=" << checked << "scale=" << scale_ << ")";
 
+        updateScaleMenu();
         emit sig_scaleChanged();
     });
 
@@ -1281,6 +1331,28 @@ void DesktopToolBar::createAdditionalMenu()
     connect(ui->action_start_recording, &QAction::triggered, this, [this]()
     {
         startRecording(!is_recording_started_);
+    });
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopToolBar::createQualityMenu()
+{
+    quality_menu_ = additional_menu_->addMenu(tr("Image quality"));
+    quality_group_ = new QActionGroup(quality_menu_);
+
+    for (quint32 quality : { kAutoQuality, VideoQuality::kLossless, VideoQuality::kNative,
+                             VideoQuality::kUltra, kHighQuality, kMediumQuality, kLowQuality })
+    {
+        QAction* action = quality_menu_->addAction(qualityName(quality));
+        action->setCheckable(true);
+        action->setEnabled(quality <= VideoQuality::kHigh);
+        action->setData(quality);
+        quality_group_->addAction(action);
+    }
+
+    connect(quality_group_, &QActionGroup::triggered, this, [this](QAction* action)
+    {
+        emit sig_qualityChanged(action->data().toUInt());
     });
 }
 
@@ -1330,7 +1402,13 @@ void DesktopToolBar::showFullScreenButtons(bool show)
 //--------------------------------------------------------------------------------------------------
 void DesktopToolBar::updateScaleMenu()
 {
-    if (scale_ == -1)
+    if (pixelPerfect())
+    {
+        ui->action_autoscroll->setEnabled(true);
+        ui->action_fit_window->setChecked(false);
+        scale_group_->setEnabled(false);
+    }
+    else if (scale_ == -1)
     {
         ui->action_autoscroll->setEnabled(false);
         ui->action_fit_window->setChecked(true);

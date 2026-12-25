@@ -24,6 +24,7 @@
 #include <libyuv/convert.h>
 
 #include "base/logging.h"
+#include "base/codec/video_quality.h"
 #include "base/desktop/frame.h"
 #include "proto/desktop_video.h"
 
@@ -32,7 +33,6 @@ namespace {
 const int kMacroBlockSize = 16;
 
 const quint32 kAutoQuality = 0;
-const quint32 kMaxQuality = 10;
 const quint32 kMinQualityQuantizer = 50;
 const quint32 kMaxQualityQuantizer = 8;
 
@@ -42,8 +42,11 @@ const qint64 kBusyAreaDivisor = 20;
 //--------------------------------------------------------------------------------------------------
 quint32 qualityToQuantizer(quint32 quality)
 {
+    if (quality == VideoQuality::kUltra)
+        return VideoQuality::kUltraQuantizer;
+
     return kMinQualityQuantizer -
-        (quality - 1) * (kMinQualityQuantizer - kMaxQualityQuantizer) / (kMaxQuality - 1);
+        (quality - 1) * (kMinQualityQuantizer - kMaxQualityQuantizer) / (VideoQuality::kHigh - 1);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -215,6 +218,7 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
 //--------------------------------------------------------------------------------------------------
 void VideoEncoderAom::setBandwidth(qint64 bandwidth)
 {
+    bandwidth_ = bandwidth;
     const quint32 previous_min_quantizer = min_quantizer_;
 
     if (bandwidth <= 0)
@@ -226,7 +230,8 @@ void VideoEncoderAom::setBandwidth(qint64 bandwidth)
     else
     {
         const quint64 budget_kbps = static_cast<quint64>(bandwidth) * 8 / 1000;
-        target_bitrate_kbps_ = static_cast<quint32>(std::clamp<quint64>(budget_kbps, 100, 16000));
+        target_bitrate_kbps_ = static_cast<quint32>(
+            std::clamp<quint64>(budget_kbps, 100, VideoQuality::maxBitrateKbps(quality_)));
 
         if (bandwidth < 300 * 1024)
         {
@@ -250,7 +255,14 @@ void VideoEncoderAom::setBandwidth(qint64 bandwidth)
         }
     }
 
-    if (quality_ != kAutoQuality)
+    if (quality_ == VideoQuality::kUltra &&
+        target_bitrate_kbps_ > VideoQuality::maxBitrateKbps(VideoQuality::kHigh))
+    {
+        // Let rate control spend the additional measured capacity on fine detail.
+        min_quantizer_ = 2;
+        max_quantizer_ = VideoQuality::kUltraQuantizer;
+    }
+    else if (quality_ != kAutoQuality)
     {
         min_quantizer_ = qualityToQuantizer(quality_);
         max_quantizer_ = min_quantizer_;
@@ -291,7 +303,15 @@ void VideoEncoderAom::setFrameRate(int fps)
 //--------------------------------------------------------------------------------------------------
 void VideoEncoderAom::setQuality(quint32 quality)
 {
-    quality_ = std::min(quality, kMaxQuality);
+    // Full-color modes are negotiated only for VP9.
+    if (quality > VideoQuality::kUltra)
+        quality = VideoQuality::kHigh;
+    if (quality == quality_)
+        return;
+
+    quality_ = quality;
+    setBandwidth(bandwidth_);
+    setKeyFrameRequired(true);
 }
 
 //--------------------------------------------------------------------------------------------------

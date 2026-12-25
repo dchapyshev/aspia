@@ -2899,6 +2899,51 @@ Credentials replaced: %2</source>
         <translation>确定要结束远程计算机上的用户会话吗？</translation>
     </message>
     <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1340"/>
+        <source>Image quality</source>
+        <translation>图像质量</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="717"/>
+        <source>Automatic (adapt to network)</source>
+        <translation>自动（根据网络调整）</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="720"/>
+        <source>High</source>
+        <translation>高</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="719"/>
+        <source>Medium</source>
+        <translation>中</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="718"/>
+        <source>Low</source>
+        <translation>低</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="721"/>
+        <source>Ultra HD</source>
+        <translation>超高清</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="722"/>
+        <source>Native color (4:4:4)</source>
+        <translation>原生色彩（4:4:4）</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="723"/>
+        <source>Lossless (RGB)</source>
+        <translation>无损（RGB）</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1239"/>
+        <source>1:1 pixels</source>
+        <translation>1:1 像素显示</translation>
+    </message>
+    <message>
         <location filename="../client/desktop/desktop/desktop_toolbar.cc" line="1055"/>
         <source>Are you sure you want to lock the user session on the remote computer?</source>
         <translation>确定要锁定远程计算机上的用户会话吗？</translation>
@@ -6600,8 +6645,8 @@ Replace the saved key and connect?</source>
     </message>
     <message>
         <location filename="../client/desktop/profiles_tab.ui" line="292"/>
-        <source>Scale image to window size on the host side</source>
-        <translation>在主机端将图像缩放至窗口大小</translation>
+        <source>High and above send the original resolution.</source>
+        <translation>高画质及以上档位按原始分辨率传输。</translation>
     </message>
     <message>
         <location filename="../client/desktop/profiles_tab.ui" line="308"/>
@@ -6679,17 +6724,17 @@ Replace the saved key and connect?</source>
         <translation>自动</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="118"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
         <source>Low</source>
         <translation>低</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="119"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="121"/>
         <source>Medium</source>
         <translation>中</translation>
     </message>
     <message>
-        <location filename="../client/desktop/profiles_tab.cc" line="120"/>
+        <location filename="../client/desktop/profiles_tab.cc" line="122"/>
         <source>High</source>
         <translation>高</translation>
     </message>
@@ -9906,6 +9951,21 @@ Replace the saved key and connect?</source>
 </context>
 <context>
     <name>StatisticsDialog</name>
+    <message>
+        <location filename="../client/desktop/desktop/statistics_dialog.ui" line="101"/>
+        <source>Capture / codec and color</source>
+        <translation>采集 / 编码与色彩</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/statistics_dialog.ui" line="116"/>
+        <source>Screen / received / requested</source>
+        <translation>屏幕 / 接收 / 请求分辨率</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/desktop/statistics_dialog.ui" line="121"/>
+        <source>Video quality</source>
+        <translation>图像质量</translation>
+    </message>
     <message>
         <location filename="../client/desktop/desktop/statistics_dialog.ui" line="14"/>
         <location filename="../client/android/statistics_dialog.cc" line="180"/>

@@ -131,6 +131,11 @@ public:
     }
 
     void setCapacity(qint64 capacity) { path_.capacity = capacity; }
+    void setVideoQuality(quint32 quality, bool advanced)
+    {
+        controller_.setVideoQuality(quality, advanced);
+        published_ = controller_.bandwidth();
+    }
     void setContent(Content content, double fill = 0.7) { content_ = content; fill_ = fill; }
     void setNoise(int scale) { path_.noise_scale = scale; }
     void keyFrame() { key_frame_ = true; }
@@ -650,6 +655,48 @@ TEST(BandwidthControllerUdpTest, ProbeIsSentEverySecond)
     EXPECT_TRUE(controller.startProbe(start));
     EXPECT_FALSE(controller.startProbe(start + MilliSeconds(100)));
     EXPECT_TRUE(controller.startProbe(start + MilliSeconds(1000)));
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(BandwidthControllerUdpTest, NegotiatedLimitFollowsTheSessionOnAFastLan)
+{
+    Path path;
+    path.capacity = 100 * 1024 * 1024;
+    path.delay_ms = 1;
+    path.timer_jitter_ms = 0;
+    Stand stand(path, Content::IDLE);
+    stand.setVideoQuality(VideoQuality::kLossless, false);
+    stand.run(Seconds(20));
+    ASSERT_EQ(stand.bandwidth(), kMaxBandwidth) << stand.trace();
+
+    stand.setVideoQuality(VideoQuality::kLossless, true);
+    EXPECT_EQ(stand.bandwidth(), kMaxBandwidth);
+    stand.run(Seconds(15));
+    EXPECT_EQ(stand.bandwidth(), 12'500'000) << stand.trace();
+    stand.setVideoQuality(VideoQuality::kHigh, true);
+    EXPECT_EQ(stand.bandwidth(), kMaxBandwidth);
+    stand.run(Seconds(3));
+    EXPECT_EQ(stand.bandwidth(), kMaxBandwidth);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(BandwidthControllerUdpTest, SwitchingTransportPreservesTheLimitAndDowngradeCancelsPadding)
+{
+    // A high TCP estimate is inherited without starting a new session at the legacy ceiling.
+    BandwidthControllerUdp controller(8'000'000, 12'500'000);
+    EXPECT_EQ(controller.bandwidth(), 8'000'000);
+    const TimePoint now = TimePoint() + Hours(1);
+    BandwidthControllerUdp::Counters counters;
+    counters.round_trip = MilliSeconds(2);
+    controller.onCounters(now, counters);
+    controller.onCounters(now + Seconds(1), counters);
+    EXPECT_GT(controller.paddingDue(now), kMaxWindow);
+    EXPECT_LE(controller.windowSize(counters.round_trip), kMaxWindow);
+    EXPECT_TRUE(controller.setVideoQuality(VideoQuality::kUltra, false));
+    EXPECT_EQ(controller.paddingDue(now), 0);
+    EXPECT_EQ(controller.bandwidth(), kMaxBandwidth);
+    controller.tick(now + Seconds(2));
+    EXPECT_EQ(controller.bandwidth(), kMaxBandwidth);
 }
 
 //--------------------------------------------------------------------------------------------------

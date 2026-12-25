@@ -26,7 +26,6 @@
 namespace {
 
 const qint64 kMinBandwidth = 8 * 1024;
-const qint64 kMaxBandwidth = 4800 * 1024;
 
 // The share of the estimate that is published, the rate control of the encoder overshoots by the
 // rest. The queue is bounded by the window and by the agent, not by the publication.
@@ -83,10 +82,11 @@ double toSeconds(TimePoint::duration duration)
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-BandwidthControllerUdp::BandwidthControllerUdp(qint64 bandwidth)
-    : capacity_(static_cast<double>(bandwidth)),
+BandwidthControllerUdp::BandwidthControllerUdp(qint64 bandwidth, qint64 max_bandwidth)
+    : BandwidthController(max_bandwidth),
+      capacity_(static_cast<double>(std::min(bandwidth, max_bandwidth))),
       probe_interval_(kProbeInterval),
-      bandwidth_(bandwidth)
+      bandwidth_(std::min(bandwidth, max_bandwidth))
 {
     LOG(TRACE) << "Ctor";
 }
@@ -185,6 +185,36 @@ qint64 BandwidthControllerUdp::windowSize(MilliSeconds path_delay) const
     const double top = std::max(capacity_, probe_rate_);
 
     return std::min(std::llround(top * seconds), kMaxWindow);
+}
+
+//--------------------------------------------------------------------------------------------------
+void BandwidthControllerUdp::onBandwidthLimitChanged()
+{
+    // Keep the measured path, but discard a probe that would still pad at the old rate.
+    if (probe_rate_ > maxBandwidth())
+    {
+        probe_rate_ = 0;
+        probe_slices_left_ = 0;
+        padding_due_ = 0;
+        probe_end_byte_.reset();
+        probe_end_time_.reset();
+        probe_start_time_.reset();
+    }
+
+    capacity_ = std::min<double>(capacity_, maxBandwidth());
+    for (double& sample : rate_samples_)
+        sample = std::min<double>(sample, maxBandwidth());
+    if (bandwidth_ > maxBandwidth())
+        setBandwidth(maxBandwidth());
+
+    // Reaching the old ceiling says nothing about the capacity above it.
+    if (capacity_ >= kDefaultMaxBandwidth)
+    {
+        next_probe_time_.reset();
+        probed_rate_ = 0;
+        probe_growing_ = true;
+        probe_interval_ = kProbeInterval;
+    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -302,7 +332,7 @@ void BandwidthControllerUdp::sampleRate(TimePoint /* now */)
     if (!rate_samples_.empty())
     {
         const double rate = *std::max_element(rate_samples_.begin(), rate_samples_.end());
-        capacity_ = std::clamp<double>(rate, kMinBandwidth, kMaxBandwidth);
+        capacity_ = std::clamp<double>(rate, kMinBandwidth, maxBandwidth());
         capacity_measured_ = true;
     }
 }
@@ -357,10 +387,10 @@ void BandwidthControllerUdp::runProbe(TimePoint now, const Counters& counters, q
             return;
 
         // A probe at the ceiling that left no queue was taken by the path.
-        if (delivered && !probe_queued_ && probe_rate_ >= kMaxBandwidth)
+        if (delivered && !probe_queued_ && probe_rate_ >= maxBandwidth())
         {
-            rate_samples_.assign(kRateSamples, kMaxBandwidth);
-            capacity_ = kMaxBandwidth;
+            rate_samples_.assign(kRateSamples, maxBandwidth());
+            capacity_ = static_cast<double>(maxBandwidth());
             capacity_measured_ = true;
         }
 
@@ -382,7 +412,7 @@ void BandwidthControllerUdp::runProbe(TimePoint now, const Counters& counters, q
     }
 
     // A probe over a queue measures the queue.
-    if (now < *next_probe_time_ || queued || capacity_ >= kMaxBandwidth)
+    if (now < *next_probe_time_ || queued || capacity_ >= maxBandwidth())
         return;
 
     const double round_trip = toSeconds(min_round_trip_.value_or(MilliSeconds::zero()));
@@ -398,7 +428,7 @@ void BandwidthControllerUdp::runProbe(TimePoint now, const Counters& counters, q
     const int slices = probe_growing_ ? kGrowingProbeSlices :
                        video ? kVideoProbeSlices : kIdleProbeSlices;
 
-    probe_rate_ = std::min<double>(capacity_ * gain, kMaxBandwidth);
+    probe_rate_ = std::min<double>(capacity_ * gain, maxBandwidth());
     probe_slices_ = slices + static_cast<int>(std::ceil(round_trip / toSeconds(kPaddingSlice)));
     probe_slices_left_ = probe_slices_;
     probe_start_time_ = now;
@@ -410,10 +440,13 @@ void BandwidthControllerUdp::runProbe(TimePoint now, const Counters& counters, q
 }
 
 //--------------------------------------------------------------------------------------------------
-// The padding of a probe stops at the window, past it the probe would only queue on the host.
+// The transport caps bytes in flight at 512 KiB. A fast path can drain multiple windows
+// per 100 ms slice, so allow one slice of padding for the higher rates, minus any backlog.
 qint64 BandwidthControllerUdp::freeWindow(const Counters& counters) const
 {
-    const qint64 window = windowSize(min_round_trip_.value_or(MilliSeconds::zero()));
+    qint64 window = windowSize(min_round_trip_.value_or(MilliSeconds::zero()));
+    if (probe_rate_ > kDefaultMaxBandwidth)
+        window = std::max(window, std::llround(probe_rate_ * toSeconds(kPaddingSlice)));
     return std::max<qint64>(window - counters.in_flight - (counters.sent - counters.transmitted), 0);
 }
 
@@ -455,9 +488,9 @@ qint64 BandwidthControllerUdp::calculateBandwidth() const
     if (!capacity_measured_)
         return std::llround(capacity_);
 
-    const double share = capacity_ >= kMaxBandwidth ? 1 : kBandwidthShare;
+    const double share = capacity_ >= maxBandwidth() ? 1 : kBandwidthShare;
 
-    return std::clamp<qint64>(std::llround(share * capacity_), kMinBandwidth, kMaxBandwidth);
+    return std::clamp<qint64>(std::llround(share * capacity_), kMinBandwidth, maxBandwidth());
 }
 
 //--------------------------------------------------------------------------------------------------

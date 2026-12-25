@@ -44,6 +44,9 @@ public:
     QSize frameSize() const;
     bool hasFrame() const;
     QImage frameImage() const;
+    bool pixelPerfect() const { return pixel_perfect_; }
+    void setPixelPerfect(bool enabled);
+    QPoint framePosition(const QPointF& pos) const;
     void setDesktopFrame(SharedFrame frame);
     void setDesktopFrameError(proto::video::ErrorCode error_code);
     void drawDesktopFrame(const QList<QRect>& dirty_rects);
@@ -53,7 +56,7 @@ public:
 
     void doMouseEvent(QEvent::Type event_type,
                       const Qt::MouseButtons& buttons,
-                      const QPoint& pos,
+                      const QPointF& pos,
                       const QPoint& delta = QPoint());
     void doKeyEvent(QKeyEvent* event);
     void doKeyEvent(quint32 usb_keycode, bool pressed);
@@ -70,7 +73,7 @@ public slots:
     void userLeftFromWindow();
 
 signals:
-    void sig_mouseEvent(const QPoint& pos, quint32 mask);
+    void sig_mouseEvent(const QPointF& pos, quint32 mask);
     void sig_keyEvent(quint32 usb_keycode, quint32 flags);
     void sig_textEvent(const QString& text);
 
@@ -107,6 +110,7 @@ private:
 
     SharedFrame frame_;
     QImage frame_image_;
+    bool pixel_perfect_ = false;
 
     HostOs host_os_ = HostOs::UNKNOWN;
 
@@ -117,7 +121,7 @@ private:
     QPointF remote_cursor_pos_;
     QPoint remote_cursor_hotspot_;
 
-    QPoint prev_pos_;
+    QPointF prev_pos_;
     quint32 prev_mask_ = 0;
 
     QSet<quint32> remote_pressed_keys_;

@@ -25,9 +25,11 @@
 #include "base/version_constants.h"
 #include "base/net/udp_channel.h"
 #include "base/threading/worker.h"
+#include "common/desktop_session_constants.h"
 #include "host/bandwidth_controller_tcp.h"
 #include "host/bandwidth_controller_udp.h"
 #include "host/udp_attempt.h"
+#include "proto/desktop_control.h"
 #include "proto/peer.h"
 
 namespace {
@@ -193,6 +195,33 @@ void Client::send(quint8 channel_id, const QByteArray& buffer)
     }
 
     tcp_channel_->send(channel_id, buffer);
+}
+
+//--------------------------------------------------------------------------------------------------
+void Client::updateDesktopBandwidth(const proto::control::ClientToHost& message)
+{
+    if (message.has_config())
+    {
+        if (bandwidth_controller_->setVideoQuality(message.config().quality(), advanced_video_quality_))
+            checkBandwidth();
+    }
+    else if (message.has_capabilities())
+    {
+        // Match the desktop agent's negotiation. Advertising support alone never raises the
+        // probing limit, and withdrawing it must cancel any high-rate probe immediately.
+        auto has_flag = [&message](const char* name)
+        {
+            for (const auto& flag : message.capabilities().flag())
+            {
+                if (flag.name() == name)
+                    return flag.value();
+            }
+            return false;
+        };
+        advanced_video_quality_ = has_flag(kFlagAdvancedVideoQuality) && has_flag(kFlagVideoVP9);
+        if (!advanced_video_quality_ && bandwidth_controller_->setVideoQuality(0, false))
+            checkBandwidth();
+    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -550,8 +579,8 @@ void Client::checkBandwidth()
 
         setUdpState(FROM_HERE, UdpState::READY);
 
-        bandwidth_controller_ =
-            std::make_unique<BandwidthControllerUdp>(bandwidth_controller_->bandwidth());
+        bandwidth_controller_ = std::make_unique<BandwidthControllerUdp>(
+            bandwidth_controller_->bandwidth(), bandwidth_controller_->maxBandwidth());
 
         if (bandwidth_controller_->startProbe(Clock::now()))
             sendDelayProbe();

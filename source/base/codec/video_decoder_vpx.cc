@@ -47,15 +47,13 @@ std::unique_ptr<VideoDecoderVpx> VideoDecoderVpx::create(proto::video::Encoding 
 VideoDecoder::Result VideoDecoderVpx::decode(const proto::video::Packet& packet)
 {
     const QSize size = frameSize(packet);
+    // libvpx may reuse or free the previous image even on failure.
+    frame_.reset(size);
     if (size.isEmpty())
     {
         LOG(ERROR) << "Unknown frame size";
         return Result::TEMPORARY_ERROR;
     }
-
-    // The view still points at the previous image, which vpx_codec_decode() is about to reuse or
-    // free. Drop the planes now so that the error paths below leave frame() invalid.
-    frame_.reset(size);
 
     // Do the actual decoding.
     vpx_codec_err_t ret =
@@ -84,7 +82,16 @@ VideoDecoder::Result VideoDecoderVpx::decode(const proto::video::Packet& packet)
         return Result::TEMPORARY_ERROR;
     }
 
-    if (image->fmt != VPX_IMG_FMT_I420)
+    if (image->fmt == VPX_IMG_FMT_I444 && image->bit_depth == 8 &&
+        image->cs == VPX_CS_SRGB && image->range == VPX_CR_FULL_RANGE &&
+        image->x_chroma_shift == 0 && image->y_chroma_shift == 0)
+    {
+        // Only VP9 sRGB uses the three 4:4:4 planes as G, B, R. Ordinary YUV 4:4:4
+        // has a different color transform and must not be interpreted as RGB.
+        frame_.reset(size, YuvView::Format::GBR444);
+    }
+    else if (image->fmt != VPX_IMG_FMT_I420 ||
+             image->x_chroma_shift != 1 || image->y_chroma_shift != 1)
     {
         LOG(ERROR) << "Unexpected pixel format from libvpx:" << image->fmt;
         return Result::TEMPORARY_ERROR;
@@ -99,6 +106,13 @@ VideoDecoder::Result VideoDecoderVpx::decode(const proto::video::Packet& packet)
     frame_.setPlane(0, image->planes[0], image->stride[0]);
     frame_.setPlane(1, image->planes[1], image->stride[1]);
     frame_.setPlane(2, image->planes[2], image->stride[2]);
+
+    if (!frame_.isValid())
+    {
+        LOG(ERROR) << "Invalid libvpx frame planes";
+        frame_.reset(size);
+        return Result::TEMPORARY_ERROR;
+    }
 
     return Result::SUCCESS;
 }

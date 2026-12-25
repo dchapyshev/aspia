@@ -24,6 +24,7 @@
 #include <QSize>
 
 #include "base/serialization.h"
+#include "base/codec/video_packet_stream.h"
 #include "base/desktop/shared_frame.h"
 #include "base/scoped_qpointer.h"
 #include "base/threading/worker.h"
@@ -57,7 +58,9 @@ public:
         double received_fps = 0;
         int capture_fps = 0;
         QSize preferred_size;
+        QSize screen_size;
         QSize frame_size;
+        bool full_color = false;
         quint32 quality = 0;
         quint32 capturer_type = 0;
         quint32 encoder_type = 0;
@@ -107,6 +110,7 @@ private:
            proto::audio::HostToClient> incoming_message_;
 
     std::unique_ptr<VideoDecoder> decoder_;
+    VideoPacketStream packet_stream_;
     proto::video::Encoding encoding_ = proto::video::ENCODING_UNKNOWN;
     bool key_frame_received_ = false;
     int stale_packet_count_ = 0;

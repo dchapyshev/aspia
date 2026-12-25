@@ -67,7 +67,7 @@ public:
 
     void releaseKeyboardKeys();
 
-    void onVideoData(const QByteArray& buffer);
+    void onVideoData(const QByteArray& buffer, bool advanced = false);
     void onScreenListData(const QByteArray& buffer);
     void onScreenTypeData(const QByteArray& buffer);
     void onCursorPositionData(const QByteArray& buffer);
@@ -109,6 +109,7 @@ private:
     std::optional<proto::control::Config> config_;
 
     quint32 video_encodings_ = 0;
+    bool advanced_video_quality_ = false;
     bool opus_supported_ = false;
     bool file_clipboard_supported_ = false;
 

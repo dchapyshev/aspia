@@ -173,6 +173,7 @@ list(APPEND SOURCE_HOST_TESTS
     bandwidth_scenario_unittest.cc
     capture_scheduler_unittest.cc
     database_unittest.cc
+    desktop_agent_client_unittest.cc
     host_storage_unittest.cc
     host_user_list_unittest.cc
     input_injector_unittest.cc

@@ -287,9 +287,12 @@
                   </widget>
                  </item>
                  <item row="2" column="0" colspan="2">
-                  <widget class="QCheckBox" name="checkbox_preferred_size">
+                  <widget class="QLabel" name="label_quality_hint">
                    <property name="text">
-                    <string>Scale image to window size on the host side</string>
+                    <string>High and above send the original resolution.</string>
+                   </property>
+                   <property name="wordWrap">
+                    <bool>true</bool>
                    </property>
                   </widget>
                  </item>

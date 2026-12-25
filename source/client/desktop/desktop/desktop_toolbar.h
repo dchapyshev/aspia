@@ -77,6 +77,8 @@ public:
     void setToolList(const proto::tools::ToolList& tool_list);
     QString scriptName(qint32 script_id) const;
     void startRecording(bool enable);
+    static QString qualityName(quint32 quality);
+    void setVideoQuality(quint32 quality, bool advanced);
     void setSendKeyCombinations(bool enable);
     void setVolume(int percent);
     void setHostOs(HostOs os);
@@ -99,6 +101,7 @@ public:
     void restoreState(const QVariantMap& state);
 
     int scale() const { return scale_; }
+    bool pixelPerfect() const;
     bool autoScrolling() const;
     bool isPanelHidden() const;
     bool isPanelPinned() const;
@@ -112,6 +115,7 @@ signals:
     void sig_switchToAutosize();
     void sig_screenSelected(const proto::screen::Screen& screen);
     void sig_scaleChanged();
+    void sig_qualityChanged(quint32 quality);
     void sig_takeScreenshot();
     void sig_startSession(proto::peer::SessionType session_type);
     void sig_powerControl(proto::power::Control_Action action, bool wait);
@@ -148,6 +152,7 @@ private slots:
 
 private:
     void createAdditionalMenu();
+    void createQualityMenu();
     void createVolumeMenu();
     void showFullScreenButtons(bool show);
     void updateScaleMenu();
@@ -176,6 +181,10 @@ private:
 
     QMenu* scale_menu_ = nullptr;
     QActionGroup* scale_group_ = nullptr;
+    QAction* pixel_perfect_ = nullptr;
+
+    QMenu* quality_menu_ = nullptr;
+    QActionGroup* quality_group_ = nullptr;
 
     QMenu* sessions_menu_ = nullptr;
     QActionGroup* sessions_group_ = nullptr;

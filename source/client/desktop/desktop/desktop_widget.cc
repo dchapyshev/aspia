@@ -181,6 +181,46 @@ void DesktopWidget::setDesktopFrame(SharedFrame frame)
 }
 
 //--------------------------------------------------------------------------------------------------
+void DesktopWidget::setPixelPerfect(bool enabled)
+{
+    if (pixel_perfect_ != enabled)
+    {
+        pixel_perfect_ = enabled;
+        update();
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+QPoint DesktopWidget::framePosition(const QPointF& pos) const
+{
+    if (!hasFrame())
+        return {};
+
+    const QSize frame = frameSize();
+    if (pixel_perfect_)
+    {
+        // Round in window pixels before subtracting the widget origin. At fractional DPI a
+        // centered or scrolled widget can start between two physical pixels.
+        const qreal ratio = devicePixelRatioF();
+        const QPointF origin = QPointF(mapTo(window(), QPoint())) * ratio;
+        const QPoint pixel = (origin + pos * ratio).toPoint() - origin.toPoint();
+        return QPoint(std::clamp(pixel.x(), 0, frame.width() - 1),
+                      std::clamp(pixel.y(), 0, frame.height() - 1));
+    }
+
+    auto to_frame = [](int position, int widget_size, int frame_size)
+    {
+        if (widget_size <= 1)
+            return 0;
+
+        position = std::clamp(position, 0, widget_size - 1);
+        return static_cast<int>(static_cast<double>(position) * (frame_size - 1) / (widget_size - 1));
+    };
+    return QPoint(to_frame(qRound(pos.x()), width(), frame.width()),
+                  to_frame(qRound(pos.y()), height(), frame.height()));
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopWidget::setDesktopFrameError(proto::video::ErrorCode error_code)
 {
     if (last_error_code_ == error_code)
@@ -223,11 +263,10 @@ void DesktopWidget::drawDesktopFrame(const QList<QRect>& dirty_rects)
     }
 
     const QSize frame_size = frame_.size();
-    QSize widget_size = size();
     QRect widget_rect = rect();
 
-    double scale_x = double(widget_size.width()) / double(frame_size.width());
-    double scale_y = double(widget_size.height()) / double(frame_size.height());
+    const double scale_x = pixel_perfect_ ? 1.0 / devicePixelRatioF() : double(width()) / frame_size.width();
+    const double scale_y = pixel_perfect_ ? 1.0 / devicePixelRatioF() : double(height()) / frame_size.height();
 
     for (const QRect& frame_rect : std::as_const(dirty_rects))
     {
@@ -275,7 +314,7 @@ void DesktopWidget::setHostOs(HostOs os)
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::doMouseEvent(QEvent::Type event_type,
                                  const Qt::MouseButtons& buttons,
-                                 const QPoint& pos,
+                                 const QPointF& pos,
                                  const QPoint& delta)
 {
     if (!frame_.isValid())
@@ -495,28 +534,38 @@ bool DesktopWidget::event(QEvent* event)
 void DesktopWidget::paintEvent(QPaintEvent* /* event */)
 {
     QPainter painter(this);
-    painter.setRenderHint(QPainter::SmoothPixmapTransform);
+    painter.setRenderHint(QPainter::SmoothPixmapTransform, !pixel_perfect_);
 
     if (current_error_code_ == proto::video::ERROR_CODE_OK)
     {
         if (!frame_image_.isNull())
         {
+            const QSizeF drawn_size = pixel_perfect_ ?
+                QSizeF(frame_image_.size()) / devicePixelRatioF() : QSizeF(size());
+            if (pixel_perfect_)
+            {
+                // The widget's integral logical size may include a thin strip of padding.
+                painter.fillRect(QRectF(drawn_size.width(), 0, width() - drawn_size.width(), height()),
+                                 QColor(25, 25, 25));
+                painter.fillRect(QRectF(0, drawn_size.height(), width(), height() - drawn_size.height()),
+                                 QColor(25, 25, 25));
+            }
             {
                 // The video worker thread writes this buffer in place; the read access holds the
                 // lock so we never paint a half-written frame.
                 const SharedFrame::ReadAccess lock = frame_.read();
-                painter.drawImage(rect(), frame_image_);
+                painter.drawImage(QRectF(QPointF(), drawn_size), frame_image_);
             }
 
             if (enable_remote_cursor_pos_)
             {
-                const QPoint cursor_pos(int(remote_cursor_pos_.x() * width()),
-                                        int(remote_cursor_pos_.y() * height()));
+                const QPointF cursor_pos(remote_cursor_pos_.x() * drawn_size.width(),
+                                         remote_cursor_pos_.y() * drawn_size.height());
 
                 if (!remote_cursor_shape_.isNull())
                 {
-                    painter.drawPixmap(QRect(cursor_pos - remote_cursor_hotspot_,
-                                              remote_cursor_shape_.size()),
+                    painter.drawPixmap(QRectF(cursor_pos - remote_cursor_hotspot_,
+                                               remote_cursor_shape_.size()),
                                         remote_cursor_shape_,
                                         remote_cursor_shape_.rect());
                 }
@@ -615,25 +664,25 @@ void DesktopWidget::paintEvent(QPaintEvent* /* event */)
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::mouseMoveEvent(QMouseEvent* event)
 {
-    doMouseEvent(event->type(), event->buttons(), event->pos());
+    doMouseEvent(event->type(), event->buttons(), event->position());
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::mousePressEvent(QMouseEvent* event)
 {
-    doMouseEvent(event->type(), event->buttons(), event->pos());
+    doMouseEvent(event->type(), event->buttons(), event->position());
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::mouseReleaseEvent(QMouseEvent* event)
 {
-    doMouseEvent(event->type(), event->buttons(), event->pos());
+    doMouseEvent(event->type(), event->buttons(), event->position());
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWidget::mouseDoubleClickEvent(QMouseEvent* event)
 {
-    doMouseEvent(event->type(), event->buttons(), event->pos());
+    doMouseEvent(event->type(), event->buttons(), event->position());
 }
 
 //--------------------------------------------------------------------------------------------------

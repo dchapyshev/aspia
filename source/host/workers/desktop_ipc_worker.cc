@@ -48,10 +48,10 @@ DesktopIpcWorker::~DesktopIpcWorker()
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopIpcWorker::onVideoData(const QByteArray& buffer)
+void DesktopIpcWorker::onVideoData(const QByteArray& buffer, bool advanced)
 {
     for (auto* client : std::as_const(clients_))
-        client->onVideoData(buffer);
+        client->onVideoData(buffer, advanced);
 }
 
 //--------------------------------------------------------------------------------------------------

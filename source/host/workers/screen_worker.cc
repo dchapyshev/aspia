@@ -27,6 +27,8 @@
 #include "base/sys_info.h"
 #include "base/codec/cursor_encoder.h"
 #include "base/codec/video_encoder.h"
+#include "base/codec/video_packet_stream.h"
+#include "base/codec/video_quality.h"
 #include "base/desktop/frame.h"
 #include "base/desktop/mouse_cursor.h"
 #include "base/threading/worker.h"
@@ -259,7 +261,9 @@ void ScreenWorker::onConfigure(const proto::control::Config& config, quint32 vid
     if (video_encodings & proto::video::ENCODING_VP9)
         encoding = proto::video::ENCODING_VP9;
 
-    if ((video_encodings & proto::video::ENCODING_AV1) && !SysInfo::isLowEndSystem())
+    // Full-color presets use VP9 profile 1, even on machines that normally prefer AV1.
+    if ((video_encodings & proto::video::ENCODING_AV1) &&
+        !VideoQuality::isFullColor(config.quality()) && !SysInfo::isLowEndSystem())
         encoding = proto::video::ENCODING_AV1;
 
     if (encoding == proto::video::ENCODING_UNKNOWN)
@@ -1320,9 +1324,21 @@ void ScreenWorker::encodeScreen(const Frame* frame)
         LOG(INFO) << "Video packet has format:" << *format;
     }
 
-    emit sig_videoData(serializer_.serialize<proto::video::HostToClient>());
+    const bool advanced = quality_ > VideoQuality::kHigh;
+    if (message.ByteSizeLong() <= VideoPacketStream::kSinglePacketLimit)
+    {
+        emit sig_videoData(serializer_.serialize<proto::video::HostToClient>(), advanced);
+    }
+    else if (!advanced || !VideoPacketStream::split(*packet, ++frame_id_, [this](const auto& part)
+    {
+        emit sig_videoData(serialize(part), true);
+    }))
+    {
+        LOG(WARNING) << "Video frame is too large for the negotiated transport";
+        video_encoder_->setKeyFrameRequired(true);
+    }
 
-    video_encoder_->setEncodeBuffer(std::move(*message.mutable_packet()->mutable_data()));
+    video_encoder_->setEncodeBuffer(std::move(*packet->mutable_data()));
 }
 
 //--------------------------------------------------------------------------------------------------

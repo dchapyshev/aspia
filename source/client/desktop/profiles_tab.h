@@ -71,6 +71,7 @@ private:
 
     std::unique_ptr<Ui::ProfilesTab> ui;
     qint64 profile_modify_time_ = 0;
+    bool legacy_native_size_ = false;
 
     Q_DISABLE_COPY_MOVE(ProfilesTab)
 };

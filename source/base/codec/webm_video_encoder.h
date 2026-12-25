@@ -19,6 +19,7 @@
 #ifndef BASE_CODEC_WEBM_VIDEO_ENCODER_H
 #define BASE_CODEC_WEBM_VIDEO_ENCODER_H
 
+#include <QByteArray>
 #include <QSize>
 
 #include "base/codec/scoped_vpx_codec.h"
@@ -41,13 +42,14 @@ public:
     bool encode(const VideoDecoder::YuvView& frame, proto::video::Packet* packet);
 
 private:
-    void createImage();
+    bool convertGbrToI420(const VideoDecoder::YuvView& frame);
     bool createCodec();
 
     QSize last_frame_size_;
 
-    // VPX image pointing at the YUV planes of the frame being encoded.
-    std::unique_ptr<vpx_image_t> image_;
+    // Only needed when recording an sRGB stream. I420 frames use the decoder's planes directly.
+    std::unique_ptr<vpx_image_t, decltype(&vpx_img_free)> converted_{ nullptr, &vpx_img_free };
+    QByteArray argb_rows_;
 
     vpx_codec_enc_cfg_t config_;
     ScopedVpxCodec codec_;

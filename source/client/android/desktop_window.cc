@@ -25,6 +25,7 @@
 
 #include "base/logging.h"
 #include "base/serialization.h"
+#include "base/codec/video_quality.h"
 #include "base/net/tcp_channel.h"
 #include "base/threading/worker.h"
 #include "client/config.h"
@@ -923,10 +924,12 @@ void DesktopWindow::onCapabilitiesChanged(const proto::control::Capabilities& ca
 //--------------------------------------------------------------------------------------------------
 void DesktopWindow::sendConfig(const proto::control::Config& config)
 {
-    LOG(INFO) << "Send:" << config;
-
     proto::control::ClientToHost message;
-    message.mutable_config()->CopyFrom(desktop_config_);
+    auto* effective = message.mutable_config();
+    effective->CopyFrom(config);
+    // A synced desktop profile may request a preset Android does not negotiate.
+    effective->set_quality(VideoQuality::negotiated(config.quality(), false));
+    LOG(INFO) << "Send:" << *effective;
     sendMessage(proto::desktop::CHANNEL_ID_CONTROL, serialize(message));
     sendSessionListRequest();
 }

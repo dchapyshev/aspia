@@ -25,7 +25,7 @@
 #include "base/codec/video_decoder.h"
 #include "base/desktop/shared_frame.h"
 
-// Converts decoded I420 video frames into the ARGB pixel format used for rendering and owns the ARGB
+// Converts decoded I420 or GBR444 frames into the ARGB pixel format used for rendering and owns the
 // output frame. Only the rectangles in the source frame's updated region are converted, so the rest
 // of the output is preserved between frames.
 class YuvConverter

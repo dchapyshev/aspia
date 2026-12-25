@@ -23,6 +23,7 @@
 #include "base/logging.h"
 #include "base/time_types.h"
 #include "base/codec/video_encoder.h"
+#include "base/codec/video_packet_stream.h"
 #include "base/desktop/frame.h"
 #include "base/desktop/region.h"
 #include "common/clipboard.h"
@@ -571,9 +572,19 @@ void DesktopAgent::encodeScreen(const Frame* frame)
         screen_size->set_height(frame->size().height());
     }
 
-    const QByteArray& buffer = outgoing_message_.serialize<proto::video::HostToClient>();
-    for (auto* client : std::as_const(clients_))
-        client->onVideoData(buffer);
+    if (message.ByteSizeLong() <= VideoPacketStream::kSinglePacketLimit)
+    {
+        const QByteArray& buffer = outgoing_message_.serialize<proto::video::HostToClient>();
+        for (auto* client : std::as_const(clients_))
+            client->onVideoData(buffer);
+    }
+    else
+    {
+        // The Android host only supports single-message frames. The next frame must
+        // not depend on a frame that the viewer never received.
+        LOG(WARNING) << "Video frame is too large for the negotiated transport";
+        video_encoder_->setKeyFrameRequired(true);
+    }
 
     // Recycle the encode output buffer for the next frame.
     video_encoder_->setEncodeBuffer(std::move(*packet->mutable_data()));

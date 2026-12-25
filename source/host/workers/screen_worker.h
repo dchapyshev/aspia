@@ -92,7 +92,7 @@ public slots:
 
 signals:
     // Serialized messages ready to be sent to clients.
-    void sig_videoData(const QByteArray& buffer);
+    void sig_videoData(const QByteArray& buffer, bool advanced = false);
     void sig_cursorShapeData(const QByteArray& buffer);
     void sig_cursorPositionData(const QByteArray& buffer);
     void sig_screenListData(const QByteArray& buffer);
@@ -181,6 +181,7 @@ private:
 
     proto::video::Encoding video_encoding_ = proto::video::ENCODING_UNKNOWN;
     quint32 quality_ = 0;
+    quint32 frame_id_ = 0;
     qint64 last_bandwidth_ = 0;
     qint64 tier_bandwidth_ = 0; // The bandwidth the frame rate limit was chosen from.
     qint64 backlog_bytes_ = 0;

@@ -23,13 +23,33 @@
 #include <QtTypes>
 
 #include "base/time_types.h"
+#include "base/codec/video_quality.h"
 #include "proto/desktop_internal.h"
 
 class BandwidthController
 {
 public:
-    BandwidthController() = default;
+    // The transport limit predates the encoder's bitrate limits and remains in bytes per second.
+    static constexpr qint64 kDefaultMaxBandwidth = 4800 * 1024;
+
+    explicit BandwidthController(qint64 max_bandwidth = kDefaultMaxBandwidth)
+        : max_bandwidth_(max_bandwidth) {}
     virtual ~BandwidthController() = default;
+
+    qint64 maxBandwidth() const { return max_bandwidth_; }
+
+    bool setVideoQuality(quint32 quality, bool advanced)
+    {
+        const quint32 negotiated = VideoQuality::negotiated(quality, advanced);
+        const qint64 limit = negotiated > VideoQuality::kHigh ?
+            static_cast<qint64>(VideoQuality::maxBitrateKbps(negotiated)) * 1000 / 8 : kDefaultMaxBandwidth;
+        if (limit == max_bandwidth_)
+            return false;
+
+        max_bandwidth_ = limit;
+        onBandwidthLimitChanged();
+        return true;
+    }
 
     // The session sends the padding of a test in slices this often.
     static constexpr MilliSeconds kPaddingSlice{ 100 };
@@ -53,6 +73,10 @@ public:
     virtual proto::desktop::Overflow::State overflowState(TimePoint now) const = 0;
 
 private:
+    virtual void onBandwidthLimitChanged() = 0;
+
+    qint64 max_bandwidth_;
+
     Q_DISABLE_COPY_MOVE(BandwidthController)
 };
 

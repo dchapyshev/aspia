@@ -46,6 +46,8 @@ collect_sources(SOURCE_BASE_CODEC
     video_decoder_vpx.h
     video_encoder.cc
     video_encoder.h
+    video_packet_stream.h
+    video_quality.h
     video_encoder_vpx.cc
     video_encoder_vpx.h
     webm_file_writer.cc
@@ -67,4 +69,5 @@ collect_sources(SOURCE_BASE_CODEC_TESTS
     cursor_codec_unittest.cc
     video_encoder_vpx_benchmark_unittest.cc
     video_encoder_vpx_unittest.cc
+    video_packet_stream_unittest.cc
     zstd_stream_unittest.cc)

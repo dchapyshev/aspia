@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>352</width>
+    <width>526</width>
     <height>501</height>
    </rect>
   </property>
@@ -98,7 +98,7 @@
      </item>
      <item>
       <property name="text">
-       <string notr="true">Video Capturer/Codec</string>
+       <string>Capture / codec and color</string>
       </property>
      </item>
      <item>
@@ -113,12 +113,12 @@
      </item>
      <item>
       <property name="text">
-       <string notr="true">Preferred/Frame Size</string>
+       <string>Screen / received / requested</string>
       </property>
      </item>
      <item>
       <property name="text">
-       <string notr="true">Video Quality</string>
+       <string>Video quality</string>
       </property>
      </item>
      <item>

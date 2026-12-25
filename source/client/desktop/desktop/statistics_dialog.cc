@@ -22,6 +22,7 @@
 
 #include "base/logging.h"
 #include "base/net/udp_channel.h"
+#include "client/desktop/desktop/desktop_toolbar.h"
 #include "client/desktop/desktop/ui_statistics_dialog.h"
 #include "common/desktop/formatter.h"
 #include "proto/desktop_video.h"
@@ -63,15 +64,6 @@ QString encoderToString(quint32 type)
 QString sizeToString(const QSize& size)
 {
     return QString("%1x%2").arg(size.width()).arg(size.height());
-}
-
-//--------------------------------------------------------------------------------------------------
-QString preferredSizeToString(const QSize& preferred_size, const QSize& frame_size)
-{
-    QString result = preferred_size.isEmpty() ? "None" : sizeToString(preferred_size);
-    if (!frame_size.isEmpty())
-        result += " / " + sizeToString(frame_size);
-    return result;
 }
 
 } // namespace
@@ -125,12 +117,19 @@ void StatisticsDialog::onVideoMetrics(const VideoWorker::Metrics& metrics)
     setValue(8, Formatter::sizeToString(metrics.min_packet) + " / " +
         Formatter::sizeToString(metrics.max_packet) + " / " +
         Formatter::sizeToString(qRound64(metrics.avg_packet)));
-    setValue(11, capturerToString(metrics.capturer_type) + " / " +
-        encoderToString(metrics.encoder_type));
+    QString codec = encoderToString(metrics.encoder_type);
+    if (!metrics.frame_size.isEmpty())
+        codec += metrics.full_color ? " RGB 4:4:4" : " YUV 4:2:0";
+    setValue(11, capturerToString(metrics.capturer_type) + " / " + codec);
     setValue(12, QString::number(qRound(metrics.received_fps)));
     setValue(13, metrics.capture_fps ? QString::number(metrics.capture_fps) : "-");
-    setValue(14, preferredSizeToString(metrics.preferred_size, metrics.frame_size));
-    setValue(15, metrics.quality ? QString::number(metrics.quality) : "Auto");
+    const auto dimension = [](const QSize& size)
+    {
+        return size.isEmpty() ? QStringLiteral("-") : sizeToString(size);
+    };
+    setValue(14, dimension(metrics.screen_size) + " / " + dimension(metrics.frame_size) +
+        " / " + dimension(metrics.preferred_size));
+    setValue(15, DesktopToolBar::qualityName(metrics.quality));
     setValue(20, QString::number(metrics.cursor_shape_count) + " / " +
         QString::number(metrics.cursor_taken_from_cache));
     setValue(21, QString::number(metrics.cursor_cached));

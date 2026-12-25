@@ -21,6 +21,7 @@
 #include <QVBoxLayout>
 
 #include "base/logging.h"
+#include "base/codec/video_quality.h"
 #include "base/net/udp_channel.h"
 #include "client/config.h"
 #include "client/router/router_controller.h"
@@ -139,6 +140,13 @@ ProfileEditor::ProfileEditor(QWidget* parent)
     connect(RouterController::instance(), &RouterController::sig_profilesChanged,
             this, &ProfileEditor::onProfilesChanged);
     connect(slider_volume_, &Slider::valueChanged, this, &ProfileEditor::onVolumeChanged);
+    // Preserve a synced desktop preset when the user edits unrelated settings.
+    connect(combo_quality_, &ComboBox::activated, this, [this](int index)
+    {
+        const quint32 quality = combo_quality_->itemData(index).toUInt();
+        desktop_config_.set_quality(quality);
+        desktop_config_.set_disable_preferred_size(VideoQuality::usesNativeSize(quality));
+    });
     connect(save, &Button::clicked, this, &ProfileEditor::onSaveClicked);
     connect(button_delete_, &Button::clicked, this, &ProfileEditor::onDeleteClicked);
 }
@@ -301,7 +309,6 @@ void ProfileEditor::onSaveClicked()
     desktop_config_.set_wallpaper(!switch_wallpaper_->isChecked());
     desktop_config_.set_lock_at_disconnect(switch_lock_at_disconnect_->isChecked());
     desktop_config_.set_block_input(switch_block_input_->isChecked());
-    desktop_config_.set_quality(combo_quality_->currentData().toUInt());
 
     quint32 udp_methods = 0;
     if (switch_udp_direct_->isChecked())
@@ -372,7 +379,8 @@ void ProfileEditor::showParameters(const proto::control::Config& desktop_config,
     switch_wallpaper_->setChecked(!desktop_config.wallpaper());
     switch_lock_at_disconnect_->setChecked(desktop_config.lock_at_disconnect());
     switch_block_input_->setChecked(desktop_config.block_input());
-    combo_quality_->setCurrentIndex(qMax(0, combo_quality_->findData(desktop_config.quality())));
+    const quint32 quality = VideoQuality::negotiated(desktop_config.quality(), false);
+    combo_quality_->setCurrentIndex(qMax(0, combo_quality_->findData(quality)));
 
     switch_udp_direct_->setChecked(udp_methods & UDP_METHOD_DIRECT);
     switch_udp_hole_punching_->setChecked(udp_methods & UDP_METHOD_HOLE_PUNCHING);

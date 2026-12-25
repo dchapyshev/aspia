@@ -27,8 +27,10 @@
 #include <QScrollBar>
 
 #include "base/auto_qpointer.h"
+#include "base/codec/video_quality.h"
 #include "base/logging.h"
 #include "base/net/udp_channel.h"
+#include "client/desktop/desktop/desktop_toolbar.h"
 #include "client/desktop/ui_profiles_tab.h"
 #include "client/router/router_controller.h"
 #include "client/storage/profile_store.h"
@@ -118,6 +120,8 @@ ProfilesTab::ProfilesTab(QWidget* parent)
     ui->combo_quality->addItem(tr("Low"), kLowQuality);
     ui->combo_quality->addItem(tr("Medium"), kMediumQuality);
     ui->combo_quality->addItem(tr("High"), kHighQuality);
+    for (quint32 quality : { VideoQuality::kUltra, VideoQuality::kNative, VideoQuality::kLossless })
+        ui->combo_quality->addItem(DesktopToolBar::qualityName(quality), quality);
 
     reloadProfiles(0);
 
@@ -157,9 +161,11 @@ ProfilesTab::ProfilesTab(QWidget* parent)
 
     connect(ui->combo_resolution, QOverload<int>::of(&QComboBox::currentIndexChanged),
             this, &ProfilesTab::onDesktopFeatureChanged);
-    connect(ui->combo_quality, QOverload<int>::of(&QComboBox::currentIndexChanged),
-            this, &ProfilesTab::onDesktopFeatureChanged);
-    connect(ui->checkbox_preferred_size, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
+    connect(ui->combo_quality, &QComboBox::activated, this, [this]()
+    {
+        legacy_native_size_ = false;
+        onDesktopFeatureChanged();
+    });
 
     connect(ui->checkbox_record_autostart, &QCheckBox::toggled, this, &ProfilesTab::onDesktopFeatureChanged);
     connect(ui->edit_record_dir, &QLineEdit::editingFinished, this, &ProfilesTab::onDesktopFeatureChanged);
@@ -536,8 +542,10 @@ void ProfilesTab::showProfile(bool warn)
     }
     ui->combo_resolution->setCurrentIndex(resolution_index);
 
-    ui->combo_quality->setCurrentIndex(ui->combo_quality->findData(desktop_config.quality()));
-    ui->checkbox_preferred_size->setChecked(!desktop_config.disable_preferred_size());
+    ui->combo_quality->setCurrentIndex(qMax(0, ui->combo_quality->findData(desktop_config.quality())));
+    // Preserve old explicit native-size settings until the user chooses a preset.
+    legacy_native_size_ = desktop_config.disable_preferred_size() &&
+        !VideoQuality::usesNativeSize(desktop_config.quality());
 
     ui->checkbox_record_autostart->setChecked(desktop_config.record_sessions());
     ui->edit_record_dir->setText(recordingPath(desktop_config));
@@ -561,8 +569,9 @@ ProfileConfig ProfilesTab::profileFromUi() const
     desktop_config.set_wallpaper(!ui->checkbox_desktop_wallpaper->isChecked());
     desktop_config.set_lock_at_disconnect(ui->checkbox_lock_at_disconnect->isChecked());
     desktop_config.set_block_input(ui->checkbox_block_remote_input->isChecked());
-    desktop_config.set_disable_preferred_size(!ui->checkbox_preferred_size->isChecked());
     desktop_config.set_quality(ui->combo_quality->currentData().toUInt());
+    desktop_config.set_disable_preferred_size(
+        legacy_native_size_ || VideoQuality::usesNativeSize(desktop_config.quality()));
     desktop_config.set_disable_key_combinations(!ui->checkbox_send_key_combinations->isChecked());
     desktop_config.set_record_sessions(ui->checkbox_record_autostart->isChecked());
     desktop_config.set_recording_path(ui->edit_record_dir->text().toStdString());

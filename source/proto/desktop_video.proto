@@ -134,11 +134,22 @@ message Metrics
     uint32 quality      = 3;
 }
 
+// Only peers that negotiated advanced_video_quality_v1 receive fragments. Each carries a
+// consecutive part of Packet.data. The last piece also carries the remaining Packet fields.
+message PacketFragment
+{
+    uint32 frame_id = 1;
+    uint32 offset = 2;
+    uint32 total_size = 3;
+    bytes data = 4;
+}
+
 // Client <- Host (channel 3).
 message HostToClient
 {
     Packet packet   = 1;
     Metrics metrics = 2;
+    PacketFragment fragment = 3;
 }
 
 // Client -> Host (channel 3).

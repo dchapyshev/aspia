@@ -29,10 +29,12 @@
 #include <QScrollArea>
 #include <QScrollBar>
 #include <QTimer>
+#include <QtMath>
 #include <QWindow>
 
 #include "base/logging.h"
 #include "base/serialization.h"
+#include "base/codec/video_quality.h"
 #include "base/crypto/secure_memory.h"
 #include "base/crypto/secure_string.h"
 #include "base/desktop/mouse_cursor.h"
@@ -73,15 +75,6 @@ const quint32 kWheelMask =
 const MilliSeconds kMouseFlushInterval{ 20 }; // 50Hz
 
 const char kToolBarKey[] = "toolbar";
-
-//--------------------------------------------------------------------------------------------------
-int toFramePosition(int position, int widget_size, int frame_size)
-{
-    if (widget_size <= 1)
-        return 0;
-
-    return static_cast<int>(static_cast<double>(position) * (frame_size - 1) / (widget_size - 1));
-}
 
 //--------------------------------------------------------------------------------------------------
 QSize scaledSize(const QSize& source_size, int scale)
@@ -143,6 +136,7 @@ DesktopWindow::DesktopWindow(const proto::control::Config& desktop_config, QWidg
     connect(mouse_timer_, &QTimer::timeout, this, &DesktopWindow::onMouseFlushTimer);
 
     desktop_->enableKeyCombinations(!desktop_config_.disable_key_combinations());
+    toolbar_->setVideoQuality(videoQuality(), advanced_video_quality_);
     toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
     toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
     desktop_->enableRemoteCursorPosition(desktop_config_.cursor_position());
@@ -152,7 +146,27 @@ DesktopWindow::DesktopWindow(const proto::control::Config& desktop_config, QWidg
     connect(toolbar_, &DesktopToolBar::sig_volumeChanged, this, &DesktopWindow::onVolumeChanged);
     connect(toolbar_, &DesktopToolBar::sig_switchToAutosize, this, &DesktopWindow::onAutosizeWindow);
     connect(toolbar_, &DesktopToolBar::sig_takeScreenshot, this, &DesktopWindow::onTakeScreenshot);
-    connect(toolbar_, &DesktopToolBar::sig_scaleChanged, this, &DesktopWindow::onScaleDesktop);
+    connect(toolbar_, &DesktopToolBar::sig_scaleChanged, this, [this]()
+    {
+        const bool was_native = nativeResolution();
+        desktop_->setPixelPerfect(toolbar_->pixelPerfect());
+        onScaleDesktop();
+        if (was_native != nativeResolution())
+            updateVideoConfig(was_native);
+    });
+    connect(toolbar_, &DesktopToolBar::sig_qualityChanged, this, [this](quint32 quality)
+    {
+        if (quality != VideoQuality::negotiated(quality, advanced_video_quality_))
+            return;
+
+        const bool changed = quality != videoQuality();
+        const bool was_native = nativeResolution();
+        // An explicit preset selection supersedes the legacy native-resolution checkbox.
+        desktop_config_.set_quality(quality);
+        desktop_config_.set_disable_preferred_size(false);
+        if (changed || was_native != nativeResolution())
+            updateVideoConfig(was_native);
+    });
     connect(toolbar_, &DesktopToolBar::sig_minimizeSession, this, [this]()
     {
         LOG(INFO) << "Minimize from full screen";
@@ -271,7 +285,7 @@ void DesktopWindow::applySettings()
 {
     LOG(INFO) << "Apply client settings";
 
-    const bool had_preferred_size = !desktop_config_.disable_preferred_size();
+    const bool was_native = nativeResolution();
 
     const ProfileConfig profile = ProfileStore().hostProfile(sessionState()->host());
     sessionState()->setProfile(profile);
@@ -287,9 +301,9 @@ void DesktopWindow::applySettings()
     toolbar_->setSendKeyCombinations(!desktop_config_.disable_key_combinations());
     toolbar_->setVolume(static_cast<int>(desktop_config_.audio_volume()));
 
-    if (desktop_config_.disable_preferred_size())
+    if (nativeResolution())
         resize_timer_->stop();
-    else if (!had_preferred_size && !screen_size_.isEmpty())
+    else if (was_native && !screen_size_.isEmpty())
         onResizeTimer();
 }
 
@@ -304,7 +318,12 @@ QVariantMap DesktopWindow::saveState() const
 //--------------------------------------------------------------------------------------------------
 void DesktopWindow::restoreState(const QVariantMap& state)
 {
+    const bool was_native = nativeResolution();
     toolbar_->restoreState(state.value(kToolBarKey).toMap());
+    desktop_->setPixelPerfect(toolbar_->pixelPerfect());
+    onScaleDesktop();
+    if (!screen_size_.isEmpty() && was_native != nativeResolution())
+        updateVideoConfig(was_native);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -312,6 +331,8 @@ void DesktopWindow::onInternalReset()
 {
     LOG(INFO) << "Internal reset";
 
+    advanced_video_quality_ = false;
+    toolbar_->setVideoQuality(videoQuality(), advanced_video_quality_);
     toolbar_->setToolList(proto::tools::ToolList());
     credential_panel_->onDismiss();
 
@@ -410,7 +431,7 @@ void DesktopWindow::onRegisterWorkers()
     connect(toolbar_, &DesktopToolBar::sig_switchSession, this, &DesktopWindow::onSwitchSession,
             Qt::UniqueConnection);
 
-    // Push the initial cursor configuration; refreshed later on every onDesktopConfigChanged.
+    // Push the initial cursor configuration; refreshed later on every applySettings.
     emit sig_cursorConfigChanged(desktop_config_.cursor_shape(), desktop_config_.cursor_position());
     emit sig_audioVolumeChanged(static_cast<int>(desktop_config_.audio_volume()));
 
@@ -544,9 +565,7 @@ bool DesktopWindow::eventFilter(QObject* object, QEvent* event)
             wheel_angle_ += wheel_event->angleDelta();
 
             const int step = QWheelEvent::DefaultDeltasPerStep;
-            QPoint pos = desktop_->mapFromGlobal(wheel_event->globalPosition().toPoint());
-            pos.setX(std::clamp(pos.x(), 0, desktop_->width() - 1));
-            pos.setY(std::clamp(pos.y(), 0, desktop_->height() - 1));
+            const QPointF pos = desktop_->mapFrom(scroll_area_->viewport(), wheel_event->position());
 
             if (wheel_angle_.y() >= step || wheel_angle_.y() <= -step)
             {
@@ -1042,11 +1061,11 @@ void DesktopWindow::onMetricsRequest()
 }
 
 //--------------------------------------------------------------------------------------------------
-void DesktopWindow::onMouseEvent(const QPoint& pos, quint32 mask)
+void DesktopWindow::onMouseEvent(const QPointF& pos, quint32 mask)
 {
-    if (toolbar_->autoScrolling() && toolbar_->scale() != -1)
+    if (toolbar_->autoScrolling() && (desktop_->pixelPerfect() || toolbar_->scale() != -1))
     {
-        QPoint cursor = desktop_->mapTo(scroll_area_, pos);
+        QPoint cursor = desktop_->mapTo(scroll_area_, pos.toPoint());
         QRect client_area = scroll_area_->rect();
 
         QScrollBar* hscrollbar = scroll_area_->horizontalScrollBar();
@@ -1098,13 +1117,13 @@ void DesktopWindow::onMouseEvent(const QPoint& pos, quint32 mask)
     if (desktop_->hasFrame())
     {
         const QSize frame_size = desktop_->frameSize();
-        const QSize widget_size = desktop_->size();
+        const QPoint pixel = desktop_->framePosition(pos);
 
         proto::input::MouseEvent out_event;
 
         out_event.set_mask(mask);
-        out_event.set_x(toFramePosition(pos.x(), widget_size.width(), frame_size.width()));
-        out_event.set_y(toFramePosition(pos.y(), widget_size.height(), frame_size.height()));
+        out_event.set_x(pixel.x());
+        out_event.set_y(pixel.y());
         out_event.set_frame_width(frame_size.width());
         out_event.set_frame_height(frame_size.height());
 
@@ -1134,7 +1153,7 @@ void DesktopWindow::onMouseEvent(const QPoint& pos, quint32 mask)
     // In MacOS event Leave does not always come to the widget when the mouse leaves its area.
     if (!toolbar_->isPanelHidden() && !toolbar_->isPanelPinned())
     {
-        if (!toolbar_->rect().contains(pos))
+        if (!toolbar_->rect().contains(pos.toPoint()))
             QApplication::postEvent(toolbar_, new QEvent(QEvent::Leave));
     }
 }
@@ -1206,13 +1225,13 @@ void DesktopWindow::onAutosizeWindow()
     QWidget* top = window();
     QScreen* current_screen = top->screen();
     QRect local_screen_rect = current_screen->availableGeometry();
-    QSize window_size = screen_size_ + top->frameSize() - top->size();
+    const QSize remote_screen_size = desktop_->pixelPerfect() ?
+        desktop_->size() : scaledSize(screen_size_, toolbar_->scale());
+    const QSize window_size = remote_screen_size + top->frameSize() - top->size();
 
     if (window_size.width() < local_screen_rect.width() &&
         window_size.height() < local_screen_rect.height())
     {
-        QSize remote_screen_size = scaledSize(screen_size_, toolbar_->scale());
-
         LOG(INFO) << "Show normal (screen_size:" << screen_size_
                   << "local_screen_rect:" << local_screen_rect
                   << "window_size:" << window_size
@@ -1286,21 +1305,22 @@ void DesktopWindow::onScaleDesktop()
         return;
     }
 
-    QSize source_size(screen_size_);
-    QSize target_size(size());
-
-    int scale = toolbar_->scale();
-
-    if (scale != -1)
+    const int scale = toolbar_->scale();
+    if (desktop_->pixelPerfect())
     {
-        target_size = scaledSize(source_size, scale);
-        LOG(INFO) << "Scaling enabled (source_size=" << source_size << "target_size="
-                  << target_size << "scale=" << scale << ")";
+        // Layout uses whole device-independent pixels. Round up here, but paint the exact
+        // fractional rectangle so no row or column is stretched, duplicated or clipped.
+        const QSize frame_size = desktop_->hasFrame() ? desktop_->frameSize() : screen_size_;
+        const qreal ratio = desktop_->devicePixelRatioF();
+        desktop_->resize(qCeil(frame_size.width() / ratio), qCeil(frame_size.height() / ratio));
+    }
+    else
+    {
+        const QSize target = scale == -1 ? size() : scaledSize(screen_size_, scale);
+        desktop_->resize(screen_size_.scaled(target, Qt::KeepAspectRatio));
     }
 
-    desktop_->resize(source_size.scaled(target_size, Qt::KeepAspectRatio));
-
-    if (desktop_config_.disable_preferred_size())
+    if (nativeResolution())
         return;
 
     if (resize_timer_->isActive())
@@ -1310,19 +1330,18 @@ void DesktopWindow::onScaleDesktop()
     }
 
     LOG(INFO) << "Starting resize timer (scale=" << scale << "size=" << size()
-              << "target_size=" << target_size << ")";
+              << "target_size=" << desktop_->size() << ")";
     resize_timer_->start(MilliSeconds(500));
 }
 
 //--------------------------------------------------------------------------------------------------
 void DesktopWindow::onResizeTimer()
 {
-    QSize desktop_size = desktop_->size();
+    resize_timer_->stop();
+    if (nativeResolution() || screen_size_.isEmpty())
+        return;
 
-    QScreen* current_screen = window()->windowHandle()->screen();
-    if (current_screen)
-        desktop_size *= current_screen->devicePixelRatio();
-
+    const QSize desktop_size = desktop_->size() * desktop_->devicePixelRatioF();
     LOG(INFO) << "Resize timer timeout (desktop_size=" << desktop_size << ")";
 
     proto::video::ClientToHost message;
@@ -1330,8 +1349,6 @@ void DesktopWindow::onResizeTimer()
     preferred_size->set_width(desktop_size.width());
     preferred_size->set_height(desktop_size.height());
     sendMessage(proto::desktop::CHANNEL_ID_VIDEO, serialize(message));
-
-    resize_timer_->stop();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1421,12 +1438,46 @@ void DesktopWindow::onSwitchToFullscreen(bool fullscreen)
 }
 
 //--------------------------------------------------------------------------------------------------
+quint32 DesktopWindow::videoQuality() const
+{
+    return VideoQuality::negotiated(desktop_config_.quality(), advanced_video_quality_);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DesktopWindow::nativeResolution() const
+{
+    return desktop_config_.disable_preferred_size() || desktop_->pixelPerfect() ||
+        VideoQuality::usesNativeSize(videoQuality());
+}
+
+//--------------------------------------------------------------------------------------------------
+void DesktopWindow::updateVideoConfig(bool was_native)
+{
+    // Keep the requested preset and native-resolution preference across temporary overrides.
+    // A previous viewport is never a valid starting size when returning to scaled transmission.
+    const bool native = nativeResolution();
+    if (native || was_native)
+    {
+        desktop_config_.clear_preferred_size();
+        resize_timer_->stop();
+    }
+    sendConfig(desktop_config_);
+    if (was_native && !native && !screen_size_.isEmpty())
+        onResizeTimer();
+}
+
+//--------------------------------------------------------------------------------------------------
 void DesktopWindow::sendConfig(const proto::control::Config& config)
 {
-    LOG(INFO) << "Send:" << config;
-
     proto::control::ClientToHost message;
-    message.mutable_config()->CopyFrom(desktop_config_);
+    auto* effective = message.mutable_config();
+    effective->CopyFrom(config);
+    effective->set_quality(videoQuality());
+    effective->set_disable_preferred_size(nativeResolution());
+    if (effective->disable_preferred_size())
+        effective->clear_preferred_size();
+    toolbar_->setVideoQuality(videoQuality(), advanced_video_quality_);
+    LOG(INFO) << "Send:" << *effective;
     sendMessage(proto::desktop::CHANNEL_ID_CONTROL, serialize(message));
     sendSessionListRequest();
 }
@@ -1447,6 +1498,7 @@ void DesktopWindow::sendCapabilities()
     add_flag(kFlagVideoVP8, true);
     add_flag(kFlagVideoVP9, true);
     add_flag(kFlagVideoAV1, !qEnvironmentVariableIsSet("ASPIA_DISABLE_AV1"));
+    add_flag(kFlagAdvancedVideoQuality, true);
     add_flag(kFlagAudioOpus, true);
 
 #if defined(Q_OS_WINDOWS) || defined(Q_OS_MACOS)
@@ -1494,18 +1546,20 @@ void DesktopWindow::readCapabilities(const proto::control::Capabilities& capabil
 {
     LOG(INFO) << "Received:" << capabilities;
 
+    const bool was_native = nativeResolution();
+    advanced_video_quality_ = false;
+    file_clipboard_supported_ = false;
     for (int i = 0; i < capabilities.flag_size(); ++i)
     {
         const proto::control::Capabilities::Flag& flag = capabilities.flag(i);
         if (flag.name() == kFlagFileClipboard)
-        {
             file_clipboard_supported_ = flag.value();
-            break;
-        }
+        else if (flag.name() == kFlagAdvancedVideoQuality)
+            advanced_video_quality_ = flag.value();
     }
 
     onCapabilitiesChanged(capabilities);
-    sendConfig(desktop_config_);
+    updateVideoConfig(was_native);
 }
 
 //--------------------------------------------------------------------------------------------------
