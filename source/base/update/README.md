@@ -384,9 +384,9 @@ another, or none at all, which leaves the host without automatic updates. A vers
 a channel and with it for the less stable ones, so for stable that is every host and for alpha the
 alpha hosts alone. It can be approved for a channel when it was released into that channel or a
 more stable one, which is what `channel` of its manifest says, when it and every older version the
-rules of the channel lead to are ready, and when it is newer than what the channel already has. The
-rules do not have to lead to the version itself: a release they have gone past can still be
-approved while the router has it.
+rules of the channel lead to are ready, and when it has no approval for the channel. The rules do
+not have to lead to the version itself: a release they have gone past can still be approved while
+the router has it. A version can get the approval again after an administrator removed the approval.
 
 A host gets the newest approved version of its channel. The rules of the channel give the newest
 version that a host can get. Some hosts must install other versions before the approved version.
