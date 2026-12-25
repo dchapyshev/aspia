@@ -73,6 +73,7 @@ const quint32 kWheelMask =
 const MilliSeconds kMouseFlushInterval{ 20 }; // 50Hz
 
 const char kToolBarKey[] = "toolbar";
+const char kWindowScreenKey[] = "window_screen";
 
 //--------------------------------------------------------------------------------------------------
 int toFramePosition(int position, int widget_size, int frame_size)
@@ -298,6 +299,7 @@ QVariantMap DesktopWindow::saveState() const
 {
     QVariantMap state;
     state.insert(kToolBarKey, toolbar_->saveState());
+    state.insert(kWindowScreenKey, isWindow() ? screen()->geometry() : window_screen_rect_);
     return state;
 }
 
@@ -305,6 +307,20 @@ QVariantMap DesktopWindow::saveState() const
 void DesktopWindow::restoreState(const QVariantMap& state)
 {
     toolbar_->restoreState(state.value(kToolBarKey).toMap());
+
+    window_screen_rect_ = state.value(kWindowScreenKey).toRect();
+    if (!isWindow())
+        return;
+
+    QScreen* target_screen = nullptr;
+    if (window_screen_rect_.isValid())
+        target_screen = QApplication::screenAt(window_screen_rect_.center());
+    if (!target_screen)
+        target_screen = screen();
+
+    const QRect available_rect = target_screen->availableGeometry();
+    resize(size().boundedTo(available_rect.size()));
+    move(available_rect.center() - rect().center());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1406,9 +1422,15 @@ void DesktopWindow::onSwitchToFullscreen(bool fullscreen)
     if (!fullscreen && isFullScreen())
     {
         LOG(INFO) << "Leaving full screen";
-        showNormal();
+        if (is_maximized_before_full_screen_)
+            showMaximized();
+        else
+            showNormal();
         return;
     }
+
+    if (fullscreen)
+        is_maximized_before_full_screen_ = isMaximized();
 #endif // defined(Q_OS_MACOS)
 
     emit sig_fullscreenRequested(fullscreen);

@@ -209,6 +209,10 @@ private:
     bool file_clipboard_supported_ = false;
 
     bool is_minimized_from_full_screen_ = false;
+#if defined(Q_OS_MACOS)
+    bool is_maximized_before_full_screen_ = false;
+#endif // defined(Q_OS_MACOS)
+    QRect window_screen_rect_;
 
     std::optional<QPoint> start_panel_pos_;
     int panel_pos_x_ = 50;
