@@ -24,7 +24,6 @@
 #include "client/audio_output.h"
 #include "base/win/scoped_object.h"
 
-#include <atomic>
 #include <memory>
 
 #include <Audioclient.h>
@@ -50,7 +49,6 @@ public:
 private:
     void threadRun();
     bool handleDataRequest();
-    bool handleRestartEvent();
     void stopStreaming();
     bool initStreaming();
     bool startStreaming();
@@ -79,7 +77,6 @@ private:
     HRESULT __stdcall OnPropertyValueChanged(LPCWSTR, const PROPERTYKEY) final;
 
     bool started_ = false;
-    std::atomic_bool restarting_ = false;
 
     Microsoft::WRL::ComPtr<IMMDeviceEnumerator> device_enumerator_;
     Microsoft::WRL::ComPtr<IAudioClient> audio_client_;

@@ -203,6 +203,9 @@ if (WIN32)
         screen_capturer_win.h
         terminal_process_win.cc
         terminal_process_win.h)
+
+    list(APPEND SOURCE_HOST_TESTS
+        audio_capturer_win_unittest.cc)
 endif()
 
 if (LINUX)

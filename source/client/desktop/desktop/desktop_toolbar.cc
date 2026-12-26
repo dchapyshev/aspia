@@ -718,7 +718,20 @@ void DesktopToolBar::setVolume(int percent)
     const QSignalBlocker blocker(volume_slider_);
     volume_slider_->setValue(percent);
     volume_ = volume_slider_->value();
+    receive_audio_action_->setChecked(volume_ > 0);
     updateVolumeLevel();
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DesktopToolBar::isAudioEnabled() const
+{
+    return receive_audio_action_->isChecked();
+}
+
+//--------------------------------------------------------------------------------------------------
+int DesktopToolBar::playbackVolume() const
+{
+    return isAudioEnabled() ? volume_ : 0;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1114,6 +1127,7 @@ void DesktopToolBar::onVolumeMenuShow()
     // The widget is new each time the menu opens, because the native menu of macOS removes it from
     // QMenu.
     volume_menu_->clear();
+    volume_menu_->addAction(receive_audio_action_);
 
     // A click on the margins of the slider must not get to the menu, because it closes the menu.
     QWidget* volume_widget = new QWidget(volume_menu_);
@@ -1288,6 +1302,19 @@ void DesktopToolBar::createAdditionalMenu()
 void DesktopToolBar::createVolumeMenu()
 {
     volume_menu_ = new QMenu(this);
+    receive_audio_action_ = new QAction(tr("Receive remote audio"), this);
+    receive_audio_action_->setCheckable(true);
+    connect(receive_audio_action_, &QAction::triggered, this, [this](bool enabled)
+    {
+        if (enabled && volume_ == 0)
+        {
+            volume_slider_->setValue(last_nonzero_volume_);
+            return;
+        }
+
+        updateVolumeLevel();
+        emit sig_volumeChanged(playbackVolume());
+    });
     onVolumeMenuShow();
 
     ui->action_volume->setMenu(volume_menu_);
@@ -1381,9 +1408,14 @@ void DesktopToolBar::updateKeyCombinationsVisibility()
 //--------------------------------------------------------------------------------------------------
 void DesktopToolBar::updateVolumeLevel()
 {
+    if (volume_ > 0)
+        last_nonzero_volume_ = volume_;
+
+    volume_slider_->setEnabled(isAudioEnabled());
+    volume_label_->setEnabled(isAudioEnabled());
     int level = 3;
 
-    if (volume_ == 0)
+    if (playbackVolume() == 0)
         level = 0;
     else if (volume_ <= 33)
         level = 1;

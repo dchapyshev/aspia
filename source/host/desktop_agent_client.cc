@@ -107,7 +107,7 @@ void DesktopAgentClient::onCursorShapeData(const QByteArray& buffer)
 //--------------------------------------------------------------------------------------------------
 void DesktopAgentClient::onAudioData(const QByteArray& buffer)
 {
-    if (is_audio_paused_ || !config_.has_value() || !config_->audio_volume())
+    if (is_audio_paused_ || !requestedAudioVolume())
         return;
 
     if (overflow_state_ == proto::desktop::Overflow::STATE_CRITICAL)
