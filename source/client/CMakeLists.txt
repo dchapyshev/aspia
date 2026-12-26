@@ -77,6 +77,7 @@ list(APPEND SOURCE_CLIENT_TESTS
     desktop/management/sidebar_unittest.cc
     desktop/management/temp_host_list_model_unittest.cc
     desktop/management/user_list_model_unittest.cc
+    desktop/terminal/terminal_widget_unittest.cc
     router/router_2fa_unittest.cc
     router/router_cache_unittest.cc
     router/router_controller_unittest.cc
