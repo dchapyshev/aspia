@@ -89,6 +89,10 @@ public:
     bool isMcpEnabled() const;
     void setMcpEnabled(bool enable);
 
+    // Only one database can listen on the user's MCP channel. Empty disables automatic startup.
+    QString mcpStartupDatabase() const;
+    void setMcpStartupDatabase(const QString& id);
+
     bool isMcpAutoConfirmEnabled() const;
     void setMcpAutoConfirmEnabled(bool enable);
 

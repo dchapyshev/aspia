@@ -53,6 +53,7 @@ public slots:
     void onToolNotFound(qint64 request_id, const QString& name);
 
 signals:
+    void sig_enabled();
     void sig_enableFailed(bool busy);
     void sig_clientsChanged(const QStringList& clients);
     void sig_toolsListRequested(qint64 request_id);

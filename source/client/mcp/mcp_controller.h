@@ -195,7 +195,7 @@ public:
 
     static McpController& instance();
 
-    // A failure to turn the connector on comes as sig_enableFailed().
+    // Turning the connector on reports sig_enabled() or sig_enableFailed().
     void setEnabled(bool enable);
 
     QList<ClientInfo> clients() const;
@@ -217,6 +217,7 @@ public:
     void connectRouterHost(const HostConfig& host, proto::peer::SessionType session_type);
 
 signals:
+    void sig_enabled();
     void sig_enableFailed(bool busy);
 
     // The AI applications that are connected now. The name is empty when an application does not give it.

@@ -9438,6 +9438,11 @@ Replace the saved key and connect?</source>
         <source>The synchronized data of this device will be sent to the storage of the account &quot;%1&quot;. Continue?</source>
         <translation>此设备的同步数据将发送到帐户&quot;%1&quot;的存储中。要继续吗？</translation>
     </message>
+    <message>
+        <location filename="../client/desktop/settings_tab.ui" line="543"/>
+        <source>Enabling MCP starts the connector automatically for this database after unlock. Use the toolbar to select a different database or turn off automatic startup.</source>
+        <translation>启用 MCP 后，解锁当前数据库时会自动启动连接器。可通过工具栏改选其他数据库或关闭自动启动。</translation>
+    </message>
 </context>
 <context>
     <name>SettingsUtil</name>

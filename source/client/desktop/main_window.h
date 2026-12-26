@@ -111,6 +111,7 @@ private slots:
 
 private:
     void saveWindowState();
+    void updateMcpConnector();
     void addTab(Tab* tab, const QString& title, const QIcon& icon);
     bool tabBarHitTest(const QPoint& global_pos) const;
     void hideCloseButtonForTab(int index);

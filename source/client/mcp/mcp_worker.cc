@@ -275,6 +275,7 @@ void McpWorker::onEnable()
     }
 
     LOG(INFO) << "MCP connector started";
+    emit sig_enabled();
 }
 
 //--------------------------------------------------------------------------------------------------

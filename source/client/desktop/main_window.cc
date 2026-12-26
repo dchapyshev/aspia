@@ -53,6 +53,7 @@
 #include "client/desktop/terminal/terminal_window.h"
 #include "client/mcp/mcp_worker.h"
 #include "client/router/router_controller.h"
+#include "client/storage/database.h"
 #include "client/storage/instance_settings.h"
 #include "client/storage/profile_store.h"
 #include "client/storage/settings_store.h"
@@ -212,18 +213,31 @@ MainWindow::MainWindow(QWidget* parent)
         dialog->exec();
     }, Qt::QueuedConnection);
 
-    ui->action_mcp_connector->setVisible(mcp_controller_ != nullptr);
     if (mcp_controller_)
     {
+        connect(mcp_controller_, &McpController::sig_enabled, this, [this]()
+        {
+            ui->action_mcp_connector->setEnabled(true);
+
+            // Only remember a database that actually acquired the channel. A failed attempt
+            // in another window must not take automatic startup away from the listener.
+            if (!UserSettings().isMcpEnabled())
+                updateMcpConnector();
+            else if (ui->action_mcp_connector->isChecked())
+                UserSettings().setMcpStartupDatabase(Database::instance().guid());
+        });
         connect(mcp_controller_, &McpController::sig_enableFailed, this, [this](bool busy)
         {
+            {
+                QSignalBlocker blocker(ui->action_mcp_connector);
+                ui->action_mcp_connector->setChecked(false);
+            }
+            ui->action_mcp_connector->setEnabled(true);
+
             if (busy)
                 MsgBox::warning(this, tr("The MCP connector is already in use by another window of the application."));
             else
                 MsgBox::warning(this, tr("Unable to turn on the MCP connector."));
-
-            QSignalBlocker blocker(ui->action_mcp_connector);
-            ui->action_mcp_connector->setChecked(false);
         });
         connect(mcp_controller_, &McpController::sig_clientsChanged, this, &MainWindow::onMcpClientsChanged);
     }
@@ -251,6 +265,10 @@ MainWindow::MainWindow(QWidget* parent)
     app_lock_ = new AppLock(this);
     connect(app_lock_, &AppLock::sig_lockRequested, this, &MainWindow::onLockRequested);
     app_lock_->setTimeout(store.lockTimeout());
+
+    // The main window exists only while the database is unlocked. Reuse the toolbar's
+    // start path on startup and after unlocking so locking still stops the connector.
+    updateMcpConnector();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -509,6 +527,8 @@ void MainWindow::onSettings()
         return;
 
     SettingsTab* settings_tab = new SettingsTab(this);
+
+    connect(settings_tab, &SettingsTab::sig_mcpEnabledChanged, this, &MainWindow::updateMcpConnector);
 
     connect(settings_tab, &SettingsTab::sig_lockTimeoutChanged, this, [this]()
     {
@@ -905,7 +925,30 @@ void MainWindow::onAlwaysOnTop(bool checked)
 //--------------------------------------------------------------------------------------------------
 void MainWindow::onMcpConnector(bool enable)
 {
+    // Another instance may have revoked permission since this window was opened.
+    if (enable && !UserSettings().isMcpEnabled())
+    {
+        updateMcpConnector();
+        return;
+    }
+
+    if (enable)
+        ui->action_mcp_connector->setEnabled(false); // Wait for the worker to finish listening.
+    else
+        UserSettings().setMcpStartupDatabase(QString());
+
     mcp_controller_->setEnabled(enable);
+}
+
+//--------------------------------------------------------------------------------------------------
+void MainWindow::updateMcpConnector()
+{
+    UserSettings settings;
+    const bool allowed = mcp_controller_ && settings.isMcpEnabled();
+    ui->action_mcp_connector->setVisible(allowed);
+
+    const QString id = Database::instance().guid();
+    ui->action_mcp_connector->setChecked(allowed && !id.isEmpty() && settings.mcpStartupDatabase() == id);
 }
 
 //--------------------------------------------------------------------------------------------------
