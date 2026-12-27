@@ -18,22 +18,18 @@
 
 #include "client/workers/video_worker.h"
 
-#include <QTimer>
-
 #include "base/logging.h"
 #include "base/serialization.h"
 #include "base/codec/cursor_decoder.h"
 #include "base/codec/video_decoder.h"
-#include "base/codec/webm_file_writer.h"
-#include "base/codec/webm_video_encoder.h"
 #include "base/desktop/mouse_cursor.h"
 #include "base/threading/worker.h"
+#include "client/webm_file_writer.h"
 #include "client/workers/network_worker.h"
 
 namespace {
 
 const int kMaxDirtyRects = 1024;
-const Seconds kMaxRecordingFrameInterval{ 1 };
 
 //--------------------------------------------------------------------------------------------------
 QString recordingErrorText(WebmFileWriter::Error error)
@@ -101,15 +97,13 @@ void VideoWorker::onSetRecording(bool enable, const QString& file_path, const QS
     {
         LOG(INFO) << "Recording enabled:" << file_path;
         writer_ = std::make_unique<WebmFileWriter>(file_path, computer_name);
-        encoder_ = std::make_unique<WebmVideoEncoder>();
-        has_new_frame_ = true;
-        encode_timer_->start();
+
+        if (decoder_)
+            sendKeyFrameRequest();
     }
     else
     {
         LOG(INFO) << "Recording disabled";
-        encode_timer_->stop();
-        encoder_.reset();
         writer_.reset();
     }
 }
@@ -135,10 +129,6 @@ void VideoWorker::onPrepare()
     {
         LOG(ERROR) << "Network worker not found";
     }
-
-    encode_timer_ = new QTimer(this);
-    encode_timer_->setInterval(MilliSeconds(60));
-    connect(encode_timer_, &QTimer::timeout, this, &VideoWorker::onEncodeTimer);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -152,10 +142,6 @@ void VideoWorker::onStop()
 {
     LOG(INFO) << "Video worker stopped";
 
-    encode_timer_->stop();
-    encode_timer_.reset();
-
-    encoder_.reset();
     writer_.reset();
     decoder_.reset();
     cursor_decoder_.reset();
@@ -233,35 +219,6 @@ void VideoWorker::onAudioMessage(const QByteArray& buffer)
     }
 
     writer_->addAudioPacket(message->packet());
-}
-
-//--------------------------------------------------------------------------------------------------
-void VideoWorker::onEncodeTimer()
-{
-    if (!writer_ || !encoder_ || !decoder_ || !decoder_->frame().isValid())
-        return;
-
-    const TimePoint now = Clock::now();
-    if (!has_new_frame_ && now - last_encode_time_ < kMaxRecordingFrameInterval)
-        return;
-
-    proto::video::Packet packet;
-    if (!encoder_->encode(decoder_->frame(), &packet))
-        return;
-
-    has_new_frame_ = false;
-    last_encode_time_ = now;
-
-    writer_->addVideoPacket(packet);
-
-    const WebmFileWriter::Error error = writer_->lastError();
-    if (error != WebmFileWriter::Error::NONE)
-    {
-        LOG(ERROR) << "Recording stopped with error:" << error;
-
-        onSetRecording(false, QString(), QString());
-        emit sig_recordingStopped(recordingErrorText(error));
-    }
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -359,7 +316,19 @@ void VideoWorker::decodePacket(const proto::video::Packet& packet)
         return;
     }
 
-    has_new_frame_ = true;
+    if (writer_)
+    {
+        writer_->addVideoPacket(packet, decoder_->frame().size());
+
+        const WebmFileWriter::Error error = writer_->lastError();
+        if (error != WebmFileWriter::Error::NONE)
+        {
+            LOG(ERROR) << "Recording stopped with error:" << error;
+
+            onSetRecording(false, QString(), QString());
+            emit sig_recordingStopped(recordingErrorText(error));
+        }
+    }
 
     const int rect_count = packet.dirty_rect_size();
 

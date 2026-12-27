@@ -924,8 +924,7 @@ void DesktopWindow::onRecordingChanged(bool enable, const QString& file_path)
         video_recording->set_action(proto::user::VideoRecording::ACTION_STOPPED);
     }
 
-    // The video worker owns the output file and re-encodes decoded frames straight from their YUV
-    // form while recording is on.
+    // The video worker writes the video and audio packets of the host to a file while the recording is on.
     const QString computer_name = sessionState()->computerName();
     QMetaObject::invokeMethod(video_worker_,
         [worker = video_worker_, enable, file_path, computer_name]()

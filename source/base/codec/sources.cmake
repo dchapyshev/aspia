@@ -50,10 +50,6 @@ collect_sources(SOURCE_BASE_CODEC
     video_encoder.h
     video_encoder_aom.cc
     video_encoder_aom.h
-    webm_file_writer.cc
-    webm_file_writer.h
-    webm_video_encoder.cc
-    webm_video_encoder.h
     zstd_stream_compressor.cc
     zstd_stream_compressor.h
     zstd_stream_decompressor.cc
