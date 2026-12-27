@@ -596,12 +596,14 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
     // The time between two frames of a video is less than this.
     static const qint64 kStillTimeMs = 100;
     static const quint32 kTopOffStep = 10;
+    static const quint32 kMotionStep = 8;
 
     // Small changes do not have sufficient work for more threads.
     static const qint64 kSmallArea = 640 * 360;
     static const int kSmallAreaThreads = 4;
 
     const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
+    const bool was_motion = still_frames_ == 0;
     still_frames_ = is_top_off_frame ? still_frames_ + 1 : 0;
     const bool is_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
 
@@ -614,6 +616,15 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
         // keeps the small quantizer of the still screen, and the frame is too large for the
         // bandwidth.
         min_quantizer = max_quantizer_;
+    }
+    else if (!is_top_off_frame && was_motion)
+    {
+        // The rate control decreases the quantizer to the minimum when the bandwidth is sufficient.
+        // A small quantizer uses more CPU time and more bandwidth. Thus the minimum is larger
+        // during continuous motion, and the top-off makes the picture clear after the motion.
+        // Between two frames with a pause the top-off starts, and with this minimum the top-off
+        // is longer.
+        min_quantizer = std::min(min_quantizer_ + kMotionStep, max_quantizer_);
     }
     else if (is_still && !is_key_frame && isTopOffRequired() && frame->constUpdatedRegion().isEmpty())
     {

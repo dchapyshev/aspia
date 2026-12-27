@@ -38,11 +38,13 @@
 
 #include <algorithm>
 #include <atomic>
+#include <cmath>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <map>
 #include <memory>
+#include <numbers>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -69,18 +71,123 @@ const int kTitleHeight = 32;
 const int kTextMargin = 8;
 const int kCellWidth = 9;
 const int kCellHeight = 18;
-const int kGlyphWidth = 8;
-const int kGlyphHeight = 16;
 const int kGlyphCount = 64;
-const int kTextureSize = 256;
+
+// One pixel of an LCD has 3 subpixels in a row. A glyph also has 3 samples for each pixel in a
+// column.
+const int kSubpixels = 3;
+
+// The default filter of FreeType for the subpixels of an LCD (default_weights in ftlcdfil.c).
+const int kLcdFilter[] = { 0x08, 0x4D, 0x56, 0x4D, 0x08 };
+
+// A stem of a glyph is one pixel wide.
+const double kStrokeHalfWidth = 0.5;
+
+// The lines are as in the source files of this project. Empty lines are 17 percent of all lines.
+// Lines with one character are 18 percent. Comments are 14 percent of the other lines, and the
+// median of these lines is 41 characters.
+const int kEmptyLinePercent = 17;
+const int kOneGlyphLinePercent = 18;
+const int kCommentLinePercent = 14;
+const int kIndentColumns = 4;
+const int kIndentLevels[] = { 0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 4 };
+const int kMinLineColumns = 8;
+const int kLineColumnsRange = 46;
+const int kMaxWordColumns = 12;
 const quint32 kDragWindowSeed = 5;
 const quint32 kDialogSeed = 7;
+const quint32 kDocumentSeed = 9;
+
+// ScreenWorker does not capture while the channel holds this part of the bandwidth.
+const double kBacklogBudget = 0.25;
+
+// The default of Windows for one notch of the mouse wheel.
+const int kWheelScrollLines = 3;
+
+// Chromium scrolls 100 pixels for 3 lines (ui/events/blink/web_input_event_builders_win.cc).
+const int kBrowserNotchPixels = 100;
+
+// The animation of a wheel scroll in Chromium (cc/animation/scroll_offset_animation_curve.cc). The
+// duration is in frames of 60 Hz and decreases while the distance increases.
+const double kBezierX1 = 0.42;
+const double kBezierX2 = 0.58;
+const double kMinAnimationFrames = 6.0;
+const double kMaxAnimationFrames = 12.0;
+const double kAnimationRampStartPixels = 120.0;
+const double kAnimationRampEndPixels = 480.0;
+const double kDisplayFrameMs = 1000.0 / 60.0;
+
+// The default settings of Windows for the caret and for a key that the user holds. The sources are
+// GetCaretBlinkTime(), SPI_GETCARETWIDTH and SPI_GETKEYBOARDSPEED.
+const int kCaretBlinkMs = 530;
+const int kCaretWidth = 1;
+const int kKeyRepeatMs = 33;
+
+// The time of a video is in these parts of a second. A frame of a video with 24, 25, 30 or 60
+// frames in a second starts at a full number of these parts.
+const int kVideoTimeUnits = 600;
+
+// The video is a sequence of shots. Each shot shows a picture of |kVideoPictureSize| pixels, which
+// must be a power of 2. The camera moves across the picture, and shapes move in front of the
+// picture.
+const int kVideoPictureSize = 1024;
+const int kVideoShotUnits = kVideoTimeUnits * 5 / 2;
+const quint32 kVideoSeed = 21;
+
+// The shapes that move: their number and the limits of their radius in pixels. The limits of the
+// speed are in pixels in one second. The dimensions change this number of percent. The noise of
+// the camera adds or subtracts one level in one pixel of |kVideoNoiseDivisor|. With these numbers
+// the difference between two frames is near that of a video from a camera in the hand of an
+// operator.
+const int kVideoShapes = 3;
+const int kMinVideoShapeRadius = 40;
+const int kMaxVideoShapeRadius = 110;
+const int kMaxVideoShapeSpeedX = 90;
+const int kMaxVideoShapeSpeedY = 40;
+const int kVideoShapeScalePercent = 8;
+const int kVideoNoiseDivisor = 3;
+
+// The angle of the turn of the camera in the hand of the operator, in parts of 1000 of a radian. A
+// shape turns not more than |kMaxVideoShapeTurn| degrees in one second.
+const int kVideoRollAngle = 16;
+const int kMaxVideoShapeTurn = 40;
+
+// The disks of a picture. A disk with a radius 2 times larger occurs 8 times less frequently. With
+// these numbers the sharpness, the contrast and the spectrum of a picture are near those of a
+// video from a camera.
+const int kVideoDiskCount = 20000;
+const double kMinVideoDiskRadius = 3.0;
+const double kMaxVideoDiskRadius = 400.0;
+
+// An activity of the user starts at |kActivityStartMs| and continues for |kActivityMs|. Then the
+// encoder has |kSettleMs| for the top-off.
+const int kActivityStartMs = 100;
+const int kActivityMs = 4000;
+const int kSettleMs = 3000;
 
 const quint32 kDesktopColor = 0xFF2D5A88;
 const quint32 kTaskbarColor = 0xFF1E1E1E;
 const quint32 kTitleColor = 0xFFDDDDDD;
 const quint32 kWindowColor = 0xFFFFFFFF;
-const quint32 kTextColor = 0xFF202020;
+
+// The colors of the default light theme of VS Code (light_vs.json, light_plus.json and
+// light_modern.json in theme-defaults). A type of word that is more frequent in a source file has
+// more entries in the table.
+const quint32 kTextColor = 0xFF3B3B3B;
+const quint32 kVariableColor = 0xFF001080;
+const quint32 kFunctionColor = 0xFF795E26;
+const quint32 kTypeColor = 0xFF267F99;
+const quint32 kKeywordColor = 0xFF0000FF;
+const quint32 kControlColor = 0xFFAF00DB;
+const quint32 kStringColor = 0xFFA31515;
+const quint32 kNumberColor = 0xFF098658;
+const quint32 kCommentColor = 0xFF008000;
+const quint32 kWordColors[] =
+{
+    kVariableColor, kVariableColor, kVariableColor, kVariableColor, kVariableColor, kVariableColor,
+    kVariableColor, kTextColor, kTextColor, kTextColor, kTextColor, kFunctionColor, kFunctionColor,
+    kTypeColor, kTypeColor, kKeywordColor, kKeywordColor, kControlColor, kStringColor, kNumberColor
+};
 
 const QRect kTaskbarRect(0, 1040, 1920, 40);
 const QRect kEditorRect(60, 40, 1100, 960);
@@ -134,30 +241,39 @@ public:
     Frame* frame() const { return frame_.get(); }
 
     void typeChar();
+    bool showCaret(bool is_shown);
     void scrollEditor();
+    bool scrollEditorTo(int offset);
     void switchEditorPage();
     void dragWindow();
+    bool moveDragWindowTo(const QPoint& pos);
     void playVideo();
+    bool showVideoFrame(int index, int frame_rate);
     void showWindow(const WindowStep& step);
 
 private:
     quint32* pixels(int x, int y) const;
     void fillRect(const QRect& rect, quint32 color);
-    void drawGlyph(const QPoint& pos, int index);
+    void createGlyph(int index, PseudoRandom* random);
+    void drawGlyph(const QPoint& pos, int index, quint32 color = kTextColor);
     void drawTextLine(const QRect& rect, PseudoRandom* random);
     void drawWindow(const QRect& rect, quint32 seed);
     void drawVideo();
 
     std::unique_ptr<Frame> frame_;
+    QRect clip_;
     PseudoRandom random_;
-    quint8 glyphs_[kGlyphCount][kGlyphHeight];
-    std::vector<quint8> texture_;
+
+    // The part of each subpixel that the glyph covers.
+    quint8 glyphs_[kGlyphCount][kCellHeight][kCellWidth][kSubpixels];
     int type_line_ = 0;
     int type_column_ = 0;
     int type_word_left_ = 0;
+    bool is_caret_shown_ = false;
+    int scroll_offset_ = -1;
     QRect drag_rect_;
     QPoint drag_step_;
-    int video_frame_ = 0;
+    int video_position_ = 0;
 
     Q_DISABLE_COPY_MOVE(Screen)
 };
@@ -241,6 +357,142 @@ struct SessionStartResult
     size_t bytes = 0;
 };
 
+// A group of |notches| of the mouse wheel with |notch_ms| between them. The next group starts
+// |gap_ms| after the last notch.
+struct WheelPattern
+{
+    const char* name;
+    int notches;
+    int notch_ms;
+    int gap_ms;
+};
+
+// Position of a page that the mouse wheel scrolls. Without |smooth| one notch moves the page
+// immediately, as a text editor does. With |smooth| the page moves as a page in Chromium.
+class ScrollModel
+{
+public:
+    explicit ScrollModel(bool smooth)
+        : smooth_(smooth)
+    {
+        // Nothing
+    }
+
+    void addNotch(double time_ms);
+    int position(double time_ms) const;
+    bool isMoving(double time_ms) const { return time_ms < start_ms_ + duration_ms_; }
+
+private:
+    double value(double time_ms) const;
+    double velocity(double time_ms) const;
+
+    const bool smooth_;
+    double initial_ = 0;
+    double target_ = 0;
+    double start_ms_ = 0;
+    double duration_ms_ = 0;
+
+    // The slope of the curve at its start. A new notch keeps the velocity of the page.
+    double slope_ = 0;
+};
+
+// An activity of the user. The frame rate of the capture does not change the activity.
+class Activity
+{
+public:
+    virtual ~Activity() = default;
+
+    // Changes |screen| to its condition at |time_ms|. Gives true if the picture changed.
+    virtual bool update(Screen* screen, int time_ms) = 0;
+
+    // Gives true if the picture does not change after |time_ms|.
+    virtual bool isFinished(int time_ms) const { return time_ms >= kActivityStartMs + kActivityMs; }
+};
+
+// The mouse wheel scrolls the editor.
+class ScrollActivity final : public Activity
+{
+public:
+    ScrollActivity(bool smooth, const WheelPattern& pattern);
+
+    bool update(Screen* screen, int time_ms) final;
+    bool isFinished(int time_ms) const final;
+
+private:
+    ScrollModel model_;
+    std::vector<double> notches_;
+    size_t next_notch_ = 0;
+};
+
+// The user types a character each |key_ms|. The caret blinks while the user does not type. If
+// |key_ms| is 0, there is only the caret.
+class TypingActivity final : public Activity
+{
+public:
+    explicit TypingActivity(int key_ms)
+        : key_ms_(key_ms)
+    {
+        // Nothing
+    }
+
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const int key_ms_;
+    int next_key_ms_ = kActivityStartMs;
+    int last_key_ms_ = 0;
+};
+
+// The user moves a window between two points and back. One move continues for |move_ms|, then the
+// window does not move for |pause_ms|.
+class DragActivity final : public Activity
+{
+public:
+    DragActivity(int move_ms, int pause_ms)
+        : move_ms_(move_ms),
+          pause_ms_(pause_ms)
+    {
+        // Nothing
+    }
+
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const int move_ms_;
+    const int pause_ms_;
+};
+
+// A player shows a video that has |frame_rate| frames in a second.
+class VideoActivity final : public Activity
+{
+public:
+    explicit VideoActivity(int frame_rate)
+        : frame_rate_(frame_rate)
+    {
+        // Nothing
+    }
+
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const int frame_rate_;
+};
+
+struct ActivityResult
+{
+    int changed_frames = 0;
+    int top_off_frames = 0;
+    int skipped_ticks = 0;
+    double bytes = 0;
+    double encode_ms = 0;
+    double max_encode_ms = 0;
+    CpuUsage cpu;
+    double changed_psnr = 0;
+    double min_changed_psnr = 100;
+    double sharp_ms = 0;
+    double last_psnr = 0;
+};
+
 struct WindowSwitchResult
 {
     int count = 0;
@@ -262,42 +514,14 @@ QRect textArea(const QRect& window)
 //--------------------------------------------------------------------------------------------------
 Screen::Screen()
     : frame_(FrameAligned::create(kScreenSize, 32)),
+      clip_(QPoint(0, 0), kScreenSize),
       random_(1),
       drag_rect_(kDragArea.topLeft() + QPoint(20, 20), kDragWindowSize),
       drag_step_(14, 9)
 {
     PseudoRandom glyph_random(2);
     for (int i = 0; i < kGlyphCount; ++i)
-    {
-        for (int row = 0; row < kGlyphHeight; ++row)
-            glyphs_[i][row] = (row < 3 || row > 12) ? 0 : static_cast<quint8>(glyph_random.next() & 0x7E);
-    }
-
-    PseudoRandom texture_random(3);
-    std::vector<quint8> noise(kTextureSize * kTextureSize);
-    for (quint8& value : noise)
-        value = static_cast<quint8>(texture_random.next() >> 24);
-
-    texture_.resize(noise.size());
-    for (int y = 0; y < kTextureSize; ++y)
-    {
-        for (int x = 0; x < kTextureSize; ++x)
-        {
-            int sum = 0;
-            for (int dy = -2; dy <= 2; ++dy)
-            {
-                for (int dx = -2; dx <= 2; ++dx)
-                {
-                    const int index = ((y + dy) & (kTextureSize - 1)) * kTextureSize + ((x + dx) & (kTextureSize - 1));
-                    sum += noise[static_cast<size_t>(index)];
-                }
-            }
-
-            // The blur leaves little contrast, so it is stretched back.
-            texture_[static_cast<size_t>(y * kTextureSize + x)] =
-                static_cast<quint8>(std::clamp((sum / 25 - 128) * 4 + 128, 0, 255));
-        }
-    }
+        createGlyph(i, &glyph_random);
 
     fillRect(QRect(QPoint(0, 0), kScreenSize), kDesktopColor);
     fillRect(kTaskbarRect, kTaskbarColor);
@@ -313,6 +537,8 @@ Screen::Screen()
 //--------------------------------------------------------------------------------------------------
 void Screen::typeChar()
 {
+    showCaret(false);
+
     const QRect text_area = textArea(kEditorRect);
     const int top = text_area.top() + type_line_ * kCellHeight;
 
@@ -344,6 +570,25 @@ void Screen::typeChar()
 }
 
 //--------------------------------------------------------------------------------------------------
+// Shows or hides the caret at the position of the next character. Gives false if the caret is in
+// this condition.
+bool Screen::showCaret(bool is_shown)
+{
+    if (is_shown == is_caret_shown_)
+        return false;
+
+    is_caret_shown_ = is_shown;
+
+    const QRect text_area = textArea(kEditorRect);
+    const QRect caret(text_area.left() + type_column_ * kCellWidth, text_area.top() + type_line_ * kCellHeight,
+                      kCaretWidth, kCellHeight);
+
+    fillRect(caret, is_shown ? kTextColor : kWindowColor);
+    *frame_->updatedRegion() += caret;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void Screen::scrollEditor()
 {
     const QRect text_area = textArea(kEditorRect);
@@ -355,6 +600,34 @@ void Screen::scrollEditor()
     drawTextLine(QRect(text_area.left(), text_area.bottom() + 1 - kCellHeight, text_area.width(), kCellHeight),
                  &random_);
     *frame_->updatedRegion() += text_area;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Shows the document of the editor from the pixel row |offset|. A line of the document depends only
+// on its number. Gives false if the editor shows this position.
+bool Screen::scrollEditorTo(int offset)
+{
+    if (offset == scroll_offset_)
+        return false;
+
+    scroll_offset_ = offset;
+
+    const QRect text_area = textArea(kEditorRect);
+    clip_ = text_area;
+
+    for (int line = offset / kCellHeight; line * kCellHeight - offset < text_area.height(); ++line)
+    {
+        PseudoRandom line_random((kDocumentSeed + static_cast<quint32>(line) * 2654435761u) | 1);
+        drawTextLine(QRect(text_area.left(), text_area.top() + line * kCellHeight - offset,
+                           text_area.width(), kCellHeight),
+                     &line_random);
+    }
+
+    clip_ = QRect(QPoint(0, 0), kScreenSize);
+
+    // The capturer gives the full area of the window that scrolls.
+    *frame_->updatedRegion() += text_area;
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -389,11 +662,44 @@ void Screen::dragWindow()
 }
 
 //--------------------------------------------------------------------------------------------------
+// Gives false if the window is at |pos|.
+bool Screen::moveDragWindowTo(const QPoint& pos)
+{
+    if (pos == drag_rect_.topLeft())
+        return false;
+
+    const QRect old_rect = drag_rect_;
+    drag_rect_.moveTo(pos);
+
+    fillRect(old_rect, kDesktopColor);
+    drawWindow(drag_rect_, kDragWindowSeed);
+
+    *frame_->updatedRegion() += old_rect;
+    *frame_->updatedRegion() += drag_rect_;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void Screen::playVideo()
 {
-    ++video_frame_;
+    video_position_ += kVideoTimeUnits / kFrameRate;
     drawVideo();
     *frame_->updatedRegion() += kVideoRect;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Shows the frame |index| of a video that has |frame_rate| frames in a second. Gives false if the
+// player shows this frame.
+bool Screen::showVideoFrame(int index, int frame_rate)
+{
+    const int position = index * kVideoTimeUnits / frame_rate;
+    if (position == video_position_)
+        return false;
+
+    video_position_ = position;
+    drawVideo();
+    *frame_->updatedRegion() += kVideoRect;
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -420,45 +726,214 @@ quint32* Screen::pixels(int x, int y) const
 //--------------------------------------------------------------------------------------------------
 void Screen::fillRect(const QRect& rect, quint32 color)
 {
-    for (int y = rect.top(); y <= rect.bottom(); ++y)
-        std::fill_n(pixels(rect.left(), y), rect.width(), color);
+    const QRect clipped = rect & clip_;
+
+    for (int y = clipped.top(); y <= clipped.bottom(); ++y)
+        std::fill_n(pixels(clipped.left(), y), clipped.width(), color);
 }
 
 //--------------------------------------------------------------------------------------------------
-void Screen::drawGlyph(const QPoint& pos, int index)
+// Makes a glyph from strokes, as a font with antialiasing for an LCD draws a letter. The strokes
+// are not the strokes of a real letter, but the stems, the bars and the edges are the same.
+void Screen::createGlyph(int index, PseudoRandom* random)
 {
-    fillRect(QRect(pos, QSize(kCellWidth, kCellHeight)), kWindowColor);
-
-    for (int row = 0; row < kGlyphHeight; ++row)
+    struct Stroke
     {
-        quint32* line = pixels(pos.x(), pos.y() + row);
+        double x1;
+        double y1;
+        double x2;
+        double y2;
+    };
 
-        for (int column = 0; column < kGlyphWidth; ++column)
+    // The positions are in pixels of the cell.
+    const double kLeft = 1.5;
+    const double kCenter = 4.5;
+    const double kRight = 7.5;
+
+    // A horizontal stroke is in the middle of a pixel row, because the font does not have
+    // antialiasing between the rows.
+    const double kAscender = 3.5;
+    const double kXHeight = 7.5;
+    const double kMiddle = 10.5;
+    const double kBaseline = 13.5;
+    const double kDescender = 16.5;
+
+    // Most glyphs are small letters. Some have an ascender or a descender, and some are capital
+    // letters or digits.
+    const int kind = random->range(0, 11);
+    const double top = (kind >= 9) ? kAscender : kXHeight;
+    const double left_top = (kind >= 6 && kind != 8) ? kAscender : kXHeight;
+    const double right_bottom = (kind == 8) ? kDescender : kBaseline;
+
+    const Stroke letter_strokes[] =
+    {
+        { kLeft, left_top, kLeft, kBaseline },
+        { kRight, top, kRight, right_bottom },
+        { kCenter, top, kCenter, kBaseline },
+        { kLeft, top, kRight, top },
+        { kLeft, kMiddle, kRight, kMiddle },
+        { kLeft, kBaseline, kRight, kBaseline },
+        { kLeft, top, kRight, kBaseline },
+        { kRight, top, kLeft, kBaseline },
+        { kLeft, top + 2.0, kCenter, top },
+        { kCenter, top, kRight, top + 2.0 }
+    };
+    const Stroke punctuation_strokes[] =
+    {
+        { kCenter, kBaseline - 0.5, kCenter, kBaseline },
+        { kCenter, kAscender, kCenter, kDescender },
+        { kLeft, kMiddle, kRight, kMiddle },
+        { kRight, kAscender, kLeft, kBaseline }
+    };
+
+    std::vector<Stroke> strokes;
+
+    if (kind == 11)
+    {
+        strokes.emplace_back(punctuation_strokes[random->range(0, 3)]);
+    }
+    else
+    {
+        const int count = random->range(2, 4);
+
+        for (int i = 0; i < count; ++i)
         {
-            if (glyphs_[index][row] & (1 << column))
-                line[column] = kTextColor;
+            const int stroke = random->range(0, 8);
+            strokes.emplace_back(letter_strokes[stroke]);
+
+            // The two last strokes together are an arch.
+            if (stroke == 8)
+                strokes.emplace_back(letter_strokes[9]);
+        }
+    }
+
+    const int sample_columns = kCellWidth * kSubpixels;
+    std::vector<int> coverage(static_cast<size_t>(kCellHeight * sample_columns));
+
+    for (int sample_row = 0; sample_row < kCellHeight * kSubpixels; ++sample_row)
+    {
+        for (int sample_column = 0; sample_column < sample_columns; ++sample_column)
+        {
+            const double x = (sample_column + 0.5) / kSubpixels;
+            const double y = (sample_row + 0.5) / kSubpixels;
+
+            for (const Stroke& stroke : strokes)
+            {
+                const double dx = stroke.x2 - stroke.x1;
+                const double dy = stroke.y2 - stroke.y1;
+                const double position =
+                    std::clamp(((x - stroke.x1) * dx + (y - stroke.y1) * dy) / (dx * dx + dy * dy), 0.0, 1.0);
+
+                if (std::hypot(x - stroke.x1 - position * dx, y - stroke.y1 - position * dy) <= kStrokeHalfWidth)
+                {
+                    ++coverage[static_cast<size_t>(sample_row / kSubpixels * sample_columns + sample_column)];
+                    break;
+                }
+            }
+        }
+    }
+
+    for (int row = 0; row < kCellHeight; ++row)
+    {
+        for (int column = 0; column < sample_columns; ++column)
+        {
+            int sum = 0;
+
+            for (int i = 0; i < static_cast<int>(std::size(kLcdFilter)); ++i)
+            {
+                const int source = column + i - static_cast<int>(std::size(kLcdFilter)) / 2;
+                if (source >= 0 && source < sample_columns)
+                    sum += kLcdFilter[i] * coverage[static_cast<size_t>(row * sample_columns + source)];
+            }
+
+            // The sum of the filter is 256, and the coverage is not more than |kSubpixels|.
+            glyphs_[index][row][column / kSubpixels][column % kSubpixels] =
+                static_cast<quint8>(sum * 255 / (256 * kSubpixels));
         }
     }
 }
 
 //--------------------------------------------------------------------------------------------------
+void Screen::drawGlyph(const QPoint& pos, int index, quint32 color)
+{
+    fillRect(QRect(pos, QSize(kCellWidth, kCellHeight)), kWindowColor);
+
+    for (int row = 0; row < kCellHeight; ++row)
+    {
+        const int y = pos.y() + row;
+        if (y < clip_.top() || y > clip_.bottom())
+            continue;
+
+        quint32* line = pixels(pos.x(), y);
+
+        for (int column = 0; column < kCellWidth; ++column)
+        {
+            const int x = pos.x() + column;
+            if (x < clip_.left() || x > clip_.right())
+                continue;
+
+            // The subpixels of a pixel are red, green and blue from left to right.
+            quint32 pixel = 0xFF000000;
+
+            for (int i = 0; i < kSubpixels; ++i)
+            {
+                const int shift = 16 - 8 * i;
+                const int from = static_cast<int>((kWindowColor >> shift) & 0xFF);
+                const int to = static_cast<int>((color >> shift) & 0xFF);
+
+                pixel |= static_cast<quint32>(from + (to - from) * glyphs_[index][row][column][i] / 255) << shift;
+            }
+
+            line[column] = pixel;
+        }
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+// Draws a line of a source file: an indent and words of different colors.
 void Screen::drawTextLine(const QRect& rect, PseudoRandom* random)
 {
     fillRect(rect, kWindowColor);
 
-    const int length = random->range(0, rect.width() / kCellWidth);
-    int word_left = random->range(2, 9);
+    const int line_type = random->range(0, 99);
+    if (line_type < kEmptyLinePercent)
+        return;
 
-    for (int column = 0; column < length; ++column)
+    const int level = kIndentLevels[random->range(0, static_cast<int>(std::size(kIndentLevels)) - 1)];
+    const int first_column = level * kIndentColumns;
+
+    // A brace.
+    if (line_type < kEmptyLinePercent + kOneGlyphLinePercent)
+    {
+        drawGlyph(QPoint(rect.left() + first_column * kCellWidth, rect.top()), random->range(0, kGlyphCount - 1));
+        return;
+    }
+
+    // A half of the lines is long.
+    const int columns = kMinLineColumns + random->range(0, kLineColumnsRange) +
+                        random->range(0, kLineColumnsRange) * random->range(0, 1);
+    const int last_column = std::min(rect.width() / kCellWidth, first_column + columns);
+    const bool is_comment = random->range(0, 99) < kCommentLinePercent;
+
+    quint32 color = kCommentColor;
+    int word_left = 0;
+
+    for (int column = first_column; column < last_column; ++column)
     {
         if (word_left == 0)
         {
-            word_left = random->range(2, 9);
-            continue;
+            word_left = random->range(2, kMaxWordColumns);
+
+            if (!is_comment)
+                color = kWordColors[random->range(0, static_cast<int>(std::size(kWordColors)) - 1)];
+
+            // The space before the word.
+            if (column != first_column)
+                continue;
         }
 
         --word_left;
-        drawGlyph(QPoint(rect.left() + column * kCellWidth, rect.top()), random->range(0, kGlyphCount - 1));
+        drawGlyph(QPoint(rect.left() + column * kCellWidth, rect.top()), random->range(0, kGlyphCount - 1), color);
     }
 }
 
@@ -476,23 +951,289 @@ void Screen::drawWindow(const QRect& rect, quint32 seed)
 }
 
 //--------------------------------------------------------------------------------------------------
+// Makes a picture of the "dead leaves" model: disks of random colors, and each disk hides parts of
+// the disks before this disk. Such a picture has flat areas, edges and details of all dimensions, as
+// a photograph has. The picture continues at its opposite edge.
+std::vector<quint8> createVideoPicture(quint32 seed)
+{
+    const int size = kVideoPictureSize;
+    const int mask = size - 1;
+    const double min_term = 1.0 / (kMinVideoDiskRadius * kMinVideoDiskRadius);
+    const double max_term = 1.0 / (kMaxVideoDiskRadius * kMaxVideoDiskRadius);
+
+    std::vector<quint8> picture(static_cast<size_t>(size * size * 3), 128);
+    PseudoRandom random(seed);
+
+    for (int i = 0; i < kVideoDiskCount; ++i)
+    {
+        const double part = random.next() / 4294967296.0;
+        const double radius = 1.0 / std::sqrt(min_term - part * (min_term - max_term));
+        const int center_x = random.range(0, mask);
+        const int center_y = random.range(0, mask);
+
+        // The color of a disk is near the color that the picture has at the center of the disk. A
+        // large disk changes the color more than a small disk, thus the picture has large areas of
+        // one tone with small details.
+        const int luma_range = std::min(110, 12 + static_cast<int>(radius));
+        const int chroma_range = std::min(27, 4 + static_cast<int>(radius * 0.3));
+        const int luma = random.range(-luma_range, luma_range);
+        const int red = luma + random.range(-chroma_range, chroma_range);
+        const int green = luma + random.range(-chroma_range / 2, chroma_range / 2);
+        const int blue = luma + random.range(-chroma_range, chroma_range);
+        const int change[] = { red, green, blue };
+        const quint8* center = &picture[static_cast<size_t>((center_y * size + center_x) * 3)];
+        int color[3];
+
+        for (int channel = 0; channel < 3; ++channel)
+            color[channel] = std::clamp(center[channel] + change[channel], 16, 235);
+
+        // The light changes across the disk.
+        const int shade_x = random.range(-24, 24);
+        const int shade_y = random.range(-24, 24);
+        const int reach = static_cast<int>(radius) + 1;
+
+        for (int dy = -reach; dy <= reach; ++dy)
+        {
+            quint8* line = &picture[static_cast<size_t>(((center_y + dy) & mask) * size * 3)];
+
+            for (int dx = -reach; dx <= reach; ++dx)
+            {
+                // The edge of the disk has antialiasing.
+                const int cover =
+                    static_cast<int>(std::clamp(radius - std::hypot(dx, dy) + 0.5, 0.0, 1.0) * 256.0);
+                if (cover == 0)
+                    continue;
+
+                const int shade = static_cast<int>((dx * shade_x + dy * shade_y) / radius);
+                quint8* pixel = line + ((center_x + dx) & mask) * 3;
+
+                for (int channel = 0; channel < 3; ++channel)
+                {
+                    const int to = std::clamp(color[channel] + shade, 0, 255);
+                    pixel[channel] = static_cast<quint8>(pixel[channel] + (to - pixel[channel]) * cover / 256);
+                }
+            }
+        }
+    }
+
+    return picture;
+}
+
+//--------------------------------------------------------------------------------------------------
+// The pictures are the same in each Screen, thus they are made one time.
+const std::vector<quint8>& videoPicture(int index)
+{
+    static const std::vector<quint8> pictures[] =
+    {
+        createVideoPicture(kVideoSeed), createVideoPicture(kVideoSeed + 1)
+    };
+
+    return pictures[index];
+}
+
+//--------------------------------------------------------------------------------------------------
+// Gives the color of |picture| at a position between its pixels.
+void sampleVideoPicture(const std::vector<quint8>& picture, double x, double y, int* color)
+{
+    const int size = kVideoPictureSize;
+    const int mask = size - 1;
+    const double floor_x = std::floor(x);
+    const double floor_y = std::floor(y);
+    const int weight_x = static_cast<int>((x - floor_x) * 256.0);
+    const int weight_y = static_cast<int>((y - floor_y) * 256.0);
+    const int left = (static_cast<int>(floor_x) & mask) * 3;
+    const int right = ((static_cast<int>(floor_x) + 1) & mask) * 3;
+    const quint8* top = &picture[static_cast<size_t>((static_cast<int>(floor_y) & mask) * size * 3)];
+    const quint8* bottom = &picture[static_cast<size_t>(((static_cast<int>(floor_y) + 1) & mask) * size * 3)];
+
+    for (int i = 0; i < 3; ++i)
+    {
+        const int top_color = top[left + i] * (256 - weight_x) + top[right + i] * weight_x;
+        const int bottom_color = bottom[left + i] * (256 - weight_x) + bottom[right + i] * weight_x;
+
+        color[i] = (top_color * (256 - weight_y) + bottom_color * weight_y) >> 16;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+// The position of a point that moves between 0 and |range| and back.
+double bounce(double position, double range)
+{
+    const double remainder = std::fmod(std::abs(position), 2.0 * range);
+    return (remainder <= range) ? remainder : 2.0 * range - remainder;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Draws the frame of the video at |video_position_|. The picture depends only on the time, thus
+// the frame rate of the video does not change the speed of the motion. In the even shots the camera
+// moves in the hand of an operator. In the odd shots the camera does not move.
 void Screen::drawVideo()
 {
-    const int offset_x = video_frame_ * 3;
-    const int offset_y = video_frame_ * 2;
-    const int brightness = video_frame_ % 48 - 24;
+    const int width = kVideoRect.width();
+    const int height = kVideoRect.height();
+    const int shot = video_position_ / kVideoShotUnits;
+    const double seconds = static_cast<double>(video_position_ % kVideoShotUnits) / kVideoTimeUnits;
+    const double turn = 2.0 * std::numbers::pi * seconds;
+    const bool is_camera_moving = shot % 2 == 0;
 
-    for (int y = 0; y < kVideoRect.height(); ++y)
+    PseudoRandom random(kVideoSeed + 2 + static_cast<quint32>(shot));
+
+    double left = random.range(0, kVideoPictureSize - 1);
+    double top = random.range(0, kVideoPictureSize - 1);
+    const int pan_x = random.range(-24, 24);
+    const int pan_y = random.range(-8, 8);
+    const int zoom_change = random.range(-20, 20);
+    double zoom = 1.0;
+
+    if (is_camera_moving)
+    {
+        // The pan is in pixels in one second. The zoom changes not more than 2 percent in one
+        // second. The hand moves the camera some pixels and back.
+        left += pan_x * seconds + 2.0 * std::sin(turn * 0.9);
+        top += pan_y * seconds + 1.5 * std::sin(turn * 1.3);
+        zoom += zoom_change / 1000.0 * seconds;
+    }
+
+    // The camera also turns in the hand, thus the motion of the picture is not only a shift.
+    const double roll = is_camera_moving ? kVideoRollAngle / 1000.0 * std::sin(turn * 0.7) : 0.0;
+    const double step_x = std::cos(roll) * zoom;
+    const double step_y = std::sin(roll) * zoom;
+
+    const std::vector<quint8>& picture = videoPicture(shot % 2);
+    const int mask = kVideoPictureSize - 1;
+
+    // The positions in the picture are fixed point numbers with 16 bits after the point. The
+    // offset keeps the positions positive.
+    const double offset = kVideoPictureSize * 16.0;
+    const qint64 fixed_step_x = std::llround(step_x * 65536.0);
+    const qint64 fixed_step_y = std::llround(step_y * 65536.0);
+
+    for (int y = 0; y < height; ++y)
+    {
+        const int dy = y - height / 2;
+        qint64 picture_x = std::llround((left + offset - width / 2 * step_x - dy * step_y) * 65536.0);
+        qint64 picture_y = std::llround((top + offset - width / 2 * step_y + dy * step_x) * 65536.0);
+
+        quint32* line = pixels(kVideoRect.left(), kVideoRect.top() + y);
+
+        for (int x = 0; x < width; ++x)
+        {
+            const int weight_x = static_cast<int>((picture_x >> 8) & 0xFF);
+            const int weight_y = static_cast<int>((picture_y >> 8) & 0xFF);
+            const int left_offset = (static_cast<int>(picture_x >> 16) & mask) * 3;
+            const int right_offset = ((static_cast<int>(picture_x >> 16) + 1) & mask) * 3;
+            const int row = static_cast<int>(picture_y >> 16);
+            const quint8* top_line = &picture[static_cast<size_t>((row & mask) * kVideoPictureSize * 3)];
+            const quint8* bottom_line = &picture[static_cast<size_t>(((row + 1) & mask) * kVideoPictureSize * 3)];
+            quint32 pixel = 0xFF000000;
+
+            for (int i = 0; i < 3; ++i)
+            {
+                const int top_color =
+                    top_line[left_offset + i] * (256 - weight_x) + top_line[right_offset + i] * weight_x;
+                const int bottom_color =
+                    bottom_line[left_offset + i] * (256 - weight_x) + bottom_line[right_offset + i] * weight_x;
+
+                pixel |= static_cast<quint32>((top_color * (256 - weight_y) + bottom_color * weight_y) >> 16)
+                         << (16 - 8 * i);
+            }
+
+            line[x] = pixel;
+            picture_x += fixed_step_x;
+            picture_y += fixed_step_y;
+        }
+    }
+
+    // The shapes have the texture of the other picture.
+    const std::vector<quint8>& shape_picture = videoPicture((shot + 1) % 2);
+
+    for (int shape = 0; shape < kVideoShapes; ++shape)
+    {
+        const int start_x = random.range(0, width);
+        const int start_y = random.range(0, height);
+        const int speed_x = random.range(-kMaxVideoShapeSpeedX, kMaxVideoShapeSpeedX);
+        const int speed_y = random.range(-kMaxVideoShapeSpeedY, kMaxVideoShapeSpeedY);
+        const int picture_x = random.range(0, kVideoPictureSize - 1);
+        const int picture_y = random.range(0, kVideoPictureSize - 1);
+        const double angle =
+            random.range(-kMaxVideoShapeTurn, kMaxVideoShapeTurn) * seconds * std::numbers::pi / 180.0;
+        const double angle_cos = std::cos(angle);
+        const double angle_sin = std::sin(angle);
+
+        // The dimensions change as the dimensions of a person that walks.
+        const double scale = 1.0 + kVideoShapeScalePercent / 100.0 * std::sin(turn * 1.7 + shape);
+        const double radius_x = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) * scale;
+        const double radius_y = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) / scale;
+        const double center_x = bounce(start_x + speed_x * seconds, width);
+        const double center_y = bounce(start_y + speed_y * seconds, height);
+
+        const int first_row = std::max(0, static_cast<int>(center_y - radius_y) - 1);
+        const int last_row = std::min(height - 1, static_cast<int>(center_y + radius_y) + 1);
+        const int first_column = std::max(0, static_cast<int>(center_x - radius_x) - 1);
+        const int last_column = std::min(width - 1, static_cast<int>(center_x + radius_x) + 1);
+
+        for (int y = first_row; y <= last_row; ++y)
+        {
+            quint32* line = pixels(kVideoRect.left(), kVideoRect.top() + y);
+
+            for (int x = first_column; x <= last_column; ++x)
+            {
+                const double distance = std::hypot((x - center_x) / radius_x, (y - center_y) / radius_y);
+
+                // The edge of the shape is soft for 2 pixels.
+                const int cover = static_cast<int>(
+                    std::clamp((1.0 - distance) * std::min(radius_x, radius_y) / 2.0 + 0.5, 0.0, 1.0) * 256.0);
+                if (cover == 0)
+                    continue;
+
+                int color[3];
+                const double dx = x - center_x;
+                const double dy = y - center_y;
+                sampleVideoPicture(shape_picture, picture_x + dx * angle_cos - dy * angle_sin,
+                                   picture_y + dx * angle_sin + dy * angle_cos, color);
+
+                quint32 pixel = 0xFF000000;
+
+                for (int i = 0; i < 3; ++i)
+                {
+                    const int shift = 16 - 8 * i;
+                    const int from = static_cast<int>((line[x] >> shift) & 0xFF);
+
+                    pixel |= static_cast<quint32>(from + (color[i] - from) * cover / 256) << shift;
+                }
+
+                line[x] = pixel;
+            }
+        }
+    }
+
+    // The noise of the camera. The noise of a frame depends only on the time of the frame.
+    quint32 noise = (static_cast<quint32>(video_position_) + 1) * 2654435761u | 1;
+
+    for (int y = 0; y < height; ++y)
     {
         quint32* line = pixels(kVideoRect.left(), kVideoRect.top() + y);
-        const quint8* texture_line =
-            &texture_[static_cast<size_t>(((y + offset_y) % kTextureSize) * kTextureSize)];
 
-        for (int x = 0; x < kVideoRect.width(); ++x)
+        for (int x = 0; x < width; ++x)
         {
-            const quint32 value = static_cast<quint32>(
-                std::clamp(texture_line[(x + offset_x) % kTextureSize] + brightness, 0, 255));
-            line[x] = 0xFF000000 | (value << 16) | ((value * 3 / 4 + 32) << 8) | (255 - value);
+            noise ^= noise << 13;
+            noise ^= noise >> 17;
+            noise ^= noise << 5;
+
+            if ((noise >> 8) % static_cast<quint32>(kVideoNoiseDivisor) != 0)
+                continue;
+
+            const int change = (noise & 1) ? 1 : -1;
+            quint32 pixel = 0xFF000000;
+
+            for (int i = 0; i < 3; ++i)
+            {
+                const int shift = 16 - 8 * i;
+                pixel |= static_cast<quint32>(std::clamp(static_cast<int>((line[x] >> shift) & 0xFF) + change, 0, 255))
+                         << shift;
+            }
+
+            line[x] = pixel;
         }
     }
 }
@@ -573,6 +1314,257 @@ double framePsnr(const Frame& frame, const VideoDecoder::YuvView& decoded, std::
                             decoded.planeData(1), decoded.planeStride(1),
                             decoded.planeData(2), decoded.planeStride(2),
                             width, height);
+}
+
+//--------------------------------------------------------------------------------------------------
+// PSNR of |rect| only. The coordinates, the width and the height of |rect| must be even numbers.
+double areaPsnr(const Frame& frame, const VideoDecoder::YuvView& decoded, const QRect& rect,
+                std::vector<quint8>* buffer)
+{
+    const int width = rect.width();
+    const int height = rect.height();
+    const int uv_width = width / 2;
+    const int uv_height = height / 2;
+
+    buffer->resize(static_cast<size_t>(width * height + 2 * uv_width * uv_height));
+    quint8* y_data = buffer->data();
+    quint8* u_data = y_data + width * height;
+    quint8* v_data = u_data + uv_width * uv_height;
+
+    libyuv::ARGBToI420(frame.frameDataAtPos(rect.topLeft()), frame.stride(),
+                       y_data, width,
+                       u_data, uv_width,
+                       v_data, uv_width,
+                       width, height);
+
+    const int y_offset = rect.top() * decoded.planeStride(0) + rect.left();
+    const int u_offset = rect.top() / 2 * decoded.planeStride(1) + rect.left() / 2;
+    const int v_offset = rect.top() / 2 * decoded.planeStride(2) + rect.left() / 2;
+
+    return libyuv::I420Psnr(y_data, width,
+                            u_data, uv_width,
+                            v_data, uv_width,
+                            decoded.planeData(0) + y_offset, decoded.planeStride(0),
+                            decoded.planeData(1) + u_offset, decoded.planeStride(1),
+                            decoded.planeData(2) + v_offset, decoded.planeStride(2),
+                            width, height);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The frame rate that ScreenWorker sets for the bandwidth (frameRateLimit() with the default
+// limits).
+int captureFrameRate(qint64 bandwidth)
+{
+    if (bandwidth < 70 * 1024)
+        return 10;
+    if (bandwidth < 150 * 1024)
+        return 14;
+    if (bandwidth < 300 * 1024)
+        return 16;
+    if (bandwidth < 500 * 1024)
+        return 18;
+    if (bandwidth < 1024 * 1024)
+        return 20;
+    if (bandwidth < 2048 * 1024)
+        return 24;
+    return 30;
+}
+
+//--------------------------------------------------------------------------------------------------
+// A point of the cubic Bezier curve with the control values 0, |p1|, |p2| and 1.
+double bezier(double p1, double p2, double s)
+{
+    const double r = 1.0 - s;
+    return 3.0 * r * r * s * p1 + 3.0 * r * s * s * p2 + s * s * s;
+}
+
+//--------------------------------------------------------------------------------------------------
+double bezierDerivative(double p1, double p2, double s)
+{
+    const double r = 1.0 - s;
+    return 3.0 * r * r * p1 + 6.0 * r * s * (p2 - p1) + 3.0 * s * s * (1.0 - p2);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The parameter of the timing curve at the part |x| of its duration.
+double bezierParameter(double x)
+{
+    double low = 0;
+    double high = 1;
+
+    for (int i = 0; i < 40; ++i)
+    {
+        const double middle = (low + high) / 2.0;
+        if (bezier(kBezierX1, kBezierX2, middle) < x)
+            low = middle;
+        else
+            high = middle;
+    }
+
+    return (low + high) / 2.0;
+}
+
+//--------------------------------------------------------------------------------------------------
+void ScrollModel::addNotch(double time_ms)
+{
+    if (!smooth_)
+    {
+        target_ += kWheelScrollLines * kCellHeight;
+        return;
+    }
+
+    const double current = value(time_ms);
+    const double new_target = target_ + kBrowserNotchPixels;
+    const double delta = new_target - current;
+
+    const double frames_per_pixel =
+        (kMinAnimationFrames - kMaxAnimationFrames) / (kAnimationRampEndPixels - kAnimationRampStartPixels);
+    const double frames = kMaxAnimationFrames + (delta - kAnimationRampStartPixels) * frames_per_pixel;
+
+    double duration_ms = std::clamp(frames, kMinAnimationFrames, kMaxAnimationFrames) * kDisplayFrameMs;
+    double slope = 0;
+
+    if (isMoving(time_ms))
+    {
+        const double current_velocity = velocity(time_ms);
+
+        // The time to the new target at the current velocity, with a factor for the end of the
+        // curve.
+        if (current_velocity > 0.00001)
+            duration_ms = std::min(duration_ms, delta / current_velocity * 2.5);
+
+        slope = std::clamp(current_velocity * duration_ms / delta, -1000.0, 1000.0);
+    }
+
+    initial_ = current;
+    target_ = new_target;
+    start_ms_ = time_ms;
+    duration_ms_ = duration_ms;
+    slope_ = slope;
+}
+
+//--------------------------------------------------------------------------------------------------
+int ScrollModel::position(double time_ms) const
+{
+    // The display shows a new position of the animation 60 times in one second. Chromium scrolls
+    // to full pixels.
+    return static_cast<int>(std::lround(value(std::floor(time_ms / kDisplayFrameMs) * kDisplayFrameMs)));
+}
+
+//--------------------------------------------------------------------------------------------------
+double ScrollModel::value(double time_ms) const
+{
+    if (!isMoving(time_ms))
+        return target_;
+    if (time_ms <= start_ms_)
+        return initial_;
+
+    const double parameter = bezierParameter((time_ms - start_ms_) / duration_ms_);
+    return initial_ + bezier(kBezierX1 * slope_, 1.0, parameter) * (target_ - initial_);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Pixels in one millisecond.
+double ScrollModel::velocity(double time_ms) const
+{
+    const double parameter = bezierParameter((time_ms - start_ms_) / duration_ms_);
+    const double slope = bezierDerivative(kBezierX1 * slope_, 1.0, parameter) /
+                         bezierDerivative(kBezierX1, kBezierX2, parameter);
+
+    return slope * (target_ - initial_) / duration_ms_;
+}
+
+//--------------------------------------------------------------------------------------------------
+std::vector<double> wheelNotches(const WheelPattern& pattern)
+{
+    const double end_ms = kActivityStartMs + kActivityMs;
+    std::vector<double> notches;
+
+    for (double group_ms = kActivityStartMs; group_ms < end_ms;
+         group_ms += (pattern.notches - 1) * pattern.notch_ms + pattern.gap_ms)
+    {
+        for (int i = 0; i < pattern.notches; ++i)
+        {
+            const double notch_ms = group_ms + i * pattern.notch_ms;
+            if (notch_ms < end_ms)
+                notches.emplace_back(notch_ms);
+        }
+    }
+
+    return notches;
+}
+
+//--------------------------------------------------------------------------------------------------
+ScrollActivity::ScrollActivity(bool smooth, const WheelPattern& pattern)
+    : model_(smooth),
+      notches_(wheelNotches(pattern))
+{
+    // Nothing
+}
+
+//--------------------------------------------------------------------------------------------------
+bool ScrollActivity::update(Screen* screen, int time_ms)
+{
+    while (next_notch_ < notches_.size() && notches_[next_notch_] <= time_ms)
+        model_.addNotch(notches_[next_notch_++]);
+
+    return screen->scrollEditorTo(model_.position(time_ms));
+}
+
+//--------------------------------------------------------------------------------------------------
+bool ScrollActivity::isFinished(int time_ms) const
+{
+    return next_notch_ == notches_.size() && !model_.isMoving(time_ms);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool TypingActivity::update(Screen* screen, int time_ms)
+{
+    const int end_ms = kActivityStartMs + kActivityMs;
+    bool is_typed = false;
+
+    while (key_ms_ > 0 && next_key_ms_ <= time_ms && next_key_ms_ < end_ms)
+    {
+        screen->typeChar();
+        last_key_ms_ = next_key_ms_;
+        next_key_ms_ += key_ms_;
+        is_typed = true;
+    }
+
+    // A key starts the blink again. The caret stays on the screen after the end of the activity.
+    const bool is_caret_shown = time_ms >= end_ms || (time_ms - last_key_ms_) / kCaretBlinkMs % 2 == 0;
+    const bool is_caret_changed = screen->showCaret(is_caret_shown);
+
+    return is_typed || is_caret_changed;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DragActivity::update(Screen* screen, int time_ms)
+{
+    const QPoint first = kDragArea.topLeft() + QPoint(20, 20);
+    const QPoint second = kDragArea.bottomRight() - QPoint(20 + kDragWindowSize.width(), 20 + kDragWindowSize.height());
+
+    // The display shows a new position of the window 60 times in one second.
+    const double display_ms = std::floor(std::min(time_ms, kActivityStartMs + kActivityMs) / kDisplayFrameMs) *
+                              kDisplayFrameMs;
+    const double active_ms = std::max(0.0, display_ms - kActivityStartMs);
+    const int move = static_cast<int>(active_ms) / (move_ms_ + pause_ms_);
+    const double part = std::min(1.0, std::fmod(active_ms, move_ms_ + pause_ms_) / move_ms_);
+
+    // A hand moves with the minimum jerk: slowly at the start and at the end of a move.
+    const double path = part * part * part * (10.0 - 15.0 * part + 6.0 * part * part);
+    const QPoint from = (move % 2 == 0) ? first : second;
+    const QPoint to = (move % 2 == 0) ? second : first;
+
+    return screen->moveDragWindowTo(QPoint(static_cast<int>(std::lround(from.x() + path * (to.x() - from.x()))),
+                                           static_cast<int>(std::lround(from.y() + path * (to.y() - from.y())))));
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoActivity::update(Screen* screen, int time_ms)
+{
+    const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, kActivityMs);
+    return screen->showVideoFrame(active_ms * frame_rate_ / 1000, frame_rate_);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -913,6 +1905,151 @@ void runWindowSwitch(qint64 bandwidth, const std::vector<WindowStep>& steps, Win
         result->bytes += current.bytes;
         result->cycles += current.cycles;
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+// Encodes |activity|. The loop does what ScreenWorker does. The loop captures at the frame rate of
+// the bandwidth. The loop does not capture while the channel has a backlog. The loop encodes only a
+// change of the screen or the top-off. The PSNR is of |area|. The coordinates, the width and the
+// height of |area| must be even numbers.
+void runActivity(qint64 bandwidth, Activity* activity, const QRect& area, ActivityResult* result)
+{
+    const int frame_rate = captureFrameRate(bandwidth);
+    const int tick_ms = 1000 / frame_rate;
+    const double tick_bytes = static_cast<double>(bandwidth) * tick_ms / 1000.0;
+    const double backlog_limit = static_cast<double>(bandwidth) * kBacklogBudget;
+
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
+    ASSERT_NE(encoder, nullptr);
+
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
+    ASSERT_NE(decoder, nullptr);
+
+    encoder->setFrameRate(frame_rate);
+    encoder->setBandwidth(bandwidth);
+
+    Screen screen;
+    activity->update(&screen, 0);
+
+    // The key frame and its top-off are not in the result.
+    for (int i = 0; i < 5 * frame_rate && (i == 0 || encoder->isTopOffRequired()); ++i)
+    {
+        proto::video::Packet packet;
+        ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+        ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
+
+        encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
+        *screen.frame()->updatedRegion() = Region();
+    }
+
+    std::vector<quint8> reference;
+    double backlog = 0;
+    int last_change_ms = 0;
+
+    for (int time_ms = tick_ms; time_ms < kActivityStartMs + kActivityMs + kSettleMs; time_ms += tick_ms)
+    {
+        backlog = std::max(0.0, backlog - tick_bytes);
+        if (backlog > backlog_limit)
+        {
+            ++result->skipped_ticks;
+            continue;
+        }
+
+        const bool is_changed = activity->update(&screen, time_ms);
+        if (!is_changed && !encoder->isTopOffRequired())
+        {
+            if (activity->isFinished(time_ms))
+                break;
+            continue;
+        }
+
+        proto::video::Packet packet;
+
+        const CpuUsage cpu_before = processCpuUsage();
+        const TimePoint start_time = Clock::now();
+        ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+        const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
+        result->cpu += processCpuUsage() - cpu_before;
+
+        ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
+
+        const double psnr = areaPsnr(*screen.frame(), decoder->frame(), area, &reference);
+        const double bytes = static_cast<double>(packet.data().size());
+
+        if (is_changed)
+        {
+            ++result->changed_frames;
+            result->changed_psnr += psnr;
+            result->min_changed_psnr = std::min(result->min_changed_psnr, psnr);
+            last_change_ms = time_ms;
+        }
+        else
+        {
+            ++result->top_off_frames;
+        }
+
+        backlog += bytes;
+        result->bytes += bytes;
+        result->encode_ms += encode_ms;
+        result->max_encode_ms = std::max(result->max_encode_ms, encode_ms);
+        result->sharp_ms = time_ms - last_change_ms;
+        result->last_psnr = psnr;
+
+        encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
+        *screen.frame()->updatedRegion() = Region();
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void printActivityTitle(const char* activity)
+{
+    std::cout << std::endl
+              << "=== " << activity << ": " << kScreenSize.width() << "x" << kScreenSize.height() << ", "
+              << kActivityMs / 1000 << " s of the activity, " << QThread::idealThreadCount()
+              << " logical CPUs ===" << std::endl
+              << "The capture and the encoding are as in ScreenWorker. change: encoded frames with a change of"
+              << std::endl
+              << "the screen. top-off: encoded frames without a change. skipped: captures that the backlog of"
+              << std::endl
+              << "the channel stopped. KB/s, Mc/s: for one second of the activity, with the top-off after it."
+              << std::endl
+              << "Mc: millions of CPU cycles of the process. dB: PSNR of the area of the activity in the frames"
+              << std::endl
+              << "with a change. sharp: ms from the last change to the end of the top-off." << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+void printActivityHeader(qint64 bandwidth, const char* name)
+{
+    std::cout << "=== Bandwidth " << bandwidth / 1024 << " KB/s, " << captureFrameRate(bandwidth) << " fps";
+    if (name)
+        std::cout << ", " << name;
+    std::cout << " ===" << std::endl << std::endl;
+
+    printHeader({ "change", "top-off", "skipped", "KB/s", "Mc/s", "avg ms", "max ms", "dB", "min dB", "sharp",
+                  "end dB" });
+}
+
+//--------------------------------------------------------------------------------------------------
+void printActivity(const char* name, const ActivityResult& result)
+{
+    const double seconds = kActivityMs / 1000.0;
+    const int frames = result.changed_frames + result.top_off_frames;
+
+    std::cout << std::left << std::setw(13) << name << std::right;
+
+    printValue(result.changed_frames, 0);
+    printValue(result.top_off_frames, 0);
+    printValue(result.skipped_ticks, 0);
+    printValue(result.bytes / 1024.0 / seconds, 1);
+    printCycles(static_cast<double>(result.cpu.cycles) / seconds, 1);
+    printValue(result.encode_ms / frames, 2);
+    printValue(result.max_encode_ms, 2);
+    printValue(result.changed_psnr / result.changed_frames, 2);
+    printValue(result.min_changed_psnr, 2);
+    printValue(result.sharp_ms, 0);
+    printValue(result.last_psnr, 2);
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1477,6 +2614,155 @@ TEST(VideoEncoderTest, DISABLED_WindowSwitchBenchmark)
             printValue(result.bytes / 1024.0 / result.count, 1);
             printCycles(result.cycles / result.count, 0);
             std::cout << std::endl;
+        }
+
+        std::cout << std::endl;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_ScrollBenchmark)
+{
+    // One notch at an interval, and groups of notches as one move of a finger makes them.
+    const WheelPattern patterns[] =
+    {
+        { "500 ms", 1, 0, 500 },
+        { "250 ms", 1, 0, 250 },
+        { "150 ms", 1, 0, 150 },
+        { "100 ms", 1, 0, 100 },
+        { "50 ms", 1, 0, 50 },
+        { "25 ms", 1, 0, 25 },
+        { "4x50+400", 4, 50, 400 }
+    };
+
+    printActivityTitle("Scroll");
+    std::cout << "scenario: the time between the notches of the mouse wheel. 4x50+400: 4 notches with 50 ms between"
+              << std::endl
+              << "them, then 400 ms. editor: one notch moves the text by " << kWheelScrollLines
+              << " lines immediately. browser: one notch" << std::endl
+              << "moves the text by " << kBrowserNotchPixels << " pixels with the animation of Chromium."
+              << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        for (bool smooth : { false, true })
+        {
+            printActivityHeader(bandwidth, smooth ? "browser" : "editor");
+
+            for (const WheelPattern& pattern : patterns)
+            {
+                ScrollActivity activity(smooth, pattern);
+                ActivityResult result;
+                ASSERT_NO_FATAL_FAILURE(runActivity(bandwidth, &activity, textArea(kEditorRect), &result));
+                ASSERT_GT(result.changed_frames, 0);
+
+                printActivity(pattern.name, result);
+            }
+
+            std::cout << std::endl;
+        }
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_TypingBenchmark)
+{
+    const std::pair<const char*, int> patterns[] =
+    {
+        { "300 ms", 300 },
+        { "150 ms", 150 },
+        { "75 ms", 75 },
+        { "key repeat", kKeyRepeatMs },
+        { "caret only", 0 }
+    };
+
+    printActivityTitle("Typing");
+    std::cout << "scenario: the time between the characters. key repeat: the user holds a key. caret only: the user"
+              << std::endl
+              << "does not type. The caret blinks each " << kCaretBlinkMs << " ms while the user does not type."
+              << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const auto& [name, key_ms] : patterns)
+        {
+            TypingActivity activity(key_ms);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(bandwidth, &activity, textArea(kEditorRect), &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(name, result);
+        }
+
+        std::cout << std::endl;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_WindowDragBenchmark)
+{
+    const int kPauseMs = 300;
+    const std::pair<const char*, int> patterns[] =
+    {
+        { "2000 ms", 2000 },
+        { "800 ms", 800 },
+        { "400 ms", 400 },
+        { "200 ms", 200 }
+    };
+
+    printActivityTitle("Window drag");
+    std::cout << "scenario: the time of one move of a window of " << kDragWindowSize.width() << "x"
+              << kDragWindowSize.height() << " pixels across " << kDragArea.width() - kDragWindowSize.width() - 40
+              << "x" << kDragArea.height() - kDragWindowSize.height() - 40 << " pixels." << std::endl
+              << "The window does not move for " << kPauseMs << " ms between the moves." << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const auto& [name, move_ms] : patterns)
+        {
+            DragActivity activity(move_ms, kPauseMs);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(bandwidth, &activity, kDragArea, &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(name, result);
+        }
+
+        std::cout << std::endl;
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_VideoBenchmark)
+{
+    const std::pair<const char*, int> patterns[] =
+    {
+        { "24 fps", 24 },
+        { "25 fps", 25 },
+        { "30 fps", 30 },
+        { "60 fps", 60 }
+    };
+
+    printActivityTitle("Video");
+    std::cout << "scenario: the frame rate of a video in a player of " << kVideoRect.width() << "x"
+              << kVideoRect.height() << " pixels." << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const auto& [name, frame_rate] : patterns)
+        {
+            VideoActivity activity(frame_rate);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(bandwidth, &activity, kVideoRect, &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(name, result);
         }
 
         std::cout << std::endl;
