@@ -41,6 +41,7 @@ public:
 namespace {
 
 const QSize kFrameSize(64, 48);
+const QSize kNoiseSize(1024, 768);
 
 //--------------------------------------------------------------------------------------------------
 std::unique_ptr<Frame> makeFrame(int pixels_value)
@@ -53,7 +54,6 @@ std::unique_ptr<Frame> makeFrame(int pixels_value)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Noise does not fit into the budget of a narrow link, so the key frame comes out above the floor.
 std::unique_ptr<Frame> makeNoiseFrame(const QSize& size)
 {
     std::unique_ptr<Frame> frame = FrameAligned::create(size, 32);
@@ -229,7 +229,7 @@ TEST(VideoEncoderTest, TopOffImprovesAStaticPicture)
     VideoEncoderAom encoder;
     encoder.setBandwidth(8 * 1024);
 
-    std::unique_ptr<Frame> frame = makeNoiseFrame(QSize(256, 192));
+    std::unique_ptr<Frame> frame = makeNoiseFrame(kNoiseSize);
     proto::video::Packet packet;
 
     ASSERT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::SUCCESS);
@@ -244,7 +244,6 @@ TEST(VideoEncoderTest, TopOffImprovesAStaticPicture)
 //--------------------------------------------------------------------------------------------------
 TEST(VideoEncoderTest, TopOffGoesWithSmallChanges)
 {
-    const QSize kNoiseSize(256, 192);
     const int kMaxFrames = 240;
 
     VideoEncoderAom encoder;
@@ -274,7 +273,6 @@ TEST(VideoEncoderTest, TopOffGoesWithSmallChanges)
 //--------------------------------------------------------------------------------------------------
 TEST(VideoEncoderTest, TopOffWaitsWhileTheScreenIsBusy)
 {
-    const QSize kNoiseSize(256, 192);
     const QRect kChange(QPoint(0, 0), QSize(kNoiseSize.width() / 2, kNoiseSize.height()));
 
     VideoEncoderAom encoder;
