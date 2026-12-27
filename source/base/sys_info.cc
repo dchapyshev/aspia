@@ -140,16 +140,7 @@ QString SysInfo::processorVendor()
 // static
 bool SysInfo::isLowEndSystem()
 {
-    bool ok = false;
-    const int value = qEnvironmentVariableIntValue("ASPIA_LOW_END_SYSTEM", &ok);
-    if (ok)
-        return value != 0;
-
-#if defined(Q_PROCESSOR_X86_32)
-    return true;
-#else
-    return false;
-#endif
+    return qEnvironmentVariableIntValue("ASPIA_LOW_END_SYSTEM") != 0;
 }
 
 //--------------------------------------------------------------------------------------------------

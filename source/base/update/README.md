@@ -115,9 +115,6 @@ hash to. It is the same for every channel, so its description is too.
       "windows": {
         "x86_64": [
           { "format": "msi", "file": "aspia-host-3.0.5-x86_64.msi", "sha256": "d431..." }
-        ],
-        "x86": [
-          { "format": "msi", "file": "aspia-host-3.0.5-x86.msi", "sha256": "594f..." }
         ]
       },
       "linux": {
@@ -154,13 +151,11 @@ looked at:
 | :--------------- | :-------------------------------------- |
 | Application      | `host`, `client`, `router`, `relay`     |
 | Operating system | `windows`, `linux`, `macosx`, `android` |
-| Architecture     | `x86`, `x86_64`, `arm`, `arm64`         |
+| Architecture     | `x86_64`, `arm64`                       |
 | Package format   | `msi`, `deb`, `rpm`, `pkg`, `apk`       |
 
 A key that is absent is legal and means the release has no build for that combination: no update is
-offered and nothing is reported as broken. That is how a platform is dropped. Since 3.0.3 the
-32-bit Windows build ships the host alone, and the manifest simply has no `client` under
-`windows` / `x86`.
+offered and nothing is reported as broken. That is how a platform is dropped.
 
 The files of one architecture are a list because Linux has two formats and which one to install
 depends on the package manager of the machine. The entry whose `format` matches what the machine
@@ -421,8 +416,7 @@ A Windows host of version 3.0.4.8006 on the beta channel, against the files abov
 6. The package is installed quietly. It stops the service, replaces the files and starts it again.
 
 The same host on Linux would take the `rpm` entry where `dnf` is the manager and the `deb` entry
-where `apt-get` is. A client on 32-bit Windows would find nothing under
-`packages.client.windows.x86` and would be told there is no update.
+where `apt-get` is.
 
 Publishing a release
 --------------------

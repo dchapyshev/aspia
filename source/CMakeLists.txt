@@ -131,14 +131,6 @@ if (MSVC)
     set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} /W3 /MP /Zi /volatileMetadata-")
     set(CMAKE_C_FLAGS_DEBUG "${CMAKE_C_FLAGS_DEBUG} /W3 /MP")
 
-    if (${CMAKE_CL_64} EQUAL 0)
-        message(STATUS "x86 compiller detected")
-        set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} /arch:SSE2")
-        set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} /arch:SSE2")
-    else()
-        message(STATUS "x64 compiller detected")
-    endif()
-
     # Linker flags.
     set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /IGNORE:4099")
     set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} /DEBUG /OPT:REF /IGNORE:4099")
@@ -214,25 +206,17 @@ message(STATUS "Git branch: ${GIT_CURRENT_BRANCH}")
 message(STATUS "Git commit: ${GIT_COMMIT_HASH}")
 message(STATUS "Git commit count: ${GIT_COMMIT_COUNT}")
 
-if (WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 4)
-    set(ASPIA_HOST_ONLY TRUE)
-    message(STATUS "Host-only build")
-endif()
-
 add_subdirectory(tools)
 add_subdirectory(base)
 add_subdirectory(common)
 add_subdirectory(proto)
 add_subdirectory(third_party)
-
-if (NOT ASPIA_HOST_ONLY)
-    add_subdirectory(client)
-endif()
+add_subdirectory(client)
 
 if (NOT ANDROID)
     add_subdirectory(drivers)
 
-    if (NOT ASPIA_HOST_ONLY AND NOT APPLE)
+    if (NOT APPLE)
         add_subdirectory(relay)
         add_subdirectory(router)
     endif()

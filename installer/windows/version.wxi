@@ -3,10 +3,7 @@
     <?define Manufacturer="Dmitry Chapyshev"?>
     <?define Version="$(env.ASPIA_VERSION)"?>
     <?define SourceFiles="$(env.ASPIA_BIN_DIR)"?>
-    <?if $(sys.BUILDARCH)="x86"?>
-        <?define Minimum_Version="100"?>
-        <?define Program_Files="ProgramFilesFolder"?>
-    <?elseif $(sys.BUILDARCH)="x64"?>
+    <?if $(sys.BUILDARCH)="x64"?>
         <?define Minimum_Version="200"?>
         <?define Program_Files="ProgramFiles64Folder"?>
     <?elseif $(sys.BUILDARCH)="arm64"?>

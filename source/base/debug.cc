@@ -63,8 +63,6 @@ void debugBreak()
     asm("brk 0");
 #endif // Q_CC_*
 
-#elif defined(Q_PROCESSOR_ARM_32)
-    asm("break 2");
 #else // Q_PROCESSOR_*
 #error CPU family support not implemented
 #endif // Q_PROCESSOR_*

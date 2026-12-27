@@ -29,8 +29,8 @@ Currently supported
 
 System requirements
 -------------------
-- Windows 7/2008 R2 or higher (x86 or x86_64 CPU)
-- Ubuntu 22.04 / RHEL 8.10 (x86_64 CPU)
+- Windows 7/2008 R2 or higher (x86_64 or ARM64 CPU)
+- Ubuntu 22.04 / RHEL 8.10 (x86_64 or ARM64 CPU)
 - MacOSX (x86_64 or ARM64 CPU)
 - Android 13+
 

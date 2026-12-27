@@ -126,23 +126,6 @@
       }
     },
     {
-      "name": "local-win-x86",
-      "inherits": [
-        "local-win-base"
-      ],
-      "architecture": {
-        "value": "x86",
-        "strategy": "external"
-      },
-      "cacheVariables": {
-        "VCPKG_TARGET_TRIPLET": "x86-windows-static"
-      },
-      "environment": {
-        "VCPKG_TRIPLET": "x86-windows-static",
-        "VCPKG_DEFAULT_HOST_TRIPLET": "x86-windows-static"
-      }
-    },
-    {
       "name": "local-win-arm64",
       "inherits": [
         "local-win-base"

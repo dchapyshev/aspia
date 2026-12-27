@@ -124,7 +124,7 @@ QByteArray manifest()
         "path": "https://files.aspia.net/beta/%1",
         "packages": {
             "host": {
-                "windows": { "x86_64": %2, "x86": %2, "arm64": %2 },
+                "windows": { "x86_64": %2, "arm64": %2 },
                 "linux":   { "x86_64": %3, "arm64": %3 },
                 "macosx":  { "x86_64": %4, "arm64": %4 }
             }

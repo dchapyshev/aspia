@@ -1440,8 +1440,6 @@ void Sampler::run()
                 DWORD64 address = 0;
 #if defined(Q_PROCESSOR_X86_64)
                 address = context.Rip;
-#elif defined(Q_PROCESSOR_X86_32)
-                address = context.Eip;
 #elif defined(Q_PROCESSOR_ARM_64)
                 address = context.Pc;
 #endif
