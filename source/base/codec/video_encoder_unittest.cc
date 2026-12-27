@@ -16,7 +16,7 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/codec/video_encoder_vpx.h"
+#include "base/codec/video_encoder_aom.h"
 
 #include "base/codec/video_decoder.h"
 #include "base/codec/webm_video_encoder.h"
@@ -31,17 +31,13 @@
 #include <cstring>
 #include <memory>
 
-// Test-only access to the codec, to make libvpx fail in the middle of encode().
-class VideoEncoderVpxTestPeer
+// Test-only access to the codec, to make libaom fail in the middle of encode().
+class VideoEncoderAomTestPeer
 {
 public:
-    static void dropCodec(VideoEncoderVpx& encoder) { encoder.codec_.reset(); }
-    static quint32 minQuantizer(const VideoEncoderVpx& encoder) { return encoder.min_quantizer_; }
-    static quint32 maxQuantizer(const VideoEncoderVpx& encoder) { return encoder.max_quantizer_; }
-    static void setTopOffQuantizer(VideoEncoderVpx& encoder, quint32 quantizer)
-    {
-        encoder.top_off_quantizer_ = quantizer;
-    }
+    static void dropCodec(VideoEncoderAom& encoder) { encoder.codec_.reset(); }
+    static quint32 minQuantizer(const VideoEncoderAom& encoder) { return encoder.min_quantizer_; }
+    static quint32 maxQuantizer(const VideoEncoderAom& encoder) { return encoder.max_quantizer_; }
 };
 
 namespace {
@@ -108,7 +104,7 @@ bool isKeyFrame(const proto::video::Packet& packet)
 }
 
 //--------------------------------------------------------------------------------------------------
-int encodeTopOff(VideoEncoderVpx& encoder, Frame* frame)
+int encodeTopOff(VideoEncoderAom& encoder, Frame* frame)
 {
     const int kMaxFrames = 240;
 
@@ -131,56 +127,56 @@ int encodeTopOff(VideoEncoderVpx& encoder, Frame* frame)
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, QualityKeepsTheQuantizerAtAnyBandwidth)
+TEST(VideoEncoderTest, QualityKeepsTheQuantizerAtAnyBandwidth)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setQuality(5);
 
     for (qint64 bandwidth : { qint64(0), qint64(100 * 1024), qint64(10 * 1024 * 1024) })
     {
         encoder.setBandwidth(bandwidth);
-        EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 32u);
-        EXPECT_EQ(VideoEncoderVpxTestPeer::maxQuantizer(encoder), 32u);
+        EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 32u);
+        EXPECT_EQ(VideoEncoderAomTestPeer::maxQuantizer(encoder), 32u);
     }
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, QualityEndsMatchTheBandwidthRange)
+TEST(VideoEncoderTest, QualityEndsMatchTheBandwidthRange)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
 
     encoder.setQuality(1);
     encoder.setBandwidth(0);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::maxQuantizer(encoder), 50u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::maxQuantizer(encoder), 50u);
 
     encoder.setQuality(10);
     encoder.setBandwidth(0);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 8u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 8u);
 
     encoder.setQuality(11);
     encoder.setBandwidth(0);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 8u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 8u);
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, AutoQualityFollowsTheBandwidth)
+TEST(VideoEncoderTest, AutoQualityFollowsTheBandwidth)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setQuality(0);
 
     encoder.setBandwidth(100 * 1024);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 16u);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::maxQuantizer(encoder), 50u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 16u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::maxQuantizer(encoder), 50u);
 
     encoder.setBandwidth(10 * 1024 * 1024);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::minQuantizer(encoder), 8u);
-    EXPECT_EQ(VideoEncoderVpxTestPeer::maxQuantizer(encoder), 25u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 8u);
+    EXPECT_EQ(VideoEncoderAomTestPeer::maxQuantizer(encoder), 25u);
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, FormatIsResentAfterTemporaryError)
+TEST(VideoEncoderTest, FormatIsResentAfterTemporaryError)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     std::unique_ptr<Frame> frame = makeFrame(0x40);
     proto::video::Packet packet;
 
@@ -193,7 +189,7 @@ TEST(VideoEncoderVpxTest, FormatIsResentAfterTemporaryError)
     EXPECT_FALSE(packet.has_format());
 
     // The caller drops the packet of a failed encode(), and the format goes away with it.
-    VideoEncoderVpxTestPeer::dropCodec(encoder);
+    VideoEncoderAomTestPeer::dropCodec(encoder);
     packet.Clear();
     ASSERT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::TEMPORARY_ERROR);
 
@@ -203,13 +199,13 @@ TEST(VideoEncoderVpxTest, FormatIsResentAfterTemporaryError)
     EXPECT_EQ(packet.format().video_rect().width(), kFrameSize.width());
     EXPECT_EQ(packet.format().video_rect().height(), kFrameSize.height());
     EXPECT_TRUE(isKeyFrame(packet));
-    EXPECT_EQ(packet.encoding(), proto::video::ENCODING_VP9);
+    EXPECT_EQ(packet.encoding(), proto::video::ENCODING_AV1);
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, RequestedKeyFrameHasFormat)
+TEST(VideoEncoderTest, RequestedKeyFrameHasFormat)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     std::unique_ptr<Frame> frame = makeFrame(0x40);
     proto::video::Packet packet;
 
@@ -230,9 +226,9 @@ TEST(VideoEncoderVpxTest, RequestedKeyFrameHasFormat)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffImprovesAStaticPicture)
+TEST(VideoEncoderTest, TopOffImprovesAStaticPicture)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setBandwidth(8 * 1024);
 
     std::unique_ptr<Frame> frame = makeNoiseFrame(QSize(256, 192));
@@ -248,45 +244,12 @@ TEST(VideoEncoderVpxTest, TopOffImprovesAStaticPicture)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffStopsWhenTheQuantizerStalls)
-{
-    const int kFrameRate = 10;
-    const QSize kNoiseSize(256, 192);
-
-    VideoEncoderVpx reference;
-    reference.setFrameRate(kFrameRate);
-    reference.setBandwidth(8 * 1024);
-
-    std::unique_ptr<Frame> reference_frame = makeNoiseFrame(kNoiseSize);
-    proto::video::Packet packet;
-
-    ASSERT_EQ(reference.encode(reference_frame.get(), &packet), VideoEncoder::Result::SUCCESS);
-    const int reference_frames = encodeTopOff(reference, reference_frame.get());
-
-    // The frames that do not reach the floor do not improve on a quantizer just above it.
-    VideoEncoderVpx encoder;
-    encoder.setFrameRate(kFrameRate);
-    encoder.setBandwidth(8 * 1024);
-
-    std::unique_ptr<Frame> frame = makeNoiseFrame(kNoiseSize);
-    packet.Clear();
-
-    ASSERT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::SUCCESS);
-    VideoEncoderVpxTestPeer::setTopOffQuantizer(encoder, VideoEncoderVpxTestPeer::minQuantizer(encoder) + 1);
-
-    const int frames = encodeTopOff(encoder, frame.get());
-    EXPECT_GE(frames, kFrameRate);
-    EXPECT_LT(frames, reference_frames);
-    EXPECT_FALSE(encoder.isTopOffRequired());
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffGoesWithSmallChanges)
+TEST(VideoEncoderTest, TopOffGoesWithSmallChanges)
 {
     const QSize kNoiseSize(256, 192);
     const int kMaxFrames = 240;
 
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setBandwidth(8 * 1024);
 
     std::unique_ptr<Frame> frame = makeNoiseFrame(kNoiseSize);
@@ -311,12 +274,12 @@ TEST(VideoEncoderVpxTest, TopOffGoesWithSmallChanges)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffWaitsWhileTheScreenIsBusy)
+TEST(VideoEncoderTest, TopOffWaitsWhileTheScreenIsBusy)
 {
     const QSize kNoiseSize(256, 192);
     const QRect kChange(QPoint(0, 0), QSize(kNoiseSize.width() / 2, kNoiseSize.height()));
 
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setBandwidth(8 * 1024);
 
     std::unique_ptr<Frame> frame = makeNoiseFrame(kNoiseSize);
@@ -342,9 +305,9 @@ TEST(VideoEncoderVpxTest, TopOffWaitsWhileTheScreenIsBusy)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffRestartsWhenTheFloorDrops)
+TEST(VideoEncoderTest, TopOffRestartsWhenTheFloorDrops)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setBandwidth(8 * 1024);
 
     std::unique_ptr<Frame> frame = makeNoiseFrame(kFrameSize);
@@ -362,9 +325,9 @@ TEST(VideoEncoderVpxTest, TopOffRestartsWhenTheFloorDrops)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, TopOffIsNotRequiredAtAFixedQuality)
+TEST(VideoEncoderTest, TopOffIsNotRequiredAtAFixedQuality)
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     encoder.setQuality(5);
     encoder.setBandwidth(8 * 1024);
 
@@ -381,9 +344,9 @@ TEST(VideoEncoderVpxTest, TopOffIsNotRequiredAtAFixedQuality)
 //--------------------------------------------------------------------------------------------------
 TEST(WebmVideoEncoderTest, FramesAreDecodable)
 {
-    VideoEncoderVpx source_encoder;
-    std::unique_ptr<VideoDecoder> source_decoder = VideoDecoder::create(proto::video::ENCODING_VP9);
-    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(proto::video::ENCODING_VP9);
+    VideoEncoderAom source_encoder;
+    std::unique_ptr<VideoDecoder> source_decoder = VideoDecoder::create(proto::video::ENCODING_AV1);
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(proto::video::ENCODING_AV1);
     WebmVideoEncoder encoder;
     bool is_first_frame = true;
 
@@ -397,7 +360,7 @@ TEST(WebmVideoEncoderTest, FramesAreDecodable)
 
         proto::video::Packet packet;
         ASSERT_TRUE(encoder.encode(source_decoder->frame(), &packet));
-        EXPECT_EQ(packet.encoding(), proto::video::ENCODING_VP9);
+        EXPECT_EQ(packet.encoding(), proto::video::ENCODING_AV1);
         EXPECT_EQ(packet.has_format(), is_first_frame);
         EXPECT_FALSE(packet.data().empty());
         ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);

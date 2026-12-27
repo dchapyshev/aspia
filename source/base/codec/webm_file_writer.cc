@@ -21,6 +21,7 @@
 #include <QDateTime>
 #include <QDir>
 
+#include <dav1d/dav1d.h>
 #include <mkvmuxer/mkvmuxer.h>
 #include <mkvmuxer/mkvwriter.h>
 
@@ -40,6 +41,33 @@ QString sanitizedFileName(const QString& name)
     for (const QChar& character : kInvalidCharacters)
         result.replace(character, '_');
 
+    return result;
+}
+
+//--------------------------------------------------------------------------------------------------
+QByteArray av1CodecPrivate(std::string_view key_frame)
+{
+    static const int kMarkerAndVersion = 0x81;
+
+    Dav1dSequenceHeader header;
+    const int ret = dav1d_parse_sequence_header(
+        &header, reinterpret_cast<const quint8*>(key_frame.data()), key_frame.size());
+    if (ret != 0)
+    {
+        LOG(ERROR) << "dav1d_parse_sequence_header failed:" << ret;
+        return QByteArray();
+    }
+
+    const auto& operating_point = header.operating_points[0];
+    const int level = (operating_point.major_level - 2) * 4 + operating_point.minor_level;
+
+    QByteArray result;
+    result.append(static_cast<char>(kMarkerAndVersion));
+    result.append(static_cast<char>((header.profile << 5) | level));
+    result.append(static_cast<char>((operating_point.tier << 7) | ((header.hbd != 0) << 6) |
+                                    ((header.hbd == 2) << 5) | (header.monochrome << 4) |
+                                    (header.ss_hor << 3) | (header.ss_ver << 2) | header.chr));
+    result.append('\0');
     return result;
 }
 
@@ -68,7 +96,7 @@ void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
     {
         close();
 
-        if (packet.encoding() != proto::video::ENCODING_VP9)
+        if (packet.encoding() != proto::video::ENCODING_AV1)
         {
             LOG(ERROR) << "Not supported video encoding";
             return;
@@ -92,7 +120,8 @@ void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
 
         if (!addVideoTrack(packet.format().video_rect().width(),
                            packet.format().video_rect().height(),
-                           mkvmuxer::Tracks::kVp9CodecId))
+                           mkvmuxer::Tracks::kAv1CodecId,
+                           av1CodecPrivate(packet.data())))
         {
             last_error_ = Error::WRITE_FILE;
             return;
@@ -128,7 +157,13 @@ void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
         timestamp = NanoSeconds(0);
     }
 
-    writeFrame(packet.data(), timestamp, video_track_num_, is_key_frame);
+    static const std::string_view kTemporalDelimiter("\x12\x00", 2);
+
+    std::string_view frame = packet.data();
+    if (frame.starts_with(kTemporalDelimiter))
+        frame.remove_prefix(kTemporalDelimiter.size());
+
+    writeFrame(frame, timestamp, video_track_num_, is_key_frame);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -270,7 +305,8 @@ bool WebmFileWriter::addAudioTrack(int sample_rate, int channels, std::string_vi
 }
 
 //--------------------------------------------------------------------------------------------------
-bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec_id)
+bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec_id,
+                                   const QByteArray& codec_private)
 {
     if (video_track_num_ != 0)
     {
@@ -300,6 +336,14 @@ bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec
     }
 
     video_track->set_codec_id(codec_id.data());
+
+    if (!video_track->SetCodecPrivate(reinterpret_cast<const quint8*>(codec_private.constData()),
+                                      static_cast<quint64>(codec_private.size())))
+    {
+        LOG(ERROR) << "Unable to set video codec private data";
+        return false;
+    }
+
     return true;
 }
 

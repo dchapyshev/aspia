@@ -206,7 +206,6 @@ void PortableDesktopWorker::onClientConfigured()
 
     bool has_configured = false;
     bool opus_supported = true;
-    quint32 video_encodings = std::numeric_limits<quint32>::max();
 
     for (const ClientEntry& entry : std::as_const(clients_))
     {
@@ -217,7 +216,6 @@ void PortableDesktopWorker::onClientConfigured()
         has_configured = true;
 
         // If at least one client does not support a codec, it must be disabled.
-        video_encodings &= entry.client->videoEncodings();
         if (!entry.client->isOpusSupported())
             opus_supported = false;
 
@@ -243,10 +241,9 @@ void PortableDesktopWorker::onClientConfigured()
     if (!has_configured)
         return;
 
-    LOG(INFO) << "Merged configuration:" << merged_config << "video encodings:" << video_encodings
-              << "opus:" << opus_supported;
+    LOG(INFO) << "Merged configuration:" << merged_config << "opus:" << opus_supported;
 
-    emit sig_configure(merged_config, video_encodings);
+    emit sig_configure(merged_config);
     emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
 
     onPreferredSizeChanged();

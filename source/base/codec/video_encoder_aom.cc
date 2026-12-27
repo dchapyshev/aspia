@@ -697,14 +697,6 @@ void VideoEncoderAom::clearActiveMap()
 }
 
 //--------------------------------------------------------------------------------------------------
-void VideoEncoderAom::CodecDeleter::operator()(aom_codec_ctx_t* codec) const
-{
-    aom_codec_err_t ret = aom_codec_destroy(codec);
-    DCHECK_EQ(ret, AOM_CODEC_OK);
-    delete codec;
-}
-
-//--------------------------------------------------------------------------------------------------
 void VideoEncoderAom::ImageDeleter::operator()(aom_image_t* image) const
 {
     aom_img_free(image);

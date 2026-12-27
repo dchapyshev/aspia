@@ -56,6 +56,7 @@ const char* kThirdParty[] =
     "curl &copy; 1996-2022 Daniel Stenberg, and many contributors; CURL License",
     "dav1d &copy; 2018-2025 VideoLAN and dav1d authors; BSD 2-Clause License",
     "enet &copy; 2002-2024 Lee Salzman; MIT License",
+    "libaom &copy; 2016, Alliance for Open Media; BSD 2-Clause License",
     "libvpx &copy; 2010, The WebM Project authors; BSD 3-Clause License",
     "libwebm &copy; 2010, Google Inc.; BSD 3-Clause License",
     "libyuv &copy; 2011 The LibYuv Project Authors; BSD 3-Clause License",

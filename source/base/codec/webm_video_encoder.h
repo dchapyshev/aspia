@@ -21,12 +21,8 @@
 
 #include <QSize>
 
-#include "base/codec/scoped_vpx_codec.h"
+#include "base/codec/scoped_aom_codec.h"
 #include "base/codec/video_decoder.h"
-
-#define VPX_CODEC_DISABLE_COMPAT 1
-#include <vpx/vpx_encoder.h>
-#include <vpx/vp8cx.h>
 
 namespace proto::video {
 class Packet;
@@ -41,16 +37,11 @@ public:
     bool encode(const VideoDecoder::YuvView& frame, proto::video::Packet* packet);
 
 private:
-    void createImage();
     bool createCodec();
 
     QSize last_frame_size_;
-
-    // VPX image pointing at the YUV planes of the frame being encoded.
-    std::unique_ptr<vpx_image_t> image_;
-
-    vpx_codec_enc_cfg_t config_;
-    ScopedVpxCodec codec_;
+    qint64 pts_ = 0;
+    ScopedAomCodec codec_;
 
     Q_DISABLE_COPY_MOVE(WebmVideoEncoder)
 };

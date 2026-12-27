@@ -21,10 +21,8 @@
 #include <QThread>
 #include <QTimer>
 
-#include "base/core_application.h"
 #include "base/logging.h"
 #include "base/power_save_blocker.h"
-#include "base/sys_info.h"
 #include "base/codec/cursor_encoder.h"
 #include "base/codec/video_encoder.h"
 #include "base/desktop/frame.h"
@@ -253,26 +251,11 @@ void ScreenWorker::releaseAllInput()
 }
 
 //--------------------------------------------------------------------------------------------------
-void ScreenWorker::onConfigure(const proto::control::Config& config, quint32 video_encodings)
+void ScreenWorker::onConfigure(const proto::control::Config& config)
 {
-    proto::video::Encoding encoding = proto::video::ENCODING_UNKNOWN;
-    if (video_encodings & proto::video::ENCODING_VP9)
-        encoding = proto::video::ENCODING_VP9;
-
-    if ((video_encodings & proto::video::ENCODING_AV1) && !SysInfo::isLowEndSystem())
-        encoding = proto::video::ENCODING_AV1;
-
-    if (encoding == proto::video::ENCODING_UNKNOWN)
-    {
-        LOG(ERROR) << "No supported video encodings";
-        CoreApplication::quit();
-        return;
-    }
-
-    video_encoding_ = encoding;
     quality_ = config.quality();
 
-    LOG(INFO) << "Configuration:" << config << "encoding:" << video_encoding_;
+    LOG(INFO) << "Configuration:" << config;
 
     // The first client that requested a preferred resolution wins. It is applied to the monitors
     // in onCaptureScreen.
@@ -1341,7 +1324,7 @@ void ScreenWorker::encodeCursor(const MouseCursor* cursor)
 //--------------------------------------------------------------------------------------------------
 void ScreenWorker::createVideoEncoder()
 {
-    video_encoder_ = VideoEncoder::create(video_encoding_);
+    video_encoder_ = VideoEncoder::create(proto::video::ENCODING_AV1);
 
     // Seed the fresh encoder with the last measured bandwidth so it starts at the right quality
     // tier immediately. Without this it would come up at its built-in defaults and only correct on

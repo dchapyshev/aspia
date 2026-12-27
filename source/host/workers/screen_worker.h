@@ -77,8 +77,7 @@ public:
 
 public slots:
     // Applies the configuration merged over all connected clients and (re)starts capturing.
-    // |video_encodings| has the encodings that all the clients support.
-    void onConfigure(const proto::control::Config& config, quint32 video_encodings);
+    void onConfigure(const proto::control::Config& config);
 
     // Stops capturing (the last client disconnected).
     void onStopCapture();
@@ -179,7 +178,6 @@ private:
     ScreenCapturer::Type preferred_capturer_ = ScreenCapturer::Type::UNKNOWN;
     ScreenCapturer::ScreenId last_screen_id_ = ScreenCapturer::kInvalidScreenId;
 
-    proto::video::Encoding video_encoding_ = proto::video::ENCODING_UNKNOWN;
     quint32 quality_ = 0;
     qint64 last_bandwidth_ = 0;
     qint64 tier_bandwidth_ = 0; // The bandwidth the frame rate limit was chosen from.

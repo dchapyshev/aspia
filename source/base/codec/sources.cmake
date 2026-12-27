@@ -30,6 +30,8 @@ collect_sources(SOURCE_BASE_CODEC
     cursor_encoder.h
     multi_channel_resampler.cc
     multi_channel_resampler.h
+    scoped_aom_codec.cc
+    scoped_aom_codec.h
     scoped_vpx_codec.cc
     scoped_vpx_codec.h
     scoped_zstd_stream.cc
@@ -46,8 +48,8 @@ collect_sources(SOURCE_BASE_CODEC
     video_decoder_vpx.h
     video_encoder.cc
     video_encoder.h
-    video_encoder_vpx.cc
-    video_encoder_vpx.h
+    video_encoder_aom.cc
+    video_encoder_aom.h
     webm_file_writer.cc
     webm_file_writer.h
     webm_video_encoder.cc
@@ -57,14 +59,8 @@ collect_sources(SOURCE_BASE_CODEC
     zstd_stream_decompressor.cc
     zstd_stream_decompressor.h)
 
-if (NOT ANDROID)
-    collect_sources(SOURCE_BASE_CODEC
-        video_encoder_aom.cc
-        video_encoder_aom.h)
-endif()
-
 collect_sources(SOURCE_BASE_CODEC_TESTS
     cursor_codec_unittest.cc
-    video_encoder_vpx_benchmark_unittest.cc
-    video_encoder_vpx_unittest.cc
+    video_encoder_benchmark_unittest.cc
+    video_encoder_unittest.cc
     zstd_stream_unittest.cc)

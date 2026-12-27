@@ -77,6 +77,7 @@ find_package(Qt6 CONFIG REQUIRED Core Gui Network PrintSupport Test Widgets Xml 
 find_package(Qt6DeviceDiscoverySupportPrivate CONFIG REQUIRED)
 find_package(Qt6FbSupportPrivate CONFIG REQUIRED)
 
+find_package(AOM CONFIG REQUIRED)
 find_package(asio CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
 find_package(dav1d REQUIRED)
@@ -92,10 +93,6 @@ find_package(unofficial-libwebm CONFIG REQUIRED)
 find_package(unofficial-nayuki-qr-code-generator CONFIG REQUIRED)
 find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
-
-if (NOT ANDROID)
-    find_package(AOM CONFIG REQUIRED)
-endif()
 
 if (WIN32)
     find_package(Qt6EntryPointPrivate CONFIG REQUIRED)

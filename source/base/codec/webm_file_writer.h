@@ -64,7 +64,7 @@ private:
 
     // Add a track to the open segment. Both refuse a second track of their kind.
     bool addAudioTrack(int sample_rate, int channels, std::string_view codec_id);
-    bool addVideoTrack(int width, int height, std::string_view codec_id);
+    bool addVideoTrack(int width, int height, std::string_view codec_id, const QByteArray& codec_private);
 
     bool writeFrame(std::string_view frame, NanoSeconds timestamp, quint64 track_num, bool is_key);
 

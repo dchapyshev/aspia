@@ -138,13 +138,6 @@ QString SysInfo::processorVendor()
 
 //--------------------------------------------------------------------------------------------------
 // static
-bool SysInfo::isLowEndSystem()
-{
-    return qEnvironmentVariableIntValue("ASPIA_LOW_END_SYSTEM") != 0;
-}
-
-//--------------------------------------------------------------------------------------------------
-// static
 QList<SysInfo::PhysicalDrive> SysInfo::physicalDrives()
 {
     QList<PhysicalDrive> result;

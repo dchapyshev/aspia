@@ -38,13 +38,11 @@
 
 #include <algorithm>
 #include <atomic>
-#include <cmath>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <map>
 #include <memory>
-#include <optional>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -58,13 +56,13 @@
 
 namespace {
 
-const proto::video::Encoding kEncodings[] = { proto::video::ENCODING_VP9, proto::video::ENCODING_AV1 };
+const proto::video::Encoding kEncoding = proto::video::ENCODING_AV1;
 
 const QSize kScreenSize(1920, 1080);
 const int kFrameRate = 24;
 const int kFramesPerScenario = 240;
 
-// One bandwidth inside each tier of setBandwidth(). The tiers of the two encoders are the same.
+// One bandwidth inside each tier of VideoEncoderAom::setBandwidth().
 const qint64 kBandwidths[] = { 256 * 1024, 768 * 1024, 1536 * 1024, 4096 * 1024 };
 
 const int kTitleHeight = 32;
@@ -201,7 +199,6 @@ struct CpuUsage
 
 struct RunResult
 {
-    proto::video::Encoding encoding = proto::video::ENCODING_UNKNOWN;
     const char* scenario = nullptr;
     size_t key_frame_bytes = 0;
     MicroSeconds key_frame_time { 0 };
@@ -231,19 +228,6 @@ struct Totals
     }
 };
 
-struct RatePoint
-{
-    double psnr;
-    double log_bytes;
-};
-
-struct RateDelta
-{
-    double low_psnr;
-    double high_psnr;
-    double rate;
-};
-
 struct SessionStartResult
 {
     size_t first_key_frame_bytes = 0;
@@ -266,21 +250,6 @@ struct WindowSwitchResult
     double sharp_ms = 0;
     double bytes = 0;
     double cycles = 0;
-};
-
-struct RateCurve
-{
-    std::vector<RatePoint> vp9;
-    std::vector<RatePoint> av1;
-    double vp9_cycles = 0;
-    double av1_cycles = 0;
-
-    void add(proto::video::Encoding encoding, double psnr, double bytes, double cycles)
-    {
-        const bool is_vp9 = encoding == proto::video::ENCODING_VP9;
-        (is_vp9 ? vp9 : av1).push_back({ psnr, std::log(bytes) });
-        (is_vp9 ? vp9_cycles : av1_cycles) += cycles;
-    }
 };
 
 //--------------------------------------------------------------------------------------------------
@@ -546,7 +515,7 @@ MicroSeconds timeValToMicroSeconds(const timeval& time)
 #endif // defined(Q_OS_WINDOWS)
 
 //--------------------------------------------------------------------------------------------------
-// Counts all threads of the process, because the codecs use threads of their own.
+// Counts all threads of the process, because libaom encodes in threads of its own.
 CpuUsage processCpuUsage()
 {
     CpuUsage usage;
@@ -607,18 +576,17 @@ double framePsnr(const Frame& frame, const VideoDecoder::YuvView& decoded, std::
 }
 
 //--------------------------------------------------------------------------------------------------
-void runScenario(proto::video::Encoding encoding, qint64 bandwidth, const Scenario& scenario, RunResult* result)
+void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result)
 {
-    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
 
-    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(encoding);
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
     ASSERT_NE(decoder, nullptr);
 
     encoder->setBandwidth(bandwidth);
     encoder->setFrameRate(kFrameRate);
 
-    result->encoding = encoding;
     result->scenario = scenario.name;
 
     Screen screen;
@@ -659,12 +627,6 @@ void runScenario(proto::video::Encoding encoding, qint64 bandwidth, const Scenar
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
         *screen.frame()->updatedRegion() = Region();
     }
-}
-
-//--------------------------------------------------------------------------------------------------
-const char* encodingName(proto::video::Encoding encoding)
-{
-    return encoding == proto::video::ENCODING_VP9 ? "VP9" : "AV1";
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -737,8 +699,7 @@ void printRun(const RunResult& result)
     const double cpu_ms = cpuMilliSeconds(result.delta_cpu);
     const double kernel_ms = toMilliSeconds(result.delta_cpu.kernel_time);
 
-    std::cout << std::left << std::setw(13) << result.scenario << std::right << std::setw(8)
-              << encodingName(result.encoding);
+    std::cout << std::left << std::setw(13) << result.scenario << std::right;
 
     printValue(static_cast<double>(result.key_frame_bytes) / 1024.0, 1);
     printValue(toMilliSeconds(result.key_frame_time), 2);
@@ -758,28 +719,6 @@ void printRun(const RunResult& result)
 }
 
 //--------------------------------------------------------------------------------------------------
-void printComparison(const char* name, const Totals& vp9, const Totals& av1)
-{
-    std::cout << std::left << std::setw(13) << name << std::right;
-
-    printValue(vp9.bytes / 1024.0, 0);
-    printValue(av1.bytes / 1024.0, 0);
-    printRatio(vp9.bytes, av1.bytes);
-    printValue(vp9.time_ms, 1);
-    printValue(av1.time_ms, 1);
-    printRatio(vp9.time_ms, av1.time_ms);
-    printValue(vp9.cpu_ms, 1);
-    printValue(av1.cpu_ms, 1);
-    printRatio(vp9.cpu_ms, av1.cpu_ms);
-    printCycles(vp9.cycles, 0);
-    printCycles(av1.cycles, 0);
-    printRatio(vp9.cycles, av1.cycles);
-    printValue(vp9.psnr, 2);
-    printValue(av1.psnr, 2);
-    std::cout << std::endl;
-}
-
-//--------------------------------------------------------------------------------------------------
 void printHeader(const std::vector<const char*>& columns)
 {
     std::cout << std::left << std::setw(13) << "scenario" << std::right;
@@ -789,164 +728,35 @@ void printHeader(const std::vector<const char*>& columns)
 }
 
 //--------------------------------------------------------------------------------------------------
-// |results| holds the runs of all scenarios with VP9 followed by the runs with AV1.
-void printBandwidthResults(const std::vector<RunResult>& results)
+void printTotals(const char* name, const Totals& totals)
 {
-    printHeader({ "codec", "key KB", "key ms", "key Mc", "B/frame", "kbit/s", "avg ms", "p95 ms", "max ms", "CPU ms",
-                  "cores", "kern %", "Mc", "PSNR", "PSNRmin" });
+    std::cout << std::left << std::setw(13) << name << std::right;
+
+    printValue(totals.bytes / 1024.0, 0);
+    printValue(totals.time_ms, 1);
+    printValue(totals.cpu_ms, 1);
+    printCycles(totals.cycles, 0);
+    printValue(totals.psnr, 2);
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+// |results| holds one entry per scenario.
+void printTotalsTable(const std::vector<Totals>& results)
+{
+    printHeader({ "KB", "ms", "CPU ms", "Mc", "PSNR" });
+
+    Totals total;
 
     for (size_t i = 0; i < results.size(); ++i)
     {
-        if (i == std::size(kScenarios))
-            std::cout << std::endl;
-        printRun(results[i]);
+        printTotals(kScenarios[i].name, results[i]);
+        total += results[i];
     }
 
-    std::cout << std::endl;
-    printHeader({ "KB VP9", "KB AV1", "ratio", "ms VP9", "ms AV1", "ratio", "CPU VP9", "CPU AV1", "ratio",
-                  "Mc VP9", "Mc AV1", "ratio", "dB VP9", "dB AV1" });
+    total.psnr /= static_cast<double>(results.size());
 
-    Totals vp9_total;
-    Totals av1_total;
-
-    for (size_t i = 0; i < std::size(kScenarios); ++i)
-    {
-        const Totals vp9 = totals(results[i]);
-        const Totals av1 = totals(results[i + std::size(kScenarios)]);
-
-        printComparison(kScenarios[i].name, vp9, av1);
-
-        vp9_total += vp9;
-        av1_total += av1;
-    }
-
-    vp9_total.psnr /= static_cast<double>(std::size(kScenarios));
-    av1_total.psnr /= static_cast<double>(std::size(kScenarios));
-
-    printComparison("total", vp9_total, av1_total);
-    std::cout << std::endl;
-}
-
-//--------------------------------------------------------------------------------------------------
-double deltaPsnr(const RunResult& result)
-{
-    double psnr = 0;
-    for (size_t i = 1; i < result.psnr.size(); ++i)
-        psnr += result.psnr[i];
-    return psnr / static_cast<double>(result.psnr.size() - 1);
-}
-
-//--------------------------------------------------------------------------------------------------
-// Adds the delta frames of every scenario, of all of them and the key frame to |curves|. The key
-// frame is taken once, since every scenario starts from the same screen.
-void addRatePoints(const std::vector<RunResult>& results, std::vector<RateCurve>* curves)
-{
-    const size_t count = std::size(kScenarios);
-
-    for (size_t first = 0; first < results.size(); first += count)
-    {
-        double total_psnr = 0;
-        double total_bytes = 0;
-        double total_cycles = 0;
-
-        for (size_t i = 0; i < count; ++i)
-        {
-            const RunResult& result = results[first + i];
-            const double psnr = deltaPsnr(result);
-            const double bytes = static_cast<double>(result.delta_bytes);
-            const double cycles = static_cast<double>(result.delta_cpu.cycles);
-
-            (*curves)[i].add(result.encoding, psnr, bytes, cycles);
-
-            total_psnr += psnr;
-            total_bytes += bytes;
-            total_cycles += cycles;
-        }
-
-        const RunResult& key = results[first];
-        (*curves)[count].add(key.encoding, total_psnr / static_cast<double>(count), total_bytes, total_cycles);
-        (*curves)[count + 1].add(key.encoding, key.psnr.front(), static_cast<double>(key.key_frame_bytes),
-                                 static_cast<double>(key.key_frame_cpu.cycles));
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-// |points| are sorted by PSNR and |psnr| is within their range.
-double interpolateLogBytes(const std::vector<RatePoint>& points, double psnr)
-{
-    for (size_t i = 1; i < points.size(); ++i)
-    {
-        const RatePoint& low = points[i - 1];
-        const RatePoint& high = points[i];
-
-        if (psnr > high.psnr)
-            continue;
-
-        if (high.psnr <= low.psnr)
-            return high.log_bytes;
-
-        return low.log_bytes + (high.log_bytes - low.log_bytes) * (psnr - low.psnr) / (high.psnr - low.psnr);
-    }
-
-    return points.back().log_bytes;
-}
-
-//--------------------------------------------------------------------------------------------------
-// Bjontegaard delta rate with linear interpolation between the points. It is how much the size of
-// |test| differs from the size of |base| at equal PSNR, on average over the PSNR range of both.
-std::optional<RateDelta> bdRate(std::vector<RatePoint> base, std::vector<RatePoint> test)
-{
-    const auto by_psnr = [](const RatePoint& a, const RatePoint& b) { return a.psnr < b.psnr; };
-    std::sort(base.begin(), base.end(), by_psnr);
-    std::sort(test.begin(), test.end(), by_psnr);
-
-    const double low_psnr = std::max(base.front().psnr, test.front().psnr);
-    const double high_psnr = std::min(base.back().psnr, test.back().psnr);
-    if (high_psnr <= low_psnr)
-        return std::nullopt;
-
-    const int kSteps = 1000;
-    double sum = 0;
-
-    for (int i = 0; i <= kSteps; ++i)
-    {
-        const double psnr = low_psnr + (high_psnr - low_psnr) * i / kSteps;
-        sum += interpolateLogBytes(test, psnr) - interpolateLogBytes(base, psnr);
-    }
-
-    return RateDelta { low_psnr, high_psnr, std::exp(sum / (kSteps + 1)) - 1 };
-}
-
-//--------------------------------------------------------------------------------------------------
-void printRateDistortion(const char* name, const RateCurve& curve)
-{
-    const auto by_psnr = [](const RatePoint& a, const RatePoint& b) { return a.psnr < b.psnr; };
-    const auto vp9_range = std::minmax_element(curve.vp9.begin(), curve.vp9.end(), by_psnr);
-    const auto av1_range = std::minmax_element(curve.av1.begin(), curve.av1.end(), by_psnr);
-
-    std::cout << std::left << std::setw(13) << name << std::right;
-
-    printValue(vp9_range.first->psnr, 2);
-    printValue(vp9_range.second->psnr, 2);
-    printValue(av1_range.first->psnr, 2);
-    printValue(av1_range.second->psnr, 2);
-
-    const std::optional<RateDelta> delta = bdRate(curve.vp9, curve.av1);
-    if (delta)
-    {
-        printValue(delta->low_psnr, 2);
-        printValue(delta->high_psnr, 2);
-        std::cout << std::setw(7) << std::showpos << std::setprecision(1) << delta->rate * 100.0 << std::noshowpos
-                  << "%";
-    }
-    else
-    {
-        std::cout << std::setw(8) << "-" << std::setw(8) << "-" << std::setw(8) << "-";
-    }
-
-    printCycles(curve.vp9_cycles, 0);
-    printCycles(curve.av1_cycles, 0);
-    printRatio(curve.vp9_cycles, curve.av1_cycles);
+    printTotals("total", total);
     std::cout << std::endl;
 }
 
@@ -955,17 +765,16 @@ void printRateDistortion(const char* name, const RateCurve& curve)
 // |start_bandwidth| is what the encoder has for the first frame. With |growing| the estimate of the
 // bandwidth starts at 32 KB/s and grows by a fifth every second, the way a session starts.
 // Otherwise it stays at |start_bandwidth|.
-void runKeyFrames(proto::video::Encoding encoding, qint64 start_bandwidth, bool growing, int second_key_frame,
-                  SessionStartResult* result)
+void runKeyFrames(qint64 start_bandwidth, bool growing, int second_key_frame, SessionStartResult* result)
 {
     const qint64 kFirstBandwidth = 32 * 1024;
     const int kTypingFrames = 5 * kFrameRate;
     const int kFrameCount = kTypingFrames + 2 * kFrameRate;
 
-    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
 
-    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(encoding);
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
@@ -1029,17 +838,16 @@ void runKeyFrames(proto::video::Encoding encoding, qint64 start_bandwidth, bool 
 
 //--------------------------------------------------------------------------------------------------
 // Only the steps that show a known picture again go into |result|.
-void runWindowSwitch(proto::video::Encoding encoding, qint64 bandwidth, const std::vector<WindowStep>& steps,
-                     WindowSwitchResult* result)
+void runWindowSwitch(qint64 bandwidth, const std::vector<WindowStep>& steps, WindowSwitchResult* result)
 {
     const double kSharpPsnr = 40;
     const double kFrameMs = 1000.0 / kFrameRate;
     const int kMaxFramesPerStep = 5 * kFrameRate;
 
-    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
 
-    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(encoding);
+    std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
@@ -1108,39 +916,11 @@ void runWindowSwitch(proto::video::Encoding encoding, qint64 bandwidth, const st
 }
 
 //--------------------------------------------------------------------------------------------------
-// Copies a plane into a buffer with a border and fills the border from the edge pixels, the way
-// VP9 puts every source frame into its lookahead (vp9_copy_and_extend_frame).
-void copyAndExtendPlane(const quint8* src, int width, int height, int border, std::vector<quint8>* dst)
-{
-    const int dst_stride = width + 2 * border;
-    dst->resize(static_cast<size_t>(dst_stride * (height + 2 * border)));
-
-    quint8* row = dst->data() + border * dst_stride;
-    for (int y = 0; y < height; ++y)
-    {
-        const quint8* src_row = src + y * width;
-        memset(row, src_row[0], static_cast<size_t>(border));
-        memcpy(row + border, src_row, static_cast<size_t>(width));
-        memset(row + border + width, src_row[width - 1], static_cast<size_t>(border));
-        row += dst_stride;
-    }
-
-    const quint8* first = dst->data() + border * dst_stride;
-    const quint8* last = first + (height - 1) * dst_stride;
-    for (int y = 0; y < border; ++y)
-    {
-        memcpy(dst->data() + y * dst_stride, first, static_cast<size_t>(dst_stride));
-        memcpy(dst->data() + (border + height + y) * dst_stride, last, static_cast<size_t>(dst_stride));
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
 // Encodes |kFramesPerScenario| frames after the key frame and its top-off. With |block| one 16x16
 // block in the middle of the screen changes in every frame, otherwise nothing changes.
-void runFrameCost(proto::video::Encoding encoding, const QSize& size, bool block, double* cycles, double* time_ms,
-                  double* bytes)
+void runFrameCost(const QSize& size, bool block, double* cycles, double* time_ms, double* bytes)
 {
-    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
 
     encoder->setBandwidth(768 * 1024);
@@ -1211,10 +991,9 @@ void runFrameCost(proto::video::Encoding encoding, const QSize& size, bool block
 }
 
 //--------------------------------------------------------------------------------------------------
-void encodeScenario(proto::video::Encoding encoding, qint64 bandwidth, const Scenario& scenario,
-                    std::vector<proto::video::Packet>* packets)
+void encodeScenario(qint64 bandwidth, const Scenario& scenario, std::vector<proto::video::Packet>* packets)
 {
-    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(encoding);
+    std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
 
     encoder->setBandwidth(bandwidth);
@@ -1237,19 +1016,17 @@ void encodeScenario(proto::video::Encoding encoding, qint64 bandwidth, const Sce
 
 //--------------------------------------------------------------------------------------------------
 // Decodes |packets| with a new decoder several times and keeps the fastest pass.
-void decodeScenario(proto::video::Encoding encoding, const std::vector<proto::video::Packet>& packets,
-                    RunResult* result)
+void decodeScenario(const std::vector<proto::video::Packet>& packets, RunResult* result)
 {
     const int kPasses = 3;
     double best_time_ms = 0;
 
     for (int pass = 0; pass < kPasses; ++pass)
     {
-        std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(encoding);
+        std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
         ASSERT_NE(decoder, nullptr);
 
         RunResult run;
-        run.encoding = encoding;
         run.scenario = result->scenario;
 
         for (size_t i = 0; i < packets.size(); ++i)
@@ -1301,8 +1078,7 @@ void printDecodeRun(const RunResult& result)
     const double frames = static_cast<double>(times.size());
     const double cpu_ms = cpuMilliSeconds(result.delta_cpu);
 
-    std::cout << std::left << std::setw(13) << result.scenario << std::right << std::setw(8)
-              << encodingName(result.encoding);
+    std::cout << std::left << std::setw(13) << result.scenario << std::right;
 
     printValue(static_cast<double>(result.key_frame_bytes) / 1024.0, 1);
     printValue(toMilliSeconds(result.key_frame_time), 2);
@@ -1318,19 +1094,13 @@ void printDecodeRun(const RunResult& result)
 }
 
 //--------------------------------------------------------------------------------------------------
-void printDecodeComparison(const char* name, const Totals& vp9, const Totals& av1)
+void printDecodeTotals(const char* name, const Totals& totals)
 {
     std::cout << std::left << std::setw(13) << name << std::right;
 
-    printValue(vp9.time_ms, 1);
-    printValue(av1.time_ms, 1);
-    printRatio(vp9.time_ms, av1.time_ms);
-    printValue(vp9.cpu_ms, 1);
-    printValue(av1.cpu_ms, 1);
-    printRatio(vp9.cpu_ms, av1.cpu_ms);
-    printCycles(vp9.cycles, 0);
-    printCycles(av1.cycles, 0);
-    printRatio(vp9.cycles, av1.cycles);
+    printValue(totals.time_ms, 1);
+    printValue(totals.cpu_ms, 1);
+    printCycles(totals.cycles, 0);
     std::cout << std::endl;
 }
 
@@ -1507,9 +1277,9 @@ void Sampler::print(size_t count) const
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_ScreenContentBenchmark)
+TEST(VideoEncoderTest, DISABLED_ScreenContentBenchmark)
 {
-    std::vector<RateCurve> curves(std::size(kScenarios) + 2);
+    std::vector<Totals> all_bandwidths(std::size(kScenarios));
 
     std::cout << std::endl
               << "=== Screen content: " << kScreenSize.width() << "x" << kScreenSize.height() << ", "
@@ -1522,43 +1292,43 @@ TEST(VideoEncoderVpxTest, DISABLED_ScreenContentBenchmark)
 
     for (qint64 bandwidth : kBandwidths)
     {
-        const size_t count = std::size(kScenarios);
-        std::vector<RunResult> results(count * std::size(kEncodings));
+        std::vector<RunResult> results;
 
-        // The codecs take turns, so that both of them run under the same load of the computer.
-        for (size_t i = 0; i < count; ++i)
+        for (const Scenario& scenario : kScenarios)
         {
-            for (size_t j = 0; j < std::size(kEncodings); ++j)
-            {
-                RunResult& result = results[j * count + i];
-                ASSERT_NO_FATAL_FAILURE(runScenario(kEncodings[j], bandwidth, kScenarios[i], &result));
-            }
+            RunResult result;
+            ASSERT_NO_FATAL_FAILURE(runScenario(bandwidth, scenario, &result));
+            results.push_back(std::move(result));
         }
 
         std::cout << std::endl << "=== Bandwidth " << bandwidth / 1024 << " KB/s ===" << std::endl << std::endl;
 
-        printBandwidthResults(results);
-        addRatePoints(results, &curves);
+        printHeader({ "key KB", "key ms", "key Mc", "B/frame", "kbit/s", "avg ms", "p95 ms", "max ms", "CPU ms",
+                      "cores", "kern %", "Mc", "PSNR", "PSNRmin" });
+
+        std::vector<Totals> scenario_totals;
+
+        for (size_t i = 0; i < results.size(); ++i)
+        {
+            printRun(results[i]);
+
+            scenario_totals.push_back(totals(results[i]));
+            all_bandwidths[i] += scenario_totals[i];
+        }
+
+        std::cout << std::endl;
+        printTotalsTable(scenario_totals);
     }
 
-    std::cout << "=== Over all bandwidths: size of AV1 against VP9 at equal PSNR (BD-rate) ===" << std::endl
-              << "Delta frames of each scenario, of all of them and the key frame. PSNR of each codec over the"
-              << std::endl
-              << "bandwidths, their common range and the size difference in it. Mc: cycles over the bandwidths."
-              << std::endl << std::endl;
+    for (Totals& total : all_bandwidths)
+        total.psnr /= static_cast<double>(std::size(kBandwidths));
 
-    printHeader({ "VP9 lo", "VP9 hi", "AV1 lo", "AV1 hi", "from", "to", "BD-rate", "Mc VP9", "Mc AV1", "ratio" });
-
-    for (size_t i = 0; i < std::size(kScenarios); ++i)
-        printRateDistortion(kScenarios[i].name, curves[i]);
-
-    printRateDistortion("total", curves[std::size(kScenarios)]);
-    printRateDistortion("key_frame", curves[std::size(kScenarios) + 1]);
-    std::cout << std::endl;
+    std::cout << "=== Over all bandwidths ===" << std::endl << std::endl;
+    printTotalsTable(all_bandwidths);
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_SessionStartBenchmark)
+TEST(VideoEncoderTest, DISABLED_SessionStartBenchmark)
 {
     const qint64 start_bandwidths[] = { 0, 32 * 1024 };
 
@@ -1573,38 +1343,34 @@ TEST(VideoEncoderVpxTest, DISABLED_SessionStartBenchmark)
               << "idle KB: what goes out in the pause. PSNR (dB) of the whole screen." << std::endl << std::endl;
 
     std::cout << std::left << std::setw(13) << "start KB/s" << std::right;
-    for (const char* column : { "codec", "key1 KB", "key1 dB", "key2 KB", "key2 dB", "type dB", "last dB", "idle KB",
+    for (const char* column : { "key1 KB", "key1 dB", "key2 KB", "key2 dB", "type dB", "last dB", "idle KB",
                                 "all KB" })
         std::cout << std::setw(8) << column;
     std::cout << std::endl;
 
     for (qint64 start_bandwidth : start_bandwidths)
     {
-        for (proto::video::Encoding encoding : kEncodings)
-        {
-            SessionStartResult result;
-            ASSERT_NO_FATAL_FAILURE(runKeyFrames(encoding, start_bandwidth, true, 14, &result));
+        SessionStartResult result;
+        ASSERT_NO_FATAL_FAILURE(runKeyFrames(start_bandwidth, true, 14, &result));
 
-            std::cout << std::left << std::setw(13) << start_bandwidth / 1024 << std::right << std::setw(8)
-                      << encodingName(encoding);
+        std::cout << std::left << std::setw(13) << start_bandwidth / 1024 << std::right;
 
-            printValue(static_cast<double>(result.first_key_frame_bytes) / 1024.0, 1);
-            printValue(result.first_key_frame_psnr, 2);
-            printValue(static_cast<double>(result.second_key_frame_bytes) / 1024.0, 1);
-            printValue(result.second_key_frame_psnr, 2);
-            printValue(result.typed_frame_psnr, 2);
-            printValue(result.last_frame_psnr, 2);
-            printValue(static_cast<double>(result.pause_bytes) / 1024.0, 0);
-            printValue(static_cast<double>(result.bytes) / 1024.0, 0);
-            std::cout << std::endl;
-        }
+        printValue(static_cast<double>(result.first_key_frame_bytes) / 1024.0, 1);
+        printValue(result.first_key_frame_psnr, 2);
+        printValue(static_cast<double>(result.second_key_frame_bytes) / 1024.0, 1);
+        printValue(result.second_key_frame_psnr, 2);
+        printValue(result.typed_frame_psnr, 2);
+        printValue(result.last_frame_psnr, 2);
+        printValue(static_cast<double>(result.pause_bytes) / 1024.0, 0);
+        printValue(static_cast<double>(result.bytes) / 1024.0, 0);
+        std::cout << std::endl;
     }
 
     std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_KeyFrameRequestBenchmark)
+TEST(VideoEncoderTest, DISABLED_KeyFrameRequestBenchmark)
 {
     const int kRequestedKeyFrame = 3 * kFrameRate;
 
@@ -1620,43 +1386,37 @@ TEST(VideoEncoderVpxTest, DISABLED_KeyFrameRequestBenchmark)
               << "the end of the pause. PSNR (dB) of the whole screen." << std::endl << std::endl;
 
     std::cout << std::left << std::setw(13) << "bw KB/s" << std::right;
-    for (const char* column : { "codec", "key1 KB", "key1 dB", "key2 KB", "key2 dB", "budget", "key2 ms", "1s KB",
-                                "type dB", "last dB" })
-    {
+    for (const char* column :
+         { "key1 KB", "key1 dB", "key2 KB", "key2 dB", "budget", "key2 ms", "1s KB", "type dB", "last dB" })
         std::cout << std::setw(8) << column;
-    }
     std::cout << std::endl;
 
     for (qint64 bandwidth : kBandwidths)
     {
-        for (proto::video::Encoding encoding : kEncodings)
-        {
-            SessionStartResult result;
-            ASSERT_NO_FATAL_FAILURE(runKeyFrames(encoding, bandwidth, false, kRequestedKeyFrame, &result));
+        SessionStartResult result;
+        ASSERT_NO_FATAL_FAILURE(runKeyFrames(bandwidth, false, kRequestedKeyFrame, &result));
 
-            const double key_frame_bytes = static_cast<double>(result.second_key_frame_bytes);
+        const double key_frame_bytes = static_cast<double>(result.second_key_frame_bytes);
 
-            std::cout << std::left << std::setw(13) << bandwidth / 1024 << std::right << std::setw(8)
-                      << encodingName(encoding);
+        std::cout << std::left << std::setw(13) << bandwidth / 1024 << std::right;
 
-            printValue(static_cast<double>(result.first_key_frame_bytes) / 1024.0, 1);
-            printValue(result.first_key_frame_psnr, 2);
-            printValue(key_frame_bytes / 1024.0, 1);
-            printValue(result.second_key_frame_psnr, 2);
-            printValue(key_frame_bytes * kFrameRate / static_cast<double>(bandwidth), 1);
-            printValue(key_frame_bytes * 1000.0 / static_cast<double>(bandwidth), 0);
-            printValue(static_cast<double>(result.second_after_key_frame_bytes) / 1024.0, 1);
-            printValue(result.typed_frame_psnr, 2);
-            printValue(result.last_frame_psnr, 2);
-            std::cout << std::endl;
-        }
+        printValue(static_cast<double>(result.first_key_frame_bytes) / 1024.0, 1);
+        printValue(result.first_key_frame_psnr, 2);
+        printValue(key_frame_bytes / 1024.0, 1);
+        printValue(result.second_key_frame_psnr, 2);
+        printValue(key_frame_bytes * kFrameRate / static_cast<double>(bandwidth), 1);
+        printValue(key_frame_bytes * 1000.0 / static_cast<double>(bandwidth), 0);
+        printValue(static_cast<double>(result.second_after_key_frame_bytes) / 1024.0, 1);
+        printValue(result.typed_frame_psnr, 2);
+        printValue(result.last_frame_psnr, 2);
+        std::cout << std::endl;
     }
 
     std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_WindowSwitchBenchmark)
+TEST(VideoEncoderTest, DISABLED_WindowSwitchBenchmark)
 {
     std::vector<WindowStep> switch_steps;
     std::vector<WindowStep> dialog_steps;
@@ -1700,27 +1460,23 @@ TEST(VideoEncoderVpxTest, DISABLED_WindowSwitchBenchmark)
     for (qint64 bandwidth : kBandwidths)
     {
         std::cout << "=== Bandwidth " << bandwidth / 1024 << " KB/s ===" << std::endl << std::endl;
-        printHeader({ "codec", "KB", "dB", "ms", "40dB ms", "all KB", "Mc" });
+        printHeader({ "KB", "dB", "ms", "40dB ms", "all KB", "Mc" });
 
         for (const auto& [name, steps] : scenarios)
         {
-            for (proto::video::Encoding encoding : kEncodings)
-            {
-                WindowSwitchResult result;
-                ASSERT_NO_FATAL_FAILURE(runWindowSwitch(encoding, bandwidth, steps, &result));
-                ASSERT_GT(result.count, 0);
+            WindowSwitchResult result;
+            ASSERT_NO_FATAL_FAILURE(runWindowSwitch(bandwidth, steps, &result));
+            ASSERT_GT(result.count, 0);
 
-                std::cout << std::left << std::setw(13) << name << std::right << std::setw(8)
-                          << encodingName(encoding);
+            std::cout << std::left << std::setw(13) << name << std::right;
 
-                printValue(result.first_frame_bytes / 1024.0 / result.count, 1);
-                printValue(result.first_frame_psnr / result.count, 2);
-                printValue(result.first_frame_ms / result.count, 2);
-                printValue(result.sharp_ms / result.count, 0);
-                printValue(result.bytes / 1024.0 / result.count, 1);
-                printCycles(result.cycles / result.count, 0);
-                std::cout << std::endl;
-            }
+            printValue(result.first_frame_bytes / 1024.0 / result.count, 1);
+            printValue(result.first_frame_psnr / result.count, 2);
+            printValue(result.first_frame_ms / result.count, 2);
+            printValue(result.sharp_ms / result.count, 0);
+            printValue(result.bytes / 1024.0 / result.count, 1);
+            printCycles(result.cycles / result.count, 0);
+            std::cout << std::endl;
         }
 
         std::cout << std::endl;
@@ -1728,21 +1484,19 @@ TEST(VideoEncoderVpxTest, DISABLED_WindowSwitchBenchmark)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_FrameCostBenchmark)
+TEST(VideoEncoderTest, DISABLED_FrameCostBenchmark)
 {
     const QSize sizes[] = { QSize(1280, 720), QSize(1920, 1080), QSize(2560, 1440) };
 
     std::cout << std::endl
               << "=== Frame cost: " << kFramesPerScenario
               << " frames after the key frame and its top-off at 768 KB/s ===" << std::endl
-              << "empty: nothing changes. block: one 16x16 block changes. copy: one copy of an I420 frame with a"
+              << "empty: nothing changes. block: one 16x16 block changes. Mc: millions of CPU cycles of the process"
               << std::endl
-              << "border of 160 pixels, the way VP9 puts each source frame into its lookahead. Mc: millions of"
-              << std::endl
-              << "CPU cycles of the process per frame." << std::endl << std::endl;
+              << "per frame." << std::endl << std::endl;
 
     std::cout << std::left << std::setw(13) << "size" << std::right;
-    for (const char* column : { "codec", "mode", "Mc", "ms", "B/frame" })
+    for (const char* column : { "mode", "Mc", "ms", "B/frame" })
         std::cout << std::setw(8) << column;
     std::cout << std::endl;
 
@@ -1750,56 +1504,27 @@ TEST(VideoEncoderVpxTest, DISABLED_FrameCostBenchmark)
     {
         const QString name = QString("%1x%2").arg(size.width()).arg(size.height());
 
-        for (proto::video::Encoding encoding : kEncodings)
+        for (bool block : { false, true })
         {
-            for (bool block : { false, true })
-            {
-                double cycles = 0;
-                double time_ms = 0;
-                double bytes = 0;
-                ASSERT_NO_FATAL_FAILURE(runFrameCost(encoding, size, block, &cycles, &time_ms, &bytes));
+            double cycles = 0;
+            double time_ms = 0;
+            double bytes = 0;
+            ASSERT_NO_FATAL_FAILURE(runFrameCost(size, block, &cycles, &time_ms, &bytes));
 
-                std::cout << std::left << std::setw(13) << name.toStdString() << std::right << std::setw(8)
-                          << encodingName(encoding) << std::setw(8) << (block ? "block" : "empty");
-                printCycles(cycles, 2);
-                printValue(time_ms, 3);
-                printValue(bytes, 0);
-                std::cout << std::endl;
-            }
+            std::cout << std::left << std::setw(13) << name.toStdString() << std::right << std::setw(8)
+                      << (block ? "block" : "empty");
+            printCycles(cycles, 2);
+            printValue(time_ms, 3);
+            printValue(bytes, 0);
+            std::cout << std::endl;
         }
-
-        const int uv_width = size.width() / 2;
-        const int uv_height = size.height() / 2;
-        std::vector<quint8> source(static_cast<size_t>(size.width() * size.height()), 128);
-        std::vector<quint8> y_plane;
-        std::vector<quint8> u_plane;
-        std::vector<quint8> v_plane;
-
-        const CpuUsage cpu_before = processCpuUsage();
-        const TimePoint start_time = Clock::now();
-
-        for (int i = 0; i < kFramesPerScenario; ++i)
-        {
-            copyAndExtendPlane(source.data(), size.width(), size.height(), 160, &y_plane);
-            copyAndExtendPlane(source.data(), uv_width, uv_height, 80, &u_plane);
-            copyAndExtendPlane(source.data(), uv_width, uv_height, 80, &v_plane);
-        }
-
-        const double time_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
-        const CpuUsage cpu = processCpuUsage() - cpu_before;
-
-        std::cout << std::left << std::setw(13) << name.toStdString() << std::right << std::setw(8) << "-"
-                  << std::setw(8) << "copy";
-        printCycles(static_cast<double>(cpu.cycles) / kFramesPerScenario, 2);
-        printValue(time_ms / kFramesPerScenario, 3);
-        std::cout << std::endl;
     }
 
     std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(VideoDecoderVpxTest, DISABLED_DecodeBenchmark)
+TEST(VideoDecoderTest, DISABLED_DecodeBenchmark)
 {
     std::cout << std::endl
               << "=== Decoding: " << kScreenSize.width() << "x" << kScreenSize.height() << ", " << kFrameRate
@@ -1809,57 +1534,44 @@ TEST(VideoDecoderVpxTest, DISABLED_DecodeBenchmark)
               << std::endl
               << "first frame. Other columns are per delta frame. Mc: millions of CPU cycles of the process."
               << std::endl
-              << "cores: CPU time / decoding time. The comparison sums all frames of a scenario." << std::endl;
+              << "cores: CPU time / decoding time. The last table sums all frames of a scenario." << std::endl;
 
     for (qint64 bandwidth : kBandwidths)
     {
-        const size_t count = std::size(kScenarios);
-        std::vector<RunResult> results(count * std::size(kEncodings));
+        std::vector<RunResult> results;
 
-        // The codecs take turns, so that both of them run under the same load of the computer.
-        for (size_t i = 0; i < count; ++i)
+        for (const Scenario& scenario : kScenarios)
         {
-            for (size_t j = 0; j < std::size(kEncodings); ++j)
-            {
-                std::vector<proto::video::Packet> packets;
-                ASSERT_NO_FATAL_FAILURE(encodeScenario(kEncodings[j], bandwidth, kScenarios[i], &packets));
+            std::vector<proto::video::Packet> packets;
+            ASSERT_NO_FATAL_FAILURE(encodeScenario(bandwidth, scenario, &packets));
 
-                RunResult& result = results[j * count + i];
-                result.scenario = kScenarios[i].name;
-                ASSERT_NO_FATAL_FAILURE(decodeScenario(kEncodings[j], packets, &result));
-            }
+            RunResult result;
+            result.scenario = scenario.name;
+            ASSERT_NO_FATAL_FAILURE(decodeScenario(packets, &result));
+            results.push_back(std::move(result));
         }
 
         std::cout << std::endl << "=== Bandwidth " << bandwidth / 1024 << " KB/s ===" << std::endl << std::endl;
 
-        printHeader({ "codec", "key KB", "key ms", "key Mc", "B/frame", "avg ms", "p95 ms", "max ms", "CPU ms",
-                      "cores", "Mc" });
+        printHeader({ "key KB", "key ms", "key Mc", "B/frame", "avg ms", "p95 ms", "max ms", "CPU ms", "cores", "Mc" });
 
-        for (size_t i = 0; i < results.size(); ++i)
-        {
-            if (i == std::size(kScenarios))
-                std::cout << std::endl;
-            printDecodeRun(results[i]);
-        }
+        for (const RunResult& result : results)
+            printDecodeRun(result);
 
         std::cout << std::endl;
-        printHeader({ "ms VP9", "ms AV1", "ratio", "CPU VP9", "CPU AV1", "ratio", "Mc VP9", "Mc AV1", "ratio" });
+        printHeader({ "ms", "CPU ms", "Mc" });
 
-        Totals vp9_total;
-        Totals av1_total;
+        Totals total;
 
-        for (size_t i = 0; i < std::size(kScenarios); ++i)
+        for (const RunResult& result : results)
         {
-            const Totals vp9 = totals(results[i]);
-            const Totals av1 = totals(results[i + std::size(kScenarios)]);
+            const Totals run = totals(result);
 
-            printDecodeComparison(kScenarios[i].name, vp9, av1);
-
-            vp9_total += vp9;
-            av1_total += av1;
+            printDecodeTotals(result.scenario, run);
+            total += run;
         }
 
-        printDecodeComparison("total", vp9_total, av1_total);
+        printDecodeTotals("total", total);
     }
 
     std::cout << std::endl;
@@ -1867,7 +1579,7 @@ TEST(VideoDecoderVpxTest, DISABLED_DecodeBenchmark)
 
 #if defined(Q_OS_WINDOWS)
 //--------------------------------------------------------------------------------------------------
-TEST(VideoEncoderVpxTest, DISABLED_ProfileBenchmark)
+TEST(VideoEncoderTest, DISABLED_ProfileBenchmark)
 {
     const qint64 bandwidth = 4096 * 1024;
     const int kRepeats = 3;
@@ -1879,24 +1591,21 @@ TEST(VideoEncoderVpxTest, DISABLED_ProfileBenchmark)
               << std::endl
               << "of the function and the running sum." << std::endl;
 
-    for (proto::video::Encoding encoding : kEncodings)
+    for (const Scenario& scenario : kScenarios)
     {
-        for (const Scenario& scenario : kScenarios)
+        Sampler sampler;
+        sampler.start();
+
+        for (int i = 0; i < kRepeats; ++i)
         {
-            Sampler sampler;
-            sampler.start();
-
-            for (int i = 0; i < kRepeats; ++i)
-            {
-                std::vector<proto::video::Packet> packets;
-                ASSERT_NO_FATAL_FAILURE(encodeScenario(encoding, bandwidth, scenario, &packets));
-            }
-
-            sampler.stop();
-
-            std::cout << std::endl << "=== " << encodingName(encoding) << ", " << scenario.name << " ===" << std::endl;
-            sampler.print(30);
+            std::vector<proto::video::Packet> packets;
+            ASSERT_NO_FATAL_FAILURE(encodeScenario(bandwidth, scenario, &packets));
         }
+
+        sampler.stop();
+
+        std::cout << std::endl << "=== " << scenario.name << " ===" << std::endl;
+        sampler.print(30);
     }
 
     std::cout << std::endl;

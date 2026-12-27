@@ -90,11 +90,8 @@ set(THIRD_PARTY_LIBS
     unofficial::nayuki-qr-code-generator::nayuki-qr-code-generator
     unofficial::sqlite3::sqlite3
     vterm
-    yuv)
-
-if (NOT ANDROID)
-    list(APPEND THIRD_PARTY_LIBS AOM::aom)
-endif()
+    yuv
+    AOM::aom)
 
 if (LINUX OR APPLE)
     list(APPEND THIRD_PARTY_LIBS ICU::uc)
