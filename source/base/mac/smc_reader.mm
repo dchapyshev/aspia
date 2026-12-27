@@ -35,10 +35,8 @@ constexpr quint8 kCommandReadBytes = 5;
 constexpr quint8 kCommandReadIndex = 8;
 constexpr quint8 kCommandReadKeyInfo = 9;
 
-// Encodings a temperature sensor is reported in: a float on Apple Silicon, a fixed point number
-// with eight fractional bits on Intel.
+// This is the data type of a temperature sensor.
 constexpr quint32 kTypeFloat = 'flt ';
-constexpr quint32 kTypeFixedPoint = 'sp78';
 
 // A reading outside of this range is not a temperature: sensors that have nothing to measure keep
 // answering, and what they answer with is not always zero.
@@ -185,12 +183,6 @@ double temperatureFromBytes(const SmcKeyInfo& key_info, const quint8* bytes)
         return static_cast<double>(value);
     }
 
-    if (key_info.data_type == kTypeFixedPoint && key_info.data_size == sizeof(qint16))
-    {
-        const qint16 value = static_cast<qint16>((bytes[0] << 8) | bytes[1]);
-        return value / 256.0;
-    }
-
     return 0.0;
 }
 
@@ -198,11 +190,7 @@ double temperatureFromBytes(const SmcKeyInfo& key_info, const quint8* bytes)
 
 //--------------------------------------------------------------------------------------------------
 // static
-#if defined(Q_PROCESSOR_ARM_64)
 const char SmcReader::kProcessorTemperatureKeys[] = "Tp";
-#else
-const char SmcReader::kProcessorTemperatureKeys[] = "TC";
-#endif
 
 //--------------------------------------------------------------------------------------------------
 // static

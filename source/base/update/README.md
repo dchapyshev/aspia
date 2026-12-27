@@ -124,11 +124,8 @@ hash to. It is the same for every channel, so its description is too.
         ]
       },
       "macosx": {
-        "x86_64": [
-          { "format": "pkg", "file": "aspia-host-3.0.5-universal.pkg", "sha256": "d5cb..." }
-        ],
         "arm64": [
-          { "format": "pkg", "file": "aspia-host-3.0.5-universal.pkg", "sha256": "d5cb..." }
+          { "format": "pkg", "file": "aspia-host-3.0.5-arm64.pkg", "sha256": "d5cb..." }
         ]
       },
       "android": {

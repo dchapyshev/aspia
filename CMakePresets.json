@@ -88,30 +88,6 @@
       }
     },
     {
-      "name": "local-mac-x64",
-      "inherits": [
-        "base"
-      ],
-      "architecture": {
-        "value": "x86_64",
-        "strategy": "external"
-      },
-      "vendor": {
-        "microsoft.com/VisualStudioSettings/CMake/1.0": {
-          "hostOS": [
-            "macOS"
-          ]
-        }
-      },
-      "cacheVariables": {
-        "VCPKG_TARGET_TRIPLET": "x64-osx",
-        "CMAKE_PROGRAM_PATH": "/opt/homebrew/bin"
-      },
-      "environment": {
-        "VCPKG_TRIPLET": "x64-osx"
-      }
-    },
-    {
       "name": "local-win-base",
       "hidden": true,
       "inherits": [
