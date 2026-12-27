@@ -91,6 +91,7 @@ private:
     Region top_off_region_;
     quint32 top_off_quantizer_ = 0;
     qint64 top_off_stalled_frames_ = 0;
+    bool is_last_change_small_ = false;
 
     Q_DISABLE_COPY_MOVE(VideoEncoderAom)
 };

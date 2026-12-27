@@ -114,7 +114,11 @@ int encodeTopOff(VideoEncoderAom& encoder, Frame* frame)
             return i;
 
         proto::video::Packet packet;
-        EXPECT_EQ(encoder.encode(frame, &packet), VideoEncoder::Result::SUCCESS);
+        const VideoEncoder::Result result = encoder.encode(frame, &packet);
+        if (result == VideoEncoder::Result::SKIPPED)
+            continue;
+
+        EXPECT_EQ(result, VideoEncoder::Result::SUCCESS);
         EXPECT_FALSE(isKeyFrame(packet));
         EXPECT_GT(packet.dirty_rect_size(), 0);
     }
@@ -295,6 +299,9 @@ TEST(VideoEncoderTest, TopOffWaitsWhileTheScreenIsBusy)
     EXPECT_TRUE(encoder.isTopOffRequired());
 
     *frame->updatedRegion() = Region();
+    packet.Clear();
+    EXPECT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::SKIPPED);
+
     packet.Clear();
     ASSERT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::SUCCESS);
     EXPECT_EQ(dirtyArea(packet), kNoiseSize.width() * kNoiseSize.height());

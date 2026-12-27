@@ -1288,6 +1288,9 @@ void ScreenWorker::encodeScreen(const Frame* frame)
         return;
     }
 
+    if (encode_result == VideoEncoder::Result::SKIPPED)
+        return;
+
     if (packet->has_format())
     {
         proto::video::PacketFormat* format = packet->mutable_format();

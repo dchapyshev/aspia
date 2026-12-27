@@ -537,6 +537,9 @@ void DesktopAgent::encodeScreen(const Frame* frame)
         return;
     }
 
+    if (result == VideoEncoder::Result::SKIPPED)
+        return;
+
     if (packet->has_format())
     {
         proto::video::PacketFormat* format = packet->mutable_format();

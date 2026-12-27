@@ -1864,10 +1864,17 @@ void runWindowSwitch(qint64 bandwidth, const std::vector<WindowStep>& steps, Win
 
             const CpuUsage cpu_before = processCpuUsage();
             const TimePoint start_time = Clock::now();
-            ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+            const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
             const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
             current.cycles += static_cast<double>((processCpuUsage() - cpu_before).cycles);
 
+            if (encode_result == VideoEncoder::Result::SKIPPED)
+            {
+                now_ms += kFrameMs;
+                continue;
+            }
+
+            ASSERT_EQ(encode_result, VideoEncoder::Result::SUCCESS);
             ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
 
             const double psnr = framePsnr(*screen.frame(), decoder->frame(), &reference);
@@ -1935,7 +1942,11 @@ void runActivity(qint64 bandwidth, Activity* activity, const QRect& area, Activi
     for (int i = 0; i < 5 * frame_rate && (i == 0 || encoder->isTopOffRequired()); ++i)
     {
         proto::video::Packet packet;
-        ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+        const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
+        if (encode_result == VideoEncoder::Result::SKIPPED)
+            continue;
+
+        ASSERT_EQ(encode_result, VideoEncoder::Result::SUCCESS);
         ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
 
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
@@ -1967,10 +1978,14 @@ void runActivity(qint64 bandwidth, Activity* activity, const QRect& area, Activi
 
         const CpuUsage cpu_before = processCpuUsage();
         const TimePoint start_time = Clock::now();
-        ASSERT_EQ(encoder->encode(screen.frame(), &packet), VideoEncoder::Result::SUCCESS);
+        const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
         const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
         result->cpu += processCpuUsage() - cpu_before;
 
+        if (encode_result == VideoEncoder::Result::SKIPPED)
+            continue;
+
+        ASSERT_EQ(encode_result, VideoEncoder::Result::SUCCESS);
         ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
 
         const double psnr = areaPsnr(*screen.frame(), decoder->frame(), area, &reference);
@@ -2082,10 +2097,16 @@ void runFrameCost(const QSize& size, bool block, double* cycles, double* time_ms
     encoder->setEncodeBuffer(std::move(*key_packet.mutable_data()));
     *frame->updatedRegion() = Region();
 
-    while (encoder->isTopOffRequired())
+    VideoEncoder::Result encode_result = VideoEncoder::Result::SKIPPED;
+
+    while (encode_result == VideoEncoder::Result::SKIPPED || encoder->isTopOffRequired())
     {
         proto::video::Packet packet;
-        ASSERT_EQ(encoder->encode(frame.get(), &packet), VideoEncoder::Result::SUCCESS);
+        encode_result = encoder->encode(frame.get(), &packet);
+        if (encode_result == VideoEncoder::Result::SKIPPED)
+            continue;
+
+        ASSERT_EQ(encode_result, VideoEncoder::Result::SUCCESS);
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
     }
 
