@@ -20,6 +20,19 @@ cmake_minimum_required(VERSION 3.30.0)
 
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
+# Native color and Lossless need the VP9 encoder. Keep the bundled port's other
+# settings and patches, and register the overlay before project() runs vcpkg.
+set(libvpx_port "${CMAKE_CURRENT_SOURCE_DIR}/vcpkg4aspia/ports/libvpx")
+if (EXISTS "${libvpx_port}/portfile.cmake")
+    set(overlay_dir "${CMAKE_CURRENT_BINARY_DIR}/overlay-ports")
+    file(COPY "${libvpx_port}" DESTINATION "${overlay_dir}" PATTERN "portfile.cmake" EXCLUDE)
+    file(READ "${libvpx_port}/portfile.cmake" libvpx_recipe)
+    string(REPLACE "--disable-vp9-encoder" "--enable-realtime-only" libvpx_recipe "${libvpx_recipe}")
+    file(WRITE "${overlay_dir}/libvpx/portfile.cmake" "${libvpx_recipe}")
+    list(APPEND VCPKG_OVERLAY_PORTS "${overlay_dir}")
+    list(REMOVE_DUPLICATES VCPKG_OVERLAY_PORTS)
+endif()
+
 project(aspia)
 
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/source/cmake)
@@ -31,8 +44,8 @@ if (WIN32)
 endif()
 
 set(ASPIA_VERSION_MAJOR 3)
-set(ASPIA_VERSION_MINOR 10)
-set(ASPIA_VERSION_PATCH 2)
+set(ASPIA_VERSION_MINOR 11)
+set(ASPIA_VERSION_PATCH 0)
 
 # On CI installed dir could be outside of vcpkg root
 if ("$ENV{VCPKG_INSTALLED_DIR}" STREQUAL "")
@@ -77,6 +90,7 @@ find_package(Qt6 CONFIG REQUIRED Core Gui Network PrintSupport Test Widgets Xml 
 find_package(Qt6DeviceDiscoverySupportPrivate CONFIG REQUIRED)
 find_package(Qt6FbSupportPrivate CONFIG REQUIRED)
 
+find_package(AOM CONFIG REQUIRED)
 find_package(asio CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
 find_package(dav1d REQUIRED)
@@ -92,10 +106,6 @@ find_package(unofficial-libwebm CONFIG REQUIRED)
 find_package(unofficial-nayuki-qr-code-generator CONFIG REQUIRED)
 find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
-
-if (NOT ANDROID)
-    find_package(AOM CONFIG REQUIRED)
-endif()
 
 if (WIN32)
     find_package(Qt6EntryPointPrivate CONFIG REQUIRED)
@@ -124,12 +134,7 @@ if (LINUX)
 endif()
 
 if (APPLE)
-    if (${VCPKG_TARGET_TRIPLET} STREQUAL "arm64-osx")
-        set(CMAKE_OSX_ARCHITECTURES "arm64")
-    else()
-        set(CMAKE_OSX_ARCHITECTURES "x86_64")
-    endif()
-
+    set(CMAKE_OSX_ARCHITECTURES "arm64")
     message(STATUS "CMAKE_OSX_ARCHITECTURES: ${CMAKE_OSX_ARCHITECTURES}")
 
     set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4")

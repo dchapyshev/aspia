@@ -21,7 +21,6 @@
 #include "base/codec/video_encoder.h"
 #include "base/codec/video_packet_stream.h"
 #include "base/codec/video_quality.h"
-#include "base/codec/webm_video_encoder.h"
 #include "base/desktop/frame_aligned.h"
 #include "proto/desktop_video.h"
 
@@ -234,7 +233,7 @@ TEST(YuvConverterTest, SubsampledOddDirtyRectangleMatchesFullFrame)
 }
 
 //--------------------------------------------------------------------------------------------------
-TEST(YuvConverterTest, InvalidPlanesAreNotDisplayedOrRecorded)
+TEST(YuvConverterTest, InvalidPlanesAreNotDisplayed)
 {
     quint8 data[16] = {};
     VideoDecoder::YuvView view;
@@ -242,56 +241,12 @@ TEST(YuvConverterTest, InvalidPlanesAreNotDisplayedOrRecorded)
     view.setPlane(0, data, 4);
     view.setPlane(1, data, 4);
     YuvConverter converter;
-    WebmVideoEncoder recorder;
-    proto::video::Packet packet;
     for (int stride : { 0, 2 })
     {
         if (stride)
             view.setPlane(2, data, stride);
         EXPECT_FALSE(view.isValid());
         EXPECT_EQ(converter.convert(view, { QRect(0, 0, 4, 4) }), YuvConverter::Result::FAILED);
-        EXPECT_FALSE(recorder.encode(view, &packet));
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-TEST(YuvConverterTest, RecordingConvertsFullColorToI420AcrossProfileChanges)
-{
-    const QSize size(65, 49);
-    constexpr int stride = 80;
-    quint8 plane0[stride * 64];
-    quint8 plane1[stride * 64];
-    quint8 plane2[stride * 64];
-    WebmVideoEncoder recorder;
-    auto decoder = VideoDecoder::create(proto::video::ENCODING_VP9);
-    ASSERT_TRUE(decoder);
-
-    for (Format format : { Format::GBR444, Format::I420, Format::GBR444 })
-    {
-        // Alternate full-range red with limited-range black. Exercise both the reusable
-        // conversion buffer and the zero-copy I420 path without changing dimensions.
-        const bool red = format == Format::GBR444;
-        std::memset(plane0, red ? 0 : 16, sizeof(plane0));
-        std::memset(plane1, red ? 0 : 128, sizeof(plane1));
-        std::memset(plane2, red ? 255 : 128, sizeof(plane2));
-        VideoDecoder::YuvView view;
-        view.reset(size, format);
-        view.setPlane(0, plane0, stride);
-        view.setPlane(1, plane1, stride);
-        view.setPlane(2, plane2, stride);
-
-        proto::video::Packet packet;
-        ASSERT_TRUE(recorder.encode(view, &packet));
-        ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
-        const auto& decoded = decoder->frame();
-        ASSERT_EQ(decoded.format(), Format::I420);
-        ASSERT_EQ(decoded.size(), size);
-        for (QPoint pos : { QPoint(0, 0), QPoint(32, 24), QPoint(64, 48) })
-        {
-            EXPECT_NEAR(*decoded.planeDataAt(0, pos.x(), pos.y()), red ? 82 : 16, 6);
-            EXPECT_NEAR(*decoded.planeDataAt(1, pos.x(), pos.y()), red ? 90 : 128, 6);
-            EXPECT_NEAR(*decoded.planeDataAt(2, pos.x(), pos.y()), red ? 240 : 128, 6);
-        }
     }
 }
 

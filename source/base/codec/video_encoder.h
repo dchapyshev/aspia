@@ -39,6 +39,7 @@ public:
     enum class Result
     {
         SUCCESS,         // Packet was produced and is ready to send.
+        SKIPPED,         // The encoder made no packet for this frame.
         TEMPORARY_ERROR, // Recoverable failure (transient driver/codec hiccup); retry next frame.
         PERMANENT_ERROR, // Encoder cannot proceed (e.g. the codec cannot be created for this
                          // frame size); the caller should create a new encoder.

@@ -115,9 +115,6 @@ hash to. It is the same for every channel, so its description is too.
       "windows": {
         "x86_64": [
           { "format": "msi", "file": "aspia-host-3.0.5-x86_64.msi", "sha256": "d431..." }
-        ],
-        "x86": [
-          { "format": "msi", "file": "aspia-host-3.0.5-x86.msi", "sha256": "594f..." }
         ]
       },
       "linux": {
@@ -127,11 +124,8 @@ hash to. It is the same for every channel, so its description is too.
         ]
       },
       "macosx": {
-        "x86_64": [
-          { "format": "pkg", "file": "aspia-host-3.0.5-universal.pkg", "sha256": "d5cb..." }
-        ],
         "arm64": [
-          { "format": "pkg", "file": "aspia-host-3.0.5-universal.pkg", "sha256": "d5cb..." }
+          { "format": "pkg", "file": "aspia-host-3.0.5-arm64.pkg", "sha256": "d5cb..." }
         ]
       },
       "android": {
@@ -154,13 +148,11 @@ looked at:
 | :--------------- | :-------------------------------------- |
 | Application      | `host`, `client`, `router`, `relay`     |
 | Operating system | `windows`, `linux`, `macosx`, `android` |
-| Architecture     | `x86`, `x86_64`, `arm`, `arm64`         |
+| Architecture     | `x86_64`, `arm64`                       |
 | Package format   | `msi`, `deb`, `rpm`, `pkg`, `apk`       |
 
 A key that is absent is legal and means the release has no build for that combination: no update is
-offered and nothing is reported as broken. That is how a platform is dropped. Since 3.0.3 the
-32-bit Windows build ships the host alone, and the manifest simply has no `client` under
-`windows` / `x86`.
+offered and nothing is reported as broken. That is how a platform is dropped.
 
 The files of one architecture are a list because Linux has two formats and which one to install
 depends on the package manager of the machine. The entry whose `format` matches what the machine
@@ -384,9 +376,9 @@ another, or none at all, which leaves the host without automatic updates. A vers
 a channel and with it for the less stable ones, so for stable that is every host and for alpha the
 alpha hosts alone. It can be approved for a channel when it was released into that channel or a
 more stable one, which is what `channel` of its manifest says, when it and every older version the
-rules of the channel lead to are ready, and when it is newer than what the channel already has. The
-rules do not have to lead to the version itself: a release they have gone past can still be
-approved while the router has it.
+rules of the channel lead to are ready, and when it has no approval for the channel. The rules do
+not have to lead to the version itself: a release they have gone past can still be approved while
+the router has it. A version can get the approval again after an administrator removed the approval.
 
 A host gets the newest approved version of its channel. The rules of the channel give the newest
 version that a host can get. Some hosts must install other versions before the approved version.
@@ -421,8 +413,7 @@ A Windows host of version 3.0.4.8006 on the beta channel, against the files abov
 6. The package is installed quietly. It stops the service, replaces the files and starts it again.
 
 The same host on Linux would take the `rpm` entry where `dnf` is the manager and the `deb` entry
-where `apt-get` is. A client on 32-bit Windows would find nothing under
-`packages.client.windows.x86` and would be told there is no update.
+where `apt-get` is.
 
 Publishing a release
 --------------------

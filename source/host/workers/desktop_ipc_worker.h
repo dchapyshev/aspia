@@ -72,8 +72,7 @@ signals:
 
     // Result of merging the configuration over all clients. |config| carries the merged wallpaper,
     // effects, cursor and preferred-resolution flags for the screen worker.
-    // |video_encodings| has the encodings that all the clients support.
-    void sig_configure(const proto::control::Config& config, quint32 video_encodings);
+    void sig_configure(const proto::control::Config& config);
 
     // Derived from the merged configuration, targeting the audio and input workers.
     void sig_audioEnabled(bool enable);

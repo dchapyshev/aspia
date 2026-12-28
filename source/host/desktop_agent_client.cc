@@ -321,12 +321,6 @@ void DesktopAgentClient::readCapabilities(const proto::control::Capabilities& ca
         return false;
     };
 
-    video_encodings_ = 0;
-    if (has_flag(capabilities, kFlagVideoVP9))
-        video_encodings_ |= proto::video::ENCODING_VP9;
-    if (has_flag(capabilities, kFlagVideoAV1))
-        video_encodings_ |= proto::video::ENCODING_AV1;
-
     advanced_video_quality_ = has_flag(capabilities, kFlagAdvancedVideoQuality) &&
                               has_flag(capabilities, kFlagVideoVP9);
     if (config_)

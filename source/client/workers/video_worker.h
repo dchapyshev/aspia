@@ -26,7 +26,6 @@
 #include "base/serialization.h"
 #include "base/codec/video_packet_stream.h"
 #include "base/desktop/shared_frame.h"
-#include "base/scoped_qpointer.h"
 #include "base/threading/worker.h"
 #include "client/yuv_converter.h"
 #include "proto/desktop_audio.h"
@@ -36,10 +35,8 @@
 
 class CursorDecoder;
 class MouseCursor;
-class QTimer;
 class VideoDecoder;
 class WebmFileWriter;
-class WebmVideoEncoder;
 
 class VideoWorker final : public Worker
 {
@@ -95,7 +92,6 @@ private slots:
     void onVideoMessage(const QByteArray& buffer);
     void onCursorMessage(const QByteArray& buffer);
     void onAudioMessage(const QByteArray& buffer);
-    void onEncodeTimer();
 
 private:
     friend class VideoWorkerTestPeer;
@@ -129,14 +125,8 @@ private:
     qint64 fps_frame_count_ = 0;
     TimePoint fps_time_;
 
-    // Recording state. The writer owns the output file and muxes the encoded video and audio; the
-    // encoder re-encodes decoded frames to VP9. Both are created only while recording is on and the
-    // timer samples the latest decoded frame at a fixed cadence, skipping most unchanged ones.
+    // Writes the video and audio packets of the host to a file while the recording is on.
     std::unique_ptr<WebmFileWriter> writer_;
-    std::unique_ptr<WebmVideoEncoder> encoder_;
-    ScopedQPointer<QTimer> encode_timer_;
-    bool has_new_frame_ = false;
-    TimePoint last_encode_time_;
 
     Q_DISABLE_COPY_MOVE(VideoWorker)
 };

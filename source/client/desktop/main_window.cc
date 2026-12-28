@@ -837,21 +837,23 @@ void MainWindow::onTabFullscreenRequested(bool enabled)
     {
         tab->setVisibleBeforeFullscreen(tabbar->isTabVisible(index));
 
-        if (!tab->isDetached())
+        const bool was_detached = tab->isDetached();
+        if (!was_detached)
             tab->detachToWindow();
         tabbar->setTabVisible(index, false);
 
         if (QWidget* window = tab->detachedWindow())
         {
-            if (QScreen* target_screen = screen())
+            QScreen* target_screen = screen();
+            if (!was_detached && target_screen)
                 window->move(target_screen->geometry().topLeft());
-            window->showFullScreen();
+            window->setWindowState(window->windowState() | Qt::WindowFullScreen);
         }
     }
     else
     {
         if (QWidget* window = tab->detachedWindow())
-            window->showNormal();
+            window->setWindowState(window->windowState() & ~Qt::WindowFullScreen);
 
         if (tab->isVisibleBeforeFullscreen())
         {

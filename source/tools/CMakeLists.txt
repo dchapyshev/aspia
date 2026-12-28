@@ -48,6 +48,6 @@ else()
     add_subdirectory(qtprotoc)
 endif()
 
-if (NOT ANDROID AND NOT ASPIA_HOST_ONLY)
+if (NOT ANDROID)
     add_subdirectory(signer)
 endif()

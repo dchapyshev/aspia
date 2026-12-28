@@ -109,18 +109,6 @@ public:
         OTHER_ARCHITECTURE,
     };
 
-    // Whether a process is running under WOW64 (the wrapper that allows 32-bit
-    // processes to run on 64-bit versions of Windows).  This will return
-    // WOW64_DISABLED for both "32-bit Chrome on 32-bit Windows" and "64-bit
-    // Chrome on 64-bit Windows".  WOW64_UNKNOWN means "an error occurred", e.g.
-    // the process does not have sufficient access rights to determine this.
-    enum WOW64Status
-    {
-        WOW64_DISABLED,
-        WOW64_ENABLED,
-        WOW64_UNKNOWN,
-    };
-
     static OSInfo* instance();
 
     Version version() const { return version_; }
@@ -134,7 +122,6 @@ public:
     WindowsArchitecture architecture() const { return architecture_; }
     int processors() const { return processors_; }
     size_t allocationGranularity() const { return allocation_granularity_; }
-    WOW64Status wow64Status() const { return wow64_status_; }
     QString processorModelName();
 
 private:
@@ -154,7 +141,6 @@ private:
     WindowsArchitecture architecture_;
     int processors_;
     size_t allocation_granularity_;
-    WOW64Status wow64_status_;
     QString processor_model_name_;
 
     Q_DISABLE_COPY_MOVE(OSInfo)

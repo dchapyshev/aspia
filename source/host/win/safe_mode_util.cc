@@ -24,79 +24,11 @@
 
 #include <strsafe.h>
 
-namespace {
-
-class ScopedWow64FsRedirection
-{
-public:
-    ScopedWow64FsRedirection();
-    ~ScopedWow64FsRedirection();
-
-    bool isSucceeded() const { return succeeded_; }
-
-private:
-    bool required_ = false;
-    bool succeeded_ = false;
-    void* old_value_ = nullptr;
-
-    Q_DISABLE_COPY_MOVE(ScopedWow64FsRedirection);
-};
-
-//--------------------------------------------------------------------------------------------------
-ScopedWow64FsRedirection::ScopedWow64FsRedirection()
-{
-    BOOL wow64 = FALSE;
-    if (!IsWow64Process(GetCurrentProcess(), &wow64))
-    {
-        PLOG(ERROR) << "IsWow64Process failed";
-        return;
-    }
-
-    required_ = wow64 != FALSE;
-    if (!required_)
-    {
-        // Disabling redirection is not required. An x86 process runs on an x86 system or an x86_64
-        // process runs on an x86_64 system.
-        succeeded_ = true;
-        return;
-    }
-
-    if (!Wow64DisableWow64FsRedirection(&old_value_))
-    {
-        PLOG(ERROR) << "Wow64DisableWow64FsRedirection failed";
-        return;
-    }
-
-    // Redirection has been successfully disabled.
-    succeeded_ = true;
-}
-
-//--------------------------------------------------------------------------------------------------
-ScopedWow64FsRedirection::~ScopedWow64FsRedirection()
-{
-    if (required_ && succeeded_)
-    {
-        if (!Wow64RevertWow64FsRedirection(old_value_))
-        {
-            PLOG(ERROR) << "Wow64RevertWow64FsRedirection";
-        }
-    }
-}
-
-} // namespace
-
 //--------------------------------------------------------------------------------------------------
 // static
 bool SafeModeUtil::setSafeMode(bool enable)
 {
     static const wchar_t kDefaultDesktopName[] = L"winsta0\\default";
-
-    ScopedWow64FsRedirection wow64_fs_redirection;
-    if (!wow64_fs_redirection.isSucceeded())
-    {
-        LOG(ERROR) << "Failed to disable file system redirection";
-        return false;
-    }
 
     STARTUPINFOW startup_info;
     memset(&startup_info, 0, sizeof(startup_info));

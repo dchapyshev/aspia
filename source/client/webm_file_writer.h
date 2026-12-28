@@ -16,10 +16,11 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#ifndef BASE_CODEC_WEBM_FILE_WRITER_H
-#define BASE_CODEC_WEBM_FILE_WRITER_H
+#ifndef CLIENT_WEBM_FILE_WRITER_H
+#define CLIENT_WEBM_FILE_WRITER_H
 
 #include <QObject>
+#include <QSize>
 #include <QString>
 
 #include <memory>
@@ -53,7 +54,7 @@ public:
     WebmFileWriter(const QString& path, const QString& name);
     ~WebmFileWriter();
 
-    void addVideoPacket(const proto::video::Packet& packet);
+    void addVideoPacket(const proto::video::Packet& packet, const QSize& frame_size);
     void addAudioPacket(const proto::audio::Packet& packet);
 
     Error lastError() const { return last_error_; }
@@ -64,7 +65,7 @@ private:
 
     // Add a track to the open segment. Both refuse a second track of their kind.
     bool addAudioTrack(int sample_rate, int channels, std::string_view codec_id);
-    bool addVideoTrack(int width, int height, std::string_view codec_id);
+    bool addVideoTrack(int width, int height, std::string_view codec_id, const QByteArray& codec_private);
 
     bool writeFrame(std::string_view frame, NanoSeconds timestamp, quint64 track_num, bool is_key);
 
@@ -85,9 +86,10 @@ private:
     std::optional<TimePoint> audio_start_time_;
 
     proto::video::Encoding last_video_encoding_;
+    QSize last_frame_size_;
     Error last_error_ = Error::NONE;
 
     Q_DISABLE_COPY_MOVE(WebmFileWriter)
 };
 
-#endif // BASE_CODEC_WEBM_FILE_WRITER_H
+#endif // CLIENT_WEBM_FILE_WRITER_H

@@ -100,30 +100,6 @@ void DesktopAgent::addClient(DesktopClient* client)
 //--------------------------------------------------------------------------------------------------
 void DesktopAgent::onClientConfigured()
 {
-    bool has_configured = false;
-    bool vp9_supported = true;
-
-    // A codec is usable only if every configured client can decode it.
-    for (auto* client : std::as_const(clients_))
-    {
-        if (!client->isConfigured())
-            continue;
-
-        has_configured = true;
-
-        if (!client->isVp9Supported())
-            vp9_supported = false;
-    }
-
-    if (!has_configured)
-        return;
-
-    if (!vp9_supported)
-    {
-        LOG(ERROR) << "No common video encoding among clients";
-        return;
-    }
-
     createVideoEncoder();
     if (!video_encoder_)
         return;
@@ -367,7 +343,7 @@ void DesktopAgent::onAudioPacket(const QByteArray& packet)
 //--------------------------------------------------------------------------------------------------
 void DesktopAgent::createVideoEncoder()
 {
-    video_encoder_ = VideoEncoder::create(proto::video::ENCODING_VP9);
+    video_encoder_ = VideoEncoder::create(proto::video::ENCODING_AV1);
     if (!video_encoder_)
     {
         LOG(ERROR) << "Unable to create video encoder";
@@ -561,6 +537,9 @@ void DesktopAgent::encodeScreen(const Frame* frame)
         LOG(WARNING) << "Temporary encoder failure - skipping frame";
         return;
     }
+
+    if (result == VideoEncoder::Result::SKIPPED)
+        return;
 
     if (packet->has_format())
     {

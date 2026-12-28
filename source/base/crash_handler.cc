@@ -240,11 +240,6 @@ QList<FrameInfo> walkStackFromContext(const CONTEXT* context)
     frame.AddrPC.Offset    = local_context.Rip;
     frame.AddrFrame.Offset = local_context.Rbp;
     frame.AddrStack.Offset = local_context.Rsp;
-#elif defined(_M_IX86)
-    machine_type = IMAGE_FILE_MACHINE_I386;
-    frame.AddrPC.Offset    = local_context.Eip;
-    frame.AddrFrame.Offset = local_context.Ebp;
-    frame.AddrStack.Offset = local_context.Esp;
 #elif defined(_M_ARM64)
     machine_type = IMAGE_FILE_MACHINE_ARM64;
     frame.AddrPC.Offset    = local_context.Pc;

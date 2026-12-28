@@ -114,14 +114,44 @@ TEST(UpdateApprovalsTest, ChannelOfVersionIsReplaced)
 }
 
 //--------------------------------------------------------------------------------------------------
-// The hosts of a channel get only the newest approved version of the channel.
-TEST(UpdateApprovalsTest, VersionNotNewerThanApprovedIsRefused)
+TEST(UpdateApprovalsTest, ApprovedVersionIsRefused)
 {
-    UpdateApprovals approvals = makeApprovals({ { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) } },
-                              readyVersions({ QVersionNumber(3, 3, 5), QVersionNumber(3, 6, 1) }));
+    UpdateApprovals approvals = makeApprovals({ { QVersionNumber(3, 6, 1), QString(kBetaUpdateChannel) } },
+                              readyVersions({ QVersionNumber(3, 6, 1) }));
 
-    EXPECT_EQ(approvals.approve(QVersionNumber(3, 6, 1), kStableUpdateChannel), proto::router::kErrorInvalidData);
-    EXPECT_EQ(approvals.approve(QVersionNumber(3, 3, 5), kAlphaUpdateChannel), proto::router::kErrorInvalidData);
+    EXPECT_EQ(approvals.approve(QVersionNumber(3, 6, 1), kBetaUpdateChannel), proto::router::kErrorInvalidData);
+    EXPECT_EQ(approvals.approve(QVersionNumber(3, 6, 1), kAlphaUpdateChannel), proto::router::kErrorInvalidData);
+    EXPECT_EQ(approvals.approve(QVersionNumber(3, 6, 1), kStableUpdateChannel), proto::router::kErrorOk);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(UpdateApprovalsTest, OlderVersionIsApprovedAgainAfterRevocation)
+{
+    const QList<QVersionNumber> versions =
+        { QVersionNumber(3, 3, 5), QVersionNumber(3, 6, 1), QVersionNumber(3, 7, 0) };
+
+    for (const QVersionNumber& version : { QVersionNumber(3, 3, 5), QVersionNumber(3, 6, 1) })
+    {
+        for (QLatin1StringView channel : kUpdateChannels)
+        {
+            UpdateApprovals approvals = makeApprovals({
+                { QVersionNumber(3, 3, 5), QString(kStableUpdateChannel) },
+                { QVersionNumber(3, 6, 1), QString(kStableUpdateChannel) },
+                { QVersionNumber(3, 7, 0), QString(kStableUpdateChannel) } }, readyVersions(versions));
+
+            ASSERT_EQ(approvals.revoke(version, channel), proto::router::kErrorOk) << channel.data();
+            EXPECT_FALSE(approvals.isApproved(version, channel)) << channel.data();
+
+            ASSERT_EQ(approvals.approve(version, kStableUpdateChannel), proto::router::kErrorOk) << channel.data();
+
+            ASSERT_EQ(approvals.approvals().size(), 3);
+            for (const QVersionNumber& approved_version : versions)
+                EXPECT_TRUE(approvals.isApproved(approved_version, kStableUpdateChannel)) << channel.data();
+
+            for (QLatin1StringView approved_channel : kUpdateChannels)
+                EXPECT_EQ(approvals.approvedVersion(approved_channel), QVersionNumber(3, 7, 0)) << channel.data();
+        }
+    }
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -292,9 +292,9 @@ bool StandaloneClient::openSession(const HostConfig& host, proto::peer::SessionT
     connect(client_window, &ClientWindow::sig_fullscreenRequested, client_window, [client_window](bool enabled)
     {
         if (enabled)
-            client_window->showFullScreen();
+            client_window->setWindowState(client_window->windowState() | Qt::WindowFullScreen);
         else
-            client_window->showNormal();
+            client_window->setWindowState(client_window->windowState() & ~Qt::WindowFullScreen);
     });
     connect(client_window, &ClientWindow::sig_showRequested, client_window, [client_window]()
     {

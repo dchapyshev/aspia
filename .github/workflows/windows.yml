@@ -32,14 +32,10 @@ jobs:
       # A failed debug job must not cancel the release job that saves the vcpkg cache.
       fail-fast: false
       matrix:
-        arch: [x86, x64, arm64]
+        arch: [x64, arm64]
         build_type: [release, debug]
         include:
           # The windows-2025 image has no Windows Driver Kit, which the virtual display driver needs.
-          - arch: x86
-            os: windows-2022
-            triplet: x86-windows-static
-            msvc_arch: amd64_x86
           - arch: x64
             os: windows-2022
             triplet: x64-windows-static

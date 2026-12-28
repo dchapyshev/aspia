@@ -24,6 +24,7 @@
 
 #include <array>
 
+#include "base/codec/scoped_aom_codec.h"
 #include "base/codec/video_encoder.h"
 #include "base/desktop/region.h"
 
@@ -41,10 +42,7 @@ public:
     bool isTopOffRequired() const final;
 
 private:
-    struct CodecDeleter
-    {
-        void operator()(aom_codec_ctx_t* codec) const;
-    };
+    friend class VideoEncoderAomTestPeer;
 
     struct ImageDeleter
     {
@@ -79,7 +77,7 @@ private:
     qint64 pts_ = 0;
 
     aom_codec_enc_cfg_t config_;
-    std::unique_ptr<aom_codec_ctx_t, CodecDeleter> codec_;
+    ScopedAomCodec codec_;
     std::unique_ptr<aom_image_t, ImageDeleter> image_;
 
     QByteArray active_map_buffer_;
@@ -94,6 +92,7 @@ private:
     Region top_off_region_;
     quint32 top_off_quantizer_ = 0;
     qint64 top_off_stalled_frames_ = 0;
+    bool is_last_change_small_ = false;
 
     Q_DISABLE_COPY_MOVE(VideoEncoderAom)
 };

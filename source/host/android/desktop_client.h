@@ -45,7 +45,6 @@ public:
     ~DesktopClient() final;
 
     bool isConfigured() const { return configured_; }
-    bool isVp9Supported() const { return vp9_supported_; }
     bool isOpusSupported() const { return opus_supported_; }
     bool isAudioEnabled() const { return audio_enabled_; }
     quint32 quality() const { return quality_; }
@@ -87,8 +86,6 @@ private:
     void handleClipboard(const QByteArray& buffer);
     void sendCapabilities();
 
-    // Codecs the connected client advertised; the agent uses them to pick a common encoding.
-    bool vp9_supported_ = false;
     bool opus_supported_ = false;
 
     // Set once the client has sent its config; the agent captures only for configured clients.

@@ -61,21 +61,9 @@ QString windowsDirectory()
 }
 
 //--------------------------------------------------------------------------------------------------
-// Returns the native system directory (for example "C:\Windows\System32"). A 32-bit service on a
-// 64-bit system is redirected to SysWOW64, which has neither the management consoles nor the 64-bit
-// tools; the "Sysnative" alias reaches the real System32 from a WOW64 process.
+// This function gives the path of the system directory (for example, "C:\Windows\System32").
 QString systemDirectory()
 {
-    BOOL is_wow64 = FALSE;
-    if (IsWow64Process(GetCurrentProcess(), &is_wow64) && is_wow64)
-    {
-        QString windows_dir = windowsDirectory();
-        if (windows_dir.isEmpty())
-            return QString();
-
-        return windows_dir + "\\Sysnative";
-    }
-
     wchar_t buffer[MAX_PATH] = { 0 };
 
     UINT length = GetSystemDirectoryW(buffer, static_cast<UINT>(std::size(buffer)));
@@ -562,11 +550,7 @@ void ToolsWorker::buildToolList()
             return;
         }
 
-        // The console reads the path itself, and "Sysnative" is an alias that exists only inside the
-        // 32-bit process looking through it, so what is passed on is the directory as everyone else
-        // on the machine knows it.
-        add(name, mmc, QStringList() << QDir::toNativeSeparators(
-            windows_dir + "\\System32\\" + snap_in_name), true);
+        add(name, mmc, QStringList() << QDir::toNativeSeparators(snap_in), true);
     };
 
     add("Task Manager", system_dir + "\\taskmgr.exe", QStringList(), true);

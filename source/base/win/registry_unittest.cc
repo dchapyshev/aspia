@@ -29,13 +29,8 @@ namespace {
 class RegistryTest : public testing::Test
 {
 protected:
-#if defined(_WIN64)
     static const REGSAM kNativeViewMask = KEY_WOW64_64KEY;
     static const REGSAM kRedirectedViewMask = KEY_WOW64_32KEY;
-#else
-    static const REGSAM kNativeViewMask = KEY_WOW64_32KEY;
-    static const REGSAM kRedirectedViewMask = KEY_WOW64_64KEY;
-#endif  //  _WIN64
 
     RegistryTest() = default;
 
@@ -57,26 +52,6 @@ protected:
         RegKey key(HKEY_CURRENT_USER, "", KEY_SET_VALUE);
         ASSERT_EQ(ERROR_SUCCESS, key.deleteKey(kRootKey));
         ASSERT_NE(ERROR_SUCCESS, key.open(HKEY_CURRENT_USER, kRootKey, KEY_READ));
-    }
-
-    static bool isRedirectorPresent()
-    {
-#if defined(_WIN64)
-        return true;
-#else
-        typedef BOOL(WINAPI* IsWow64ProcessFunc)(HANDLE, PBOOL);
-
-        IsWow64ProcessFunc is_wow64_process = reinterpret_cast<IsWow64ProcessFunc>(
-            GetProcAddress(GetModuleHandleW(L"kernel32.dll"), "IsWow64Process"));
-        if (!is_wow64_process)
-            return false;
-
-        BOOL is_wow64 = FALSE;
-        if (!(*is_wow64_process)(GetCurrentProcess(), &is_wow64))
-            return false;
-
-        return !!is_wow64;
-#endif
     }
 
     const char* const kRootKey = "Base_Registry_Unittest";
@@ -260,9 +235,6 @@ TEST_F(RegistryTest, RecursiveDelete)
 // TODO(wfh): flaky test on Vista.  See http://crbug.com/377917
 TEST_F(RegistryTest, DISABLED_Wow64RedirectedFromNative)
 {
-    if (!isRedirectorPresent())
-        return;
-
     RegKey key;
 
     // Test redirected key access from non-redirected.
@@ -304,9 +276,6 @@ TEST_F(RegistryTest, SameWowFlags)
 // TODO(wfh): flaky test on Vista.  See http://crbug.com/377917
 TEST_F(RegistryTest, DISABLED_Wow64NativeFromRedirected)
 {
-    if (!isRedirectorPresent())
-        return;
-
     RegKey key;
 
     // Test non-redirected key access from redirected.

@@ -61,7 +61,6 @@ public:
     qint64 backlog() const { return backlog_bytes_; }
     std::optional<proto::control::Config> config() const { return config_; }
 
-    quint32 videoEncodings() const { return video_encodings_; }
     bool isOpusSupported() const { return opus_supported_; }
     bool isFileClipboardSupported() const { return file_clipboard_supported_; }
 
@@ -108,7 +107,6 @@ private:
     proto::desktop::Overflow::State overflow_state_ = proto::desktop::Overflow::STATE_NONE;
     std::optional<proto::control::Config> config_;
 
-    quint32 video_encodings_ = 0;
     bool advanced_video_quality_ = false;
     bool opus_supported_ = false;
     bool file_clipboard_supported_ = false;

@@ -614,11 +614,9 @@ void ConfigDialog::onExportInstaller()
 #if defined(Q_OS_WINDOWS)
     LOG(INFO) << "[ACTION] Export installer";
 
-    QString arch = "x86";
+    QString arch = "x86_64";
 #if defined(Q_PROCESSOR_ARM_64)
     arch = "arm64";
-#elif defined(Q_PROCESSOR_X86_64)
-    arch = "x86_64";
 #endif
 
     const QString default_name = QString("aspia-host-%1-%2.msi").arg(ASPIA_VERSION_SHORT_STRING).arg(arch);

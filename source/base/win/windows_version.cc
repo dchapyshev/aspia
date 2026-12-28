@@ -118,17 +118,6 @@ int readUBR()
     return static_cast<int>(ubr);
 }
 
-//--------------------------------------------------------------------------------------------------
-OSInfo::WOW64Status wow64StatusForProcess()
-{
-    BOOL is_wow64 = FALSE;
-
-    if (!IsWow64Process(GetCurrentProcess(), &is_wow64))
-        return OSInfo::WOW64_UNKNOWN;
-
-    return is_wow64 ? OSInfo::WOW64_ENABLED : OSInfo::WOW64_DISABLED;
-}
-
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -172,8 +161,7 @@ OSInfo* OSInfo::instance()
 //--------------------------------------------------------------------------------------------------
 OSInfo::OSInfo(const _OSVERSIONINFOEXW& version_info, const _SYSTEM_INFO& system_info, int os_type)
     : version_(VERSION_PRE_XP),
-      architecture_(OTHER_ARCHITECTURE),
-      wow64_status_(wow64StatusForProcess())
+      architecture_(OTHER_ARCHITECTURE)
 {
     version_number_.major = static_cast<int>(version_info.dwMajorVersion);
     version_number_.minor = static_cast<int>(version_info.dwMinorVersion);

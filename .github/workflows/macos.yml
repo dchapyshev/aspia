@@ -30,25 +30,18 @@ defaults:
 
 jobs:
   build-all-matrix:
-    name: macos-${{ matrix.arch }}-${{ matrix.build_type }}
-    # The release is built with Xcode 27 on Apple Silicon for both architectures: the x86_64 host
-    # tools and tests run under Rosetta.
+    name: macos-arm64-${{ matrix.build_type }}
+    # The release build uses Xcode 27 on Apple Silicon.
     runs-on: xcode-27
     strategy:
       # A failed debug job must not cancel the release job that saves the vcpkg cache.
       fail-fast: false
       matrix:
-        arch: [arm64, x86_64]
         build_type: [release, debug]
-        include:
-          - arch: arm64
-            triplet: arm64-osx
-          - arch: x86_64
-            triplet: x64-osx
 
     env:
-      VCPKG_TRIPLET: ${{ matrix.triplet }}
-      VCPKG_DEFAULT_HOST_TRIPLET: ${{ matrix.triplet }}
+      VCPKG_TRIPLET: arm64-osx
+      VCPKG_DEFAULT_HOST_TRIPLET: arm64-osx
 
     steps:
       # Step 1
@@ -189,7 +182,7 @@ jobs:
 
           for component in host client; do
             installer/macos/build_${component}_pkg.sh "builds/ci/$CONFIG/aspia_$component.app" \
-              --output "$GITHUB_WORKSPACE/aspia-$component-${{ matrix.arch }}-${{ matrix.build_type }}.pkg"
+              --output "$GITHUB_WORKSPACE/aspia-$component-arm64-${{ matrix.build_type }}.pkg"
           done
 
           df -h /
@@ -199,7 +192,7 @@ jobs:
         if: ${{ !cancelled() && steps.pkg.outcome == 'success' }}
         uses: actions/upload-artifact@v7
         with:
-          name: build-macos-${{ matrix.arch }}-${{ matrix.build_type }}
+          name: build-macos-arm64-${{ matrix.build_type }}
           path: ${{ github.workspace }}/*.pkg
           if-no-files-found: error
           retention-days: 7
@@ -209,7 +202,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: logs-macos-${{ matrix.arch }}-${{ matrix.build_type }}
+          name: logs-macos-arm64-${{ matrix.build_type }}
           path: |
             ${{ github.workspace }}/vcpkg4aspia/buildtrees/**/*.log
             ${{ github.workspace }}/builds/ci/vcpkg-manifest-install.log

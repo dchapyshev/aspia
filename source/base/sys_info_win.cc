@@ -243,14 +243,6 @@ QList<SysInfo::Service> enumerateServices(DWORD service_type)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool isWow64Process()
-{
-    BOOL is_wow64_process = FALSE;
-    IsWow64Process(GetCurrentProcess(), &is_wow64_process);
-    return !!is_wow64_process;
-}
-
-//--------------------------------------------------------------------------------------------------
 int processorCount(LOGICAL_PROCESSOR_RELATIONSHIP relationship)
 {
     DWORD returned_length = 0;
@@ -904,16 +896,9 @@ QString SysInfo::operatingSystemName()
 
     RegKey key;
 
-    REGSAM access = KEY_READ;
-
-#if defined(Q_PROCESSOR_X86_32)
-    if (isWow64Process())
-        access |= KEY_WOW64_64KEY;
-#endif
-
     LONG status = key.open(HKEY_LOCAL_MACHINE,
                            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-                           access);
+                           KEY_READ);
     if (status != ERROR_SUCCESS)
     {
         LOG(ERROR) << "Unable to open registry key:" << SystemError::toString(status);
@@ -975,17 +960,10 @@ QString SysInfo::operatingSystemKey()
 {
     RegKey key;
 
-    REGSAM access = KEY_READ;
-
-#if defined(Q_PROCESSOR_X86_32)
-    if (isWow64Process())
-        access |= KEY_WOW64_64KEY;
-#endif
-
     // Read MS Windows Key.
     LONG status = key.open(HKEY_LOCAL_MACHINE,
                            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-                           access | KEY_READ);
+                           KEY_READ);
     if (status != ERROR_SUCCESS)
         return QString();
 
@@ -1018,16 +996,9 @@ qint64 SysInfo::operatingSystemInstallDate()
 {
     RegKey key;
 
-    REGSAM access = KEY_READ;
-
-#if defined(Q_PROCESSOR_X86_32)
-    if (isWow64Process())
-        access |= KEY_WOW64_64KEY;
-#endif
-
     LONG status = key.open(HKEY_LOCAL_MACHINE,
                            "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion",
-                           access);
+                           KEY_READ);
     if (status == ERROR_SUCCESS)
     {
         DWORD install_date;
@@ -1059,17 +1030,10 @@ QString SysInfo::lastLogonUser()
 
     RegKey key;
 
-    REGSAM access = KEY_READ;
-
-#if defined(Q_PROCESSOR_X86_32)
-    if (isWow64Process())
-        access |= KEY_WOW64_64KEY;
-#endif
-
     // Logons over RDP do not change this value.
     LONG status = key.open(HKEY_LOCAL_MACHINE,
                            "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Authentication\\LogonUI",
-                           access);
+                           KEY_READ);
     if (status != ERROR_SUCCESS)
         return QString();
 
