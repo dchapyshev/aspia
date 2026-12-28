@@ -16,11 +16,12 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
-#include "base/codec/webm_file_writer.h"
+#include "client/webm_file_writer.h"
 
 #include <QDateTime>
 #include <QDir>
 
+#include <dav1d/dav1d.h>
 #include <mkvmuxer/mkvmuxer.h>
 #include <mkvmuxer/mkvwriter.h>
 
@@ -43,6 +44,33 @@ QString sanitizedFileName(const QString& name)
     return result;
 }
 
+//--------------------------------------------------------------------------------------------------
+QByteArray av1CodecPrivate(std::string_view key_frame)
+{
+    static const int kMarkerAndVersion = 0x81;
+
+    Dav1dSequenceHeader header;
+    const int ret = dav1d_parse_sequence_header(
+        &header, reinterpret_cast<const quint8*>(key_frame.data()), key_frame.size());
+    if (ret != 0)
+    {
+        LOG(ERROR) << "dav1d_parse_sequence_header failed:" << ret;
+        return QByteArray();
+    }
+
+    const auto& operating_point = header.operating_points[0];
+    const int level = (operating_point.major_level - 2) * 4 + operating_point.minor_level;
+
+    QByteArray result;
+    result.append(static_cast<char>(kMarkerAndVersion));
+    result.append(static_cast<char>((header.profile << 5) | level));
+    result.append(static_cast<char>((operating_point.tier << 7) | ((header.hbd != 0) << 6) |
+                                    ((header.hbd == 2) << 5) | (header.monochrome << 4) |
+                                    (header.ss_hor << 3) | (header.ss_ver << 2) | header.chr));
+    result.append('\0');
+    return result;
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -62,37 +90,50 @@ WebmFileWriter::~WebmFileWriter()
 }
 
 //--------------------------------------------------------------------------------------------------
-void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
+void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet, const QSize& frame_size)
 {
-    if (packet.encoding() != last_video_encoding_ || packet.has_format())
+    static const std::string_view kTemporalDelimiter("\x12\x00", 2);
+
+    const bool is_key_frame =
+        packet.has_format() || (packet.flags() & proto::video::PACKET_FLAG_IS_KEY_FRAME);
+
+    if (packet.encoding() != last_video_encoding_ || frame_size != last_frame_size_)
     {
         close();
 
-        if (packet.encoding() != proto::video::ENCODING_VP9)
-        {
-            LOG(ERROR) << "Not supported video encoding";
+        if (!is_key_frame)
             return;
+
+        const char* codec_id = nullptr;
+        QByteArray codec_private;
+
+        switch (packet.encoding())
+        {
+            case proto::video::ENCODING_VP8:
+                codec_id = mkvmuxer::Tracks::kVp8CodecId;
+                break;
+
+            case proto::video::ENCODING_VP9:
+                codec_id = mkvmuxer::Tracks::kVp9CodecId;
+                break;
+
+            case proto::video::ENCODING_AV1:
+                codec_id = mkvmuxer::Tracks::kAv1CodecId;
+                codec_private = av1CodecPrivate(packet.data());
+                break;
+
+            default:
+                LOG(ERROR) << "Not supported video encoding:" << packet.encoding();
+                return;
         }
 
-        last_video_encoding_ = packet.encoding();
-
-        if (!packet.has_format())
-            return;
-    }
-
-    bool is_key_frame = false;
-
-    if (packet.has_format())
-    {
         if (!init())
         {
             LOG(ERROR) << "init failed";
             return;
         }
 
-        if (!addVideoTrack(packet.format().video_rect().width(),
-                           packet.format().video_rect().height(),
-                           mkvmuxer::Tracks::kVp9CodecId))
+        if (!addVideoTrack(frame_size.width(), frame_size.height(), codec_id, codec_private))
         {
             last_error_ = Error::WRITE_FILE;
             return;
@@ -106,7 +147,8 @@ void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
             return;
         }
 
-        is_key_frame = true;
+        last_video_encoding_ = packet.encoding();
+        last_frame_size_ = frame_size;
     }
 
     if (!segment_)
@@ -128,7 +170,11 @@ void WebmFileWriter::addVideoPacket(const proto::video::Packet& packet)
         timestamp = NanoSeconds(0);
     }
 
-    writeFrame(packet.data(), timestamp, video_track_num_, is_key_frame);
+    std::string_view frame = packet.data();
+    if (packet.encoding() == proto::video::ENCODING_AV1 && frame.starts_with(kTemporalDelimiter))
+        frame.remove_prefix(kTemporalDelimiter.size());
+
+    writeFrame(frame, timestamp, video_track_num_, is_key_frame);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -270,7 +316,8 @@ bool WebmFileWriter::addAudioTrack(int sample_rate, int channels, std::string_vi
 }
 
 //--------------------------------------------------------------------------------------------------
-bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec_id)
+bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec_id,
+                                   const QByteArray& codec_private)
 {
     if (video_track_num_ != 0)
     {
@@ -300,6 +347,15 @@ bool WebmFileWriter::addVideoTrack(int width, int height, std::string_view codec
     }
 
     video_track->set_codec_id(codec_id.data());
+
+    if (!codec_private.isEmpty() &&
+        !video_track->SetCodecPrivate(reinterpret_cast<const quint8*>(codec_private.constData()),
+                                      static_cast<quint64>(codec_private.size())))
+    {
+        LOG(ERROR) << "Unable to set video codec private data";
+        return false;
+    }
+
     return true;
 }
 
@@ -328,11 +384,17 @@ bool WebmFileWriter::writeFrame(
 void WebmFileWriter::close()
 {
     last_video_encoding_ = proto::video::ENCODING_UNKNOWN;
-    video_start_time_.reset();
-    audio_start_time_.reset();
+    last_frame_size_ = QSize();
 
     if (segment_)
     {
+        // The last frame stays on the screen until the end of the recording.
+        if (video_start_time_.has_value())
+        {
+            const MilliSeconds duration = DurationCast<MilliSeconds>(Clock::now() - *video_start_time_);
+            segment_->set_duration(static_cast<double>(duration.count()));
+        }
+
         // Everything libwebm has buffered goes out here, so this must happen before the file is
         // closed under it.
         if (!segment_->Finalize())
@@ -341,6 +403,8 @@ void WebmFileWriter::close()
         segment_.reset();
     }
 
+    video_start_time_.reset();
+    audio_start_time_.reset();
     mkv_writer_.reset();
 
     audio_track_num_ = 0;

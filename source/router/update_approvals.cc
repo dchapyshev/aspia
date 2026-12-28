@@ -108,10 +108,9 @@ std::string_view UpdateApprovals::approve(const QVersionNumber& version, const Q
         return proto::router::kErrorInvalidData;
     }
 
-    // The hosts of a channel get only the newest approved version of the channel.
-    if (version <= approvedVersion(channel))
+    if (isApproved(version, channel))
     {
-        LOG(ERROR) << "Version" << version << "is not newer than the version approved for channel" << channel;
+        LOG(ERROR) << "Version" << version << "is approved for channel" << channel << "already";
         return proto::router::kErrorInvalidData;
     }
 

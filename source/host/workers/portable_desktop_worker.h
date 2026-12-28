@@ -74,7 +74,7 @@ signals:
     void sig_preferredSizeChanged(const QSize& size);
 
     // Result of merging the configuration over all clients.
-    void sig_configure(const proto::control::Config& config, quint32 video_encodings);
+    void sig_configure(const proto::control::Config& config);
 
     // Derived from the merged configuration, targeting the audio worker.
     void sig_audioEnabled(bool enable);

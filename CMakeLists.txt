@@ -31,8 +31,8 @@ if (WIN32)
 endif()
 
 set(ASPIA_VERSION_MAJOR 3)
-set(ASPIA_VERSION_MINOR 10)
-set(ASPIA_VERSION_PATCH 2)
+set(ASPIA_VERSION_MINOR 11)
+set(ASPIA_VERSION_PATCH 0)
 
 # On CI installed dir could be outside of vcpkg root
 if ("$ENV{VCPKG_INSTALLED_DIR}" STREQUAL "")
@@ -77,6 +77,7 @@ find_package(Qt6 CONFIG REQUIRED Core Gui Network PrintSupport Test Widgets Xml 
 find_package(Qt6DeviceDiscoverySupportPrivate CONFIG REQUIRED)
 find_package(Qt6FbSupportPrivate CONFIG REQUIRED)
 
+find_package(AOM CONFIG REQUIRED)
 find_package(asio CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
 find_package(dav1d REQUIRED)
@@ -92,10 +93,6 @@ find_package(unofficial-libwebm CONFIG REQUIRED)
 find_package(unofficial-nayuki-qr-code-generator CONFIG REQUIRED)
 find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(zstd CONFIG REQUIRED)
-
-if (NOT ANDROID)
-    find_package(AOM CONFIG REQUIRED)
-endif()
 
 if (WIN32)
     find_package(Qt6EntryPointPrivate CONFIG REQUIRED)
@@ -124,12 +121,7 @@ if (LINUX)
 endif()
 
 if (APPLE)
-    if (${VCPKG_TARGET_TRIPLET} STREQUAL "arm64-osx")
-        set(CMAKE_OSX_ARCHITECTURES "arm64")
-    else()
-        set(CMAKE_OSX_ARCHITECTURES "x86_64")
-    endif()
-
+    set(CMAKE_OSX_ARCHITECTURES "arm64")
     message(STATUS "CMAKE_OSX_ARCHITECTURES: ${CMAKE_OSX_ARCHITECTURES}")
 
     set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4")

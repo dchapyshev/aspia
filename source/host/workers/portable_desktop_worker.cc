@@ -205,7 +205,6 @@ void PortableDesktopWorker::onClientConfigured()
     merged_config.set_quality(std::numeric_limits<quint32>::max());
 
     bool has_configured = false;
-    quint32 video_encodings = std::numeric_limits<quint32>::max();
 
     for (const ClientEntry& entry : std::as_const(clients_))
     {
@@ -215,9 +214,7 @@ void PortableDesktopWorker::onClientConfigured()
 
         has_configured = true;
 
-        // All clients share the video codec. Only clients requesting and supporting Opus
-        // receive audio, so a video-only viewer must not silence other sessions.
-        video_encodings &= entry.client->videoEncodings();
+        // A video-only viewer must not silence other sessions.
         merged_config.set_audio_volume(
             std::max(merged_config.audio_volume(), entry.client->requestedAudioVolume()));
         merged_config.set_effects(merged_config.effects() && config->effects());
@@ -242,9 +239,9 @@ void PortableDesktopWorker::onClientConfigured()
     if (!has_configured)
         return;
 
-    LOG(INFO) << "Merged configuration:" << merged_config << "video encodings:" << video_encodings;
+    LOG(INFO) << "Merged configuration:" << merged_config;
 
-    emit sig_configure(merged_config, video_encodings);
+    emit sig_configure(merged_config);
 
     onPreferredSizeChanged();
 }

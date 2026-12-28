@@ -18,7 +18,7 @@
 
 #include "client/workers/video_worker.h"
 
-#include "base/codec/video_encoder_vpx.h"
+#include "base/codec/video_encoder_aom.h"
 #include "base/desktop/frame_aligned.h"
 
 #include <gtest/gtest.h>
@@ -63,7 +63,7 @@ std::unique_ptr<Frame> makeFrame(int pixels_value)
 //--------------------------------------------------------------------------------------------------
 EncodedStream encodeStream()
 {
-    VideoEncoderVpx encoder;
+    VideoEncoderAom encoder;
     EncodedStream stream;
 
     std::unique_ptr<Frame> first = makeFrame(0x40);
@@ -144,7 +144,7 @@ TEST_F(VideoWorkerTest, LatePacketOfPreviousEncoderIsIgnored)
 {
     const EncodedStream stream = encodeStream();
 
-    // After the switch from TCP to UDP an older host already sends VP9, while a VP8 packet sent
+    // After the switch from TCP to UDP an older host already sends AV1, while a VP8 packet sent
     // earlier over TCP arrives between them.
     decode(stream.key_frame);
     decode(withOtherEncoding(stream.delta_frame));

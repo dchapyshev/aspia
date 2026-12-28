@@ -10,7 +10,7 @@ $ErrorActionPreference = 'Stop'
 if (!$Version -or !$Arch -or !$SrcDir -or !$BinDir) {
     Write-Host "Usage: build.ps1 [version] [arch] [aspia_src_dir] [aspia_bin_dir]"
     Write-Host "[version] examples: 2.6.0, 2.6.1, etc"
-    Write-Host "[arch] examples: x86, x86_64, arm64, etc"
+    Write-Host "[arch] examples: x86_64, arm64, etc"
     Write-Host "[aspia_src_dir] examples: D:\aspia"
     Write-Host "[aspia_bin_dir] examples: D:\aspia_bin\Release"
     exit 1
@@ -32,13 +32,8 @@ $locales = [ordered]@{
     'sv-se' = 1053; 'tr-tr' = 1055; 'uk-ua' = 1058; 'zh-cn' = 2052; 'zh-tw' = 1028
 }
 
-# Only the host is supported on 32-bit Windows.
-$multilingual = @('host')
-$englishOnly = @()
-if ($Arch -ne 'x86') {
-    $multilingual += 'client'
-    $englishOnly += 'router', 'relay'
-}
+$multilingual = @('host', 'client')
+$englishOnly = @('router', 'relay')
 $products = $multilingual + $englishOnly
 
 function Get-PackagePath([string]$Product) {
@@ -130,7 +125,7 @@ function Add-Transforms([string]$Product) {
         }
 
         # Windows Installer uses the transform of a language only if the template contains its LCID.
-        $platform = @{ 'x86' = 'Intel'; 'x64' = 'x64'; 'arm64' = 'Arm64' }[$candleArch]
+        $platform = @{ 'x64' = 'x64'; 'arm64' = 'Arm64' }[$candleArch]
         $languages = (@(1033) + @($locales.Values) + @(0)) -join ','
         $summary = Invoke-Member $database GetProperty SummaryInformation 1
         Invoke-Member $summary SetProperty Property $propertyTemplate, "$platform;$languages" | Out-Null

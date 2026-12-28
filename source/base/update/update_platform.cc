@@ -49,10 +49,6 @@ QString UpdatePlatform::arch()
     QString arch;
 #if defined(Q_PROCESSOR_X86_64)
     arch = "x86_64";
-#elif defined(Q_PROCESSOR_X86_32)
-    arch = "x86";
-#elif defined(Q_PROCESSOR_ARM_32)
-    arch = "arm";
 #elif defined(Q_PROCESSOR_ARM_64)
     arch = "arm64";
 #else

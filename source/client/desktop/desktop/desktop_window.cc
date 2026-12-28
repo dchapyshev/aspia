@@ -73,6 +73,7 @@ const quint32 kWheelMask =
 const MilliSeconds kMouseFlushInterval{ 20 }; // 50Hz
 
 const char kToolBarKey[] = "toolbar";
+const char kWindowScreenKey[] = "window_screen";
 
 //--------------------------------------------------------------------------------------------------
 int toFramePosition(int position, int widget_size, int frame_size)
@@ -306,6 +307,7 @@ QVariantMap DesktopWindow::saveState() const
 {
     QVariantMap state;
     state.insert(kToolBarKey, toolbar_->saveState());
+    state.insert(kWindowScreenKey, isWindow() ? screen()->geometry() : window_screen_rect_);
     return state;
 }
 
@@ -313,6 +315,20 @@ QVariantMap DesktopWindow::saveState() const
 void DesktopWindow::restoreState(const QVariantMap& state)
 {
     toolbar_->restoreState(state.value(kToolBarKey).toMap());
+
+    window_screen_rect_ = state.value(kWindowScreenKey).toRect();
+    if (!isWindow())
+        return;
+
+    QScreen* target_screen = nullptr;
+    if (window_screen_rect_.isValid())
+        target_screen = QApplication::screenAt(window_screen_rect_.center());
+    if (!target_screen)
+        target_screen = screen();
+
+    const QRect available_rect = target_screen->availableGeometry();
+    resize(size().boundedTo(available_rect.size()));
+    move(available_rect.center() - rect().center());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -916,8 +932,7 @@ void DesktopWindow::onRecordingChanged(bool enable, const QString& file_path)
         video_recording->set_action(proto::user::VideoRecording::ACTION_STOPPED);
     }
 
-    // The video worker owns the output file and re-encodes decoded frames straight from their YUV
-    // form while recording is on.
+    // The video worker writes the video and audio packets of the host to a file while the recording is on.
     const QString computer_name = sessionState()->computerName();
     QMetaObject::invokeMethod(video_worker_,
         [worker = video_worker_, enable, file_path, computer_name]()
@@ -1418,9 +1433,15 @@ void DesktopWindow::onSwitchToFullscreen(bool fullscreen)
     if (!fullscreen && isFullScreen())
     {
         LOG(INFO) << "Leaving full screen";
-        showNormal();
+        if (is_maximized_before_full_screen_)
+            showMaximized();
+        else
+            showNormal();
         return;
     }
+
+    if (fullscreen)
+        is_maximized_before_full_screen_ = isMaximized();
 #endif // defined(Q_OS_MACOS)
 
     emit sig_fullscreenRequested(fullscreen);
@@ -1458,7 +1479,7 @@ void DesktopWindow::sendCapabilities()
 
     add_flag(kFlagVideoVP8, true);
     add_flag(kFlagVideoVP9, true);
-    add_flag(kFlagVideoAV1, !qEnvironmentVariableIsSet("ASPIA_DISABLE_AV1"));
+    add_flag(kFlagVideoAV1, true);
     add_flag(kFlagAudioOpus, true);
 
 #if defined(Q_OS_WINDOWS) || defined(Q_OS_MACOS)

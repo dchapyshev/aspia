@@ -19,7 +19,6 @@
 #include "base/sys_info.h"
 
 #include "base/logging.h"
-#include "base/smbios.h"
 #include "base/crypto/generic_hash.h"
 #include "base/mac/scoped_cftyperef.h"
 #include "base/mac/smc_reader.h"
@@ -212,7 +211,6 @@ QString SysInfo::operatingSystemVersion()
 // static
 QString SysInfo::operatingSystemArchitecture()
 {
-    // "arm64" on Apple Silicon, "x86_64" on Intel.
     char machine[64] = {};
     size_t size = sizeof(machine);
     if (sysctlbyname("hw.machine", machine, &size, nullptr, 0) != 0)
@@ -385,78 +383,15 @@ quint32 SysInfo::processorTemperature()
 // static
 QByteArray SysInfo::smbiosDump()
 {
-    // The SMBIOS table is exposed by the AppleSMBIOS IOService. Apple Silicon Macs have no SMBIOS,
-    // so that service (and therefore this method) yields nothing there.
-    io_service_t service =
-        IOServiceGetMatchingService(kIOMainPortDefault, IOServiceMatching("AppleSMBIOS"));
-    if (!service)
-        return QByteArray();
-
-    auto readData = [service](CFStringRef key) -> QByteArray
-    {
-        QByteArray data;
-        CFTypeRef property = IORegistryEntryCreateCFProperty(service, key, kCFAllocatorDefault, 0);
-        if (property)
-        {
-            if (CFGetTypeID(property) == CFDataGetTypeID())
-            {
-                CFDataRef cf_data = static_cast<CFDataRef>(property);
-                data = QByteArray(reinterpret_cast<const char*>(CFDataGetBytePtr(cf_data)),
-                                  static_cast<qsizetype>(CFDataGetLength(cf_data)));
-            }
-            CFRelease(property);
-        }
-        return data;
-    };
-
-    // Raw structure table and the entry point (which carries the SMBIOS version).
-    const QByteArray table = readData(CFSTR("SMBIOS"));
-    const QByteArray entry_point = readData(CFSTR("SMBIOS-EPS"));
-
-    IOObjectRelease(service);
-
-    if (table.isEmpty() || table.size() > static_cast<qsizetype>(kSmbiosMaxDataSize))
-    {
-        LOG(ERROR) << "Unable to read SMBIOS table data";
-        return QByteArray();
-    }
-
-    // 32-bit "_SM_" (version at bytes 6/7) or 64-bit "_SM3_" (bytes 7/8).
-    quint8 major_version = 0;
-    quint8 minor_version = 0;
-    if (entry_point.startsWith("_SM3_") && entry_point.size() >= 9)
-    {
-        major_version = static_cast<quint8>(entry_point[7]);
-        minor_version = static_cast<quint8>(entry_point[8]);
-    }
-    else if (entry_point.startsWith("_SM_") && entry_point.size() >= 8)
-    {
-        major_version = static_cast<quint8>(entry_point[6]);
-        minor_version = static_cast<quint8>(entry_point[7]);
-    }
-
-    // Assemble the SmbiosDump layout the parser expects: an 8-byte header (calling method, version,
-    // DMI revision, table length) followed by the raw table data.
-    const quint32 length = static_cast<quint32>(table.size());
-
-    QByteArray result;
-    result.reserve(static_cast<qsizetype>(sizeof(quint8) * 4 + sizeof(quint32)) + table.size());
-    result.append(static_cast<char>(0));             // used_20_calling_method
-    result.append(static_cast<char>(major_version)); // smbios_major_version
-    result.append(static_cast<char>(minor_version)); // smbios_minor_version
-    result.append(static_cast<char>(0));             // dmi_revision
-    result.append(reinterpret_cast<const char*>(&length), sizeof(length));
-    result.append(table);
-
-    return result;
+    // Apple Silicon has no SMBIOS.
+    return QByteArray();
 }
 
 //--------------------------------------------------------------------------------------------------
 // static
 QByteArray SysInfo::hardwareId()
 {
-    // The platform UUID is provided by the hardware on both Intel and Apple Silicon Macs and
-    // survives OS reinstallation.
+    // The hardware supplies the platform UUID. A new installation of macOS does not change the UUID.
     io_service_t service = IOServiceGetMatchingService(
         kIOMainPortDefault, IOServiceMatching("IOPlatformExpertDevice"));
     if (!service)

@@ -39,6 +39,12 @@ const quint32 kMaxQualityQuantizer = 8;
 // The screen is not busy if the changes are on less than 5% of the picture.
 const qint64 kBusyAreaDivisor = 20;
 
+// The time between two frames of a video is less than this.
+const qint64 kStillTimeMs = 100;
+
+// A small frame uses less than 25 percent of the bytes that the bandwidth gives for one frame.
+const quint64 kSmallFrameDivisor = 4;
+
 //--------------------------------------------------------------------------------------------------
 quint32 qualityToQuantizer(quint32 quality)
 {
@@ -132,6 +138,15 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
         pts_ = 0;
     }
 
+    // Before the still time, a top-off frame gets the quantizer of the last frame and the picture
+    // stays almost the same.
+    if (!is_key_frame && frame->constUpdatedRegion().isEmpty() &&
+        (still_frames_ + 1) * frame_duration_ms_ < kStillTimeMs)
+    {
+        ++still_frames_;
+        return Result::SKIPPED;
+    }
+
     if (is_key_frame)
     {
         proto::video::Rect* video_rect = packet->mutable_format()->mutable_video_rect();
@@ -140,6 +155,9 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
 
         packet->set_flags(proto::video::PACKET_FLAG_IS_KEY_FRAME);
     }
+
+    // This is the largest quantizer of the frames that wait for the top-off.
+    const quint32 pending_quantizer = isTopOffRequired() ? top_off_quantizer_ : 0;
 
     const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
 
@@ -206,6 +224,16 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
     else if (is_top_off_frame)
     {
         checkTopOff(static_cast<quint32>(quantizer), is_key_frame);
+    }
+    else
+    {
+        top_off_quantizer_ = std::max(pending_quantizer, static_cast<quint32>(quantizer));
+    }
+
+    if (is_key_frame || !is_top_off_frame)
+    {
+        const quint64 frame_budget = target_bitrate_kbps_ * static_cast<quint64>(frame_duration_ms_) / 8;
+        is_last_change_small_ = packet->data().size() * kSmallFrameDivisor <= frame_budget;
     }
 
     setKeyFrameRequired(false);
@@ -593,15 +621,15 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame,
 void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, const Frame* frame,
                                    const proto::video::Packet& packet)
 {
-    // The time between two frames of a video is less than this.
-    static const qint64 kStillTimeMs = 100;
     static const quint32 kTopOffStep = 10;
+    static const quint32 kMotionStep = 8;
 
     // Small changes do not have sufficient work for more threads.
     static const qint64 kSmallArea = 640 * 360;
     static const int kSmallAreaThreads = 4;
 
     const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
+    const bool was_motion = still_frames_ == 0;
     still_frames_ = is_top_off_frame ? still_frames_ + 1 : 0;
     const bool is_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
 
@@ -615,9 +643,18 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
         // bandwidth.
         min_quantizer = max_quantizer_;
     }
+    else if (!is_top_off_frame && was_motion)
+    {
+        // The rate control decreases the quantizer to the minimum when the bandwidth is sufficient.
+        // A small quantizer uses more CPU time and more bandwidth. Thus the minimum is larger
+        // during continuous motion, and the top-off makes the picture clear after the motion.
+        min_quantizer = std::min(min_quantizer_ + kMotionStep, max_quantizer_);
+    }
     else if (is_still && !is_key_frame && isTopOffRequired() && frame->constUpdatedRegion().isEmpty())
     {
-        min_quantizer = std::max(top_off_quantizer_, min_quantizer_ + kTopOffStep) - kTopOffStep;
+        // The top-off of a small change is one frame, because this frame is also small.
+        min_quantizer = is_last_change_small_ ?
+            min_quantizer_ : std::max(top_off_quantizer_, min_quantizer_ + kTopOffStep) - kTopOffStep;
         max_quantizer = min_quantizer;
     }
 
@@ -694,14 +731,6 @@ void VideoEncoderAom::addRectToActiveMap(const QRect& rect)
 void VideoEncoderAom::clearActiveMap()
 {
     memset(active_map_buffer_.data(), 0, active_map_buffer_.size());
-}
-
-//--------------------------------------------------------------------------------------------------
-void VideoEncoderAom::CodecDeleter::operator()(aom_codec_ctx_t* codec) const
-{
-    aom_codec_err_t ret = aom_codec_destroy(codec);
-    DCHECK_EQ(ret, AOM_CODEC_OK);
-    delete codec;
 }
 
 //--------------------------------------------------------------------------------------------------

@@ -371,8 +371,8 @@ message UpdateProgress
 message UpdateRequest
 {
     // "approve" - Hand |version| out to the hosts of |channel| and of the channels less stable than it.
-    //             The version must be ready in the channel, not newer than the router and newer than
-    //             the version approved for the channel, because versions only grow.
+    //             |version| must be available in the channel and must not have an approval for the
+    //             channel. The hosts of the channel get the newest approved version.
     // "revoke"  - Remove the approval of |version| for |channel| and for the more stable channels.
     //             The approvals of the other versions do not change.
     // "check"   - Check the update source now instead of waiting for the next check. |version| and

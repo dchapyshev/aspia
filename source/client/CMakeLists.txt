@@ -49,6 +49,8 @@ list(APPEND SOURCE_CLIENT_CORE
     telemetry_model.h
     udp_attempt.cc
     udp_attempt.h
+    webm_file_writer.cc
+    webm_file_writer.h
     yuv_converter.cc
     yuv_converter.h)
 
@@ -111,6 +113,7 @@ list(APPEND SOURCE_CLIENT_TESTS
     sync/sync_profiles_unittest.cc
     sync/sync_router_hosts_unittest.cc
     tests_main.cc
+    webm_file_writer_unittest.cc
     workers/sync_exchange_unittest.cc
     workers/sync_worker_unittest.cc
     workers/video_worker_unittest.cc)

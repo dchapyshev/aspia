@@ -2,10 +2,7 @@
   "name": "aspia",
   "version-string": "latest",
   "dependencies": [
-    {
-      "name": "aom",
-      "platform": "!android"
-    },
+    "aom",
     "asio",
     {
       "name": "curl",

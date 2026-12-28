@@ -693,25 +693,10 @@ void readLicensesInformation(proto::system_info::Licenses* licenses)
 #if defined(Q_OS_WINDOWS)
     addOemProduct(licenses);
 
-#if defined(Q_PROCESSOR_X86_32)
-    BOOL is_wow64;
-
-    // If the x86 application is running in a x64 system.
-    if (IsWow64Process(GetCurrentProcess(), &is_wow64) && is_wow64)
-    {
-        // We need to read the 64-bit keys.
-        addMsProducts(licenses, KEY_WOW64_64KEY);
-        addVisualStudio(licenses, KEY_WOW64_64KEY);
-        addVMWareProducts(licenses, KEY_WOW64_64KEY);
-    }
-#elif defined(Q_PROCESSOR_X86_64) || defined(Q_PROCESSOR_ARM_64)
     // If the 64-bit application is running in a 64-bit system we always read 32-bit keys.
     addMsProducts(licenses, KEY_WOW64_32KEY);
     addVisualStudio(licenses, KEY_WOW64_32KEY);
     addVMWareProducts(licenses, KEY_WOW64_32KEY);
-#else
-#error Unknown architecture
-#endif
 
     // Read native keys.
     addMsProducts(licenses, 0);

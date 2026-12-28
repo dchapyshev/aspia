@@ -96,12 +96,12 @@ QStringList approvableChannels(const QTreeWidgetItem* item)
     if (!item)
         return channels;
 
-    const QVersionNumber version = QVersionNumber::fromString(item->text(COLUMN_VERSION));
+    const QStringList approved_channels = approvedChannels(item);
     const QStringList ready_channels = item->data(COLUMN_READY_CHANNELS, kReadyChannelsRole).toStringList();
 
     for (const QString& channel : ready_channels)
     {
-        if (UpdateChannel::isValid(channel) && version > approvedVersion(item->treeWidget(), channel))
+        if (UpdateChannel::isValid(channel) && !approved_channels.contains(channel))
             channels.emplaceBack(channel);
     }
 
@@ -316,19 +316,28 @@ void RouterUpdatesWidget::onChangeApproval()
 
     // The hosts of a channel with a newer version approved are not given this one.
     const QStringList covered_channels = UpdateChannel::sameAndLessStable(choice);
+    const QVersionNumber version_number = QVersionNumber::fromString(version);
+    QStringList new_channels;
     QStringList updated_channels;
 
     for (const QString& covered_channel : covered_channels)
     {
-        if (approvable_channels.contains(covered_channel))
+        if (!approvable_channels.contains(covered_channel))
+            continue;
+
+        new_channels.emplaceBack(covered_channel);
+        if (version_number > approvedVersion(ui->tree_versions, covered_channel))
             updated_channels.emplaceBack(covered_channel);
     }
 
-    if (MsgBox::question(this, tr("Version %1 will be installed on the hosts of the channels: %2. Continue?")
-                         .arg(version, channelNames(updated_channels))) != MsgBox::Yes)
-    {
+    const QString question = updated_channels.isEmpty() ?
+        tr("Version %1 will be approved for the channels: %2. A newer version is already approved for them, "
+           "and the hosts will get it. Continue?").arg(version, channelNames(new_channels)) :
+        tr("Version %1 will be installed on the hosts of the channels: %2. Continue?")
+           .arg(version, channelNames(updated_channels));
+
+    if (MsgBox::question(this, question) != MsgBox::Yes)
         return;
-    }
 
     RouterSession* session = RouterController::session();
     if (!session)
