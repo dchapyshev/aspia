@@ -62,7 +62,7 @@ int threadCount(const QSize& size)
         thread_count = 32;
     else if (max_side >= 3840)
         thread_count = 16;
-    else if (max_side >= 1920)
+    else if (max_side >= 2560)
         thread_count = 8;
     else if (max_side >= 1280)
         thread_count = 4;
@@ -402,6 +402,11 @@ bool VideoEncoderAom::createCodec(const QSize& size)
     int log2_columns = (log2_threads + 1) / 2;
     int log2_rows = log2_threads - log2_columns;
 
+    // On a 1080p screen, 2 tiles use less CPU time and less bandwidth than 4 tiles.
+    const int max_side = std::max(size.width(), size.height());
+    if (max_side >= 1920 && max_side < 2560)
+        log2_rows = 0;
+
     if (size.height() > size.width())
         std::swap(log2_columns, log2_rows);
 
@@ -626,7 +631,7 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
 
     // Small changes do not have sufficient work for more threads.
     static const qint64 kSmallArea = 640 * 360;
-    static const int kSmallAreaThreads = 4;
+    static const int kSmallAreaThreads = 2;
 
     const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
     const bool was_motion = still_frames_ == 0;
