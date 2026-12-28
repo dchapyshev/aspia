@@ -51,17 +51,16 @@ private:
 
     struct ReferenceSlot
     {
-        std::vector<quint32> block_hashes;
         qint64 last_use = -1;
         bool is_scroll_position = false;
     };
 
     bool createImage(const QSize& size);
     void createActiveMap(const QSize& size);
+    void createScreenBlocks(const QSize& size);
     bool createCodec(const QSize& size);
-    bool prepareImageAndActiveMap(
-        bool is_key_frame, const Frame* frame, proto::video::Packet* packet, bool* is_scrolled);
-    bool updateReferences(bool is_key_frame, bool is_top_off_frame, bool is_scrolled, const Frame* frame);
+    bool prepareImageAndActiveMap(bool is_key_frame, const Frame* frame, proto::video::Packet* packet);
+    bool updateReferences(bool is_key_frame, bool is_top_off_frame);
     void updateConfig(bool is_key_frame, bool is_top_off_frame, const Frame* frame,
                       const proto::video::Packet& packet);
     void checkTopOff(quint32 quantizer, bool is_key_frame);
@@ -77,21 +76,19 @@ private:
     qint64 frame_duration_ms_ = 80;
     qint64 pts_ = 0;
 
-    aom_codec_enc_cfg_t config_;
+    aom_codec_enc_cfg_t config_ = {};
     ScopedAomCodec codec_;
     std::unique_ptr<aom_image_t, ImageDeleter> image_;
 
     QByteArray active_map_buffer_;
-    aom_active_map_t active_map_;
+    aom_active_map_t active_map_ = {};
 
     std::array<ReferenceSlot, 8> reference_slots_;
     size_t last_slot_ = 0;
     bool is_new_slot_required_ = false;
 
-    std::vector<quint32> new_block_hashes_;
-    std::vector<size_t> changed_blocks_;
-    std::vector<quint32> old_row_hashes_;
-    std::vector<int> row_matches_;
+    std::vector<QRect> screen_blocks_;
+    std::vector<QRect> changed_blocks_;
 
     qint64 still_frames_ = 0;
 

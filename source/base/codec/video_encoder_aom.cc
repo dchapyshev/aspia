@@ -46,12 +46,6 @@ const qint64 kStillTimeMs = 100;
 // A small frame uses less than 25 percent of the bytes that the bandwidth gives for one frame.
 const quint64 kSmallFrameDivisor = 4;
 
-const quint32 kHashingSeed = 5381;
-
-// The scroll detection compares the pixel rows of the changed area in these strips.
-const int kStripCount = 8;
-const int kStripWidth = 64;
-
 //--------------------------------------------------------------------------------------------------
 quint32 qualityToQuantizer(quint32 quality)
 {
@@ -94,93 +88,93 @@ bool setControl(aom_codec_ctx_t* codec, int id, int value)
 }
 
 //--------------------------------------------------------------------------------------------------
-quint32 blockHash(const aom_image_t& image, int column, int row)
+bool referenceImage(aom_codec_ctx_t* codec, size_t slot, aom_image_t* image)
 {
-    const int left = column * kMacroBlockSize;
-    const int top = row * kMacroBlockSize;
-    const int width = std::min(kMacroBlockSize, static_cast<int>(image.d_w) - left);
-    const int height = std::min(kMacroBlockSize, static_cast<int>(image.d_h) - top);
-    const int stride = image.stride[AOM_PLANE_Y];
-    const quint8* source = image.planes[AOM_PLANE_Y] + top * stride + left;
-    quint8 block[kMacroBlockSize * kMacroBlockSize] = {};
+    av1_ref_frame_t reference = {};
+    reference.idx = static_cast<int>(slot);
 
-    for (int y = 0; y < height; ++y)
-        memcpy(block + y * kMacroBlockSize, source + y * stride, static_cast<size_t>(width));
-
-    return libyuv::HashDjb2(block, sizeof(block), kHashingSeed);
-}
-
-//--------------------------------------------------------------------------------------------------
-quint32 rowHash(const aom_image_t& image, const QRect& rect, int strip, int row)
-{
-    const int step = rect.width() / kStripCount;
-    const quint8* source = image.planes[AOM_PLANE_Y] + (rect.top() + row) * image.stride[AOM_PLANE_Y] +
-        rect.left() + strip * step;
-
-    return libyuv::HashDjb2(source, static_cast<quint64>(std::min(kStripWidth, step)), kHashingSeed);
-}
-
-//--------------------------------------------------------------------------------------------------
-void rowHashes(const aom_image_t& image, const QRect& rect, std::vector<quint32>* hashes)
-{
-    hashes->clear();
-    hashes->reserve(static_cast<size_t>(kStripCount * rect.height()));
-
-    for (int strip = 0; strip < kStripCount; ++strip)
+    aom_codec_err_t ret = aom_codec_control(codec, AV1_GET_REFERENCE, &reference);
+    if (ret != AOM_CODEC_OK)
     {
-        for (int row = 0; row < rect.height(); ++row)
-            hashes->emplace_back(rowHash(image, rect, strip, row));
-    }
-}
-
-//--------------------------------------------------------------------------------------------------
-// Gives true if |rect| of |image| shows the rows of |old_hashes| at a different height.
-bool isScrolled(
-    const aom_image_t& image, const QRect& rect, const std::vector<quint32>& old_hashes, std::vector<int>* matches)
-{
-    static const int kRowStep = 4;
-    static const int kMinMatchDivisor = 4;
-    static const quint32 kTableSize = 4096;
-    static const int kNoRow = -1;
-    static const int kManyRows = -2;
-
-    const int height = rect.height();
-    std::array<int, kTableSize> table;
-    int max_matches = 0;
-    int changed_rows = 0;
-
-    matches->assign(static_cast<size_t>(2 * height), 0);
-
-    auto tableIndex = [](quint32 hash) { return (hash ^ (hash >> 15)) % kTableSize; };
-
-    for (int strip = 0; strip < kStripCount; ++strip)
-    {
-        const quint32* old_rows = old_hashes.data() + strip * height;
-        std::fill(table.begin(), table.end(), kNoRow);
-
-        for (int row = 0; row < height; ++row)
-        {
-            int& cell = table[tableIndex(old_rows[row])];
-            cell = (cell == kNoRow) ? row : kManyRows;
-        }
-
-        for (int row = 0; row < height; row += kRowStep)
-        {
-            const quint32 hash = rowHash(image, rect, strip, row);
-            const int old_row = table[tableIndex(hash)];
-
-            // Empty rows are frequent and do not show the direction of a scroll.
-            if (hash == old_rows[row] || old_row == kManyRows)
-                continue;
-
-            ++changed_rows;
-
-            if (old_row != kNoRow && old_rows[old_row] == hash)
-                max_matches = std::max(max_matches, ++(*matches)[static_cast<size_t>(old_row - row + height)]);
-        }
+        LOG(ERROR) << "aom_codec_control(AV1_GET_REFERENCE) failed:" << aom_codec_err_to_string(ret);
+        return false;
     }
 
-    return max_matches * kMinMatchDivisor > changed_rows;
+    *image = reference.img;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool isSameBlock(const aom_image_t& image, const aom_image_t& reference, const QRect& block, int offset = 0)
+{
+    static const int kRowStep = 2;
+
+    // An encoded block always has a small error.
+    static const quint64 kMaxPixelError = 48;
+
+    const int row_count = (block.height() + kRowStep - 1) / kRowStep;
+    const quint64 max_error = kMaxPixelError * static_cast<quint64>(block.width() * row_count);
+    quint64 error = 0;
+
+    for (int y = block.top(); y <= block.bottom(); y += kRowStep)
+    {
+        const quint8* image_row = image.planes[AOM_PLANE_Y] + y * image.stride[AOM_PLANE_Y];
+        const quint8* reference_row = reference.planes[AOM_PLANE_Y] + (y + offset) * reference.stride[AOM_PLANE_Y];
+
+        error += libyuv::ComputeSumSquareError(image_row + block.left(), reference_row + block.left(), block.width());
+        if (error > max_error)
+            return false;
+    }
+
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool isScrolled(const aom_image_t& image, const aom_image_t& reference, const std::vector<QRect>& blocks)
+{
+    static const size_t kMaxSampleCount = 16;
+    static const size_t kMinMatchDivisor = 4;
+
+    const int image_height = static_cast<int>(image.d_h);
+    const size_t sample_count = std::min(kMaxSampleCount, blocks.size());
+    size_t usable_count = sample_count;
+    size_t max_matches = 0;
+    std::vector<int> offsets;
+
+    offsets.reserve(kMaxSampleCount);
+
+    for (size_t i = 0; i < sample_count; ++i)
+    {
+        const QRect& block = blocks[i * blocks.size() / sample_count];
+        int positions = 0;
+        int offset = 0;
+
+        for (int y = 0; y + block.height() <= image_height && positions < 2; ++y)
+        {
+            if (isSameBlock(image, reference, block, y - block.top()))
+            {
+                offset = y - block.top();
+                ++positions;
+            }
+        }
+
+        if (positions == 1)
+        {
+            offsets.emplace_back(offset);
+            max_matches = std::max(max_matches,
+                static_cast<size_t>(std::count(offsets.cbegin(), offsets.cend(), offset)));
+        }
+        else if (positions > 1)
+        {
+            // An empty block is the same at many heights.
+            --usable_count;
+        }
+
+        if (max_matches > 1 && max_matches * kMinMatchDivisor > usable_count)
+            return true;
+    }
+
+    return false;
 }
 
 } // namespace
@@ -189,8 +183,7 @@ bool isScrolled(
 VideoEncoderAom::VideoEncoderAom()
     : VideoEncoder(proto::video::ENCODING_AV1)
 {
-    memset(&config_, 0, sizeof(config_));
-    memset(&active_map_, 0, sizeof(active_map_));
+    // Nothing
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -211,6 +204,7 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
         }
 
         createActiveMap(last_size_);
+        createScreenBlocks(last_size_);
 
         is_key_frame = true;
         pts_ = 0;
@@ -237,10 +231,9 @@ VideoEncoder::Result VideoEncoderAom::encode(const Frame* frame, proto::video::P
     // This is the largest quantizer of the frames that wait for the top-off.
     const quint32 pending_quantizer = isTopOffRequired() ? top_off_quantizer_ : 0;
 
-    bool is_scrolled = false;
-    const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet, &is_scrolled);
+    const bool is_top_off_frame = prepareImageAndActiveMap(is_key_frame, frame, packet);
 
-    if (!updateReferences(is_key_frame, is_top_off_frame, is_scrolled, frame))
+    if (!updateReferences(is_key_frame, is_top_off_frame))
     {
         last_size_ = QSize();
         return Result::TEMPORARY_ERROR;
@@ -438,6 +431,27 @@ void VideoEncoderAom::createActiveMap(const QSize& size)
 }
 
 //--------------------------------------------------------------------------------------------------
+void VideoEncoderAom::createScreenBlocks(const QSize& size)
+{
+    static const int kBlockWidth = 64;
+    static const int kBlockHeight = 16;
+    static const int kColumnStep = 4;
+
+    const QRect image_rect(QPoint(0, 0), size);
+
+    screen_blocks_.clear();
+
+    for (int row = 0; row * kBlockHeight < size.height(); ++row)
+    {
+        for (int column = row % kColumnStep; column * kBlockWidth < size.width(); column += kColumnStep)
+        {
+            const QRect block(column * kBlockWidth, row * kBlockHeight, kBlockWidth, kBlockHeight);
+            screen_blocks_.emplace_back(block.intersected(image_rect));
+        }
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
 bool VideoEncoderAom::createCodec(const QSize& size)
 {
     static const int kSpeed = 11;
@@ -504,7 +518,7 @@ bool VideoEncoderAom::createCodec(const QSize& size)
 
 //--------------------------------------------------------------------------------------------------
 bool VideoEncoderAom::prepareImageAndActiveMap(
-    bool is_key_frame, const Frame* frame, proto::video::Packet* packet, bool* is_scrolled)
+    bool is_key_frame, const Frame* frame, proto::video::Packet* packet)
 {
     const QRect image_rect(QPoint(0, 0), last_size_);
     Region updated_region;
@@ -526,30 +540,6 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
     else
     {
         updated_region = image_rect;
-    }
-
-    const qint64 image_area = static_cast<qint64>(image_rect.width()) * image_rect.height();
-    QRect scroll_rect;
-
-    old_row_hashes_.clear();
-
-    // Only a change after a still frame can use a new slot.
-    if (!is_key_frame && (still_frames_ > 0 || is_new_slot_required_))
-    {
-        qint64 max_area = 0;
-
-        for (const auto& rect : updated_region)
-        {
-            const qint64 area = static_cast<qint64>(rect.width()) * rect.height();
-            if (area > max_area)
-            {
-                max_area = area;
-                scroll_rect = rect;
-            }
-        }
-
-        if (max_area * kBusyAreaDivisor >= image_area)
-            rowHashes(*image_, scroll_rect, &old_row_hashes_);
     }
 
     const int y_stride = image_->stride[AOM_PLANE_Y];
@@ -579,9 +569,7 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
         updated_area += static_cast<qint64>(width) * height;
     }
 
-    if (!old_row_hashes_.empty())
-        *is_scrolled = isScrolled(*image_, scroll_rect, old_row_hashes_, &row_matches_);
-
+    const qint64 image_area = static_cast<qint64>(image_rect.width()) * image_rect.height();
     const bool is_top_off_frame = is_key_frame || updated_area * kBusyAreaDivisor < image_area;
 
     // Small changes do not clear the count, because some screens always have small changes.
@@ -615,50 +603,18 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
 }
 
 //--------------------------------------------------------------------------------------------------
-bool VideoEncoderAom::updateReferences(
-    bool is_key_frame, bool is_top_off_frame, bool is_scrolled, const Frame* frame)
+bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
 {
     static const size_t kLastReference = 0;
     static const size_t kGoldenReference = 3;
     static const size_t kMinMatchDivisor = 4;
     static const size_t kMinChangeDivisor = 50;
 
-    const QRect image_rect(QPoint(0, 0), last_size_);
-
     if (is_key_frame)
     {
         reference_slots_.fill(ReferenceSlot());
-        reference_slots_[0].block_hashes.resize(active_map_.cols * active_map_.rows);
+        reference_slots_[0].last_use = pts_;
         last_slot_ = 0;
-    }
-
-    std::vector<quint32>& hashes = new_block_hashes_;
-    std::vector<size_t>& changed_blocks = changed_blocks_;
-
-    hashes = reference_slots_[last_slot_].block_hashes;
-    changed_blocks.clear();
-
-    for (const auto& rect : is_key_frame ? Region(image_rect) : frame->constUpdatedRegion().intersected(image_rect))
-    {
-        for (int row = rect.top() / kMacroBlockSize; row <= rect.bottom() / kMacroBlockSize; ++row)
-        {
-            for (int column = rect.left() / kMacroBlockSize; column <= rect.right() / kMacroBlockSize; ++column)
-            {
-                const size_t block = static_cast<size_t>(row) * active_map_.cols + static_cast<size_t>(column);
-                const quint32 hash = blockHash(*image_, column, row);
-
-                if (hashes[block] != hash)
-                {
-                    hashes[block] = hash;
-                    changed_blocks.emplace_back(block);
-                }
-            }
-        }
-    }
-
-    if (is_key_frame)
-    {
-        reference_slots_[0].block_hashes.swap(hashes);
         return true;
     }
 
@@ -668,20 +624,37 @@ bool VideoEncoderAom::updateReferences(
 
     if (!is_top_off_frame)
     {
-        size_t max_matches = changed_blocks.size() / kMinMatchDivisor;
+        aom_image_t last_image;
+        if (!referenceImage(codec_.get(), last_slot_, &last_image))
+            return false;
+
+        changed_blocks_.clear();
+
+        for (const auto& block : screen_blocks_)
+        {
+            if (!isSameBlock(*image_, last_image, block))
+                changed_blocks_.emplace_back(block);
+        }
+
+        aom_image_t golden_image = last_image;
+        size_t max_matches = changed_blocks_.size() / kMinMatchDivisor;
 
         for (size_t i = 0; i < reference_slots_.size(); ++i)
         {
-            const std::vector<quint32>& slot_hashes = reference_slots_[i].block_hashes;
-            if (slot_hashes.empty())
+            if (i == last_slot_ || reference_slots_[i].last_use < 0)
                 continue;
 
-            const size_t matches = static_cast<size_t>(std::count_if(changed_blocks.cbegin(), changed_blocks.cend(),
-                [&](size_t block) { return slot_hashes[block] == hashes[block]; }));
+            aom_image_t slot_image;
+            if (!referenceImage(codec_.get(), i, &slot_image))
+                return false;
+
+            const size_t matches = static_cast<size_t>(std::count_if(changed_blocks_.cbegin(), changed_blocks_.cend(),
+                [&](const QRect& block) { return isSameBlock(*image_, slot_image, block); }));
             if (matches > max_matches)
             {
                 max_matches = matches;
                 golden_slot = i;
+                golden_image = slot_image;
             }
         }
 
@@ -690,24 +663,21 @@ bool VideoEncoderAom::updateReferences(
 
         if (golden_slot != last_slot_)
         {
-            const std::vector<quint32>& golden_hashes = reference_slots_[golden_slot].block_hashes;
-            size_t different_blocks = 0;
+            const size_t different_blocks = static_cast<size_t>(std::count_if(
+                screen_blocks_.cbegin(), screen_blocks_.cend(),
+                [&](const QRect& block) { return !isSameBlock(*image_, golden_image, block); }));
 
-            for (size_t i = 0; i < hashes.size(); ++i)
-            {
-                if (hashes[i] != golden_hashes[i])
-                    ++different_blocks;
-            }
-
-            is_known_screen = different_blocks * kBusyAreaDivisor < hashes.size();
+            is_known_screen = different_blocks * kBusyAreaDivisor < screen_blocks_.size();
         }
 
         if (still_frames_ > 0)
             is_new_slot_required_ = true;
 
         // The slot keeps the picture, because the user can show the same picture again.
-        if (is_new_slot_required_ && changed_blocks.size() * kMinChangeDivisor >= hashes.size())
+        if (is_new_slot_required_ && changed_blocks_.size() * kMinChangeDivisor >= screen_blocks_.size())
         {
+            const bool is_scrolled = isScrolled(*image_, last_image, changed_blocks_);
+
             if (is_known_screen)
             {
                 new_slot = golden_slot;
@@ -722,7 +692,7 @@ bool VideoEncoderAom::updateReferences(
                 for (size_t i = 0; i < reference_slots_.size(); ++i)
                 {
                     const ReferenceSlot& slot = reference_slots_[i];
-                    const int type = slot.block_hashes.empty() ? 0 : (slot.is_scroll_position ? 1 : 2);
+                    const int type = (slot.last_use < 0) ? 0 : (slot.is_scroll_position ? 1 : 2);
                     const std::pair<int, qint64> priority(type, slot.last_use);
 
                     if (i != last_slot_ && priority < min_priority)
@@ -740,8 +710,7 @@ bool VideoEncoderAom::updateReferences(
         }
     }
 
-    aom_svc_ref_frame_config_t config;
-    memset(&config, 0, sizeof(config));
+    aom_svc_ref_frame_config_t config = {};
 
     std::fill(std::begin(config.ref_idx), std::end(config.ref_idx), static_cast<int>(last_slot_));
     config.reference[kLastReference] = 1;
@@ -756,7 +725,7 @@ bool VideoEncoderAom::updateReferences(
             reference_slots_[golden_slot] = ReferenceSlot();
     }
 
-    reference_slots_[new_slot].block_hashes.swap(hashes);
+    reference_slots_[new_slot].last_use = pts_;
     reference_slots_[new_slot].is_scroll_position = false;
     last_slot_ = new_slot;
 
