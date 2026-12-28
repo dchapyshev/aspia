@@ -468,15 +468,12 @@ std::optional<proto::router::HostList> UpdateWorker::readUpdatableHosts() const
         return std::nullopt;
 
     // An Android host does not install updates when it gets the command. The manifest has no installer
-    // for a 32-bit Windows host and for a macOS host with an Intel processor.
+    // for a 32-bit Windows host.
     for (int i = host_list.host_size() - 1; i >= 0; --i)
     {
         const proto::router::Host& host = host_list.host(i);
-        if (host.os_name().starts_with("Android") || host.cpu_arch() == "i386" ||
-            (host.os_name().starts_with("MacOS") && host.cpu_arch() == "x86_64"))
-        {
+        if (host.os_name().starts_with("Android") || host.cpu_arch() == "i386")
             host_list.mutable_host()->DeleteSubrange(i, 1);
-        }
     }
 
     return host_list;

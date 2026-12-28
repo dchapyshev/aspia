@@ -27,7 +27,8 @@
 class SmcReader
 {
 public:
-    // The keys of the temperature sensors of the processor cores start with this prefix.
+    // Prefix the keys of the temperature sensors of the processor cores start with. The controller
+    // of an Apple Silicon machine names them differently than the one of an Intel machine.
     static const char kProcessorTemperatureKeys[];
 
     // Highest reading of the temperature sensors whose key starts with |key_prefix|, in tenths of a

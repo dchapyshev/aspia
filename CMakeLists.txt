@@ -121,7 +121,12 @@ if (LINUX)
 endif()
 
 if (APPLE)
-    set(CMAKE_OSX_ARCHITECTURES "arm64")
+    if (${VCPKG_TARGET_TRIPLET} STREQUAL "arm64-osx")
+        set(CMAKE_OSX_ARCHITECTURES "arm64")
+    else()
+        set(CMAKE_OSX_ARCHITECTURES "x86_64")
+    endif()
+
     message(STATUS "CMAKE_OSX_ARCHITECTURES: ${CMAKE_OSX_ARCHITECTURES}")
 
     set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4")

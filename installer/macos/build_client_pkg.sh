@@ -122,8 +122,7 @@ pkgbuild \
 #--------------------------------------------------------------------------------------------------
 DISTRIBUTION="$WORK_DIR/distribution.xml"
 productbuild --synthesize --package "$COMPONENT_PKG" "$WORK_DIR/synthesized.xml"
-awk '{ sub(/hostArchitectures="[^"]*"/, "hostArchitectures=\"arm64\""); print }
-     /<installer-gui-script/ { print "    <title>Aspia Client</title>" }' \
+awk '{ print } /<installer-gui-script/ { print "    <title>Aspia Client</title>" }' \
     "$WORK_DIR/synthesized.xml" > "$DISTRIBUTION"
 
 PRODUCTBUILD_ARGS=(--distribution "$DISTRIBUTION" --package-path "$WORK_DIR")
