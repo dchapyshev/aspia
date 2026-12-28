@@ -170,6 +170,11 @@ const int kActivityStartMs = 100;
 const int kActivityMs = 4000;
 const int kSettleMs = 3000;
 
+// The user goes through all the windows this number of times. While the user does not see a window,
+// this percent of its lines changes.
+const int kWindowVisits = 3;
+const int kChangedLinePercent = 5;
+
 const quint32 kDesktopColor = 0xFF2D5A88;
 const quint32 kTaskbarColor = 0xFF1E1E1E;
 const quint32 kTitleColor = 0xFFDDDDDD;
@@ -256,6 +261,7 @@ public:
     void playVideo();
     bool showVideoFrame(int index, int frame_rate);
     void showWindow(const WindowStep& step);
+    void showDocument(int document, int offset, int visit, bool has_dialog);
 
 private:
     quint32* pixels(int x, int y) const;
@@ -263,6 +269,7 @@ private:
     void createGlyph(int index, PseudoRandom* random);
     void drawGlyph(const QPoint& pos, int index, quint32 color = kTextColor);
     void drawTextLine(const QRect& rect, PseudoRandom* random);
+    void drawDocument(int document, int offset, int visit);
     void drawWindow(const QRect& rect, quint32 seed);
     void drawVideo();
 
@@ -395,7 +402,7 @@ private:
     double value(double time_ms) const;
     double velocity(double time_ms) const;
 
-    const bool smooth_;
+    bool smooth_;
     double initial_ = 0;
     double target_ = 0;
     double start_ms_ = 0;
@@ -414,8 +421,10 @@ public:
     // Changes |screen| to its condition at |time_ms|. Gives true if the picture changed.
     virtual bool update(Screen* screen, int time_ms) = 0;
 
+    virtual int durationMs() const { return kActivityMs; }
+
     // Gives true if the picture does not change after |time_ms|.
-    virtual bool isFinished(int time_ms) const { return time_ms >= kActivityStartMs + kActivityMs; }
+    virtual bool isFinished(int time_ms) const { return time_ms >= kActivityStartMs + durationMs(); }
 };
 
 // The mouse wheel scrolls the editor.
@@ -487,8 +496,51 @@ private:
     const int frame_rate_;
 };
 
+struct WheelNotch
+{
+    int time_ms;
+    int direction;
+};
+
+// What the user does in one window. A dialog is open from |dialog_from_ms| to |dialog_to_ms|.
+struct WindowHabit
+{
+    const char* name;
+    int visit_ms;
+    bool smooth;
+    std::vector<WheelNotch> notches;
+    int dialog_from_ms;
+    int dialog_to_ms;
+};
+
+// The user goes through |windows| windows and then starts again with the first one. Each window has
+// the scroll position that the user left.
+class WindowCycleActivity final : public Activity
+{
+public:
+    WindowCycleActivity(int windows, const WindowHabit& habit)
+        : habit_(habit),
+          offsets_(static_cast<size_t>(windows), 0)
+    {
+        // Nothing
+    }
+
+    int durationMs() const final { return static_cast<int>(offsets_.size()) * kWindowVisits * habit_.visit_ms; }
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const WindowHabit& habit_;
+    std::vector<int> offsets_;
+    int step_ = -1;
+    int start_offset_ = 0;
+    size_t next_notch_ = 0;
+    ScrollModel model_ { true };
+    bool has_dialog_ = false;
+};
+
 struct ActivityResult
 {
+    double duration_ms = 0;
     int changed_frames = 0;
     int top_off_frames = 0;
     int skipped_ticks = 0;
@@ -632,21 +684,10 @@ bool Screen::scrollEditorTo(int offset)
 
     scroll_offset_ = offset;
 
-    const QRect text_area = textArea(scaledRect(kEditorRect, scale_), scale_);
-    clip_ = text_area;
-
-    for (int line = offset / cell_height_; line * cell_height_ - offset < text_area.height(); ++line)
-    {
-        PseudoRandom line_random((kDocumentSeed + static_cast<quint32>(line) * 2654435761u) | 1);
-        drawTextLine(QRect(text_area.left(), text_area.top() + line * cell_height_ - offset,
-                           text_area.width(), cell_height_),
-                     &line_random);
-    }
-
-    clip_ = QRect(QPoint(0, 0), frame_->size());
+    drawDocument(0, offset, 0);
 
     // The capturer gives the full area of the window that scrolls.
-    *frame_->updatedRegion() += text_area;
+    *frame_->updatedRegion() += textArea(scaledRect(kEditorRect, scale_), scale_);
     return true;
 }
 
@@ -733,6 +774,18 @@ void Screen::showWindow(const WindowStep& step)
         drawGlyph(text_pos + QPoint(i * cell_width_, i * cell_height_), i % kGlyphCount);
 
     if (step.has_dialog)
+        drawWindow(scaledRect(kDialogRect, scale_), kDialogSeed);
+
+    *frame_->updatedRegion() += scaledRect(kEditorRect, scale_);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Shows the window with the number |document| from the pixel row |offset|.
+void Screen::showDocument(int document, int offset, int visit, bool has_dialog)
+{
+    drawDocument(document, offset, visit);
+
+    if (has_dialog)
         drawWindow(scaledRect(kDialogRect, scale_), kDialogSeed);
 
     *frame_->updatedRegion() += scaledRect(kEditorRect, scale_);
@@ -956,6 +1009,33 @@ void Screen::drawTextLine(const QRect& rect, PseudoRandom* random)
         --word_left;
         drawGlyph(QPoint(rect.left() + column * cell_width_, rect.top()), random->range(0, kGlyphCount - 1), color);
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void Screen::drawDocument(int document, int offset, int visit)
+{
+    const QRect text_area = textArea(scaledRect(kEditorRect, scale_), scale_);
+    clip_ = text_area;
+
+    for (int line = offset / cell_height_; line * cell_height_ - offset < text_area.height(); ++line)
+    {
+        const quint32 line_seed = static_cast<quint32>(line) * 2654435761u + static_cast<quint32>(document) * 40503001u;
+
+        // This is the last visit before which the line changed.
+        int changed_visit = visit;
+        while (changed_visit > 0 &&
+               ((line_seed + static_cast<quint32>(changed_visit) * 1299709u) >> 8) % 100 >= kChangedLinePercent)
+        {
+            --changed_visit;
+        }
+
+        PseudoRandom line_random((kDocumentSeed + line_seed + static_cast<quint32>(changed_visit) * 97531u) | 1);
+        drawTextLine(QRect(text_area.left(), text_area.top() + line * cell_height_ - offset,
+                           text_area.width(), cell_height_),
+                     &line_random);
+    }
+
+    clip_ = QRect(QPoint(0, 0), frame_->size());
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1598,6 +1678,48 @@ bool VideoActivity::update(Screen* screen, int time_ms)
 }
 
 //--------------------------------------------------------------------------------------------------
+bool WindowCycleActivity::update(Screen* screen, int time_ms)
+{
+    const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, durationMs() - 1);
+    const int step = active_ms / habit_.visit_ms;
+    const int visit_ms = active_ms % habit_.visit_ms;
+    const int windows = static_cast<int>(offsets_.size());
+    const bool is_new_window = step != step_;
+
+    int& offset = offsets_[static_cast<size_t>(step % windows)];
+    const int old_offset = offset;
+
+    if (is_new_window)
+    {
+        step_ = step;
+        start_offset_ = offset;
+        next_notch_ = 0;
+        model_ = ScrollModel(true);
+    }
+
+    for (; next_notch_ < habit_.notches.size() && habit_.notches[next_notch_].time_ms <= visit_ms; ++next_notch_)
+    {
+        const WheelNotch& notch = habit_.notches[next_notch_];
+
+        if (habit_.smooth)
+            model_.addNotch(notch.time_ms, screen->scale());
+        else
+            offset += notch.direction * kWheelScrollLines * kCellHeight * screen->scale();
+    }
+
+    if (habit_.smooth)
+        offset = start_offset_ + model_.position(visit_ms);
+
+    const bool has_dialog = visit_ms >= habit_.dialog_from_ms && visit_ms < habit_.dialog_to_ms;
+    if (!is_new_window && offset == old_offset && has_dialog == has_dialog_)
+        return false;
+
+    has_dialog_ = has_dialog;
+    screen->showDocument(step % windows, offset, step / windows, has_dialog);
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result)
 {
     std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
@@ -1987,7 +2109,11 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
     double backlog = 0;
     int last_change_ms = 0;
 
-    for (int time_ms = tick_ms; time_ms < kActivityStartMs + kActivityMs + kSettleMs; time_ms += tick_ms)
+    const int end_ms = kActivityStartMs + activity->durationMs() + kSettleMs;
+
+    result->duration_ms = activity->durationMs();
+
+    for (int time_ms = tick_ms; time_ms < end_ms; time_ms += tick_ms)
     {
         backlog = std::max(0.0, backlog - tick_bytes);
         if (backlog > backlog_limit)
@@ -2080,7 +2206,7 @@ void printActivityHeader(qint64 bandwidth, const char* name)
 //--------------------------------------------------------------------------------------------------
 void printActivity(const char* name, const ActivityResult& result)
 {
-    const double seconds = kActivityMs / 1000.0;
+    const double seconds = result.duration_ms / 1000.0;
     const int frames = result.changed_frames + result.top_off_frames;
 
     std::cout << std::left << std::setw(13) << name << std::right;
@@ -2777,6 +2903,53 @@ void runVideoBenchmark(int scale)
     }
 }
 
+//--------------------------------------------------------------------------------------------------
+void runWindowCycleBenchmark(int scale)
+{
+    const QSize screen_size = kScreenSize * scale;
+    const QRect text_area = textArea(scaledRect(kEditorRect, scale), scale);
+    const WindowHabit habits[] =
+    {
+        { "quick", 1000, false, { { 300, 1 }, { 450, 1 }, { 600, 1 } }, 0, 0 },
+        { "reading", 4000, false, { { 500, 1 }, { 650, 1 }, { 800, 1 }, { 2000, 1 }, { 2150, 1 }, { 3000, 1 } }, 0, 0 },
+        { "smooth", 4000, true, { { 500, 1 }, { 650, 1 }, { 800, 1 }, { 2000, 1 }, { 3000, 1 } }, 0, 0 },
+        { "back", 4000, false, { { 500, 1 }, { 700, 1 }, { 900, 1 }, { 2000, -1 }, { 2200, -1 }, { 2400, -1 } }, 0, 0 },
+        { "dialog", 4000, false, { { 500, 1 }, { 650, 1 }, { 3000, 1 } }, 1500, 2300 }
+    };
+
+    std::cout << std::endl
+              << "=== Window cycle: " << screen_size.width() << "x" << screen_size.height() << ", "
+              << QThread::idealThreadCount() << " logical CPUs ===" << std::endl
+              << "The user goes through the windows " << kWindowVisits << " times and scrolls each window. "
+              << kChangedLinePercent << " percent of the lines" << std::endl
+              << "change while the user does not see the window. The columns are as in the other activities."
+              << std::endl
+              << "quick: 3 notches in 1 s. reading: 6 notches with pauses in 4 s. smooth: the animation of Chromium."
+              << std::endl
+              << "back: 3 notches down and 3 up. dialog: a dialog opens and closes." << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        for (int windows : { 1, 2, 4, 7 })
+        {
+            const std::string name = "windows: " + std::to_string(windows);
+            printActivityHeader(bandwidth, name.c_str());
+
+            for (const WindowHabit& habit : habits)
+            {
+                WindowCycleActivity activity(windows, habit);
+                ActivityResult result;
+                ASSERT_NO_FATAL_FAILURE(runActivity(scale, bandwidth, &activity, text_area, &result));
+                ASSERT_GT(result.changed_frames, 0);
+
+                printActivity(habit.name, result);
+            }
+
+            std::cout << std::endl;
+        }
+    }
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -2912,6 +3085,18 @@ TEST(VideoEncoderTest, DISABLED_VideoBenchmark)
 TEST(VideoEncoderTest, DISABLED_Video4kBenchmark)
 {
     runVideoBenchmark(kScale4k);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_WindowCycleBenchmark)
+{
+    runWindowCycleBenchmark(1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_WindowCycle4kBenchmark)
+{
+    runWindowCycleBenchmark(kScale4k);
 }
 
 //--------------------------------------------------------------------------------------------------
