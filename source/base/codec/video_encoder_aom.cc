@@ -22,6 +22,7 @@
 
 #include <libyuv/compare.h>
 #include <libyuv/convert.h>
+#include <libyuv/convert_from_argb.h>
 
 #include "base/logging.h"
 #include "base/desktop/frame.h"
@@ -411,7 +412,9 @@ bool VideoEncoderAom::createImage(const QSize& size)
 {
     static const unsigned int kAlignment = 32;
 
-    image_.reset(aom_img_alloc(nullptr, AOM_IMG_FMT_I420, static_cast<unsigned int>(size.width()),
+    const aom_img_fmt_t format = (quality_ == kMaxQuality) ? AOM_IMG_FMT_I444 : AOM_IMG_FMT_I420;
+
+    image_.reset(aom_img_alloc(nullptr, format, static_cast<unsigned int>(size.width()),
                                static_cast<unsigned int>(size.height()), kAlignment));
     if (!image_)
     {
@@ -438,6 +441,8 @@ void VideoEncoderAom::createActiveMap(const QSize& size)
 bool VideoEncoderAom::createCodec(const QSize& size)
 {
     static const int kSpeed = 11;
+    static const unsigned int kMainProfile = 0;
+    static const unsigned int kHighProfile = 1;
 
     codec_.reset();
 
@@ -452,6 +457,7 @@ bool VideoEncoderAom::createCodec(const QSize& size)
 
     const int thread_count = threadCount(size);
 
+    config_.g_profile = (image_->fmt == AOM_IMG_FMT_I444) ? kHighProfile : kMainProfile;
     config_.g_w = static_cast<unsigned int>(size.width());
     config_.g_h = static_cast<unsigned int>(size.height());
     config_.g_threads = static_cast<unsigned int>(thread_count);
@@ -551,22 +557,24 @@ bool VideoEncoderAom::prepareImageAndActiveMap(
     quint8* y_data = image_->planes[AOM_PLANE_Y];
     quint8* u_data = image_->planes[AOM_PLANE_U];
     quint8* v_data = image_->planes[AOM_PLANE_V];
+    const auto convert_argb = (image_->fmt == AOM_IMG_FMT_I444) ? libyuv::ARGBToI444 : libyuv::ARGBToI420;
     qint64 updated_area = 0;
 
     for (const auto& rect : updated_region)
     {
         const int y_offset = y_stride * rect.y() + rect.x();
-        const int uv_offset = uv_stride * (rect.y() / 2) + rect.x() / 2;
+        const int uv_offset =
+            uv_stride * (rect.y() >> image_->y_chroma_shift) + (rect.x() >> image_->x_chroma_shift);
         const int width = rect.width();
         const int height = rect.height();
 
-        libyuv::ARGBToI420(frame->frameDataAtPos(rect.topLeft()),
-                           frame->stride(),
-                           y_data + y_offset, y_stride,
-                           u_data + uv_offset, uv_stride,
-                           v_data + uv_offset, uv_stride,
-                           width,
-                           height);
+        convert_argb(frame->frameDataAtPos(rect.topLeft()),
+                     frame->stride(),
+                     y_data + y_offset, y_stride,
+                     u_data + uv_offset, uv_stride,
+                     v_data + uv_offset, uv_stride,
+                     width,
+                     height);
 
         updated_area += static_cast<qint64>(width) * height;
     }

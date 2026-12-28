@@ -22,8 +22,6 @@
 #include <QObject>
 #include <QSize>
 
-#include <memory>
-
 namespace proto::video {
 enum Encoding : int;
 class Packet;
@@ -44,6 +42,8 @@ public:
     class YuvView
     {
     public:
+        enum class Format { I420, I444 };
+
         YuvView() = default;
 
         // Re-points the view at a new frame of |size| and clears the plane pointers. The decoder
@@ -62,6 +62,9 @@ public:
             stride_[index] = stride;
         }
 
+        void setFormat(Format format) { format_ = format; }
+        Format format() const { return format_; }
+
         bool isValid() const { return plane_[0] != nullptr; }
 
         const QSize& size() const { return size_; }
@@ -72,6 +75,7 @@ public:
 
     private:
         QSize size_;
+        Format format_ = Format::I420;
 
         const quint8* plane_[3] = { nullptr, nullptr, nullptr };
         int stride_[3] = { 0, 0, 0 };

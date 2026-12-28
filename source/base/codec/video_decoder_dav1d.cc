@@ -134,9 +134,11 @@ VideoDecoder::Result VideoDecoderDav1d::decode(const proto::video::Packet& packe
         return Result::TEMPORARY_ERROR;
     }
 
-    if (picture_->p.layout != DAV1D_PIXEL_LAYOUT_I420 || picture_->p.bpc != 8)
+    const Dav1dPixelLayout layout = picture_->p.layout;
+
+    if ((layout != DAV1D_PIXEL_LAYOUT_I420 && layout != DAV1D_PIXEL_LAYOUT_I444) || picture_->p.bpc != 8)
     {
-        LOG(ERROR) << "Unexpected pixel format from dav1d:" << picture_->p.layout << "bpc:" << picture_->p.bpc;
+        LOG(ERROR) << "Unexpected pixel format from dav1d:" << layout << "bpc:" << picture_->p.bpc;
         return Result::TEMPORARY_ERROR;
     }
 
@@ -145,6 +147,8 @@ VideoDecoder::Result VideoDecoderDav1d::decode(const proto::video::Packet& packe
         LOG(ERROR) << "Size of the encoded frame doesn't match size in the header";
         return Result::TEMPORARY_ERROR;
     }
+
+    frame_.setFormat((layout == DAV1D_PIXEL_LAYOUT_I444) ? YuvView::Format::I444 : YuvView::Format::I420);
 
     const int y_stride = static_cast<int>(picture_->stride[0]);
     const int uv_stride = static_cast<int>(picture_->stride[1]);

@@ -18,6 +18,7 @@
 
 #include "base/codec/video_encoder_aom.h"
 
+#include "base/codec/video_decoder.h"
 #include "base/desktop/frame_aligned.h"
 #include "proto/desktop_video.h"
 
@@ -173,6 +174,31 @@ TEST(VideoEncoderTest, AutoQualityFollowsTheBandwidth)
     encoder.setBandwidth(10 * 1024 * 1024);
     EXPECT_EQ(VideoEncoderAomTestPeer::minQuantizer(encoder), 8u);
     EXPECT_EQ(VideoEncoderAomTestPeer::maxQuantizer(encoder), 25u);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, HighestQualityHasFullChroma)
+{
+    using Format = VideoDecoder::YuvView::Format;
+
+    std::unique_ptr<Frame> frame = makeNoiseFrame(QSize(256, 192));
+
+    const std::pair<quint32, Format> cases[] = { { 0, Format::I420 }, { 9, Format::I420 }, { 10, Format::I444 } };
+
+    for (const auto& [quality, format] : cases)
+    {
+        VideoEncoderAom encoder;
+        encoder.setQuality(quality);
+        encoder.setBandwidth(0);
+
+        std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(proto::video::ENCODING_AV1);
+        ASSERT_NE(decoder, nullptr);
+
+        proto::video::Packet packet;
+        ASSERT_EQ(encoder.encode(frame.get(), &packet), VideoEncoder::Result::SUCCESS);
+        ASSERT_EQ(decoder->decode(packet), VideoDecoder::Result::SUCCESS);
+        EXPECT_EQ(decoder->frame().format(), format);
+    }
 }
 
 //--------------------------------------------------------------------------------------------------

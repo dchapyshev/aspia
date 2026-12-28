@@ -40,6 +40,21 @@ YuvConverter::~YuvConverter() = default;
 YuvConverter::Result YuvConverter::convert(
     const VideoDecoder::YuvView& src, const QList<QRect>& dirty_rects)
 {
+    decltype(&libyuv::I420ToARGB) to_argb = nullptr;
+    int chroma_shift = 0;
+
+    switch (src.format())
+    {
+        case VideoDecoder::YuvView::Format::I420:
+            to_argb = libyuv::I420ToARGB;
+            chroma_shift = 1;
+            break;
+
+        case VideoDecoder::YuvView::Format::I444:
+            to_argb = libyuv::I444ToARGB;
+            break;
+    }
+
     Result result = Result::LAST_FRAME;
 
     if (!frame_.isValid() || frame_.size() != src.size())
@@ -68,14 +83,14 @@ YuvConverter::Result YuvConverter::convert(
             continue;
 
         const int y_offset = clipped.y() * y_stride + clipped.x();
-        const int u_offset = (clipped.y() / 2) * u_stride + (clipped.x() / 2);
-        const int v_offset = (clipped.y() / 2) * v_stride + (clipped.x() / 2);
+        const int u_offset = (clipped.y() >> chroma_shift) * u_stride + (clipped.x() >> chroma_shift);
+        const int v_offset = (clipped.y() >> chroma_shift) * v_stride + (clipped.x() >> chroma_shift);
 
-        libyuv::I420ToARGB(src.planeData(0) + y_offset, y_stride,
-                           src.planeData(1) + u_offset, u_stride,
-                           src.planeData(2) + v_offset, v_stride,
-                           dst.frameDataAtPos(clipped.topLeft()), dst.stride(),
-                           clipped.width(), clipped.height());
+        to_argb(src.planeData(0) + y_offset, y_stride,
+                src.planeData(1) + u_offset, u_stride,
+                src.planeData(2) + v_offset, v_stride,
+                dst.frameDataAtPos(clipped.topLeft()), dst.stride(),
+                clipped.width(), clipped.height());
     }
 
     return result;
