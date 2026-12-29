@@ -39,10 +39,6 @@ bool sharedModeInitialize(IAudioClient* client,
                           bool auto_convert_pcm,
                           quint32* endpoint_buffer_size);
 
-bool isFormatSupported(IAudioClient* client,
-                       AUDCLNT_SHAREMODE share_mode,
-                       const WAVEFORMATEXTENSIBLE* format);
-
 bool fillRenderEndpointBufferWithSilence(IAudioClient* client, IAudioRenderClient* render_client);
 
 bool isMMCSSSupported();

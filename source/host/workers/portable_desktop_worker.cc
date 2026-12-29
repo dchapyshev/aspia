@@ -205,7 +205,6 @@ void PortableDesktopWorker::onClientConfigured()
     merged_config.set_quality(std::numeric_limits<quint32>::max());
 
     bool has_configured = false;
-    bool opus_supported = true;
 
     for (const ClientEntry& entry : std::as_const(clients_))
     {
@@ -215,11 +214,9 @@ void PortableDesktopWorker::onClientConfigured()
 
         has_configured = true;
 
-        // If at least one client does not support a codec, it must be disabled.
-        if (!entry.client->isOpusSupported())
-            opus_supported = false;
-
-        merged_config.set_audio_volume(std::max(merged_config.audio_volume(), config->audio_volume()));
+        // A video-only viewer must not silence other sessions.
+        merged_config.set_audio_volume(
+            std::max(merged_config.audio_volume(), entry.client->requestedAudioVolume()));
         merged_config.set_effects(merged_config.effects() && config->effects());
         merged_config.set_wallpaper(merged_config.wallpaper() && config->wallpaper());
         merged_config.set_cursor_position(merged_config.cursor_position() || config->cursor_position());
@@ -238,13 +235,13 @@ void PortableDesktopWorker::onClientConfigured()
         }
     }
 
+    emit sig_audioEnabled(merged_config.audio_volume() > 0);
     if (!has_configured)
         return;
 
-    LOG(INFO) << "Merged configuration:" << merged_config << "opus:" << opus_supported;
+    LOG(INFO) << "Merged configuration:" << merged_config;
 
     emit sig_configure(merged_config);
-    emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
 
     onPreferredSizeChanged();
 }
@@ -305,6 +302,7 @@ qsizetype PortableDesktopWorker::indexOfClient(quint32 client_id) const
 void PortableDesktopWorker::lastClientFinished()
 {
     emit sig_stopCapture();
+    emit sig_audioEnabled(false);
     emit sig_paused(false);
     emit sig_mouseLocked(false);
     emit sig_keyboardLocked(false);

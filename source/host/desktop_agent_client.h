@@ -61,8 +61,12 @@ public:
     qint64 backlog() const { return backlog_bytes_; }
     std::optional<proto::control::Config> config() const { return config_; }
 
-    bool isOpusSupported() const { return opus_supported_; }
     bool isFileClipboardSupported() const { return file_clipboard_supported_; }
+
+    quint32 requestedAudioVolume() const
+    {
+        return opus_supported_ && config_ ? config_->audio_volume() : 0;
+    }
 
     void releaseKeyboardKeys();
 

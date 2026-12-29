@@ -30,6 +30,7 @@
 #include "client/audio_output_android.h"
 #endif
 
+#include <algorithm>
 #include <cstring>
 
 //--------------------------------------------------------------------------------------------------
@@ -64,31 +65,21 @@ void AudioOutput::onDataRequest(qint16* audio_samples, size_t audio_samples_coun
     static const size_t kSamplesPer10ms = kChannels * kSamplesPerChannel10ms;
     static const size_t kBytesPer10ms = kSamplesPer10ms * sizeof(qint16);
 
-    const size_t rounds = audio_samples_count / kSamplesPer10ms;
-    for (size_t i = 0; i < rounds; ++i)
+    // WASAPI can request less than 10 ms or a fractional number of 10 ms chunks. Feed the
+    // entire buffer, including its tail. The player can also return a short read at a queue
+    // boundary even if the next packet is already available.
+    auto* data = reinterpret_cast<quint8*>(audio_samples);
+    size_t remaining = audio_samples_count * sizeof(qint16);
+    while (remaining)
     {
-        // Get 10ms decoded audio.
-        size_t num_bytes = need_more_data_cb_(audio_samples + (i * kSamplesPer10ms), kBytesPer10ms);
+        const size_t num_bytes = need_more_data_cb_(data, std::min(remaining, kBytesPer10ms));
         if (!num_bytes)
         {
-            memset(audio_samples + (i * kSamplesPer10ms), 0,
-                   (audio_samples_count - i * kSamplesPer10ms) * sizeof(qint16));
+            memset(data, 0, remaining);
             return;
         }
 
-        // Zero-fill the remainder if the callback returned fewer bytes than requested.
-        if (num_bytes < kBytesPer10ms)
-        {
-            quint8* chunk_start = reinterpret_cast<quint8*>(audio_samples + (i * kSamplesPer10ms));
-            memset(chunk_start + num_bytes, 0, kBytesPer10ms - num_bytes);
-        }
-    }
-
-    // Fill the remaining samples with silence when the buffer size is not a multiple of 10ms.
-    const size_t filled_samples = rounds * kSamplesPer10ms;
-    if (filled_samples < audio_samples_count)
-    {
-        memset(audio_samples + filled_samples, 0,
-               (audio_samples_count - filled_samples) * sizeof(qint16));
+        data += num_bytes;
+        remaining -= num_bytes;
     }
 }

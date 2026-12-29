@@ -42,6 +42,9 @@ collect_sources(SOURCE_HOST_WORKERS_TESTS
     user_ipc_worker_unittest.cc)
 
 if (WIN32)
+    collect_sources(SOURCE_HOST_WORKERS_TESTS
+        portable_desktop_worker_unittest.cc)
+
     collect_sources(SOURCE_HOST_WORKERS
         portable_desktop_worker.cc
         portable_desktop_worker.h

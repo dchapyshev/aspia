@@ -79,6 +79,8 @@ public:
     void startRecording(bool enable);
     void setSendKeyCombinations(bool enable);
     void setVolume(int percent);
+    bool isAudioEnabled() const;
+    int playbackVolume() const;
     void setHostOs(HostOs os);
     void resetFullscreenButton();
 
@@ -184,9 +186,11 @@ private:
     QMenu* key_combinations_menu_ = nullptr;
 
     QMenu* volume_menu_ = nullptr;
+    QAction* receive_audio_action_ = nullptr;
     QSlider* volume_slider_ = nullptr;
     QLabel* volume_label_ = nullptr;
     int volume_ = 0;
+    int last_nonzero_volume_ = 100;
 
     QTimer* hide_timer_ = nullptr;
 

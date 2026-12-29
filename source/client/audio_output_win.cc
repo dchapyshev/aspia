@@ -27,6 +27,8 @@
 
 namespace {
 
+const DWORD kRetryIntervalMs = 5000;
+
 //--------------------------------------------------------------------------------------------------
 const char* sessionStateToString(AudioSessionState state)
 {
@@ -68,9 +70,6 @@ bool AudioOutputWin::start()
         return false;
     }
 
-    restarting_ = false;
-    started_ = false;
-
     // Create the event which the audio engine will signal each time a buffer becomes ready to be
     // processed by the client.
     audio_samples_event_.reset(CreateEventW(nullptr, false, false, nullptr));
@@ -85,22 +84,14 @@ bool AudioOutputWin::start()
     restart_event_.reset(CreateEventW(nullptr, false, false, nullptr));
     DCHECK(restart_event_.isValid());
 
-    if (!initStreaming())
+    if (!audio_samples_event_.isValid() || !stop_event_.isValid() || !restart_event_.isValid())
     {
-        LOG(ERROR) << "Unable to init streaming";
+        LOG(ERROR) << "Unable to create audio events";
         return false;
     }
 
     audio_thread_ = std::make_unique<AudioThread>(this);
     audio_thread_->start();
-
-    if (!startStreaming())
-    {
-        LOG(ERROR) << "Unable to start streaming";
-        stop();
-        return false;
-    }
-
     started_ = true;
     return true;
 }
@@ -108,17 +99,14 @@ bool AudioOutputWin::start()
 //--------------------------------------------------------------------------------------------------
 void AudioOutputWin::stop()
 {
-    restarting_ = false;
     started_ = false;
 
-    if (audio_thread_ && audio_thread_->isRunning())
+    if (audio_thread_)
     {
         SetEvent(stop_event_);
         audio_thread_->wait();
         audio_thread_.reset();
     }
-
-    stopStreaming();
 
     audio_samples_event_.reset();
     restart_event_.reset();
@@ -144,51 +132,46 @@ void AudioOutputWin::threadRun()
     DCHECK(stop_event_.isValid());
     DCHECK(audio_samples_event_.isValid());
 
-    bool streaming = true;
-    bool error = false;
     HANDLE wait_array[] = { stop_event_.get(), restart_event_.get(), audio_samples_event_.get() };
 
-    // Keep streaming audio until the stop event or the stream-switch event
-    // is signaled. An error event can also break the main thread loop.
-    while (streaming && !error)
+    // Open and release the WASAPI interfaces on the render thread. With no endpoint available,
+    // wait for a retry or shutdown without blocking the network worker or the session window.
+    for (;;)
     {
-        // Wait for a close-down event, stream-switch event or a new render event.
-        DWORD wait_result = WaitForMultipleObjects(
+        if (!audio_client_ && (!initStreaming() || !startStreaming()))
+        {
+            stopStreaming();
+            if (WaitForSingleObject(stop_event_, kRetryIntervalMs) != WAIT_TIMEOUT)
+                break;
+            continue;
+        }
+
+        DWORD result = WaitForMultipleObjects(
             static_cast<DWORD>(std::size(wait_array)), wait_array, false, INFINITE);
-        switch (wait_result)
+        if (result == WAIT_OBJECT_0)
+            break;
+
+        if (result == WAIT_OBJECT_0 + 1)
         {
-            case WAIT_OBJECT_0 + 0:
-                // |stop_event_| has been set.
-                streaming = false;
-                break;
-            case WAIT_OBJECT_0 + 1:
-                // |restart_event_| has been set.
-                error = !handleRestartEvent();
-                break;
-            case WAIT_OBJECT_0 + 2:
-                // |audio_samples_event_| has been set.
-                error = !handleDataRequest();
-                break;
-            default:
-                error = true;
+            stopStreaming();
+            continue;
+        }
+
+        if (result != WAIT_OBJECT_0 + 2)
+        {
+            PLOG(ERROR) << "Waiting for audio events failed";
+            break;
+        }
+
+        if (!handleDataRequest())
+        {
+            stopStreaming();
+            if (WaitForSingleObject(stop_event_, kRetryIntervalMs) != WAIT_TIMEOUT)
                 break;
         }
     }
 
-    if (streaming && error)
-    {
-        LOG(ERROR) << "WASAPI streaming failed";
-        restarting_ = false;
-
-        // Stop audio streaming since something has gone wrong in our main thread loop.
-        // A stop() call is still required to join the thread.
-        if (audio_client_)
-        {
-            _com_error error = audio_client_->Stop();
-            if (FAILED(error.Error()))
-                LOG(ERROR) << "IAudioClient::Stop failed:" << error;
-        }
-    }
+    stopStreaming();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -198,18 +181,6 @@ bool AudioOutputWin::handleDataRequest()
     // buffer currently contains.
     UINT32 num_unread_frames = 0;
     _com_error error = audio_client_->GetCurrentPadding(&num_unread_frames);
-    if (error.Error() == AUDCLNT_E_DEVICE_INVALIDATED)
-    {
-        // Trigger a restart if not already in progress. This serves as a safety net in case
-        // OnSessionDisconnected was not called or did not initiate a restart.
-        if (!restarting_)
-        {
-            restarting_ = true;
-            SetEvent(restart_event_);
-        }
-        return true;
-    }
-
     if (FAILED(error.Error()))
     {
         LOG(ERROR) << "IAudioClient::GetCurrentPadding failed:" << error;
@@ -247,21 +218,6 @@ bool AudioOutputWin::handleDataRequest()
 
     num_frames_written_ += num_requested_frames;
     return true;
-}
-
-//--------------------------------------------------------------------------------------------------
-bool AudioOutputWin::handleRestartEvent()
-{
-    DCHECK(audio_thread_);
-    DCHECK(restarting_);
-
-    restarting_ = false;
-    stopStreaming();
-
-    if (!initStreaming())
-        return false;
-
-    return startStreaming();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -337,15 +293,8 @@ bool AudioOutputWin::initStreaming()
     format_extensible.dwChannelMask               = KSAUDIO_SPEAKER_STEREO;
     format_extensible.SubFormat                   = KSDATAFORMAT_SUBTYPE_PCM;
 
-    if (!isFormatSupported(audio_client.Get(), AUDCLNT_SHAREMODE_SHARED, &format_extensible))
-    {
-        LOG(ERROR) << "Format not supported";
-        return false;
-    }
-
-    // Initialize the audio stream between the client and the device in shared mode using
-    // event-driven buffer handling. Also, using 0 as requested buffer size results in a default
-    // (minimum) endpoint buffer size.
+    // Initialize with PCM conversion enabled. IsFormatSupported does not take the conversion
+    // flags and can reject our 48 kHz stereo stream on e.g. a 44.1 kHz output device.
     const REFERENCE_TIME requested_buffer_size = 0;
     if (!sharedModeInitialize(audio_client.Get(), &format_extensible, audio_samples_event_,
                               requested_buffer_size, true, &endpoint_buffer_size_frames_))
@@ -482,19 +431,11 @@ HRESULT AudioOutputWin::OnSessionDisconnected(AudioSessionDisconnectReason disco
 {
     LOG(INFO) << "Session disconnected, reason:" << static_cast<int>(disconnect_reason);
 
-    if (restarting_)
-    {
-        LOG(WARNING) << "Ignoring since restart is already active";
-        return S_OK;
-    }
-
     switch (disconnect_reason)
     {
         case DisconnectReasonDeviceRemoval:
         case DisconnectReasonFormatChanged:
-            // Restart for any disconnect reason. If the device is permanently gone, initStreaming() will
-            // fail during restart and the thread will exit cleanly through the error path.
-            restarting_ = true;
+        case DisconnectReasonServerShutdown:
             SetEvent(restart_event_);
             break;
 
@@ -545,25 +486,8 @@ HRESULT AudioOutputWin::OnDefaultDeviceChanged(EDataFlow flow, ERole role, LPCWS
 {
     if (flow == eRender && role == eConsole)
     {
-        if (!pwstrDeviceId)
-        {
-            LOG(INFO) << "No available output devices";
-            return S_OK;
-        }
-
-        if (restarting_)
-        {
-            LOG(INFO) << "Ignoring since restart is already active";
-            return S_OK;
-        }
-
-        LOG(INFO) << "Default audio output device changed";
-
-        if (pwstrDeviceId[0])
-        {
-            restarting_ = true;
-            SetEvent(restart_event_);
-        }
+        LOG(INFO) << (pwstrDeviceId ? "Default audio output device changed" : "No output device");
+        SetEvent(restart_event_);
     }
     return S_OK;
 }

@@ -231,7 +231,6 @@ void DesktopIpcWorker::onClientConfigured()
     merged_config.set_quality(std::numeric_limits<quint32>::max());
 
     bool has_configured = false;
-    bool opus_supported = true;
 
     for (auto* client : std::as_const(clients_))
     {
@@ -241,11 +240,9 @@ void DesktopIpcWorker::onClientConfigured()
 
         has_configured = true;
 
-        // If at least one client does not support a codec, it must be disabled.
-        if (!client->isOpusSupported())
-            opus_supported = false;
-
-        merged_config.set_audio_volume(std::max(merged_config.audio_volume(), config->audio_volume()));
+        // A video-only viewer must not silence other sessions.
+        merged_config.set_audio_volume(
+            std::max(merged_config.audio_volume(), client->requestedAudioVolume()));
         merged_config.set_effects(merged_config.effects() && config->effects());
         merged_config.set_wallpaper(merged_config.wallpaper() && config->wallpaper());
         merged_config.set_block_input(merged_config.block_input() || config->block_input());
@@ -266,15 +263,15 @@ void DesktopIpcWorker::onClientConfigured()
         }
     }
 
+    emit sig_audioEnabled(merged_config.audio_volume() > 0);
     if (!has_configured)
         return;
 
-    LOG(INFO) << "Merged configuration:" << merged_config << "opus:" << opus_supported;
+    LOG(INFO) << "Merged configuration:" << merged_config;
 
     is_lock_at_disconnect_ = merged_config.lock_at_disconnect();
 
     emit sig_configure(merged_config);
-    emit sig_audioEnabled(merged_config.audio_volume() > 0 && opus_supported);
     emit sig_blockInput(merged_config.block_input());
 
     onPreferredSizeChanged();
@@ -403,6 +400,7 @@ void DesktopIpcWorker::startClient(const QString& ipc_channel_name)
 void DesktopIpcWorker::lastClientFinished()
 {
     emit sig_stopCapture();
+    emit sig_audioEnabled(false);
     emit sig_paused(false);
     emit sig_mouseLocked(false);
     emit sig_keyboardLocked(false);
