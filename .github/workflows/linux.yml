@@ -203,6 +203,21 @@ jobs:
             sort > "$RUNNER_TEMP/vcpkg-restored.txt"
           echo "Restored packages: $(wc -l < "$RUNNER_TEMP/vcpkg-restored.txt")"
 
+          # The server compresses these archives with bzip2 and not with gzip. Thus their hashes are
+          # not the hashes in the ports.
+          for archive in libxau/libXau-1.0.12 libxcb/libxcb-1.17.0; do
+            name="${archive%/*}"
+            tag="${archive#*/}"
+            file="$VCPKG_DOWNLOADS/lib-$name-$tag.tar.gz"
+            url="https://gitlab.freedesktop.org/xorg/lib/$name/-/archive/$tag/$name-$tag.tar.gz"
+
+            if curl -fsSL --retry 5 --retry-connrefused "$url" -o "$file.bz2" && bzip2 -t "$file.bz2"; then
+              bzip2 -dc "$file.bz2" | gzip -n > "$file"
+            fi
+
+            rm -f "$file.bz2"
+          done
+
       # Step 7
       # The step has its own timeout below the 6 hour limit of the job. The packages built before
       # the timeout or before a new push cancels the run are still saved to the cache and the next
