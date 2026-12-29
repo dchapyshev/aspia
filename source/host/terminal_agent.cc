@@ -29,6 +29,13 @@
 #include "host/terminal_process.h"
 #include "proto/terminal.h"
 
+#if defined(Q_OS_WINDOWS)
+#include "base/win/registry.h"
+#include "base/win/scoped_object.h"
+#include "host/service.h"
+#include "host/terminal_access.h"
+#endif
+
 namespace {
 
 const int kDefaultColumns = 80;
@@ -73,9 +80,88 @@ void TerminalAgent::start(const QString& channel_id)
     ipc_channel_->connectTo(channel_id);
 }
 
+#if defined(Q_OS_WINDOWS)
+//--------------------------------------------------------------------------------------------------
+TerminalAccess::Token TerminalAccess::tokenState(HANDLE token)
+{
+    TOKEN_ELEVATION_TYPE type = {};
+    TOKEN_ELEVATION elevation = {};
+    DWORD length = 0;
+    if (!GetTokenInformation(token, TokenElevationType, &type, sizeof(type), &length) ||
+        length != sizeof(type) ||
+        !GetTokenInformation(token, TokenElevation, &elevation, sizeof(elevation), &length) ||
+        length != sizeof(elevation))
+    {
+        return Token::UNKNOWN;
+    }
+    return classifyToken(type, elevation.TokenIsElevated);
+}
+
+//--------------------------------------------------------------------------------------------------
+TerminalAccess::Token TerminalAccess::currentTokenState()
+{
+    ScopedHandle token;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, token.recieve()))
+        return Token::UNKNOWN;
+    return tokenState(token);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool TerminalAccess::securePromptEnabled()
+{
+    const RegKey key(HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+                     KEY_QUERY_VALUE | KEY_WOW64_64KEY);
+    auto read = [&key](const QString& name, DWORD* value)
+    {
+        DWORD type = 0;
+        DWORD size = sizeof(*value);
+        return key.readValue(name, value, &size, &type) == ERROR_SUCCESS &&
+               type == REG_DWORD && size == sizeof(*value);
+    };
+    DWORD enabled = 0;
+    DWORD secure_desktop = 0;
+    DWORD behavior = 0;
+    return key.isValid() && read("EnableLUA", &enabled) &&
+           read("PromptOnSecureDesktop", &secure_desktop) &&
+           read("ConsentPromptBehaviorAdmin", &behavior) &&
+           requiresSecurePrompt(enabled, secure_desktop, behavior);
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+bool TerminalAgent::isHostService(quint32 pid)
+{
+    ScopedScHandle manager(OpenSCManagerW(nullptr, nullptr, SC_MANAGER_CONNECT));
+    if (!manager.isValid())
+        return false;
+    ScopedScHandle service(OpenServiceW(manager, qUtf16Printable(QString::fromLatin1(Service::kName)),
+                                        SERVICE_QUERY_STATUS));
+    if (!service.isValid())
+        return false;
+
+    SERVICE_STATUS_PROCESS status = {};
+    DWORD needed = 0;
+    return pid != 0 && QueryServiceStatusEx(service, SC_STATUS_PROCESS_INFO,
+        reinterpret_cast<BYTE*>(&status), sizeof(status), &needed) &&
+        status.dwCurrentState == SERVICE_RUNNING && status.dwProcessId == pid;
+}
+#endif
+
 //--------------------------------------------------------------------------------------------------
 void TerminalAgent::onIpcConnected()
 {
+#if defined(Q_OS_WINDOWS)
+    // Validate the pipe's real server before starting a shell or accepting any input.
+    const auto state = TerminalAccess::currentTokenState();
+    const bool elevated = state == TerminalAccess::Token::FULL;
+    if (state == TerminalAccess::Token::UNKNOWN ||
+        (elevated && (!isHostService(ipc_channel_->processId()) || !TerminalAccess::securePromptEnabled())))
+    {
+        LOG(ERROR) << "Unable to verify terminal agent access";
+        QCoreApplication::quit();
+        return;
+    }
+#endif
     terminal_process_ = TerminalProcess::create(this);
     if (!terminal_process_)
     {
@@ -83,6 +169,22 @@ void TerminalAgent::onIpcConnected()
         QCoreApplication::quit();
         return;
     }
+
+#if defined(Q_OS_WINDOWS)
+    // An elevated shell must not be resolved through the user's working directory or PATH.
+    if (elevated)
+    {
+        wchar_t system_dir[MAX_PATH];
+        const UINT size = GetSystemDirectoryW(system_dir, MAX_PATH);
+        if (!size || size >= MAX_PATH)
+        {
+            QCoreApplication::quit();
+            return;
+        }
+        terminal_process_->setCommand(QString::fromWCharArray(system_dir) +
+            "\\WindowsPowerShell\\v1.0\\powershell.exe", { "-NoProfile" });
+    }
+#endif
 
     connect(terminal_process_, &TerminalProcess::sig_output, this, &TerminalAgent::onPtyOutput);
     connect(terminal_process_, &TerminalProcess::sig_finished, this, &TerminalAgent::onPtyFinished);

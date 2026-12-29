@@ -32,6 +32,12 @@
 #include "host/workers/screen_worker.h"
 
 #if defined(Q_OS_WINDOWS)
+#include <QDir>
+#include <QRegularExpression>
+
+#include "base/process_util.h"
+#include "base/win/scoped_com_initializer.h"
+#include "host/terminal_access.h"
 #include "host/win/portable_host.h"
 #endif // defined(Q_OS_WINDOWS)
 
@@ -152,7 +158,12 @@ int runAgent(int& argc, char* argv[], const char* agent_type)
 {
     const bool desktop = qstrcmp(agent_type, "desktop") == 0;
     const bool file = qstrcmp(agent_type, "file") == 0;
-    const bool terminal = qstrcmp(agent_type, "terminal") == 0;
+    bool terminal = qstrcmp(agent_type, "terminal") == 0;
+#if defined(Q_OS_WINDOWS)
+    const bool consent = qstrcmp(agent_type, "terminal-consent") == 0;
+    const bool elevated = qstrcmp(agent_type, "terminal-admin") == 0;
+    terminal = terminal || consent || elevated;
+#endif
 
     if (!desktop && !file && !terminal)
     {
@@ -185,6 +196,43 @@ int runAgent(int& argc, char* argv[], const char* agent_type)
     HostUtils::printDebugInfo();
 
     QString channel_id = qEnvironmentVariable(IpcServer::kChannelIdEnvVar);
+#if defined(Q_OS_WINDOWS)
+    if (terminal)
+    {
+        const auto token = TerminalAccess::currentTokenState();
+        if (token == TerminalAccess::Token::UNKNOWN ||
+            (elevated != (token == TerminalAccess::Token::FULL)) ||
+            (consent && token != TerminalAccess::Token::LIMITED))
+        {
+            return 1;
+        }
+    }
+    if (consent || elevated)
+    {
+        // ShellExecute's "runas" does not preserve the caller's environment. Pass only the
+        // service-generated pipe identifier, never credentials or a command to run.
+        if (elevated)
+        {
+            if (argc != 4)
+                return 1;
+            channel_id = QString::fromLatin1(argv[3]);
+        }
+
+        static const QRegularExpression pattern(R"(\A[0-9]{1,10}\.[0-9]{1,10}\.[0-9a-f]{32}\z)");
+        if (!pattern.match(channel_id).hasMatch() || !TerminalAccess::securePromptEnabled() ||
+            !TerminalAgent::isHostService(channel_id.section('.', 0, 0).toUInt()))
+            return 1;
+
+        if (consent)
+        {
+            ScopedCOMInitializer com;
+            if (!com.isSucceeded())
+                return 1;
+            return ProcessUtil::createProcess(QDir::toNativeSeparators(application.applicationFilePath()),
+                QString("--agent terminal-admin %1").arg(channel_id), ProcessUtil::ExecuteMode::ELEVATE) ? 0 : 1;
+        }
+    }
+#endif
     if (channel_id.isEmpty())
     {
         LOG(ERROR) << "Environment variable" << IpcServer::kChannelIdEnvVar << "is not set";

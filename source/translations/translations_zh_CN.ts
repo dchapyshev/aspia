@@ -14208,6 +14208,21 @@ Replace the saved key and connect?</source>
         <source>Password</source>
         <translation>密码</translation>
     </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_widget.cc" line="346"/>
+        <source>Unlock the remote console with the same Windows administrator account.</source>
+        <translation>请使用同一个 Windows 管理员账户登录并解锁被控电脑。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_widget.cc" line="349"/>
+        <source>Administrator access was denied or timed out. Check host permissions and Windows approval.</source>
+        <translation>管理员请求被拒绝或超时。请检查被控端权限和 Windows 确认提示。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_widget.cc" line="353"/>
+        <source>Unable to start the terminal.</source>
+        <translation>无法启动终端。</translation>
+    </message>
 </context>
 <context>
     <name>TerminalWindow</name>
@@ -14215,6 +14230,36 @@ Replace the saved key and connect?</source>
         <location filename="../client/desktop/terminal/terminal_window.cc" line="196"/>
         <source>Invalid user name or password.</source>
         <translation>用户名或密码错误。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="56"/>
+        <source>Request administrator access</source>
+        <translation>请求管理员权限</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="216"/>
+        <source>Windows may ask for approval on the remote computer.</source>
+        <translation>Windows 可能会在被控电脑上要求确认。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="217"/>
+        <source>The host administrator must first allow administrator terminals for this Aspia user.</source>
+        <translation>请先在被控端的用户属性中允许此 Aspia 用户请求管理员终端。</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="236"/>
+        <source>Administrator terminal</source>
+        <translation>管理员终端</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="236"/>
+        <source>Standard terminal</source>
+        <translation>普通终端</translation>
+    </message>
+    <message>
+        <location filename="../client/desktop/terminal/terminal_window.cc" line="267"/>
+        <source>Requesting administrator access. Check the remote computer for a Windows prompt.</source>
+        <translation>正在请求管理员权限，请查看被控电脑上的 Windows 确认提示。</translation>
     </message>
 </context>
 <context>
@@ -14942,6 +14987,16 @@ Delete the database?</source>
         <location filename="../host/ui/user_dialog.cc" line="342"/>
         <source>Double-click to change</source>
         <translation>双击以更改</translation>
+    </message>
+    <message>
+        <location filename="../host/ui/user_dialog.ui" line="173"/>
+        <source>Trust this user to request administrator terminals</source>
+        <translation>信任此用户，允许其请求管理员终端</translation>
+    </message>
+    <message>
+        <location filename="../host/ui/user_dialog.ui" line="170"/>
+        <source>Allow future requests from this Aspia user. Windows administrator credentials and any required Windows approval are still needed.</source>
+        <translation>以后允许此 Aspia 用户请求管理员终端。仍需验证 Windows 管理员凭据，并按系统要求确认授权。</translation>
     </message>
 </context>
 <context>

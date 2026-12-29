@@ -135,6 +135,8 @@ public:
 
         virtual SignInResult mcpSignIn() = 0;
         virtual bool mcpHasLoginPrompt() const = 0;
+        virtual bool mcpLoginPending() const = 0;
+        virtual bool mcpAdministrator() const = 0;
         virtual void mcpSendText(const QString& text) = 0;
         virtual void mcpSendKey(int key, Qt::KeyboardModifiers modifiers) = 0;
         virtual QSize mcpGridSize() const = 0;

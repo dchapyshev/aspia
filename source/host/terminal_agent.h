@@ -38,6 +38,10 @@ public:
 
     void start(const QString& channel_id);
 
+#if defined(Q_OS_WINDOWS)
+    static bool isHostService(quint32 pid);
+#endif
+
 private slots:
     void onIpcConnected();
     void onIpcDisconnected();

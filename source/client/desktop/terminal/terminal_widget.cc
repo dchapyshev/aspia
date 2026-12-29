@@ -40,6 +40,7 @@
 #include <algorithm>
 
 #include "base/auto_qpointer.h"
+#include "base/crypto/secure_memory.h"
 #include "proto/terminal.h"
 
 namespace {
@@ -220,7 +221,7 @@ TerminalWidget::~TerminalWidget()
 //--------------------------------------------------------------------------------------------------
 void TerminalWidget::login(const QString& user_name, const QString& password)
 {
-    if (mode_ == Mode::CONNECTED)
+    if (!hasLoginPrompt())
         return;
 
     if (mode_ == Mode::LOGIN_USER)
@@ -316,17 +317,43 @@ void TerminalWidget::writeOutput(const QByteArray& data)
 }
 
 //--------------------------------------------------------------------------------------------------
+void TerminalWidget::resetLogin()
+{
+    login_user_.clear();
+    memZero(&login_password_);
+    login_password_.clear();
+    pending_input_.clear();
+    mode_ = Mode::LOGIN_USER;
+    writeLocal("\r\n" + tr("User name") + ": ");
+}
+
+//--------------------------------------------------------------------------------------------------
 void TerminalWidget::onResult(int result_code)
 {
-    if (result_code == proto::terminal::Result::CODE_AUTHENTICATION_ERROR)
-    {
-        login_user_.clear();
-        login_password_.clear();
+    if (!loginPending())
+        return;
 
-        mode_ = Mode::LOGIN_USER;
-        writeLocal("\r\n" + tr("Authentication failed.") + "\r\n");
-        writeLocal(tr("User name") + ": ");
+    using Result = proto::terminal::Result;
+    switch (result_code)
+    {
+        case Result::CODE_SUCCESS:
+            mode_ = Mode::CONNECTED;
+            return;
+        case Result::CODE_AUTHENTICATION_ERROR:
+            writeLocal("\r\n" + tr("Authentication failed."));
+            break;
+        case Result::CODE_CONSENT_REQUIRED:
+            writeLocal("\r\n" + tr("Unlock the remote console with the same Windows administrator account."));
+            break;
+        case Result::CODE_ADMINISTRATOR_DENIED:
+            writeLocal("\r\n" + tr("Administrator access was denied or timed out. Check host permissions and "
+                                   "Windows approval."));
+            break;
+        default:
+            writeLocal("\r\n" + tr("Unable to start the terminal."));
+            break;
     }
+    resetLogin();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -467,6 +494,9 @@ void TerminalWidget::paintEvent(QPaintEvent* /* event */)
 //--------------------------------------------------------------------------------------------------
 void TerminalWidget::keyPressEvent(QKeyEvent* event)
 {
+    if (loginPending())
+        return;
+
     if (mode_ == Mode::VIEW)
     {
         if (event->matches(QKeySequence::Copy))
@@ -965,8 +995,10 @@ void TerminalWidget::handleLoginKey(QKeyEvent* event)
 void TerminalWidget::finishLogin()
 {
     writeLocal("\r\n");
-    mode_ = Mode::CONNECTED;
+    mode_ = Mode::AUTHENTICATING;
     emit sig_credentials(login_user_, login_password_);
+    memZero(&login_password_);
+    login_password_.clear();
 
     // Make sure the host pseudo-terminal matches the current widget size.
     emit sig_resize(columns_, rows_);
@@ -986,6 +1018,12 @@ void TerminalWidget::writeLocal(const QString& text)
 //--------------------------------------------------------------------------------------------------
 void TerminalWidget::flushInput()
 {
+    if (mode_ != Mode::CONNECTED)
+    {
+        pending_input_.clear();
+        return;
+    }
+
     if (pending_input_.isEmpty())
         return;
 
@@ -1083,7 +1121,7 @@ void TerminalWidget::finishResize()
         vterm_set_size(vterm_, rows_, columns_);
         suppress_scrollback_ = false;
 
-        if (mode_ == Mode::CONNECTED)
+        if (mode_ == Mode::CONNECTED || loginPending())
             emit sig_resize(columns_, rows_);
 
         updateScrollbar();

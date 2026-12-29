@@ -172,7 +172,7 @@ QJsonObject exportDatabase()
         user_obj[kUserSalt] = QString::fromLatin1(user.salt.toHex());
         user_obj[kUserVerifier] = QString::fromLatin1(user.verifier.toHex());
         user_obj[kUserSessions] = static_cast<qint64>(user.sessions);
-        user_obj[kUserFlags] = static_cast<qint64>(user.flags);
+        user_obj[kUserFlags] = static_cast<qint64>(user.flags & ~User::ALLOW_ADMINISTRATOR_TERMINAL);
         users_array.append(user_obj);
     }
     obj[kUsers] = users_array;
@@ -280,7 +280,8 @@ bool importDatabase(const QJsonObject& obj)
             user.salt = QByteArray::fromHex(user_obj[kUserSalt].toString().toLatin1());
             user.verifier = QByteArray::fromHex(user_obj[kUserVerifier].toString().toLatin1());
             user.sessions = static_cast<quint32>(user_obj[kUserSessions].toInteger());
-            user.flags = static_cast<quint32>(user_obj[kUserFlags].toInteger());
+            user.flags = static_cast<quint32>(user_obj[kUserFlags].toInteger()) &
+                         ~User::ALLOW_ADMINISTRATOR_TERMINAL;
 
             if (!user.isValid())
             {

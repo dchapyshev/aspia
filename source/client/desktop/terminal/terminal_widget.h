@@ -70,6 +70,8 @@ public:
     void startView(int columns, int rows);
 
     bool hasLoginPrompt() const { return mode_ == Mode::LOGIN_USER || mode_ == Mode::LOGIN_PASSWORD; }
+    bool loginPending() const { return mode_ == Mode::AUTHENTICATING; }
+    void resetLogin();
 
     // New lines of |text| are sent as Enter.
     void sendText(const QString& text);
@@ -116,6 +118,7 @@ private:
     {
         LOGIN_USER,
         LOGIN_PASSWORD,
+        AUTHENTICATING,
         CONNECTED,
         VIEW
     };

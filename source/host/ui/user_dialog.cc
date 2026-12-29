@@ -112,6 +112,30 @@ UserDialog::UserDialog(qint64 entry_id, QWidget* parent)
     add_session(proto::peer::SESSION_TYPE_SYSTEM_INFO);
     add_session(proto::peer::SESSION_TYPE_CHAT);
 
+#if defined(Q_OS_WINDOWS)
+    // Keep this separate from "Check all". Disabling terminal access also revokes approval.
+    auto update_admin_access = [this]()
+    {
+        bool enabled = false;
+        for (int i = 0; i < ui->tree_sessions->topLevelItemCount(); ++i)
+        {
+            const QTreeWidgetItem* item = ui->tree_sessions->topLevelItem(i);
+            if (item->data(0, Qt::UserRole).toUInt() == proto::peer::SESSION_TYPE_TERMINAL)
+                enabled = item->checkState(0) == Qt::Checked;
+        }
+        enabled = enabled && !ui->checkbox_disable_user->isChecked();
+        ui->checkbox_admin_terminal->setEnabled(enabled);
+        if (!enabled)
+            ui->checkbox_admin_terminal->setChecked(false);
+    };
+    ui->checkbox_admin_terminal->setChecked(user_.flags & User::ALLOW_ADMINISTRATOR_TERMINAL);
+    update_admin_access();
+    connect(ui->tree_sessions, &QTreeWidget::itemChanged, this, update_admin_access);
+    connect(ui->checkbox_disable_user, &QCheckBox::toggled, this, update_admin_access);
+#else
+    ui->checkbox_admin_terminal->hide();
+#endif
+
     connect(ui->button_check_all, &QPushButton::clicked, this, &UserDialog::onCheckAllButtonPressed);
     connect(ui->button_check_none, &QPushButton::clicked, this, &UserDialog::onCheckNoneButtonPressed);
     connect(ui->button_box, &QDialogButtonBox::clicked, this, &UserDialog::onButtonBoxClicked);
@@ -278,6 +302,14 @@ void UserDialog::onButtonBoxClicked(QAbstractButton* button)
         if (!ui->checkbox_disable_user->isChecked())
             flags |= User::ENABLED;
 
+#if defined(Q_OS_WINDOWS)
+        if ((flags & User::ENABLED) && (sessions & proto::peer::SESSION_TYPE_TERMINAL) &&
+            ui->checkbox_admin_terminal->isChecked())
+        {
+            flags |= User::ALLOW_ADMINISTRATOR_TERMINAL;
+        }
+#endif
+
         user_.sessions = sessions;
         user_.flags = flags;
 
@@ -322,6 +354,8 @@ void UserDialog::setAccountChanged(bool changed)
 {
     LOG(INFO) << "[ACTION] Account changed";
     account_changed_ = changed;
+    if (changed)
+        ui->checkbox_admin_terminal->setChecked(false);
 
     ui->edit_password->setEnabled(changed);
     ui->edit_password_repeat->setEnabled(changed);

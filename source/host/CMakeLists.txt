@@ -148,6 +148,7 @@ list(APPEND SOURCE_HOST_CORE
     system_info_client.h
     system_settings.cc
     system_settings.h
+    terminal_access.h
     terminal_agent.cc
     terminal_agent.h
     terminal_client.cc
@@ -179,6 +180,7 @@ list(APPEND SOURCE_HOST_TESTS
     router_manager_unittest.cc
     scale_reducer_unittest.cc
     screen_capturer_helper_unittest.cc
+    terminal_access_unittest.cc
     tests_main.cc)
 
 if (WIN32)

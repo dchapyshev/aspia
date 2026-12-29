@@ -28,6 +28,14 @@ message Credentials
 {
     string user_name = 1;
     string password  = 2;
+    // Only requested after a Windows host advertises support. Older clients stay unchanged.
+    bool request_administrator = 3;
+}
+
+// Advisory only. The host must check its local policy again when processing credentials.
+message AccessPolicy
+{
+    bool administrator_allowed = 1;
 }
 
 // Raw pseudo-terminal byte stream. Client to host carries keyboard input, host to client carries
@@ -53,9 +61,12 @@ message Result
         CODE_SUCCESS              = 1;
         CODE_AUTHENTICATION_ERROR = 2;
         CODE_LAUNCH_ERROR         = 3;
+        CODE_ADMINISTRATOR_DENIED = 4;
+        CODE_CONSENT_REQUIRED     = 5;
     }
 
     Code code = 1;
+    bool administrator = 2;
 }
 
 message ClientToHost
@@ -69,4 +80,5 @@ message HostToClient
 {
     Data data     = 1;
     Result result = 2;
+    AccessPolicy access_policy = 3;
 }
