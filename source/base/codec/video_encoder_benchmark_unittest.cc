@@ -16,10 +16,12 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
+#include <QFile>
 #include <QRect>
 #include <QSize>
 #include <QString>
 #include <QThread>
+#include <QXmlStreamReader>
 
 #include <gtest/gtest.h>
 #include <libyuv/compare.h>
@@ -40,11 +42,16 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
+#include <functional>
 #include <iomanip>
 #include <iostream>
+#include <limits>
 #include <map>
 #include <memory>
 #include <numbers>
+#include <numeric>
+#include <optional>
+#include <sstream>
 #include <string>
 #include <thread>
 #include <unordered_map>
@@ -71,6 +78,14 @@ const int kFramesPerScenario = 240;
 
 // One bandwidth inside each tier of VideoEncoderAom::setBandwidth().
 const qint64 kBandwidths[] = { 256 * 1024, 768 * 1024, 1536 * 1024, 4096 * 1024 };
+
+// The rate curve of a test has one point for each of these qualities of VideoEncoder::setQuality().
+// The quantizer does not change at a quality. The frame rate is that of kCurveBandwidth.
+const quint32 kCurveQualities[] = { 1, 3, 5, 7, 9 };
+const qint64 kCurveBandwidth = 4096 * 1024;
+
+// This environment variable gives the XML report of GoogleTest that is the reference.
+const char kReferenceVariable[] = "ASPIA_BENCHMARK_REFERENCE";
 
 const int kTitleHeight = 32;
 const int kTextMargin = 8;
@@ -127,6 +142,11 @@ const double kDisplayFrameMs = 1000.0 / 60.0;
 const int kCaretBlinkMs = 530;
 const int kCaretWidth = 1;
 const int kKeyRepeatMs = 33;
+
+// The table of numbers has the squares of the integers from kTableFirstNumber. Each square has 11
+// digits, and its width with the space is kTableNumberColumns characters.
+const int kTableFirstNumber = 100000;
+const int kTableNumberColumns = 12;
 
 // The time of a video is in these parts of a second. A frame of a video with 24, 25, 30 or 60
 // frames in a second starts at a full number of these parts.
@@ -205,6 +225,7 @@ const QRect kDialogRect(260, 240, 700, 500);
 const QRect kDragArea(1200, 40, 700, 540);
 const QSize kDragWindowSize(360, 240);
 const QRect kVideoRect(1240, 620, 640, 360);
+const QRect kMaximizedRect(0, 0, 1920, 1040);
 
 // Generator with a fixed seed, so every run encodes exactly the same frames.
 class PseudoRandom
@@ -262,6 +283,7 @@ public:
     bool showVideoFrame(int index, int frame_rate);
     void showWindow(const WindowStep& step);
     void showDocument(int document, int offset, int visit, bool has_dialog);
+    bool showTablePage(int page);
 
 private:
     quint32* pixels(int x, int y) const;
@@ -290,6 +312,7 @@ private:
     QRect drag_rect_;
     QPoint drag_step_;
     int video_position_ = 0;
+    int table_page_ = -1;
 
     Q_DISABLE_COPY_MOVE(Screen)
 };
@@ -496,6 +519,13 @@ private:
     const int frame_rate_;
 };
 
+// The user holds a key that shows the subsequent page of a table of numbers.
+class PageDownActivity final : public Activity
+{
+public:
+    bool update(Screen* screen, int time_ms) final;
+};
+
 struct WheelNotch
 {
     int time_ms;
@@ -563,7 +593,16 @@ struct WindowSwitchResult
     double sharp_ms = 0;
     double bytes = 0;
     double cycles = 0;
+    double all_steps_bytes = 0;
 };
+
+struct RatePoint
+{
+    double bytes;
+    double psnr;
+};
+
+using RateCurve = std::vector<RatePoint>;
 
 //--------------------------------------------------------------------------------------------------
 QRect scaledRect(const QRect& rect, int scale)
@@ -789,6 +828,42 @@ void Screen::showDocument(int document, int offset, int visit, bool has_dialog)
         drawWindow(scaledRect(kDialogRect, scale_), kDialogSeed);
 
     *frame_->updatedRegion() += scaledRect(kEditorRect, scale_);
+}
+
+//--------------------------------------------------------------------------------------------------
+// Gives false if the window shows this page.
+bool Screen::showTablePage(int page)
+{
+    if (page == table_page_)
+        return false;
+
+    table_page_ = page;
+
+    const QRect window = scaledRect(kMaximizedRect, scale_);
+    const QRect text_area = textArea(window, scale_);
+    const int title_height = kTitleHeight * scale_;
+    const int rows = text_area.height() / cell_height_;
+    const int numbers_in_row = text_area.width() / cell_width_ / kTableNumberColumns;
+
+    fillRect(QRect(window.left(), window.top(), window.width(), title_height), kTitleColor);
+    fillRect(window.adjusted(0, title_height, 0, 0), kWindowColor);
+
+    for (int row = 0; row < rows; ++row)
+    {
+        for (int i = 0; i < numbers_in_row; ++i)
+        {
+            const quint64 number = static_cast<quint64>(kTableFirstNumber + (page * rows + row) * numbers_in_row + i);
+            const std::string digits = std::to_string(number * number);
+            const QPoint pos(text_area.left() + i * kTableNumberColumns * cell_width_,
+                             text_area.top() + row * cell_height_);
+
+            for (size_t digit = 0; digit < digits.size(); ++digit)
+                drawGlyph(pos + QPoint(static_cast<int>(digit) * cell_width_, 0), digits[digit] - '0');
+        }
+    }
+
+    *frame_->updatedRegion() += text_area;
+    return true;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1678,6 +1753,13 @@ bool VideoActivity::update(Screen* screen, int time_ms)
 }
 
 //--------------------------------------------------------------------------------------------------
+bool PageDownActivity::update(Screen* screen, int time_ms)
+{
+    const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, kActivityMs);
+    return screen->showTablePage(active_ms / kKeyRepeatMs);
+}
+
+//--------------------------------------------------------------------------------------------------
 bool WindowCycleActivity::update(Screen* screen, int time_ms)
 {
     const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, durationMs() - 1);
@@ -1720,7 +1802,7 @@ bool WindowCycleActivity::update(Screen* screen, int time_ms)
 }
 
 //--------------------------------------------------------------------------------------------------
-void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result)
+void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, quint32 quality = 0)
 {
     std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
@@ -1728,6 +1810,7 @@ void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result)
     std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
     ASSERT_NE(decoder, nullptr);
 
+    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
     encoder->setFrameRate(kFrameRate);
 
@@ -1905,11 +1988,167 @@ void printTotalsTable(const std::vector<Totals>& results)
 }
 
 //--------------------------------------------------------------------------------------------------
+// A key has the name of the test and the name of the curve.
+const std::map<std::string, std::string>& referenceCurves()
+{
+    static const std::map<std::string, std::string> curves = []
+    {
+        std::map<std::string, std::string> result;
+
+        if (!qEnvironmentVariableIsSet(kReferenceVariable))
+            return result;
+
+        QFile file(qEnvironmentVariable(kReferenceVariable));
+        if (!file.open(QIODevice::ReadOnly))
+            return result;
+
+        QXmlStreamReader xml(&file);
+        std::string test;
+
+        while (!xml.atEnd())
+        {
+            if (xml.readNext() != QXmlStreamReader::StartElement)
+                continue;
+
+            const std::string name = xml.attributes().value(QLatin1String("name")).toString().toStdString();
+
+            if (xml.name() == QLatin1String("testcase"))
+                test = name;
+            else if (xml.name() == QLatin1String("property"))
+                result[test + "/" + name] = xml.attributes().value(QLatin1String("value")).toString().toStdString();
+        }
+
+        return result;
+    }();
+
+    return curves;
+}
+
+//--------------------------------------------------------------------------------------------------
+// |curve| has the points in the sequence of their PSNR, and |psnr| is in the range of the curve.
+double logBytes(const RateCurve& curve, double psnr)
+{
+    for (size_t i = 1; i < curve.size(); ++i)
+    {
+        const RatePoint& low = curve[i - 1];
+        const RatePoint& high = curve[i];
+
+        if (psnr > high.psnr)
+            continue;
+
+        if (high.psnr <= low.psnr)
+            return std::log(high.bytes);
+
+        return std::log(low.bytes) +
+               (std::log(high.bytes) - std::log(low.bytes)) * (psnr - low.psnr) / (high.psnr - low.psnr);
+    }
+
+    return std::log(curve.back().bytes);
+}
+
+//--------------------------------------------------------------------------------------------------
+// The Bjontegaard delta rate with a linear interpolation between the points. The result compares
+// the number of bytes of |test| with the number of bytes of |base| at equal PSNR.
+std::optional<double> bdRate(RateCurve base, RateCurve test)
+{
+    const auto by_psnr = [](const RatePoint& a, const RatePoint& b) { return a.psnr < b.psnr; };
+    std::sort(base.begin(), base.end(), by_psnr);
+    std::sort(test.begin(), test.end(), by_psnr);
+
+    const double low_psnr = std::max(base.front().psnr, test.front().psnr);
+    const double high_psnr = std::min(base.back().psnr, test.back().psnr);
+    if (high_psnr <= low_psnr)
+        return std::nullopt;
+
+    const int kSteps = 1000;
+    double sum = 0;
+
+    for (int i = 0; i <= kSteps; ++i)
+    {
+        const double psnr = low_psnr + (high_psnr - low_psnr) * i / kSteps;
+        sum += logBytes(test, psnr) - logBytes(base, psnr);
+    }
+
+    return std::exp(sum / (kSteps + 1)) - 1.0;
+}
+
+//--------------------------------------------------------------------------------------------------
+void printCurveName(const std::string& name)
+{
+    std::cout << std::left << std::setw(21) << name << std::right;
+}
+
+//--------------------------------------------------------------------------------------------------
+void printCurveHeader()
+{
+    std::cout << "=== Rate curves: a constant quantizer for each of the qualities";
+    for (quint32 quality : kCurveQualities)
+        std::cout << " " << quality;
+    std::cout << " of the encoder ===" << std::endl
+              << "KB: the frames in kilobytes. dB: the PSNR of the frames. The channel has no limit. BD-rate: the"
+              << std::endl
+              << "number of bytes against the reference at equal PSNR. The environment variable "
+              << kReferenceVariable << std::endl
+              << "gives the XML report of GoogleTest that is the reference." << std::endl << std::endl;
+
+    printCurveName("scenario");
+    for (size_t i = 0; i < std::size(kCurveQualities); ++i)
+        std::cout << std::setw(8) << "KB" << std::setw(8) << "dB";
+    std::cout << std::setw(8) << "BD-rate" << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Prints |curve| and its BD-rate against the reference. The report of GoogleTest gets |curve|.
+void printCurve(const std::string& name, const RateCurve& curve)
+{
+    std::ostringstream points;
+    points << std::setprecision(std::numeric_limits<double>::max_digits10);
+
+    printCurveName(name);
+
+    for (const RatePoint& point : curve)
+    {
+        const double kilobytes = point.bytes / 1024.0;
+
+        printValue(kilobytes, kilobytes < 1000.0 ? 1 : 0);
+        printValue(point.psnr, 2);
+        points << point.bytes << " " << point.psnr << " ";
+    }
+
+    ::testing::Test::RecordProperty(name, points.str());
+
+    const std::string test = ::testing::UnitTest::GetInstance()->current_test_info()->name();
+    const auto reference = referenceCurves().find(test + "/" + name);
+    RateCurve base;
+
+    if (reference != referenceCurves().cend())
+    {
+        std::istringstream stream(reference->second);
+        RatePoint point { 0, 0 };
+
+        while (stream >> point.bytes >> point.psnr)
+            base.emplace_back(point);
+    }
+
+    std::optional<double> rate;
+    if (!base.empty() && !curve.empty())
+        rate = bdRate(base, curve);
+
+    if (rate)
+        std::cout << std::setw(7) << std::showpos << std::setprecision(1) << *rate * 100.0 << std::noshowpos << "%";
+    else
+        std::cout << std::setw(8) << "-";
+
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
 // Typing for 5 s with a second key frame asked for at |second_key_frame|, then 2 s without changes.
 // |start_bandwidth| is what the encoder has for the first frame. With |growing| the estimate of the
 // bandwidth starts at 32 KB/s and grows by a fifth every second, the way a session starts.
 // Otherwise it stays at |start_bandwidth|.
-void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_key_frame, SessionStartResult* result)
+void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_key_frame, SessionStartResult* result,
+                  quint32 quality = 0)
 {
     const qint64 kFirstBandwidth = 32 * 1024;
     const int kTypingFrames = 5 * kFrameRate;
@@ -1922,6 +2161,7 @@ void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_ke
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
+    encoder->setQuality(quality);
     encoder->setBandwidth(start_bandwidth);
 
     Screen screen(scale);
@@ -1981,8 +2221,27 @@ void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_ke
 }
 
 //--------------------------------------------------------------------------------------------------
+void runKeyFramesCurve(int scale, const char* name, int second_key_frame)
+{
+    RateCurve curve;
+
+    for (quint32 quality : kCurveQualities)
+    {
+        SessionStartResult result;
+        ASSERT_NO_FATAL_FAILURE(runKeyFrames(scale, kCurveBandwidth, false, second_key_frame, &result, quality));
+
+        curve.emplace_back(RatePoint { static_cast<double>(result.bytes), result.typed_frame_psnr });
+    }
+
+    printCurveHeader();
+    printCurve(name, curve);
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
 // Only the steps that show a known picture again go into |result|.
-void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>& steps, WindowSwitchResult* result)
+void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>& steps, WindowSwitchResult* result,
+                     quint32 quality = 0)
 {
     const double kSharpPsnr = 40;
     const double kFrameMs = 1000.0 / kFrameRate;
@@ -1995,6 +2254,7 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
+    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
 
     Screen screen(scale);
@@ -2053,6 +2313,8 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
             *screen.frame()->updatedRegion() = Region();
         }
 
+        result->all_steps_bytes += current.bytes;
+
         if (!is_known)
             continue;
 
@@ -2071,12 +2333,16 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
 // the bandwidth. The loop does not capture while the channel has a backlog. The loop encodes only a
 // change of the screen or the top-off. The PSNR is of |area|. The coordinates, the width and the
 // height of |area| must be even numbers.
-void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& area, ActivityResult* result)
+void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& area, ActivityResult* result,
+                 quint32 quality = 0)
 {
     const int frame_rate = captureFrameRate(bandwidth);
     const int tick_ms = 1000 / frame_rate;
     const double tick_bytes = static_cast<double>(bandwidth) * tick_ms / 1000.0;
-    const double backlog_limit = static_cast<double>(bandwidth) * kBacklogBudget;
+
+    // At a constant quantizer the channel has no limit. Thus two encoders encode the same frames.
+    const double backlog_limit =
+        (quality != 0) ? std::numeric_limits<double>::max() : static_cast<double>(bandwidth) * kBacklogBudget;
 
     std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
@@ -2085,6 +2351,7 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(frame_rate);
+    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
 
     Screen screen(scale);
@@ -2169,6 +2436,25 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
         *screen.frame()->updatedRegion() = Region();
     }
+}
+
+//--------------------------------------------------------------------------------------------------
+void runActivityCurve(int scale, const std::string& name, const QRect& area,
+                      const std::function<std::unique_ptr<Activity>()>& create)
+{
+    RateCurve curve;
+
+    for (quint32 quality : kCurveQualities)
+    {
+        const std::unique_ptr<Activity> activity = create();
+        ActivityResult result;
+        ASSERT_NO_FATAL_FAILURE(runActivity(scale, kCurveBandwidth, activity.get(), area, &result, quality));
+        ASSERT_GT(result.changed_frames, 0);
+
+        curve.emplace_back(RatePoint { result.bytes, result.changed_psnr / result.changed_frames });
+    }
+
+    printCurve(name, curve);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2612,10 +2898,12 @@ void runSessionStartBenchmark(int scale)
         std::cout << std::setw(8) << column;
     std::cout << std::endl;
 
+    const int kRequestedKeyFrame = 14;
+
     for (qint64 start_bandwidth : start_bandwidths)
     {
         SessionStartResult result;
-        ASSERT_NO_FATAL_FAILURE(runKeyFrames(scale, start_bandwidth, true, 14, &result));
+        ASSERT_NO_FATAL_FAILURE(runKeyFrames(scale, start_bandwidth, true, kRequestedKeyFrame, &result));
 
         std::cout << std::left << std::setw(13) << start_bandwidth / 1024 << std::right;
 
@@ -2631,6 +2919,7 @@ void runSessionStartBenchmark(int scale)
     }
 
     std::cout << std::endl;
+    ASSERT_NO_FATAL_FAILURE(runKeyFramesCurve(scale, "session start", kRequestedKeyFrame));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2678,6 +2967,7 @@ void runKeyFrameRequestBenchmark(int scale)
     }
 
     std::cout << std::endl;
+    ASSERT_NO_FATAL_FAILURE(runKeyFramesCurve(scale, "key frame request", kRequestedKeyFrame));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2747,6 +3037,27 @@ void runWindowSwitchBenchmark(int scale)
 
         std::cout << std::endl;
     }
+
+    printCurveHeader();
+
+    for (const auto& [name, steps] : scenarios)
+    {
+        RateCurve curve;
+
+        for (quint32 quality : kCurveQualities)
+        {
+            WindowSwitchResult result;
+            ASSERT_NO_FATAL_FAILURE(runWindowSwitch(scale, kCurveBandwidth, steps, &result, quality));
+            ASSERT_GT(result.count, 0);
+
+            // The steps that show a known picture have almost no bytes at a constant quantizer.
+            curve.emplace_back(RatePoint { result.all_steps_bytes, result.first_frame_psnr / result.count });
+        }
+
+        printCurve(name, curve);
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2793,6 +3104,20 @@ void runScrollBenchmark(int scale)
             std::cout << std::endl;
         }
     }
+
+    printCurveHeader();
+
+    for (bool smooth : { false, true })
+    {
+        for (const WheelPattern& pattern : patterns)
+        {
+            const std::string name = std::string(smooth ? "browser " : "editor ") + pattern.name;
+            ASSERT_NO_FATAL_FAILURE(runActivityCurve(
+                scale, name, text_area, [&] { return std::make_unique<ScrollActivity>(smooth, pattern); }));
+        }
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2831,6 +3156,16 @@ void runTypingBenchmark(int scale)
 
         std::cout << std::endl;
     }
+
+    printCurveHeader();
+
+    for (const auto& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(
+            scale, pattern.first, text_area, [&] { return std::make_unique<TypingActivity>(pattern.second); }));
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2868,6 +3203,18 @@ void runWindowDragBenchmark(int scale)
 
         std::cout << std::endl;
     }
+
+    printCurveHeader();
+
+    for (const auto& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, scaledRect(kDragArea, scale), [&]
+        {
+            return std::make_unique<DragActivity>(pattern.second, kPauseMs);
+        }));
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2901,6 +3248,18 @@ void runVideoBenchmark(int scale)
 
         std::cout << std::endl;
     }
+
+    printCurveHeader();
+
+    for (const auto& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, scaledRect(kVideoRect, scale), [&]
+        {
+            return std::make_unique<VideoActivity>(pattern.second);
+        }));
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2948,6 +3307,49 @@ void runWindowCycleBenchmark(int scale)
             std::cout << std::endl;
         }
     }
+
+    printCurveHeader();
+
+    for (int windows : { 1, 2, 4, 7 })
+    {
+        for (const WindowHabit& habit : habits)
+        {
+            const std::string name = "windows: " + std::to_string(windows) + " " + habit.name;
+            ASSERT_NO_FATAL_FAILURE(runActivityCurve(
+                scale, name, text_area, [&] { return std::make_unique<WindowCycleActivity>(windows, habit); }));
+        }
+    }
+
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+void runPageDownBenchmark(int scale)
+{
+    const QRect window = scaledRect(kMaximizedRect, scale);
+
+    printActivityTitle("Page Down", scale);
+    std::cout << "scenario: a window of " << window.width() << "x" << window.height() << " pixels shows a table of"
+              << " numbers. The user holds the Page Down key." << std::endl
+              << "The window shows a new page each " << kKeyRepeatMs << " ms." << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        PageDownActivity activity;
+        ActivityResult result;
+        ASSERT_NO_FATAL_FAILURE(runActivity(scale, bandwidth, &activity, textArea(window, scale), &result));
+        ASSERT_GT(result.changed_frames, 0);
+
+        printActivity("page down", result);
+        std::cout << std::endl;
+    }
+
+    printCurveHeader();
+    ASSERT_NO_FATAL_FAILURE(runActivityCurve(
+        scale, "page down", textArea(window, scale), [] { return std::make_unique<PageDownActivity>(); }));
+    std::cout << std::endl;
 }
 
 } // namespace
@@ -3001,6 +3403,27 @@ TEST(VideoEncoderTest, DISABLED_ScreenContentBenchmark)
 
     std::cout << "=== Over all bandwidths ===" << std::endl << std::endl;
     printTotalsTable(all_bandwidths);
+
+    printCurveHeader();
+
+    for (const Scenario& scenario : kScenarios)
+    {
+        RateCurve curve;
+
+        for (quint32 quality : kCurveQualities)
+        {
+            RunResult result;
+            ASSERT_NO_FATAL_FAILURE(runScenario(kCurveBandwidth, scenario, &result, quality));
+
+            // The key frame is not in the curve.
+            const double psnr = std::accumulate(result.psnr.cbegin() + 1, result.psnr.cend(), 0.0);
+            curve.emplace_back(RatePoint { static_cast<double>(result.delta_bytes), psnr / kFramesPerScenario });
+        }
+
+        printCurve(scenario.name, curve);
+    }
+
+    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3097,6 +3520,18 @@ TEST(VideoEncoderTest, DISABLED_WindowCycleBenchmark)
 TEST(VideoEncoderTest, DISABLED_WindowCycle4kBenchmark)
 {
     runWindowCycleBenchmark(kScale4k);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_PageDownBenchmark)
+{
+    runPageDownBenchmark(1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_PageDown4kBenchmark)
+{
+    runPageDownBenchmark(kScale4k);
 }
 
 //--------------------------------------------------------------------------------------------------

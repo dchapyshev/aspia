@@ -105,15 +105,29 @@ bool referenceImage(aom_codec_ctx_t* codec, size_t slot, aom_image_t* image)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool isSameBlock(const aom_image_t& image, const aom_image_t& reference, const QRect& block, int offset = 0)
+quint64 maxPixelError(quint32 quantizer)
 {
-    static const int kRowStep = 2;
-
     // An encoded block always has a small error.
     static const quint64 kMaxPixelError = 48;
 
+    // The error is larger when the quantizer is more than kLargeErrorQuantizer.
+    static const quint32 kLargeErrorQuantizer = 41;
+    static const quint64 kPixelErrorStep = 16;
+
+    if (quantizer <= kLargeErrorQuantizer)
+        return kMaxPixelError;
+
+    return kMaxPixelError + (quantizer - kLargeErrorQuantizer) * kPixelErrorStep;
+}
+
+//--------------------------------------------------------------------------------------------------
+bool isSameBlock(const aom_image_t& image, const aom_image_t& reference, const QRect& block,
+                 quint64 max_pixel_error, int offset = 0)
+{
+    static const int kRowStep = 2;
+
     const int row_count = (block.height() + kRowStep - 1) / kRowStep;
-    const quint64 max_error = kMaxPixelError * static_cast<quint64>(block.width() * row_count);
+    const quint64 max_error = max_pixel_error * static_cast<quint64>(block.width() * row_count);
     quint64 error = 0;
 
     for (int y = block.top(); y <= block.bottom(); y += kRowStep)
@@ -130,7 +144,8 @@ bool isSameBlock(const aom_image_t& image, const aom_image_t& reference, const Q
 }
 
 //--------------------------------------------------------------------------------------------------
-bool isScrolled(const aom_image_t& image, const aom_image_t& reference, const std::vector<QRect>& blocks)
+bool isScrolled(const aom_image_t& image, const aom_image_t& reference, const std::vector<QRect>& blocks,
+                quint64 max_pixel_error)
 {
     static const size_t kMaxSampleCount = 16;
     static const size_t kMinMatchDivisor = 4;
@@ -151,7 +166,7 @@ bool isScrolled(const aom_image_t& image, const aom_image_t& reference, const st
 
         for (int y = 0; y + block.height() <= image_height && positions < 2; ++y)
         {
-            if (isSameBlock(image, reference, block, y - block.top()))
+            if (isSameBlock(image, reference, block, max_pixel_error, y - block.top()))
             {
                 offset = y - block.top();
                 ++positions;
@@ -609,6 +624,7 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
     static const size_t kGoldenReference = 3;
     static const size_t kMinMatchDivisor = 4;
     static const size_t kMinChangeDivisor = 50;
+    static const size_t kKnownChangeDivisor = 4;
 
     if (is_key_frame)
     {
@@ -628,11 +644,13 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
         if (!referenceImage(codec_.get(), last_slot_, &last_image))
             return false;
 
+        const quint64 max_pixel_error = maxPixelError(min_quantizer_);
+
         changed_blocks_.clear();
 
         for (const auto& block : screen_blocks_)
         {
-            if (!isSameBlock(*image_, last_image, block))
+            if (!isSameBlock(*image_, last_image, block, max_pixel_error))
                 changed_blocks_.emplace_back(block);
         }
 
@@ -649,7 +667,7 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
                 return false;
 
             const size_t matches = static_cast<size_t>(std::count_if(changed_blocks_.cbegin(), changed_blocks_.cend(),
-                [&](const QRect& block) { return isSameBlock(*image_, slot_image, block); }));
+                [&](const QRect& block) { return isSameBlock(*image_, slot_image, block, max_pixel_error); }));
             if (matches > max_matches)
             {
                 max_matches = matches;
@@ -665,7 +683,7 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
         {
             const size_t different_blocks = static_cast<size_t>(std::count_if(
                 screen_blocks_.cbegin(), screen_blocks_.cend(),
-                [&](const QRect& block) { return !isSameBlock(*image_, golden_image, block); }));
+                [&](const QRect& block) { return !isSameBlock(*image_, golden_image, block, max_pixel_error); }));
 
             is_known_screen = different_blocks * kBusyAreaDivisor < screen_blocks_.size();
         }
@@ -676,9 +694,14 @@ bool VideoEncoderAom::updateReferences(bool is_key_frame, bool is_top_off_frame)
         // The slot keeps the picture, because the user can show the same picture again.
         if (is_new_slot_required_ && changed_blocks_.size() * kMinChangeDivisor >= screen_blocks_.size())
         {
-            const bool is_scrolled = isScrolled(*image_, last_image, changed_blocks_);
+            const bool is_scrolled = isScrolled(*image_, last_image, changed_blocks_, max_pixel_error);
 
-            if (is_known_screen)
+            // The golden slot has the change. An example is a dialog that opens on a different
+            // window. The encoder writes the new picture to the golden slot.
+            const bool is_known_change = golden_slot != last_slot_ &&
+                (changed_blocks_.size() - max_matches) * kKnownChangeDivisor <= changed_blocks_.size();
+
+            if (is_known_screen || is_known_change)
             {
                 new_slot = golden_slot;
             }
