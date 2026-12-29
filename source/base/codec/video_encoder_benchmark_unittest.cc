@@ -16,12 +16,12 @@
 // along with this program. If not, see <https://www.gnu.org/licenses/>.
 //
 
+#include <QDir>
 #include <QFile>
 #include <QRect>
 #include <QSize>
 #include <QString>
 #include <QThread>
-#include <QXmlStreamReader>
 
 #include <gtest/gtest.h>
 #include <libyuv/compare.h>
@@ -31,10 +31,16 @@
 #if defined(Q_OS_WINDOWS)
 #include <qt_windows.h>
 #include <dbghelp.h>
+#include <evntrace.h>
+#include <evntcons.h>
 #include <tlhelp32.h>
 #include <timeapi.h>
 #pragma comment(lib, "dbghelp.lib")
 #pragma comment(lib, "winmm.lib")
+
+// The header does not declare this function for the Windows version of the project.
+EXTERN_C ULONG WMIAPI TraceQueryInformation(
+    TRACEHANDLE session, TRACE_INFO_CLASS info_class, PVOID info, ULONG info_size, PULONG return_size);
 #else
 #include <sys/resource.h>
 #endif // defined(Q_OS_WINDOWS)
@@ -43,19 +49,16 @@
 #include <atomic>
 #include <cmath>
 #include <cstring>
-#include <functional>
 #include <iomanip>
 #include <iostream>
-#include <limits>
 #include <map>
 #include <memory>
 #include <numbers>
-#include <numeric>
 #include <optional>
-#include <sstream>
 #include <string>
 #include <thread>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 #include "base/time_types.h"
@@ -80,13 +83,11 @@ const int kFramesPerScenario = 240;
 // One bandwidth inside each tier of VideoEncoderAom::setBandwidth().
 const qint64 kBandwidths[] = { 256 * 1024, 768 * 1024, 1536 * 1024, 4096 * 1024 };
 
-// The rate curve of a test has one point for each of these qualities of VideoEncoder::setQuality().
-// The quantizer does not change at a quality. The frame rate is that of kCurveBandwidth.
-const quint32 kCurveQualities[] = { 1, 3, 5, 7, 9 };
-const qint64 kCurveBandwidth = 4096 * 1024;
-
-// This environment variable gives the XML report of GoogleTest that is the reference.
-const char kReferenceVariable[] = "ASPIA_BENCHMARK_REFERENCE";
+#if defined(Q_OS_WINDOWS)
+// The class of the kernel events Thread and CSwitch.
+const GUID kThreadEventGuid = { 0x3D6FA8D1, 0xFE05, 0x11D0, { 0x9D, 0xDA, 0x00, 0xC0, 0x4F, 0xD7, 0xBA, 0x7C } };
+const UCHAR kThreadSwitchEvent = 36;
+#endif // defined(Q_OS_WINDOWS)
 
 const int kTitleHeight = 32;
 const int kTextMargin = 8;
@@ -384,6 +385,7 @@ struct RunResult
     size_t delta_bytes = 0;
     std::vector<MicroSeconds> delta_times;
     CpuUsage delta_cpu;
+    double instructions = 0;
     std::vector<double> psnr;
 };
 
@@ -393,6 +395,7 @@ struct Totals
     double time_ms = 0;
     double cpu_ms = 0;
     double cycles = 0;
+    double instructions = 0;
     double psnr = 0;
 
     Totals& operator+=(const Totals& other)
@@ -401,6 +404,7 @@ struct Totals
         time_ms += other.time_ms;
         cpu_ms += other.cpu_ms;
         cycles += other.cycles;
+        instructions += other.instructions;
         psnr += other.psnr;
         return *this;
     }
@@ -640,6 +644,7 @@ struct ActivityResult
     double encode_ms = 0;
     double max_encode_ms = 0;
     CpuUsage cpu;
+    double instructions = 0;
     double changed_psnr = 0;
     double min_changed_psnr = 100;
     double sharp_ms = 0;
@@ -655,16 +660,8 @@ struct WindowSwitchResult
     double sharp_ms = 0;
     double bytes = 0;
     double cycles = 0;
-    double all_steps_bytes = 0;
+    double instructions = 0;
 };
-
-struct RatePoint
-{
-    double bytes;
-    double psnr;
-};
-
-using RateCurve = std::vector<RatePoint>;
 
 //--------------------------------------------------------------------------------------------------
 QRect scaledRect(const QRect& rect, int scale)
@@ -1661,6 +1658,278 @@ CpuUsage processCpuUsage()
     return usage;
 }
 
+#if defined(Q_OS_WINDOWS)
+//--------------------------------------------------------------------------------------------------
+// Counts the instructions that all threads of the process complete between begin() and end(). Only
+// an administrator can use the counters of the processor, and only one process at a time. In other
+// conditions the result of stop() is 0.
+class InstructionCounter
+{
+public:
+    ~InstructionCounter() { stop(); }
+
+    void start();
+    void begin();
+    void end();
+    double stop();
+
+private:
+    struct Interval
+    {
+        qint64 begin;
+        qint64 end;
+    };
+
+    struct Properties
+    {
+        EVENT_TRACE_PROPERTIES trace;
+        wchar_t session_name[64];
+        wchar_t file_name[1024];
+    };
+
+    static Properties makeProperties();
+    static qint64 changeProcessor();
+    static void WINAPI onEvent(EVENT_RECORD* record);
+
+    void addEvent(const EVENT_RECORD& record);
+
+    static constexpr wchar_t kSessionName[] = L"AspiaBenchmark";
+
+    TRACEHANDLE session_ = 0;
+    QString file_path_;
+    std::vector<Interval> intervals_;
+    std::unordered_set<ULONG> threads_;
+    std::unordered_map<USHORT, ULONG64> counters_;
+    ULONG64 instructions_ = 0;
+};
+
+//--------------------------------------------------------------------------------------------------
+// static
+InstructionCounter::Properties InstructionCounter::makeProperties()
+{
+    Properties properties = {};
+    properties.trace.Wnode.BufferSize = sizeof(properties);
+    properties.trace.Wnode.Flags = WNODE_FLAG_TRACED_GUID;
+    // The time stamps are those of QueryPerformanceCounter().
+    properties.trace.Wnode.ClientContext = 1;
+    properties.trace.LoggerNameOffset = offsetof(Properties, session_name);
+    properties.trace.LogFileNameOffset = offsetof(Properties, file_name);
+    return properties;
+}
+
+//--------------------------------------------------------------------------------------------------
+// The operating system records the counters when a processor changes its thread. Thus the thread
+// moves to a different processor at the start and at the end of an interval.
+// static
+qint64 InstructionCounter::changeProcessor()
+{
+    DWORD_PTR process_mask = 0;
+    DWORD_PTR system_mask = 0;
+    GetProcessAffinityMask(GetCurrentProcess(), &process_mask, &system_mask);
+
+    const DWORD_PTR current = static_cast<DWORD_PTR>(1) << GetCurrentProcessorNumber();
+    SetThreadAffinityMask(GetCurrentThread(), process_mask & ~current);
+    SetThreadAffinityMask(GetCurrentThread(), process_mask);
+
+    LARGE_INTEGER now;
+    QueryPerformanceCounter(&now);
+    return now.QuadPart;
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstructionCounter::start()
+{
+    // The mutex stays with the process. Thus an old session with this name has no owner.
+    static const bool is_owner = []
+    {
+        return CreateMutexW(nullptr, FALSE, kSessionName) && GetLastError() != ERROR_ALREADY_EXISTS;
+    }();
+
+    if (!is_owner)
+        return;
+
+    HANDLE token = nullptr;
+    if (!OpenProcessToken(GetCurrentProcess(), TOKEN_ADJUST_PRIVILEGES, &token))
+        return;
+
+    TOKEN_PRIVILEGES privileges = {};
+    privileges.PrivilegeCount = 1;
+    privileges.Privileges[0].Attributes = SE_PRIVILEGE_ENABLED;
+    LookupPrivilegeValueW(nullptr, SE_SYSTEM_PROFILE_NAME, &privileges.Privileges[0].Luid);
+    AdjustTokenPrivileges(token, FALSE, &privileges, 0, nullptr, nullptr);
+    CloseHandle(token);
+
+    ULONG size = 0;
+    TraceQueryInformation(0, TraceProfileSourceListInfo, nullptr, 0, &size);
+
+    std::vector<quint8> sources(size);
+    if (TraceQueryInformation(0, TraceProfileSourceListInfo, sources.data(), size, &size) != ERROR_SUCCESS)
+        return;
+
+    std::optional<ULONG> source;
+
+    for (size_t offset = 0; offset < sources.size();)
+    {
+        const PROFILE_SOURCE_INFO* info = reinterpret_cast<const PROFILE_SOURCE_INFO*>(sources.data() + offset);
+        if (wcscmp(info->Description, L"InstructionRetired") == 0)
+            source = info->Source;
+        if (!info->NextEntryOffset)
+            break;
+        offset += info->NextEntryOffset;
+    }
+
+    if (!source)
+        return;
+
+    Properties properties = makeProperties();
+    ControlTraceW(0, kSessionName, &properties.trace, EVENT_TRACE_CONTROL_STOP);
+
+    file_path_ = QDir::toNativeSeparators(QDir::temp().filePath("aspia_benchmark.etl"));
+
+    properties = makeProperties();
+    properties.trace.LogFileMode = EVENT_TRACE_FILE_MODE_SEQUENTIAL | EVENT_TRACE_SYSTEM_LOGGER_MODE;
+    properties.trace.EnableFlags = EVENT_TRACE_FLAG_THREAD | EVENT_TRACE_FLAG_CSWITCH;
+    properties.trace.BufferSize = 256;
+    properties.trace.MinimumBuffers = 128;
+    properties.trace.MaximumBuffers = 512;
+    properties.trace.MaximumFileSize = 1024;
+    wcsncpy_s(properties.file_name, qUtf16Printable(file_path_), _TRUNCATE);
+
+    if (StartTraceW(&session_, kSessionName, &properties.trace) != ERROR_SUCCESS)
+    {
+        session_ = 0;
+        return;
+    }
+
+    CLASSIC_EVENT_ID event = {};
+    event.EventGuid = kThreadEventGuid;
+    event.Type = kThreadSwitchEvent;
+
+    if (TraceSetInformation(session_, TracePmcCounterListInfo, &source.value(), sizeof(ULONG)) != ERROR_SUCCESS ||
+        TraceSetInformation(session_, TracePmcEventListInfo, &event, sizeof(event)) != ERROR_SUCCESS)
+    {
+        stop();
+    }
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstructionCounter::begin()
+{
+    if (session_)
+        intervals_.emplace_back(Interval { changeProcessor(), 0 });
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstructionCounter::end()
+{
+    if (session_)
+        intervals_.back().end = changeProcessor();
+}
+
+//--------------------------------------------------------------------------------------------------
+double InstructionCounter::stop()
+{
+    if (!session_)
+        return 0;
+
+    Properties properties = makeProperties();
+    const ULONG result = ControlTraceW(session_, nullptr, &properties.trace, EVENT_TRACE_CONTROL_STOP);
+    session_ = 0;
+
+    if (result == ERROR_SUCCESS && !properties.trace.EventsLost && !properties.trace.LogBuffersLost)
+    {
+        std::wstring file_name = file_path_.toStdWString();
+
+        EVENT_TRACE_LOGFILEW file = {};
+        file.LogFileName = file_name.data();
+        file.ProcessTraceMode = PROCESS_TRACE_MODE_EVENT_RECORD | PROCESS_TRACE_MODE_RAW_TIMESTAMP;
+        file.EventRecordCallback = onEvent;
+        file.Context = this;
+
+        TRACEHANDLE trace = OpenTraceW(&file);
+        if (trace != INVALID_PROCESSTRACE_HANDLE)
+        {
+            ProcessTrace(&trace, 1, nullptr, nullptr);
+            CloseTrace(trace);
+        }
+    }
+
+    QFile::remove(file_path_);
+    return static_cast<double>(instructions_);
+}
+
+//--------------------------------------------------------------------------------------------------
+// static
+void WINAPI InstructionCounter::onEvent(EVENT_RECORD* record)
+{
+    static_cast<InstructionCounter*>(record->UserContext)->addEvent(*record);
+}
+
+//--------------------------------------------------------------------------------------------------
+void InstructionCounter::addEvent(const EVENT_RECORD& record)
+{
+    if (record.EventHeader.ProviderId != kThreadEventGuid || record.UserDataLength < 2 * sizeof(ULONG))
+        return;
+
+    ULONG ids[2];
+    memcpy(ids, record.UserData, sizeof(ids));
+
+    const UCHAR type = record.EventHeader.EventDescriptor.Opcode;
+
+    if (type == EVENT_TRACE_TYPE_START || type == EVENT_TRACE_TYPE_DC_START)
+    {
+        const auto [process_id, thread_id] = ids;
+
+        if (process_id == GetCurrentProcessId())
+            threads_.insert(thread_id);
+        else
+            threads_.erase(thread_id);
+        return;
+    }
+
+    if (type != kThreadSwitchEvent)
+        return;
+
+    for (USHORT i = 0; i < record.ExtendedDataCount; ++i)
+    {
+        const EVENT_HEADER_EXTENDED_DATA_ITEM& item = record.ExtendedData[i];
+        if (item.ExtType != EVENT_HEADER_EXT_TYPE_PMC_COUNTERS)
+            continue;
+
+        ULONG64 counter = 0;
+        memcpy(&counter, reinterpret_cast<const void*>(item.DataPtr), sizeof(counter));
+
+        const USHORT processor = record.BufferContext.ProcessorIndex;
+        const auto previous = counters_.find(processor);
+        const ULONG old_thread_id = ids[1];
+        const qint64 time = record.EventHeader.TimeStamp.QuadPart;
+
+        // The intervals are in the sequence of their time.
+        const auto interval = std::lower_bound(intervals_.cbegin(), intervals_.cend(), time,
+            [](const Interval& value, qint64 event_time) { return value.end < event_time; });
+
+        if (previous != counters_.cend() && threads_.contains(old_thread_id) &&
+            interval != intervals_.cend() && time > interval->begin)
+        {
+            instructions_ += counter - previous->second;
+        }
+
+        counters_[processor] = counter;
+        return;
+    }
+}
+#else
+//--------------------------------------------------------------------------------------------------
+class InstructionCounter
+{
+public:
+    void start() {}
+    void begin() {}
+    void end() {}
+    double stop() { return 0; }
+};
+#endif // defined(Q_OS_WINDOWS)
+
 //--------------------------------------------------------------------------------------------------
 double framePsnr(const Frame& frame, const VideoDecoder::YuvView& decoded, std::vector<quint8>* buffer)
 {
@@ -2021,7 +2290,7 @@ bool WindowCycleActivity::update(Screen* screen, int time_ms)
 }
 
 //--------------------------------------------------------------------------------------------------
-void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, quint32 quality = 0)
+void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result)
 {
     std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
@@ -2029,7 +2298,6 @@ void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, 
     std::unique_ptr<VideoDecoder> decoder = VideoDecoder::create(kEncoding);
     ASSERT_NE(decoder, nullptr);
 
-    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
     encoder->setFrameRate(kFrameRate);
 
@@ -2038,6 +2306,9 @@ void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, 
     Screen screen(1);
     std::vector<quint8> reference;
 
+    InstructionCounter counter;
+    counter.start();
+
     for (int i = 0; i <= kFramesPerScenario; ++i)
     {
         if (i != 0)
@@ -2045,11 +2316,13 @@ void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, 
 
         proto::video::Packet packet;
 
+        counter.begin();
         const CpuUsage cpu_before = processCpuUsage();
         const TimePoint start_time = Clock::now();
         const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
         const MicroSeconds encode_time = DurationCast<MicroSeconds>(Clock::now() - start_time);
         const CpuUsage cpu = processCpuUsage() - cpu_before;
+        counter.end();
 
         ASSERT_EQ(encode_result, VideoEncoder::Result::SUCCESS);
 
@@ -2073,6 +2346,8 @@ void runScenario(qint64 bandwidth, const Scenario& scenario, RunResult* result, 
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
         *screen.frame()->updatedRegion() = Region();
     }
+
+    result->instructions = counter.stop();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2095,6 +2370,7 @@ Totals totals(const RunResult& result)
     totals.time_ms = toMilliSeconds(result.key_frame_time);
     totals.cpu_ms = cpuMilliSeconds(result.key_frame_cpu) + cpuMilliSeconds(result.delta_cpu);
     totals.cycles = static_cast<double>(result.key_frame_cpu.cycles + result.delta_cpu.cycles);
+    totals.instructions = result.instructions;
 
     for (MicroSeconds time : result.delta_times)
         totals.time_ms += toMilliSeconds(time);
@@ -2113,7 +2389,7 @@ void printValue(double value, int precision)
 }
 
 //--------------------------------------------------------------------------------------------------
-// Cycles are counted only on Windows.
+// The counts are available only on Windows.
 void printCycles(double cycles, int precision)
 {
     if (cycles > 0)
@@ -2182,6 +2458,7 @@ void printTotals(const char* name, const Totals& totals)
     printValue(totals.time_ms, 1);
     printValue(totals.cpu_ms, 1);
     printCycles(totals.cycles, 0);
+    printCycles(totals.instructions, 0);
     printValue(totals.psnr, 2);
     std::cout << std::endl;
 }
@@ -2190,7 +2467,7 @@ void printTotals(const char* name, const Totals& totals)
 // |results| holds one entry per scenario.
 void printTotalsTable(const std::vector<Totals>& results)
 {
-    printHeader({ "KB", "ms", "CPU ms", "Mc", "PSNR" });
+    printHeader({ "KB", "ms", "CPU ms", "Mc", "Mi", "PSNR" });
 
     Totals total;
 
@@ -2207,167 +2484,11 @@ void printTotalsTable(const std::vector<Totals>& results)
 }
 
 //--------------------------------------------------------------------------------------------------
-// A key has the name of the test and the name of the curve.
-const std::map<std::string, std::string>& referenceCurves()
-{
-    static const std::map<std::string, std::string> curves = []
-    {
-        std::map<std::string, std::string> result;
-
-        if (!qEnvironmentVariableIsSet(kReferenceVariable))
-            return result;
-
-        QFile file(qEnvironmentVariable(kReferenceVariable));
-        if (!file.open(QIODevice::ReadOnly))
-            return result;
-
-        QXmlStreamReader xml(&file);
-        std::string test;
-
-        while (!xml.atEnd())
-        {
-            if (xml.readNext() != QXmlStreamReader::StartElement)
-                continue;
-
-            const std::string name = xml.attributes().value(QLatin1String("name")).toString().toStdString();
-
-            if (xml.name() == QLatin1String("testcase"))
-                test = name;
-            else if (xml.name() == QLatin1String("property"))
-                result[test + "/" + name] = xml.attributes().value(QLatin1String("value")).toString().toStdString();
-        }
-
-        return result;
-    }();
-
-    return curves;
-}
-
-//--------------------------------------------------------------------------------------------------
-// |curve| has the points in the sequence of their PSNR, and |psnr| is in the range of the curve.
-double logBytes(const RateCurve& curve, double psnr)
-{
-    for (size_t i = 1; i < curve.size(); ++i)
-    {
-        const RatePoint& low = curve[i - 1];
-        const RatePoint& high = curve[i];
-
-        if (psnr > high.psnr)
-            continue;
-
-        if (high.psnr <= low.psnr)
-            return std::log(high.bytes);
-
-        return std::log(low.bytes) +
-               (std::log(high.bytes) - std::log(low.bytes)) * (psnr - low.psnr) / (high.psnr - low.psnr);
-    }
-
-    return std::log(curve.back().bytes);
-}
-
-//--------------------------------------------------------------------------------------------------
-// The Bjontegaard delta rate with a linear interpolation between the points. The result compares
-// the number of bytes of |test| with the number of bytes of |base| at equal PSNR.
-std::optional<double> bdRate(RateCurve base, RateCurve test)
-{
-    const auto by_psnr = [](const RatePoint& a, const RatePoint& b) { return a.psnr < b.psnr; };
-    std::sort(base.begin(), base.end(), by_psnr);
-    std::sort(test.begin(), test.end(), by_psnr);
-
-    const double low_psnr = std::max(base.front().psnr, test.front().psnr);
-    const double high_psnr = std::min(base.back().psnr, test.back().psnr);
-    if (high_psnr <= low_psnr)
-        return std::nullopt;
-
-    const int kSteps = 1000;
-    double sum = 0;
-
-    for (int i = 0; i <= kSteps; ++i)
-    {
-        const double psnr = low_psnr + (high_psnr - low_psnr) * i / kSteps;
-        sum += logBytes(test, psnr) - logBytes(base, psnr);
-    }
-
-    return std::exp(sum / (kSteps + 1)) - 1.0;
-}
-
-//--------------------------------------------------------------------------------------------------
-void printCurveName(const std::string& name)
-{
-    std::cout << std::left << std::setw(21) << name << std::right;
-}
-
-//--------------------------------------------------------------------------------------------------
-void printCurveHeader()
-{
-    std::cout << "=== Rate curves: a constant quantizer for each of the qualities";
-    for (quint32 quality : kCurveQualities)
-        std::cout << " " << quality;
-    std::cout << " of the encoder ===" << std::endl
-              << "KB: the frames in kilobytes. dB: the PSNR of the frames. The channel has no limit. BD-rate: the"
-              << std::endl
-              << "number of bytes against the reference at equal PSNR. The environment variable "
-              << kReferenceVariable << std::endl
-              << "gives the XML report of GoogleTest that is the reference." << std::endl << std::endl;
-
-    printCurveName("scenario");
-    for (size_t i = 0; i < std::size(kCurveQualities); ++i)
-        std::cout << std::setw(8) << "KB" << std::setw(8) << "dB";
-    std::cout << std::setw(8) << "BD-rate" << std::endl;
-}
-
-//--------------------------------------------------------------------------------------------------
-// Prints |curve| and its BD-rate against the reference. The report of GoogleTest gets |curve|.
-void printCurve(const std::string& name, const RateCurve& curve)
-{
-    std::ostringstream points;
-    points << std::setprecision(std::numeric_limits<double>::max_digits10);
-
-    printCurveName(name);
-
-    for (const RatePoint& point : curve)
-    {
-        const double kilobytes = point.bytes / 1024.0;
-
-        printValue(kilobytes, kilobytes < 1000.0 ? 1 : 0);
-        printValue(point.psnr, 2);
-        points << point.bytes << " " << point.psnr << " ";
-    }
-
-    ::testing::Test::RecordProperty(name, points.str());
-
-    const std::string test = ::testing::UnitTest::GetInstance()->current_test_info()->name();
-    const auto reference = referenceCurves().find(test + "/" + name);
-    RateCurve base;
-
-    if (reference != referenceCurves().cend())
-    {
-        std::istringstream stream(reference->second);
-        RatePoint point { 0, 0 };
-
-        while (stream >> point.bytes >> point.psnr)
-            base.emplace_back(point);
-    }
-
-    std::optional<double> rate;
-    if (!base.empty() && !curve.empty())
-        rate = bdRate(base, curve);
-
-    if (rate)
-        std::cout << std::setw(7) << std::showpos << std::setprecision(1) << *rate * 100.0 << std::noshowpos << "%";
-    else
-        std::cout << std::setw(8) << "-";
-
-    std::cout << std::endl;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Typing for 5 s with a second key frame asked for at |second_key_frame|, then 2 s without changes.
 // |start_bandwidth| is what the encoder has for the first frame. With |growing| the estimate of the
 // bandwidth starts at 32 KB/s and grows by a fifth every second, the way a session starts.
 // Otherwise it stays at |start_bandwidth|.
-void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_key_frame, SessionStartResult* result,
-                  quint32 quality = 0)
+void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_key_frame, SessionStartResult* result)
 {
     const qint64 kFirstBandwidth = 32 * 1024;
     const int kTypingFrames = 5 * kFrameRate;
@@ -2380,7 +2501,6 @@ void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_ke
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
-    encoder->setQuality(quality);
     encoder->setBandwidth(start_bandwidth);
 
     Screen screen(scale);
@@ -2440,27 +2560,8 @@ void runKeyFrames(int scale, qint64 start_bandwidth, bool growing, int second_ke
 }
 
 //--------------------------------------------------------------------------------------------------
-void runKeyFramesCurve(int scale, const char* name, int second_key_frame)
-{
-    RateCurve curve;
-
-    for (quint32 quality : kCurveQualities)
-    {
-        SessionStartResult result;
-        ASSERT_NO_FATAL_FAILURE(runKeyFrames(scale, kCurveBandwidth, false, second_key_frame, &result, quality));
-
-        curve.emplace_back(RatePoint { static_cast<double>(result.bytes), result.typed_frame_psnr });
-    }
-
-    printCurveHeader();
-    printCurve(name, curve);
-    std::cout << std::endl;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Only the steps that show a known picture again go into |result|.
-void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>& steps, WindowSwitchResult* result,
-                     quint32 quality = 0)
+void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>& steps, WindowSwitchResult* result)
 {
     const double kSharpPsnr = 40;
     const double kFrameMs = 1000.0 / kFrameRate;
@@ -2473,11 +2574,13 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(kFrameRate);
-    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
 
     Screen screen(scale);
     std::vector<quint8> reference;
+
+    InstructionCounter counter;
+    counter.start();
 
     for (auto step = steps.cbegin(); step != steps.cend(); ++step)
     {
@@ -2493,11 +2596,17 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
         {
             proto::video::Packet packet;
 
+            if (is_known)
+                counter.begin();
+
             const CpuUsage cpu_before = processCpuUsage();
             const TimePoint start_time = Clock::now();
             const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
             const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
             current.cycles += static_cast<double>((processCpuUsage() - cpu_before).cycles);
+
+            if (is_known)
+                counter.end();
 
             if (encode_result == VideoEncoder::Result::SKIPPED)
             {
@@ -2532,8 +2641,6 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
             *screen.frame()->updatedRegion() = Region();
         }
 
-        result->all_steps_bytes += current.bytes;
-
         if (!is_known)
             continue;
 
@@ -2545,6 +2652,8 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
         result->bytes += current.bytes;
         result->cycles += current.cycles;
     }
+
+    result->instructions = counter.stop();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2552,16 +2661,13 @@ void runWindowSwitch(int scale, qint64 bandwidth, const std::vector<WindowStep>&
 // the bandwidth. The loop does not capture while the channel has a backlog. The loop encodes only a
 // change of the screen or the top-off. The PSNR is of |area|. The coordinates, the width and the
 // height of |area| must be even numbers.
-void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& area, ActivityResult* result,
-                 quint32 quality = 0)
+void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& area, ActivityResult* result)
 {
     const int frame_rate = captureFrameRate(bandwidth);
     const int tick_ms = 1000 / frame_rate;
     const double tick_bytes = static_cast<double>(bandwidth) * tick_ms / 1000.0;
 
-    // At a constant quantizer the channel has no limit. Thus two encoders encode the same frames.
-    const double backlog_limit =
-        (quality != 0) ? std::numeric_limits<double>::max() : static_cast<double>(bandwidth) * kBacklogBudget;
+    const double backlog_limit = static_cast<double>(bandwidth) * kBacklogBudget;
 
     std::unique_ptr<VideoEncoder> encoder = VideoEncoder::create(kEncoding);
     ASSERT_NE(encoder, nullptr);
@@ -2570,7 +2676,6 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
     ASSERT_NE(decoder, nullptr);
 
     encoder->setFrameRate(frame_rate);
-    encoder->setQuality(quality);
     encoder->setBandwidth(bandwidth);
 
     Screen screen(scale);
@@ -2599,6 +2704,9 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
 
     result->duration_ms = activity->durationMs();
 
+    InstructionCounter counter;
+    counter.start();
+
     for (int time_ms = tick_ms; time_ms < end_ms; time_ms += tick_ms)
     {
         backlog = std::max(0.0, backlog - tick_bytes);
@@ -2618,11 +2726,13 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
 
         proto::video::Packet packet;
 
+        counter.begin();
         const CpuUsage cpu_before = processCpuUsage();
         const TimePoint start_time = Clock::now();
         const VideoEncoder::Result encode_result = encoder->encode(screen.frame(), &packet);
         const double encode_ms = toMilliSeconds(DurationCast<MicroSeconds>(Clock::now() - start_time));
         result->cpu += processCpuUsage() - cpu_before;
+        counter.end();
 
         if (encode_result == VideoEncoder::Result::SKIPPED)
             continue;
@@ -2655,25 +2765,8 @@ void runActivity(int scale, qint64 bandwidth, Activity* activity, const QRect& a
         encoder->setEncodeBuffer(std::move(*packet.mutable_data()));
         *screen.frame()->updatedRegion() = Region();
     }
-}
 
-//--------------------------------------------------------------------------------------------------
-void runActivityCurve(int scale, const std::string& name, const QRect& area,
-                      const std::function<std::unique_ptr<Activity>()>& create)
-{
-    RateCurve curve;
-
-    for (quint32 quality : kCurveQualities)
-    {
-        const std::unique_ptr<Activity> activity = create();
-        ActivityResult result;
-        ASSERT_NO_FATAL_FAILURE(runActivity(scale, kCurveBandwidth, activity.get(), area, &result, quality));
-        ASSERT_GT(result.changed_frames, 0);
-
-        curve.emplace_back(RatePoint { result.bytes, result.changed_psnr / result.changed_frames });
-    }
-
-    printCurve(name, curve);
+    result->instructions = counter.stop();
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2689,11 +2782,13 @@ void printActivityTitle(const char* activity, int scale)
               << std::endl
               << "the screen. top-off: encoded frames without a change. skipped: captures that the backlog of"
               << std::endl
-              << "the channel stopped. KB/s, Mc/s: for one second of the activity, with the top-off after it."
+              << "the channel stopped. KB/s, Mc/s, Mi/s: for one second of the activity, with the top-off after"
               << std::endl
-              << "Mc: millions of CPU cycles of the process. dB: PSNR of the area of the activity in the frames"
+              << "it. Mc: millions of CPU cycles of the process. Mi: millions of instructions of the process, only"
               << std::endl
-              << "with a change. sharp: ms from the last change to the end of the top-off." << std::endl;
+              << "for an administrator. dB: PSNR of the area of the activity in the frames with a change. sharp: ms"
+              << std::endl
+              << "from the last change to the end of the top-off." << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2704,8 +2799,8 @@ void printActivityHeader(qint64 bandwidth, const char* name)
         std::cout << ", " << name;
     std::cout << " ===" << std::endl << std::endl;
 
-    printHeader({ "change", "top-off", "skipped", "KB/s", "Mc/s", "avg ms", "max ms", "dB", "min dB", "sharp",
-                  "end dB" });
+    printHeader({ "change", "top-off", "skipped", "KB/s", "Mc/s", "Mi/s", "avg ms", "max ms", "dB", "min dB",
+                  "sharp", "end dB" });
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2721,6 +2816,7 @@ void printActivity(const char* name, const ActivityResult& result)
     printValue(result.skipped_ticks, 0);
     printValue(result.bytes / 1024.0 / seconds, 1);
     printCycles(static_cast<double>(result.cpu.cycles) / seconds, 1);
+    printCycles(result.instructions / seconds, 1);
     printValue(result.encode_ms / frames, 2);
     printValue(result.max_encode_ms, 2);
     printValue(result.changed_psnr / result.changed_frames, 2);
@@ -3138,7 +3234,6 @@ void runSessionStartBenchmark(int scale)
     }
 
     std::cout << std::endl;
-    ASSERT_NO_FATAL_FAILURE(runKeyFramesCurve(scale, "session start", kRequestedKeyFrame));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3186,7 +3281,6 @@ void runKeyFrameRequestBenchmark(int scale)
     }
 
     std::cout << std::endl;
-    ASSERT_NO_FATAL_FAILURE(runKeyFramesCurve(scale, "key frame request", kRequestedKeyFrame));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3229,13 +3323,14 @@ void runWindowSwitchBenchmark(int scale)
               << std::endl
               << "small edits in the third one. KB, dB, ms: the first frame. 40dB ms: the time until 40 dB with the"
               << std::endl
-              << "encoding and the channel. all KB, Mc: up to the end of the top-off. PSNR (dB) of the whole screen."
-              << std::endl << std::endl;
+              << "encoding and the channel. all KB, Mc, Mi: up to the end of the top-off. Mi: millions of"
+              << std::endl
+              << "instructions, only for an administrator. PSNR (dB) of the whole screen." << std::endl << std::endl;
 
     for (qint64 bandwidth : kBandwidths)
     {
         std::cout << "=== Bandwidth " << bandwidth / 1024 << " KB/s ===" << std::endl << std::endl;
-        printHeader({ "KB", "dB", "ms", "40dB ms", "all KB", "Mc" });
+        printHeader({ "KB", "dB", "ms", "40dB ms", "all KB", "Mc", "Mi" });
 
         for (const auto& [name, steps] : scenarios)
         {
@@ -3251,32 +3346,12 @@ void runWindowSwitchBenchmark(int scale)
             printValue(result.sharp_ms / result.count, 0);
             printValue(result.bytes / 1024.0 / result.count, 1);
             printCycles(result.cycles / result.count, 0);
+            printCycles(result.instructions / result.count, 0);
             std::cout << std::endl;
         }
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const auto& [name, steps] : scenarios)
-    {
-        RateCurve curve;
-
-        for (quint32 quality : kCurveQualities)
-        {
-            WindowSwitchResult result;
-            ASSERT_NO_FATAL_FAILURE(runWindowSwitch(scale, kCurveBandwidth, steps, &result, quality));
-            ASSERT_GT(result.count, 0);
-
-            // The steps that show a known picture have almost no bytes at a constant quantizer.
-            curve.emplace_back(RatePoint { result.all_steps_bytes, result.first_frame_psnr / result.count });
-        }
-
-        printCurve(name, curve);
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3323,20 +3398,6 @@ void runScrollBenchmark(int scale)
             std::cout << std::endl;
         }
     }
-
-    printCurveHeader();
-
-    for (bool smooth : { false, true })
-    {
-        for (const WheelPattern& pattern : patterns)
-        {
-            const std::string name = std::string(smooth ? "browser " : "editor ") + pattern.name;
-            ASSERT_NO_FATAL_FAILURE(runActivityCurve(
-                scale, name, text_area, [&] { return std::make_unique<ScrollActivity>(smooth, pattern); }));
-        }
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3375,16 +3436,6 @@ void runTypingBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const auto& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(
-            scale, pattern.first, text_area, [&] { return std::make_unique<TypingActivity>(pattern.second); }));
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3422,18 +3473,6 @@ void runWindowDragBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const auto& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, scaledRect(kDragArea, scale), [&]
-        {
-            return std::make_unique<DragActivity>(pattern.second, kPauseMs);
-        }));
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3467,18 +3506,6 @@ void runVideoBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const auto& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, scaledRect(kVideoRect, scale), [&]
-        {
-            return std::make_unique<VideoActivity>(pattern.second);
-        }));
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3526,20 +3553,6 @@ void runWindowCycleBenchmark(int scale)
             std::cout << std::endl;
         }
     }
-
-    printCurveHeader();
-
-    for (int windows : { 1, 2, 4, 7 })
-    {
-        for (const WindowHabit& habit : habits)
-        {
-            const std::string name = "windows: " + std::to_string(windows) + " " + habit.name;
-            ASSERT_NO_FATAL_FAILURE(runActivityCurve(
-                scale, name, text_area, [&] { return std::make_unique<WindowCycleActivity>(windows, habit); }));
-        }
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3564,11 +3577,6 @@ void runPageDownBenchmark(int scale)
         printActivity("page down", result);
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-    ASSERT_NO_FATAL_FAILURE(runActivityCurve(
-        scale, "page down", textArea(window, scale), [] { return std::make_unique<PageDownActivity>(); }));
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3611,18 +3619,6 @@ void runFullVideoBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const Pattern& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.name, screen_rect, [&]
-        {
-            return std::make_unique<FullVideoActivity>(pattern.frame_rate, pattern.pan);
-        }));
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3662,18 +3658,6 @@ void runHorizontalScrollBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const WheelPattern& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.name, text_area, [&]
-        {
-            return std::make_unique<ScrollActivity>(true, pattern, &Screen::scrollTableTo);
-        }));
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3712,18 +3696,6 @@ void runVideoDragBenchmark(int scale)
 
         std::cout << std::endl;
     }
-
-    printCurveHeader();
-
-    for (const auto& pattern : patterns)
-    {
-        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, area, [&]
-        {
-            return std::make_unique<VideoDragActivity>(pattern.second, kPauseMs);
-        }));
-    }
-
-    std::cout << std::endl;
 }
 
 } // namespace
@@ -3739,8 +3711,9 @@ TEST(VideoEncoderTest, DISABLED_ScreenContentBenchmark)
               << QThread::idealThreadCount() << " logical CPUs ===" << std::endl
               << "key: the first frame of a scenario. Other columns are per delta frame. Mc: millions of CPU"
               << std::endl
-              << "cycles of the process. cores: CPU time / encoding time. PSNR (dB) is over all frames."
-              << std::endl;
+              << "cycles of the process. Mi: millions of instructions, only for an administrator. cores: CPU"
+              << std::endl
+              << "time / encoding time. PSNR (dB) is over all frames." << std::endl;
 
     for (qint64 bandwidth : kBandwidths)
     {
@@ -3777,27 +3750,6 @@ TEST(VideoEncoderTest, DISABLED_ScreenContentBenchmark)
 
     std::cout << "=== Over all bandwidths ===" << std::endl << std::endl;
     printTotalsTable(all_bandwidths);
-
-    printCurveHeader();
-
-    for (const Scenario& scenario : kScenarios)
-    {
-        RateCurve curve;
-
-        for (quint32 quality : kCurveQualities)
-        {
-            RunResult result;
-            ASSERT_NO_FATAL_FAILURE(runScenario(kCurveBandwidth, scenario, &result, quality));
-
-            // The key frame is not in the curve.
-            const double psnr = std::accumulate(result.psnr.cbegin() + 1, result.psnr.cend(), 0.0);
-            curve.emplace_back(RatePoint { static_cast<double>(result.delta_bytes), psnr / kFramesPerScenario });
-        }
-
-        printCurve(scenario.name, curve);
-    }
-
-    std::cout << std::endl;
 }
 
 //--------------------------------------------------------------------------------------------------
