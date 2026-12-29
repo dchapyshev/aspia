@@ -26,6 +26,7 @@
 #include <gtest/gtest.h>
 #include <libyuv/compare.h>
 #include <libyuv/convert.h>
+#include <libyuv/scale_argb.h>
 
 #if defined(Q_OS_WINDOWS)
 #include <qt_windows.h>
@@ -148,6 +149,9 @@ const int kKeyRepeatMs = 33;
 const int kTableFirstNumber = 100000;
 const int kTableNumberColumns = 12;
 
+// The numbers in one row of the table that scrolls horizontally.
+const int kTableRowNumbers = 200;
+
 // The time of a video is in these parts of a second. A frame of a video with 24, 25, 30 or 60
 // frames in a second starts at a full number of these parts.
 const int kVideoTimeUnits = 600;
@@ -183,6 +187,13 @@ const int kMaxVideoShapeTurn = 40;
 const int kVideoDiskCount = 20000;
 const double kMinVideoDiskRadius = 3.0;
 const double kMaxVideoDiskRadius = 400.0;
+
+// The video that fills the screen. Its objects are kFullVideoScale times larger than the objects of
+// the video in the window. In a pan the camera moves kVideoPan pixels in one second. libaom finds a
+// scroll, not a video, if the picture moves along only one axis.
+const QSize kFullVideoSize(1920, 1080);
+const int kFullVideoScale = 2;
+const QPoint kVideoPan(950, 530);
 
 // An activity of the user starts at |kActivityStartMs| and continues for |kActivityMs|. Then the
 // encoder has |kSettleMs| for the top-off.
@@ -225,6 +236,8 @@ const QRect kDialogRect(260, 240, 700, 500);
 const QRect kDragArea(1200, 40, 700, 540);
 const QSize kDragWindowSize(360, 240);
 const QRect kVideoRect(1240, 620, 640, 360);
+const QPoint kVideoWindowPos(1240, 588);
+const QPoint kVideoWindowTarget(100, 60);
 const QRect kMaximizedRect(0, 0, 1920, 1040);
 
 // Generator with a fixed seed, so every run encodes exactly the same frames.
@@ -281,9 +294,12 @@ public:
     bool moveDragWindowTo(const QPoint& pos);
     void playVideo();
     bool showVideoFrame(int index, int frame_rate);
+    bool showFullVideoFrame(int index, int frame_rate, const QPoint& pan);
+    bool showVideoWindow(const QPoint& pos, int index, int frame_rate);
     void showWindow(const WindowStep& step);
     void showDocument(int document, int offset, int visit, bool has_dialog);
     bool showTablePage(int page);
+    bool scrollTableTo(int offset);
 
 private:
     quint32* pixels(int x, int y) const;
@@ -293,7 +309,9 @@ private:
     void drawTextLine(const QRect& rect, PseudoRandom* random);
     void drawDocument(int document, int offset, int visit);
     void drawWindow(const QRect& rect, quint32 seed);
+    void drawNumber(const QPoint& pos, int number);
     void drawVideo();
+    void drawVideoFrame(Frame* frame, const QRect& rect, int scale, const QPoint& pan);
 
     const int scale_;
     const int cell_width_;
@@ -312,7 +330,12 @@ private:
     QRect drag_rect_;
     QPoint drag_step_;
     int video_position_ = 0;
+    bool is_full_video_ = false;
+    std::unique_ptr<Frame> full_video_;
+    std::unique_ptr<Frame> background_;
+    QRect video_window_;
     int table_page_ = -1;
+    int table_offset_ = -1;
 
     Q_DISABLE_COPY_MOVE(Screen)
 };
@@ -450,16 +473,19 @@ public:
     virtual bool isFinished(int time_ms) const { return time_ms >= kActivityStartMs + durationMs(); }
 };
 
-// The mouse wheel scrolls the editor.
+// The mouse wheel scrolls the editor, or the window that |scroll_to| scrolls.
 class ScrollActivity final : public Activity
 {
 public:
-    ScrollActivity(bool smooth, const WheelPattern& pattern);
+    using ScrollTo = bool (Screen::*)(int offset);
+
+    ScrollActivity(bool smooth, const WheelPattern& pattern, ScrollTo scroll_to = &Screen::scrollEditorTo);
 
     bool update(Screen* screen, int time_ms) final;
     bool isFinished(int time_ms) const final;
 
 private:
+    const ScrollTo scroll_to_;
     ScrollModel model_;
     std::vector<double> notches_;
     size_t next_notch_ = 0;
@@ -517,6 +543,42 @@ public:
 
 private:
     const int frame_rate_;
+};
+
+// A player fills the screen with a video that has |frame_rate| frames in a second.
+class FullVideoActivity final : public Activity
+{
+public:
+    FullVideoActivity(int frame_rate, const QPoint& pan)
+        : frame_rate_(frame_rate),
+          pan_(pan)
+    {
+        // Nothing
+    }
+
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const int frame_rate_;
+    const QPoint pan_;
+};
+
+// The user moves the window of a player as DragActivity does. The video does not stop.
+class VideoDragActivity final : public Activity
+{
+public:
+    VideoDragActivity(int move_ms, int pause_ms)
+        : move_ms_(move_ms),
+          pause_ms_(pause_ms)
+    {
+        // Nothing
+    }
+
+    bool update(Screen* screen, int time_ms) final;
+
+private:
+    const int move_ms_;
+    const int pause_ms_;
 };
 
 // The user holds a key that shows the subsequent page of a table of numbers.
@@ -804,6 +866,88 @@ bool Screen::showVideoFrame(int index, int frame_rate)
 }
 
 //--------------------------------------------------------------------------------------------------
+// Fills the screen with the frame |index| of a video. Gives false if the player shows this frame.
+bool Screen::showFullVideoFrame(int index, int frame_rate, const QPoint& pan)
+{
+    const int position = index * kVideoTimeUnits / frame_rate;
+    if (is_full_video_ && position == video_position_)
+        return false;
+
+    is_full_video_ = true;
+    video_position_ = position;
+
+    const QRect video_rect(QPoint(0, 0), kFullVideoSize);
+
+    if (frame_->size() == kFullVideoSize)
+    {
+        drawVideoFrame(frame_.get(), video_rect, kFullVideoScale, pan);
+    }
+    else
+    {
+        if (!full_video_)
+            full_video_ = FrameAligned::create(kFullVideoSize, 32);
+
+        drawVideoFrame(full_video_.get(), video_rect, kFullVideoScale, pan);
+        libyuv::ARGBScale(full_video_->frameData(), full_video_->stride(),
+                          kFullVideoSize.width(), kFullVideoSize.height(),
+                          frame_->frameData(), frame_->stride(),
+                          frame_->size().width(), frame_->size().height(),
+                          libyuv::kFilterBilinear);
+    }
+
+    *frame_->updatedRegion() += QRect(QPoint(0, 0), frame_->size());
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Shows the window of the player at |pos| with the frame |index| of the video. Gives false if
+// nothing changed.
+bool Screen::showVideoWindow(const QPoint& pos, int index, int frame_rate)
+{
+    const int title_height = kTitleHeight * scale_;
+    const size_t row_size = static_cast<size_t>(frame_->size().width()) * sizeof(quint32);
+
+    if (!background_)
+    {
+        video_window_ = scaledRect(kVideoRect.adjusted(0, -kTitleHeight, 0, 0), scale_);
+        fillRect(video_window_, kDesktopColor);
+
+        background_ = FrameAligned::create(frame_->size(), 32);
+        for (int y = 0; y < frame_->size().height(); ++y)
+            memcpy(background_->frameDataAtPos(0, y), pixels(0, y), row_size);
+
+        video_position_ = -1;
+    }
+
+    const int position = index * kVideoTimeUnits / frame_rate;
+    const QRect old_window = video_window_;
+    if (pos == old_window.topLeft() && position == video_position_)
+        return false;
+
+    video_position_ = position;
+    video_window_.moveTo(pos);
+
+    const QRect video_rect = video_window_.adjusted(0, title_height, 0, 0);
+
+    if (video_window_ != old_window)
+    {
+        for (int y = old_window.top(); y <= old_window.bottom(); ++y)
+        {
+            memcpy(pixels(old_window.left(), y), background_->frameDataAtPos(old_window.left(), y),
+                   static_cast<size_t>(old_window.width()) * sizeof(quint32));
+        }
+
+        *frame_->updatedRegion() += old_window;
+        *frame_->updatedRegion() += video_window_;
+    }
+
+    fillRect(QRect(video_window_.left(), video_window_.top(), video_window_.width(), title_height), kTitleColor);
+    drawVideoFrame(frame_.get(), video_rect, scale_, QPoint());
+    *frame_->updatedRegion() += video_rect;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
 void Screen::showWindow(const WindowStep& step)
 {
     drawWindow(scaledRect(kEditorRect, scale_), step.window_seed);
@@ -852,16 +996,49 @@ bool Screen::showTablePage(int page)
     {
         for (int i = 0; i < numbers_in_row; ++i)
         {
-            const quint64 number = static_cast<quint64>(kTableFirstNumber + (page * rows + row) * numbers_in_row + i);
-            const std::string digits = std::to_string(number * number);
-            const QPoint pos(text_area.left() + i * kTableNumberColumns * cell_width_,
-                             text_area.top() + row * cell_height_);
-
-            for (size_t digit = 0; digit < digits.size(); ++digit)
-                drawGlyph(pos + QPoint(static_cast<int>(digit) * cell_width_, 0), digits[digit] - '0');
+            drawNumber(QPoint(text_area.left() + i * kTableNumberColumns * cell_width_,
+                              text_area.top() + row * cell_height_),
+                       kTableFirstNumber + (page * rows + row) * numbers_in_row + i);
         }
     }
 
+    *frame_->updatedRegion() += text_area;
+    return true;
+}
+
+//--------------------------------------------------------------------------------------------------
+// Shows a wide table of numbers from the pixel column |offset|. Gives false if the window shows it.
+bool Screen::scrollTableTo(int offset)
+{
+    if (offset == table_offset_)
+        return false;
+
+    const QRect window = scaledRect(kMaximizedRect, scale_);
+    const QRect text_area = textArea(window, scale_);
+    const int title_height = kTitleHeight * scale_;
+    const int number_width = kTableNumberColumns * cell_width_;
+
+    if (table_offset_ < 0)
+    {
+        fillRect(QRect(window.left(), window.top(), window.width(), title_height), kTitleColor);
+        fillRect(window.adjusted(0, title_height, 0, 0), kWindowColor);
+        *frame_->updatedRegion() += window;
+    }
+
+    table_offset_ = offset;
+    clip_ = text_area;
+    fillRect(text_area, kWindowColor);
+
+    for (int row = 0; row < text_area.height() / cell_height_; ++row)
+    {
+        for (int i = offset / number_width; i * number_width - offset < text_area.width(); ++i)
+        {
+            drawNumber(QPoint(text_area.left() + i * number_width - offset, text_area.top() + row * cell_height_),
+                       kTableFirstNumber + row * kTableRowNumbers + i);
+        }
+    }
+
+    clip_ = QRect(QPoint(0, 0), frame_->size());
     *frame_->updatedRegion() += text_area;
     return true;
 }
@@ -1129,6 +1306,16 @@ void Screen::drawWindow(const QRect& rect, quint32 seed)
 }
 
 //--------------------------------------------------------------------------------------------------
+// Draws the square of |number|.
+void Screen::drawNumber(const QPoint& pos, int number)
+{
+    const std::string digits = std::to_string(static_cast<quint64>(number) * static_cast<quint64>(number));
+
+    for (size_t i = 0; i < digits.size(); ++i)
+        drawGlyph(pos + QPoint(static_cast<int>(i) * cell_width_, 0), digits[i] - '0');
+}
+
+//--------------------------------------------------------------------------------------------------
 // Makes a picture of the "dead leaves" model: disks of random colors, and each disk hides parts of
 // the disks before this disk. Such a picture has flat areas, edges and details of all dimensions, as
 // a photograph has. The picture continues at its opposite edge.
@@ -1243,26 +1430,31 @@ double bounce(double position, double range)
 }
 
 //--------------------------------------------------------------------------------------------------
+void Screen::drawVideo()
+{
+    drawVideoFrame(frame_.get(), scaledRect(kVideoRect, scale_), scale_, QPoint());
+}
+
+//--------------------------------------------------------------------------------------------------
 // Draws the frame of the video at |video_position_|. The picture depends only on the time, thus
 // the frame rate of the video does not change the speed of the motion. In the even shots the camera
 // moves in the hand of an operator. In the odd shots the camera does not move.
-void Screen::drawVideo()
+void Screen::drawVideoFrame(Frame* frame, const QRect& rect, int scale, const QPoint& pan)
 {
-    const QRect video_rect = scaledRect(kVideoRect, scale_);
-    const int width = video_rect.width();
-    const int height = video_rect.height();
-    const int picture_size = kVideoPictureSize * scale_;
+    const int width = rect.width();
+    const int height = rect.height();
+    const int picture_size = kVideoPictureSize * scale;
     const int shot = video_position_ / kVideoShotUnits;
     const double seconds = static_cast<double>(video_position_ % kVideoShotUnits) / kVideoTimeUnits;
     const double turn = 2.0 * std::numbers::pi * seconds;
-    const bool is_camera_moving = shot % 2 == 0;
+    const bool is_camera_moving = shot % 2 == 0 || !pan.isNull();
 
     PseudoRandom random(kVideoSeed + 2 + static_cast<quint32>(shot));
 
     double left = random.range(0, picture_size - 1);
     double top = random.range(0, picture_size - 1);
-    const int pan_x = random.range(-24, 24) * scale_;
-    const int pan_y = random.range(-8, 8) * scale_;
+    const int pan_x = random.range(-24, 24) * scale + pan.x();
+    const int pan_y = random.range(-8, 8) * scale + pan.y();
     const int zoom_change = random.range(-20, 20);
     double zoom = 1.0;
 
@@ -1270,8 +1462,8 @@ void Screen::drawVideo()
     {
         // The pan is in pixels in one second. The zoom changes not more than 2 percent in one
         // second. The hand moves the camera some pixels and back.
-        left += pan_x * seconds + 2.0 * scale_ * std::sin(turn * 0.9);
-        top += pan_y * seconds + 1.5 * scale_ * std::sin(turn * 1.3);
+        left += pan_x * seconds + 2.0 * scale * std::sin(turn * 0.9);
+        top += pan_y * seconds + 1.5 * scale * std::sin(turn * 1.3);
         zoom += zoom_change / 1000.0 * seconds;
     }
 
@@ -1280,7 +1472,7 @@ void Screen::drawVideo()
     const double step_x = std::cos(roll) * zoom;
     const double step_y = std::sin(roll) * zoom;
 
-    const std::vector<quint8>& picture = videoPicture(shot % 2, scale_);
+    const std::vector<quint8>& picture = videoPicture(shot % 2, scale);
     const int mask = picture_size - 1;
 
     // The positions in the picture are fixed point numbers with 16 bits after the point. The
@@ -1295,7 +1487,7 @@ void Screen::drawVideo()
         qint64 picture_x = std::llround((left + offset - width / 2 * step_x - dy * step_y) * 65536.0);
         qint64 picture_y = std::llround((top + offset - width / 2 * step_y + dy * step_x) * 65536.0);
 
-        quint32* line = pixels(video_rect.left(), video_rect.top() + y);
+        quint32* line = reinterpret_cast<quint32*>(frame->frameDataAtPos(rect.left(), rect.top() + y));
 
         for (int x = 0; x < width; ++x)
         {
@@ -1326,14 +1518,14 @@ void Screen::drawVideo()
     }
 
     // The shapes have the texture of the other picture.
-    const std::vector<quint8>& shape_picture = videoPicture((shot + 1) % 2, scale_);
+    const std::vector<quint8>& shape_picture = videoPicture((shot + 1) % 2, scale);
 
     for (int shape = 0; shape < kVideoShapes; ++shape)
     {
         const int start_x = random.range(0, width);
         const int start_y = random.range(0, height);
-        const int speed_x = random.range(-kMaxVideoShapeSpeedX, kMaxVideoShapeSpeedX) * scale_;
-        const int speed_y = random.range(-kMaxVideoShapeSpeedY, kMaxVideoShapeSpeedY) * scale_;
+        const int speed_x = random.range(-kMaxVideoShapeSpeedX, kMaxVideoShapeSpeedX) * scale;
+        const int speed_y = random.range(-kMaxVideoShapeSpeedY, kMaxVideoShapeSpeedY) * scale;
         const int picture_x = random.range(0, picture_size - 1);
         const int picture_y = random.range(0, picture_size - 1);
         const double angle =
@@ -1342,9 +1534,9 @@ void Screen::drawVideo()
         const double angle_sin = std::sin(angle);
 
         // The dimensions change as the dimensions of a person that walks.
-        const double scale = 1.0 + kVideoShapeScalePercent / 100.0 * std::sin(turn * 1.7 + shape);
-        const double radius_x = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) * scale_ * scale;
-        const double radius_y = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) * scale_ / scale;
+        const double shape_scale = 1.0 + kVideoShapeScalePercent / 100.0 * std::sin(turn * 1.7 + shape);
+        const double radius_x = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) * scale * shape_scale;
+        const double radius_y = random.range(kMinVideoShapeRadius, kMaxVideoShapeRadius) * scale / shape_scale;
         const double center_x = bounce(start_x + speed_x * seconds, width);
         const double center_y = bounce(start_y + speed_y * seconds, height);
 
@@ -1355,7 +1547,7 @@ void Screen::drawVideo()
 
         for (int y = first_row; y <= last_row; ++y)
         {
-            quint32* line = pixels(video_rect.left(), video_rect.top() + y);
+            quint32* line = reinterpret_cast<quint32*>(frame->frameDataAtPos(rect.left(), rect.top() + y));
 
             for (int x = first_column; x <= last_column; ++x)
             {
@@ -1393,7 +1585,7 @@ void Screen::drawVideo()
 
     for (int y = 0; y < height; ++y)
     {
-        quint32* line = pixels(video_rect.left(), video_rect.top() + y);
+        quint32* line = reinterpret_cast<quint32*>(frame->frameDataAtPos(rect.left(), rect.top() + y));
 
         for (int x = 0; x < width; ++x)
         {
@@ -1679,8 +1871,9 @@ std::vector<double> wheelNotches(const WheelPattern& pattern)
 }
 
 //--------------------------------------------------------------------------------------------------
-ScrollActivity::ScrollActivity(bool smooth, const WheelPattern& pattern)
-    : model_(smooth),
+ScrollActivity::ScrollActivity(bool smooth, const WheelPattern& pattern, ScrollTo scroll_to)
+    : scroll_to_(scroll_to),
+      model_(smooth),
       notches_(wheelNotches(pattern))
 {
     // Nothing
@@ -1692,7 +1885,7 @@ bool ScrollActivity::update(Screen* screen, int time_ms)
     while (next_notch_ < notches_.size() && notches_[next_notch_] <= time_ms)
         model_.addNotch(notches_[next_notch_++], screen->scale());
 
-    return screen->scrollEditorTo(model_.position(time_ms));
+    return (screen->*scroll_to_)(model_.position(time_ms));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1723,26 +1916,33 @@ bool TypingActivity::update(Screen* screen, int time_ms)
 }
 
 //--------------------------------------------------------------------------------------------------
-bool DragActivity::update(Screen* screen, int time_ms)
+// Gives the position of a window that the user moves from |first| to |second| and back.
+QPoint dragPosition(int time_ms, int move_ms, int pause_ms, const QPoint& first, const QPoint& second)
 {
-    const QPoint first = (kDragArea.topLeft() + QPoint(20, 20)) * screen->scale();
-    const QPoint margin(20 + kDragWindowSize.width(), 20 + kDragWindowSize.height());
-    const QPoint second = (kDragArea.bottomRight() - margin) * screen->scale();
-
     // The display shows a new position of the window 60 times in one second.
     const double display_ms = std::floor(std::min(time_ms, kActivityStartMs + kActivityMs) / kDisplayFrameMs) *
                               kDisplayFrameMs;
     const double active_ms = std::max(0.0, display_ms - kActivityStartMs);
-    const int move = static_cast<int>(active_ms) / (move_ms_ + pause_ms_);
-    const double part = std::min(1.0, std::fmod(active_ms, move_ms_ + pause_ms_) / move_ms_);
+    const int move = static_cast<int>(active_ms) / (move_ms + pause_ms);
+    const double part = std::min(1.0, std::fmod(active_ms, move_ms + pause_ms) / move_ms);
 
     // A hand moves with the minimum jerk: slowly at the start and at the end of a move.
     const double path = part * part * part * (10.0 - 15.0 * part + 6.0 * part * part);
     const QPoint from = (move % 2 == 0) ? first : second;
     const QPoint to = (move % 2 == 0) ? second : first;
 
-    return screen->moveDragWindowTo(QPoint(static_cast<int>(std::lround(from.x() + path * (to.x() - from.x()))),
-                                           static_cast<int>(std::lround(from.y() + path * (to.y() - from.y())))));
+    return QPoint(static_cast<int>(std::lround(from.x() + path * (to.x() - from.x()))),
+                  static_cast<int>(std::lround(from.y() + path * (to.y() - from.y()))));
+}
+
+//--------------------------------------------------------------------------------------------------
+bool DragActivity::update(Screen* screen, int time_ms)
+{
+    const QPoint first = (kDragArea.topLeft() + QPoint(20, 20)) * screen->scale();
+    const QPoint margin(20 + kDragWindowSize.width(), 20 + kDragWindowSize.height());
+    const QPoint second = (kDragArea.bottomRight() - margin) * screen->scale();
+
+    return screen->moveDragWindowTo(dragPosition(time_ms, move_ms_, pause_ms_, first, second));
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1750,6 +1950,25 @@ bool VideoActivity::update(Screen* screen, int time_ms)
 {
     const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, kActivityMs);
     return screen->showVideoFrame(active_ms * frame_rate_ / 1000, frame_rate_);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool FullVideoActivity::update(Screen* screen, int time_ms)
+{
+    const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, kActivityMs);
+    return screen->showFullVideoFrame(active_ms * frame_rate_ / 1000, frame_rate_, pan_);
+}
+
+//--------------------------------------------------------------------------------------------------
+bool VideoDragActivity::update(Screen* screen, int time_ms)
+{
+    static const int kVideoFrameRate = 30;
+
+    const int active_ms = std::clamp(time_ms - kActivityStartMs, 0, kActivityMs);
+    const QPoint pos = dragPosition(time_ms, move_ms_, pause_ms_, kVideoWindowPos * screen->scale(),
+                                    kVideoWindowTarget * screen->scale());
+
+    return screen->showVideoWindow(pos, active_ms * kVideoFrameRate / 1000, kVideoFrameRate);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3352,6 +3571,161 @@ void runPageDownBenchmark(int scale)
     std::cout << std::endl;
 }
 
+//--------------------------------------------------------------------------------------------------
+void runFullVideoBenchmark(int scale)
+{
+    struct Pattern
+    {
+        const char* name;
+        int frame_rate;
+        QPoint pan;
+    };
+
+    const Pattern patterns[] =
+    {
+        { "hand 24 fps", 24, QPoint() },
+        { "pan 24 fps", 24, kVideoPan },
+        { "pan 60 fps", 60, kVideoPan }
+    };
+    const QRect screen_rect(QPoint(0, 0), kScreenSize * scale);
+
+    printActivityTitle("Full screen video", scale);
+    std::cout << "scenario: the frame rate of a video of " << kFullVideoSize.width() << "x" << kFullVideoSize.height()
+              << " pixels that fills the screen." << std::endl
+              << "hand: the camera is in the hand of an operator. pan: the camera moves " << kVideoPan.x()
+              << "x" << kVideoPan.y() << " pixels in one second." << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const Pattern& pattern : patterns)
+        {
+            FullVideoActivity activity(pattern.frame_rate, pattern.pan);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(scale, bandwidth, &activity, screen_rect, &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(pattern.name, result);
+        }
+
+        std::cout << std::endl;
+    }
+
+    printCurveHeader();
+
+    for (const Pattern& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.name, screen_rect, [&]
+        {
+            return std::make_unique<FullVideoActivity>(pattern.frame_rate, pattern.pan);
+        }));
+    }
+
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+void runHorizontalScrollBenchmark(int scale)
+{
+    const QRect window = scaledRect(kMaximizedRect, scale);
+    const QRect text_area = textArea(window, scale);
+    const WheelPattern patterns[] =
+    {
+        { "500 ms", 1, 0, 500 },
+        { "150 ms", 1, 0, 150 },
+        { "50 ms", 1, 0, 50 },
+        { "4x50+400", 4, 50, 400 }
+    };
+
+    printActivityTitle("Horizontal scroll", scale);
+    std::cout << "scenario: the time between the notches of the mouse wheel. 4x50+400: 4 notches with 50 ms between"
+              << std::endl
+              << "them, then 400 ms. One notch moves a table of numbers in a window of " << window.width() << "x"
+              << window.height() << " pixels" << std::endl
+              << "by " << kBrowserNotchPixels * scale << " pixels with the animation of Chromium."
+              << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const WheelPattern& pattern : patterns)
+        {
+            ScrollActivity activity(true, pattern, &Screen::scrollTableTo);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(scale, bandwidth, &activity, text_area, &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(pattern.name, result);
+        }
+
+        std::cout << std::endl;
+    }
+
+    printCurveHeader();
+
+    for (const WheelPattern& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.name, text_area, [&]
+        {
+            return std::make_unique<ScrollActivity>(true, pattern, &Screen::scrollTableTo);
+        }));
+    }
+
+    std::cout << std::endl;
+}
+
+//--------------------------------------------------------------------------------------------------
+void runVideoDragBenchmark(int scale)
+{
+    const int kPauseMs = 300;
+    const std::pair<const char*, int> patterns[] =
+    {
+        { "2000 ms", 2000 },
+        { "800 ms", 800 },
+        { "400 ms", 400 }
+    };
+    const QRect area = scaledRect(
+        QRect(kVideoWindowTarget, QSize(kVideoRect.right() + 1 - kVideoWindowTarget.x(),
+                                        kVideoRect.bottom() + 1 - kVideoWindowTarget.y())), scale);
+
+    printActivityTitle("Video drag", scale);
+    std::cout << "scenario: the time of one move of a player with a video of " << kVideoRect.width() * scale << "x"
+              << kVideoRect.height() * scale << " pixels across the editor." << std::endl
+              << "The window does not move for " << kPauseMs << " ms between the moves. The video does not stop."
+              << std::endl << std::endl;
+
+    for (qint64 bandwidth : kBandwidths)
+    {
+        printActivityHeader(bandwidth, nullptr);
+
+        for (const auto& [name, move_ms] : patterns)
+        {
+            VideoDragActivity activity(move_ms, kPauseMs);
+            ActivityResult result;
+            ASSERT_NO_FATAL_FAILURE(runActivity(scale, bandwidth, &activity, area, &result));
+            ASSERT_GT(result.changed_frames, 0);
+
+            printActivity(name, result);
+        }
+
+        std::cout << std::endl;
+    }
+
+    printCurveHeader();
+
+    for (const auto& pattern : patterns)
+    {
+        ASSERT_NO_FATAL_FAILURE(runActivityCurve(scale, pattern.first, area, [&]
+        {
+            return std::make_unique<VideoDragActivity>(pattern.second, kPauseMs);
+        }));
+    }
+
+    std::cout << std::endl;
+}
+
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
@@ -3532,6 +3906,42 @@ TEST(VideoEncoderTest, DISABLED_PageDownBenchmark)
 TEST(VideoEncoderTest, DISABLED_PageDown4kBenchmark)
 {
     runPageDownBenchmark(kScale4k);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_FullVideoBenchmark)
+{
+    runFullVideoBenchmark(1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_FullVideo4kBenchmark)
+{
+    runFullVideoBenchmark(kScale4k);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_HorizontalScrollBenchmark)
+{
+    runHorizontalScrollBenchmark(1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_HorizontalScroll4kBenchmark)
+{
+    runHorizontalScrollBenchmark(kScale4k);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_VideoDragBenchmark)
+{
+    runVideoDragBenchmark(1);
+}
+
+//--------------------------------------------------------------------------------------------------
+TEST(VideoEncoderTest, DISABLED_VideoDrag4kBenchmark)
+{
+    runVideoDragBenchmark(kScale4k);
 }
 
 //--------------------------------------------------------------------------------------------------
