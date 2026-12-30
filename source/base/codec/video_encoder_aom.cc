@@ -56,21 +56,12 @@ quint32 qualityToQuantizer(quint32 quality)
 //--------------------------------------------------------------------------------------------------
 int threadCount(const QSize& size)
 {
+    static const int kMaxThreadCount = (QThread::idealThreadCount() + 1) / 2;
+
     const int max_side = std::max(size.width(), size.height());
-    int thread_count = 1;
+    const int thread_count = (max_side >= 1920) ? 4 : 2;
 
-    if (max_side >= 5120)
-        thread_count = 32;
-    else if (max_side >= 3840)
-        thread_count = 16;
-    else if (max_side >= 2560)
-        thread_count = 8;
-    else if (max_side >= 1280)
-        thread_count = 4;
-    else if (max_side >= 720)
-        thread_count = 2;
-
-    return std::min(thread_count, (QThread::idealThreadCount() + 1) / 2);
+    return std::min(thread_count, kMaxThreadCount);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -511,24 +502,16 @@ bool VideoEncoderAom::createCodec(const QSize& size)
 
     codec_.reset(codec.release());
 
-    const int log2_threads = std::bit_width(static_cast<quint32>(thread_count)) - 1;
-    int log2_columns = (log2_threads + 1) / 2;
-    int log2_rows = log2_threads - log2_columns;
-
-    // On a 1080p screen, 2 tiles use less CPU time and less bandwidth than 4 tiles.
-    const int max_side = std::max(size.width(), size.height());
-    if (max_side >= 1920 && max_side < 2560)
-        log2_rows = 0;
-
-    if (size.height() > size.width())
-        std::swap(log2_columns, log2_rows);
+    // Rows of tiles increase the bandwidth.
+    static const int kLog2TileRows = 0;
+    const int log2_tile_columns = (thread_count > 1) ? 1 : 0;
 
     return setControl(codec_.get(), AOME_SET_CPUUSED, kSpeed) &&
            setControl(codec_.get(), AV1E_SET_TUNE_CONTENT, AOM_CONTENT_SCREEN) &&
            setControl(codec_.get(), AV1E_SET_ENABLE_INTRABC, 1) &&
            setControl(codec_.get(), AV1E_SET_CDF_UPDATE_MODE, 1) &&
-           setControl(codec_.get(), AV1E_SET_TILE_COLUMNS, log2_columns) &&
-           setControl(codec_.get(), AV1E_SET_TILE_ROWS, log2_rows);
+           setControl(codec_.get(), AV1E_SET_TILE_COLUMNS, log2_tile_columns) &&
+           setControl(codec_.get(), AV1E_SET_TILE_ROWS, kLog2TileRows);
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -769,8 +752,8 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
     static const quint32 kTopOffStep = 10;
     static const quint32 kMotionStep = 8;
 
-    // Small changes do not have sufficient work for more threads.
-    static const qint64 kSmallArea = 640 * 360;
+    // Two threads are sufficient for small changes.
+    static const qint64 kSmallAreaDivisor = 4;
     static const int kSmallAreaThreads = 2;
 
     const bool was_still = still_frames_ * frame_duration_ms_ >= kStillTimeMs;
@@ -808,7 +791,7 @@ void VideoEncoderAom::updateConfig(bool is_key_frame, bool is_top_off_frame, con
         active_area += static_cast<qint64>(rect.width()) * rect.height();
 
     int thread_count = threadCount(last_size_);
-    if (active_area < kSmallArea)
+    if (active_area * kSmallAreaDivisor < static_cast<qint64>(last_size_.width()) * last_size_.height())
         thread_count = std::min(thread_count, kSmallAreaThreads);
 
     if (config_.rc_min_quantizer == min_quantizer && config_.rc_max_quantizer == max_quantizer &&
