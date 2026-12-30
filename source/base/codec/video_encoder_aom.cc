@@ -526,7 +526,7 @@ bool VideoEncoderAom::createCodec(const QSize& size)
     return setControl(codec_.get(), AOME_SET_CPUUSED, kSpeed) &&
            setControl(codec_.get(), AV1E_SET_TUNE_CONTENT, AOM_CONTENT_SCREEN) &&
            setControl(codec_.get(), AV1E_SET_ENABLE_INTRABC, 1) &&
-           setControl(codec_.get(), AV1E_SET_CDF_UPDATE_MODE, 2) &&
+           setControl(codec_.get(), AV1E_SET_CDF_UPDATE_MODE, 1) &&
            setControl(codec_.get(), AV1E_SET_TILE_COLUMNS, log2_columns) &&
            setControl(codec_.get(), AV1E_SET_TILE_ROWS, log2_rows);
 }
