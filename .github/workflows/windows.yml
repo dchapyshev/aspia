@@ -78,15 +78,12 @@ jobs:
           Get-PSDrive -PSProvider FileSystem | Format-Table Name, Used, Free
 
           $kits = "${env:ProgramFiles(x86)}\Windows Kits\10"
-          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
-          $vs = & $vswhere -latest -products * -property installationPath
           $required = @(
             "$env:WIX\bin\candle.exe"
             "$kits\bin\10.0.26100.0\x86\wisubstg.vbs"
             "$kits\bin\10.0.26100.0\x86\wilangid.vbs"
             "$kits\Include\10.0.26100.0\um\iddcx\1.4"
             "$kits\Include\wdf\umdf\2.27"
-            "$vs\VC\Tools\Llvm\${{ matrix.arch }}\bin\clang-cl.exe"
           )
           $missing = @($required | Where-Object { !(Test-Path $_) })
           if ($missing) { echo "Not found on the image:" $missing; exit 1 }
@@ -119,7 +116,11 @@ jobs:
       - name: Set vcpkg toolset
         if: ${{ matrix.arch == 'arm64' }}
         run: |
-          Add-Content "vcpkg4aspia/triplets/community/$env:VCPKG_TRIPLET.cmake" 'set(VCPKG_PLATFORM_TOOLSET_VERSION 14.44)'
+          $triplets = "$env:RUNNER_TEMP\triplets"
+          New-Item -ItemType Directory -Force -Path $triplets | Out-Null
+          Copy-Item "vcpkg4aspia/triplets/community/$env:VCPKG_TRIPLET.cmake" $triplets
+          Add-Content "$triplets/$env:VCPKG_TRIPLET.cmake" 'set(VCPKG_PLATFORM_TOOLSET_VERSION 14.44)'
+          echo "VCPKG_OVERLAY_TRIPLETS=$triplets" >> $env:GITHUB_ENV
 
       # Step 7
       - name: Set MSVC parameters
@@ -135,9 +136,7 @@ jobs:
       - name: Dependencies
         id: dependencies
         timeout-minutes: 300
-        run: |
-          cmake --preset ci -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl `
-            "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
+        run: cmake --preset ci "-DVCPKG_INSTALL_OPTIONS=--clean-buildtrees-after-build;--clean-packages-after-build"
 
       # Step 9
       # The name of a package in the binary cache is the SHA256 of its vcpkg_abi_info.txt. Packages
