@@ -31,7 +31,7 @@
 
 //--------------------------------------------------------------------------------------------------
 quint8 diffFullBlock_32bpp_32x32_SSE2(
-    const quint8* image1, const quint8* image2, int bytes_per_row)
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2)
 {
     __m128i acc = _mm_setzero_si128();
     __m128i sad;
@@ -73,8 +73,8 @@ quint8 diffFullBlock_32bpp_32x32_SSE2(
         if (_mm_cvtsi128_si32(sad))
             return 1U;
 
-        image1 += bytes_per_row;
-        image2 += bytes_per_row;
+        image1 += bytes_per_row1;
+        image2 += bytes_per_row2;
     }
 
     return 0U;
@@ -82,7 +82,7 @@ quint8 diffFullBlock_32bpp_32x32_SSE2(
 
 //--------------------------------------------------------------------------------------------------
 quint8 diffFullBlock_32bpp_16x16_SSE2(
-    const quint8* image1, const quint8* image2, int bytes_per_row)
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2)
 {
     __m128i acc = _mm_setzero_si128();
     __m128i sad;
@@ -112,8 +112,8 @@ quint8 diffFullBlock_32bpp_16x16_SSE2(
         if (_mm_cvtsi128_si32(sad))
             return 1U;
 
-        image1 += bytes_per_row;
-        image2 += bytes_per_row;
+        image1 += bytes_per_row1;
+        image2 += bytes_per_row2;
     }
 
     return 0U;

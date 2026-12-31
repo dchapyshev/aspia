@@ -28,7 +28,7 @@ const int kBytesPerPixel = 4;
 
 //--------------------------------------------------------------------------------------------------
 quint8 diffFullBlock_32bpp_32x32_C(
-    const quint8* image1, const quint8* image2, int bytes_per_row)
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2)
 {
     static const int kBlockSize = 32;
 
@@ -39,8 +39,8 @@ quint8 diffFullBlock_32bpp_32x32_C(
             return 1U;
         }
 
-        image1 += bytes_per_row;
-        image2 += bytes_per_row;
+        image1 += bytes_per_row1;
+        image2 += bytes_per_row2;
     }
 
     return 0U;
@@ -48,7 +48,7 @@ quint8 diffFullBlock_32bpp_32x32_C(
 
 //--------------------------------------------------------------------------------------------------
 quint8 diffFullBlock_32bpp_16x16_C(
-    const quint8* image1, const quint8* image2, int bytes_per_row)
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2)
 {
     static const int kBlockSize = 16;
 
@@ -59,8 +59,8 @@ quint8 diffFullBlock_32bpp_16x16_C(
             return 1U;
         }
 
-        image1 += bytes_per_row;
-        image2 += bytes_per_row;
+        image1 += bytes_per_row1;
+        image2 += bytes_per_row2;
     }
 
     return 0U;

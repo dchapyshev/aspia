@@ -27,21 +27,26 @@
 class Differ
 {
 public:
-    Differ(const QSize& size, int stride);
+    explicit Differ(const QSize& size);
     ~Differ() = default;
 
-    void calcDirtyRegion(const quint8* prev_image, const quint8* curr_image, Region* changed_region);
+    void calcDirtyRegion(const quint8* prev_image, int prev_bytes_per_row,
+                         const quint8* curr_image, int curr_bytes_per_row,
+                         Region* changed_region);
+    void removeUnchangedBlocks(const quint8* prev_image, int prev_bytes_per_row,
+                               const quint8* curr_image, int curr_bytes_per_row,
+                               Region* dirty_region);
 
 private:
-    typedef quint8(*DiffFullBlockFunc)(const quint8*, const quint8*, int);
+    typedef quint8(*DiffFullBlockFunc)(const quint8*, const quint8*, int, int);
 
     static DiffFullBlockFunc diffFunction();
 
-    void markDirtyBlocks(const quint8* prev_image, const quint8* curr_image);
+    void markDirtyBlocks(const quint8* prev_image, int prev_bytes_per_row,
+                         const quint8* curr_image, int curr_bytes_per_row);
     void mergeBlocks(Region* dirty_region);
 
     const QRect screen_rect_;
-    const int bytes_per_row_;
     const int diff_width_;
     const int diff_height_;
     const int full_blocks_x_;
@@ -49,7 +54,6 @@ private:
 
     int partial_column_width_;
     int partial_row_height_;
-    int block_stride_y_;
 
     std::unique_ptr<quint8[]> diff_info_;
     DiffFullBlockFunc diff_full_block_func_;

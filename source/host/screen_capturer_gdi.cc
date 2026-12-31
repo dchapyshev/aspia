@@ -164,12 +164,14 @@ const Frame* ScreenCapturerGdi::captureFrame(Error* error)
 
     if (!previous || previous->size() != current->size())
     {
-        differ_ = std::make_unique<Differ>(screen_rect_.size(), current->stride());
+        differ_ = std::make_unique<Differ>(screen_rect_.size());
         *current->updatedRegion() += QRect(QPoint(0, 0), screen_rect_.size());
     }
     else
     {
-        differ_->calcDirtyRegion(previous->frameData(), current->frameData(), current->updatedRegion());
+        differ_->calcDirtyRegion(previous->frameData(), previous->stride(),
+                                 current->frameData(), current->stride(),
+                                 current->updatedRegion());
     }
 
     *error = Error::SUCCEEDED;

@@ -22,9 +22,9 @@
 #include <QtTypes>
 
 quint8 diffFullBlock_32bpp_32x32_C(
-    const quint8* image1, const quint8* image2, int bytes_per_row);
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2);
 
 quint8 diffFullBlock_32bpp_16x16_C(
-    const quint8* image1, const quint8* image2, int bytes_per_row);
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2);
 
 #endif // BASE_DESKTOP_DIFF_BLOCK_32BPP_C_H

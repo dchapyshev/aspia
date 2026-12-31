@@ -732,12 +732,13 @@ const Frame* ScreenCapturerKwin::captureFrame(Error* error)
     Frame* previous = queue_.previousFrame();
     if (!previous || previous->size() != current->size())
     {
-        differ_ = std::make_unique<Differ>(current->size(), current->stride());
+        differ_ = std::make_unique<Differ>(current->size());
         *current->updatedRegion() = screen_rect_;
     }
     else
     {
-        differ_->calcDirtyRegion(previous->frameData(), current->frameData(),
+        differ_->calcDirtyRegion(previous->frameData(), previous->stride(),
+                                 current->frameData(), current->stride(),
                                  current->updatedRegion());
     }
 

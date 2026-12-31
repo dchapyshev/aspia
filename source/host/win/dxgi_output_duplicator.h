@@ -32,6 +32,8 @@
 #include <dxgi1_2.h>
 #include <wrl/client.h>
 
+class Differ;
+
 // Duplicates the content on one IDXGIOutput, i.e. one monitor attached to one video card. None of
 // functions in this class is thread-safe.
 class DxgiOutputDuplicator
@@ -125,6 +127,7 @@ private:
     DXGI_OUTDUPL_DESC desc_;
     QVector<quint8> metadata_;
     std::unique_ptr<DxgiTexture> texture_;
+    std::unique_ptr<Differ> differ_;
     Rotation rotation_ = Rotation::CLOCK_WISE_0;
     QSize unrotated_size_;
 

@@ -718,13 +718,15 @@ Frame* ScreenCapturerX11::captureFrameImpl()
         if (use_damage_ || !differ_ || !previous || previous->size() != frame->size())
         {
             if (!use_damage_)
-                differ_ = std::make_unique<Differ>(frame->size(), frame->stride());
+                differ_ = std::make_unique<Differ>(frame->size());
 
             *updated_region = Region(selected_monitor_rect_);
         }
         else
         {
-            differ_->calcDirtyRegion(previous->frameData(), frame->frameData(), updated_region);
+            differ_->calcDirtyRegion(previous->frameData(), previous->stride(),
+                                     frame->frameData(), frame->stride(),
+                                     updated_region);
             updated_region->translate(selected_monitor_rect_.left(), selected_monitor_rect_.top());
         }
     }

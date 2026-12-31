@@ -32,6 +32,7 @@
 
 #include "base/logging.h"
 #include "base/time_types.h"
+#include "base/desktop/differ.h"
 #include "base/desktop/frame.h"
 #include "host/win/dxgi_texture_mapping.h"
 #include "host/win/dxgi_texture_staging.h"
@@ -83,7 +84,8 @@ DxgiOutputDuplicator::DxgiOutputDuplicator(const D3dDevice& device,
       output_(output),
       device_name_(QString::fromWCharArray(desc.DeviceName)),
       initial_desktop_rect_(RECTToDesktopRect(desc.DesktopCoordinates)),
-      desktop_rect_(RECTToDesktopRect(desc.DesktopCoordinates))
+      desktop_rect_(RECTToDesktopRect(desc.DesktopCoordinates)),
+      differ_(std::make_unique<Differ>(desktop_rect_.size()))
 {
     LOG(INFO) << "Ctor";
 
@@ -284,7 +286,17 @@ bool DxgiOutputDuplicator::duplicate(Context* context, const QPoint& offset, Sha
 
         updated_region += context->updated_region;
 
-        copyRegionToTarget(texture_->asDesktopFrame(), updated_region);
+        const Frame& source = texture_->asDesktopFrame();
+
+        // If an error occurs, |target| can contain pixels that the caller did not get. As a result,
+        // a full copy must include all the pixels.
+        if (rotation_ == Rotation::CLOCK_WISE_0 && !context->require_full_copy)
+        {
+            differ_->removeUnchangedBlocks(target->frameDataAtPos(offset), target->stride(),
+                                           source.frameData(), source.stride(), &updated_region);
+        }
+
+        copyRegionToTarget(source, updated_region);
 
         updated_region.translate(offset.x(), offset.y());
         *target->updatedRegion() += updated_region;

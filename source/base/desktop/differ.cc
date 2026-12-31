@@ -36,16 +36,16 @@ const int kBytesPerBlock = kBlockSize * kBytesPerPixel;
 // specified by the |width| and |height| values.
 // Note that if we force the capturer to always return images whose width and height are multiples
 // of kBlockSize, then this will never be called.
-quint8 diffPartialBlock(const quint8* prev_image, const quint8* curr_image, int bytes_per_row,
-    int bytes_per_block, int height)
+quint8 diffPartialBlock(const quint8* prev_image, const quint8* curr_image, int prev_bytes_per_row,
+    int curr_bytes_per_row, int bytes_per_block, int height)
 {
     for (int y = 0; y < height; ++y)
     {
         if (memcmp(prev_image, curr_image, static_cast<size_t>(bytes_per_block)) != 0)
             return 1U;
 
-        prev_image += bytes_per_row;
-        curr_image += bytes_per_row;
+        prev_image += prev_bytes_per_row;
+        curr_image += curr_bytes_per_row;
     }
 
     return 0U;
@@ -54,9 +54,8 @@ quint8 diffPartialBlock(const quint8* prev_image, const quint8* curr_image, int 
 } // namespace
 
 //--------------------------------------------------------------------------------------------------
-Differ::Differ(const QSize& size, int stride)
+Differ::Differ(const QSize& size)
     : screen_rect_(QPoint(0, 0), size),
-      bytes_per_row_(stride),
       diff_width_(((size.width() + kBlockSize - 1) / kBlockSize) + 1),
       diff_height_(((size.height() + kBlockSize - 1) / kBlockSize) + 1),
       full_blocks_x_(size.width() / kBlockSize),
@@ -70,9 +69,6 @@ Differ::Differ(const QSize& size, int stride)
     // Calc size of partial blocks which may be present on right and bottom edge.
     partial_column_width_ = size.width() - (full_blocks_x_ * kBlockSize);
     partial_row_height_ = size.height() - (full_blocks_y_ * kBlockSize);
-
-    // Offset from the start of one block-row to the next.
-    block_stride_y_ = bytes_per_row_ * kBlockSize;
 
     diff_full_block_func_ = diffFunction();
     CHECK(diff_full_block_func_);
@@ -103,7 +99,8 @@ Differ::DiffFullBlockFunc Differ::diffFunction()
 
 //--------------------------------------------------------------------------------------------------
 // Identify all of the blocks that contain changed pixels.
-void Differ::markDirtyBlocks(const quint8* prev_image, const quint8* curr_image)
+void Differ::markDirtyBlocks(const quint8* prev_image, int prev_bytes_per_row,
+                             const quint8* curr_image, int curr_bytes_per_row)
 {
     const quint8* prev_block_row_start = prev_image;
     const quint8* curr_block_row_start = curr_image;
@@ -123,7 +120,8 @@ void Differ::markDirtyBlocks(const quint8* prev_image, const quint8* curr_image)
         for (int x = 0; x < full_blocks_x_; ++x)
         {
             // Mark this block as being modified so that it gets incorporated into a dirty rect.
-            *is_different = diff_full_block_func_(prev_block, curr_block, bytes_per_row_);
+            *is_different = diff_full_block_func_(
+                prev_block, curr_block, prev_bytes_per_row, curr_bytes_per_row);
 
             prev_block += kBytesPerBlock;
             curr_block += kBytesPerBlock;
@@ -137,14 +135,15 @@ void Differ::markDirtyBlocks(const quint8* prev_image, const quint8* curr_image)
         {
             *is_different = diffPartialBlock(prev_block,
                                              curr_block,
-                                             bytes_per_row_,
+                                             prev_bytes_per_row,
+                                             curr_bytes_per_row,
                                              partial_column_width_ * kBytesPerPixel,
                                              kBlockSize);
         }
 
         // Update pointers for next row.
-        prev_block_row_start += block_stride_y_;
-        curr_block_row_start += block_stride_y_;
+        prev_block_row_start += prev_bytes_per_row * kBlockSize;
+        curr_block_row_start += curr_bytes_per_row * kBlockSize;
 
         is_diff_row_start += diff_stride;
     }
@@ -162,7 +161,8 @@ void Differ::markDirtyBlocks(const quint8* prev_image, const quint8* curr_image)
         {
             *is_different = diffPartialBlock(prev_block,
                                              curr_block,
-                                             bytes_per_row_,
+                                             prev_bytes_per_row,
+                                             curr_bytes_per_row,
                                              kBytesPerBlock,
                                              partial_row_height_);
 
@@ -176,7 +176,8 @@ void Differ::markDirtyBlocks(const quint8* prev_image, const quint8* curr_image)
             *is_different =
                 diffPartialBlock(prev_block,
                                  curr_block,
-                                 bytes_per_row_,
+                                 prev_bytes_per_row,
+                                 curr_bytes_per_row,
                                  partial_column_width_ * kBytesPerPixel,
                                  partial_row_height_);
         }
@@ -266,14 +267,69 @@ void Differ::mergeBlocks(Region* dirty_region)
 }
 
 //--------------------------------------------------------------------------------------------------
-void Differ::calcDirtyRegion(const quint8* prev_image, const quint8* curr_image, Region* dirty_region)
+void Differ::calcDirtyRegion(const quint8* prev_image, int prev_bytes_per_row,
+                             const quint8* curr_image, int curr_bytes_per_row,
+                             Region* dirty_region)
 {
     dirty_region->clear();
 
     // Identify all the blocks that contain changed pixels.
-    markDirtyBlocks(prev_image, curr_image);
+    markDirtyBlocks(prev_image, prev_bytes_per_row, curr_image, curr_bytes_per_row);
 
     // Now that we've identified the blocks that have changed, merge adjacent blocks to minimize
     // the number of rects that we return.
+    mergeBlocks(dirty_region);
+}
+
+//--------------------------------------------------------------------------------------------------
+void Differ::removeUnchangedBlocks(const quint8* prev_image, int prev_bytes_per_row,
+                                   const quint8* curr_image, int curr_bytes_per_row,
+                                   Region* dirty_region)
+{
+    for (const auto& dirty_rect : std::as_const(*dirty_region))
+    {
+        const QRect rect = dirty_rect.intersected(screen_rect_);
+        if (rect.isEmpty())
+            continue;
+
+        const int left = rect.left() / kBlockSize;
+        const int right = rect.right() / kBlockSize;
+        const int bottom = rect.bottom() / kBlockSize;
+
+        for (int y = rect.top() / kBlockSize; y <= bottom; ++y)
+            memset(diff_info_.get() + y * diff_width_ + left, 1, static_cast<size_t>(right - left + 1));
+    }
+
+    for (int y = 0; y < diff_height_; ++y)
+    {
+        const quint8* prev_row = prev_image + static_cast<qint64>(prev_bytes_per_row) * kBlockSize * y;
+        const quint8* curr_row = curr_image + static_cast<qint64>(curr_bytes_per_row) * kBlockSize * y;
+        quint8* is_different = diff_info_.get() + y * diff_width_;
+
+        for (int x = 0; x < diff_width_; ++x)
+        {
+            if (is_different[x] == 0)
+                continue;
+
+            const quint8* prev_block = prev_row + x * kBytesPerBlock;
+            const quint8* curr_block = curr_row + x * kBytesPerBlock;
+
+            if (x < full_blocks_x_ && y < full_blocks_y_)
+            {
+                is_different[x] = diff_full_block_func_(
+                    prev_block, curr_block, prev_bytes_per_row, curr_bytes_per_row);
+            }
+            else
+            {
+                const int width = (x < full_blocks_x_) ? kBlockSize : partial_column_width_;
+                const int height = (y < full_blocks_y_) ? kBlockSize : partial_row_height_;
+
+                is_different[x] = diffPartialBlock(
+                    prev_block, curr_block, prev_bytes_per_row, curr_bytes_per_row, width * kBytesPerPixel, height);
+            }
+        }
+    }
+
+    dirty_region->clear();
     mergeBlocks(dirty_region);
 }

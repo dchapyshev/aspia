@@ -25,10 +25,10 @@
 #if defined(Q_PROCESSOR_X86)
 
 quint8 diffFullBlock_32bpp_32x32_SSE2(
-    const quint8* image1, const quint8* image2, int bytes_per_row);
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2);
 
 quint8 diffFullBlock_32bpp_16x16_SSE2(
-    const quint8* image1, const quint8* image2, int bytes_per_row);
+    const quint8* image1, const quint8* image2, int bytes_per_row1, int bytes_per_row2);
 
 #endif // defined(Q_PROCESSOR_X86)
 

@@ -75,7 +75,7 @@ TEST(diff_block_sse2, block_difference_test_same)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_32x32_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(0, result);
         }
     }
@@ -89,7 +89,7 @@ TEST(diff_block_sse2, block_difference_test_same)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_16x16_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(0, result);
         }
     }
@@ -112,7 +112,7 @@ TEST(diff_block_sse2, block_difference_test_last)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_32x32_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
@@ -126,7 +126,7 @@ TEST(diff_block_sse2, block_difference_test_last)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_16x16_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
@@ -149,7 +149,7 @@ TEST(diff_block_sse2, block_difference_test_mid)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_32x32_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
@@ -163,7 +163,7 @@ TEST(diff_block_sse2, block_difference_test_mid)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_16x16_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
@@ -186,7 +186,7 @@ TEST(diff_block_sse2, block_difference_test_first)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_32x32_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
@@ -200,7 +200,7 @@ TEST(diff_block_sse2, block_difference_test_first)
         for (int i = 0; i < kTimesToRun; ++i)
         {
             int result = diffFullBlock_32bpp_16x16_SSE2(
-                block1.get(), block2.get(), kBlockSize * kBytesPerPixel);
+                block1.get(), block2.get(), kBlockSize * kBytesPerPixel, kBlockSize * kBytesPerPixel);
             EXPECT_EQ(1, result);
         }
     }
