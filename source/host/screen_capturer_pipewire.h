@@ -46,6 +46,7 @@ struct spa_pod;
 struct spa_pod_builder;
 struct PipeWireApi;
 
+class Differ;
 class EglDmaBuf;
 class MouseCursor;
 class WaylandCompositorSource;
@@ -164,6 +165,7 @@ private:
     // being encoded.
     QMutex frame_mutex_;
     FrameQueue<Frame> queue_;
+    std::unique_ptr<Differ> differ_;
     bool has_new_frame_ = false;
     QRect screen_rect_;
 

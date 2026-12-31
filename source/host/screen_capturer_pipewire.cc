@@ -37,6 +37,7 @@
 #include <utility>
 
 #include "base/logging.h"
+#include "base/desktop/differ.h"
 #include "base/desktop/frame_aligned.h"
 #include "base/desktop/mouse_cursor.h"
 #include "base/desktop/region.h"
@@ -381,6 +382,18 @@ const Frame* ScreenCapturerPipeWire::captureFrame(Error* error)
             *frame->updatedRegion() = screen_rect_;
         else
             *frame->updatedRegion() = accumulated_damage_;
+
+        const Frame* previous = queue_.previousFrame();
+        if (!previous || previous->size() != frame->size())
+        {
+            differ_ = std::make_unique<Differ>(frame->size());
+            *frame->updatedRegion() = screen_rect_;
+        }
+        else
+        {
+            differ_->removeUnchangedBlocks(previous->frameData(), previous->stride(),
+                                           frame->frameData(), frame->stride(), frame->updatedRegion());
+        }
 
         accumulated_damage_.clear();
         full_damage_ = false;
