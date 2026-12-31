@@ -197,7 +197,6 @@ const Frame* ScreenCapturerWlr::captureFrame(Error* error)
 {
     DCHECK(error);
 
-    queue_.moveToNextFrame();
     *error = Error::TEMPORARY;
 
     if (!capture())
@@ -220,6 +219,7 @@ const Frame* ScreenCapturerWlr::captureFrame(Error* error)
                                  current->updatedRegion());
     }
 
+    queue_.moveToNextFrame();
     *error = Error::SUCCEEDED;
     return current;
 }

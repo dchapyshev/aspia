@@ -102,7 +102,6 @@ const Frame* ScreenCapturerGdi::captureFrame(Error* error)
 {
     DCHECK(error);
 
-    queue_.moveToNextFrame();
     *error = Error::TEMPORARY;
 
     if (!prepareCaptureResources())
@@ -174,6 +173,7 @@ const Frame* ScreenCapturerGdi::captureFrame(Error* error)
                                  current->updatedRegion());
     }
 
+    queue_.moveToNextFrame();
     *error = Error::SUCCEEDED;
     return current;
 }

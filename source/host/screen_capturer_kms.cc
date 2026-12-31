@@ -621,7 +621,6 @@ const Frame* ScreenCapturerKms::captureFrame(Error* error)
 {
     DCHECK(error);
 
-    queue_.moveToNextFrame();
     *error = Error::TEMPORARY;
 
     const quint32 fb_id = activeFramebufferId();
@@ -690,6 +689,7 @@ const Frame* ScreenCapturerKms::captureFrame(Error* error)
                                  current->updatedRegion());
     }
 
+    queue_.moveToNextFrame();
     *error = Error::SUCCEEDED;
     return current;
 }
