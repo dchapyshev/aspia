@@ -33,6 +33,7 @@
 #include <vector>
 
 #include "base/logging.h"
+#include "base/desktop/differ.h"
 #include "base/desktop/frame.h"
 #include "base/desktop/frame_aligned.h"
 #include "base/desktop/mouse_cursor.h"
@@ -865,9 +866,16 @@ const Frame* ScreenCapturerMac::captureFrame(Error* error)
         }
 
         front_frame_->setCapturerType(static_cast<quint32>(type()));
+        differ_ = std::make_unique<Differ>(front_frame_->size());
 
         impl_->accumulated_region.clear();
         impl_->accumulated_region += QRect(QPoint(0, 0), impl_->back_frame->size());
+    }
+    else
+    {
+        differ_->removeUnchangedBlocks(front_frame_->frameData(), front_frame_->stride(),
+                                       impl_->back_frame->frameData(), impl_->back_frame->stride(),
+                                       &impl_->accumulated_region);
     }
 
     // Transfer only the pixels that changed since the previous call.

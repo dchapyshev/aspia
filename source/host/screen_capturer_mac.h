@@ -26,6 +26,8 @@
 #include "base/time_types.h"
 #include "host/screen_capturer.h"
 
+class Differ;
+
 // Holds the ScreenCaptureKit/Objective-C state. Defined in the .mm so this header stays pure C++
 // and can be included from ordinary C++ translation units (e.g. desktop_agent.cc).
 struct ScreenCapturerMacImpl;
@@ -89,6 +91,7 @@ private:
     // The frame handed out to the caller. captureFrame() copies the regions accumulated in the
     // delegate's back frame into it. Only touched on the capture (Qt) thread.
     std::unique_ptr<Frame> front_frame_;
+    std::unique_ptr<Differ> differ_;
 
     // The last cursor shape handed out; captureCursor() returns a cursor only when the shape
     // differs from this one.
